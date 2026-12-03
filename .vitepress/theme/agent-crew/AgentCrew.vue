@@ -3,7 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch 
 import AgentCrewCard from './AgentCrewCard.vue'
 import AgentCrewDialog from './AgentCrewDialog.vue'
 import { applyStep, initialHandoffs, projects as sampleProjects, resetProject, STEP_COUNT } from './crew.sample'
-import { childWires, layoutTree, type CrewRect } from './crew.geometry'
+import { childWires, layoutTree, LIST_BREAKPOINT, treeScaleForWidth, type CrewRect } from './crew.geometry'
 import { floorGlow, handoffEdges, playEntrance, pulseHandoff, stopAll, type Controls } from './crew.motion'
 import { counts, normalize, validate, type Ack, type CrewAgent, type CrewHandoff, type CrewProject, type SteerAction } from './crew.model'
 import './crew.css'
@@ -29,7 +29,7 @@ const project = computed(() => allProjects.value.find(p => p.id === props.modelV
 const errors = computed(() => validate(root.value))
 const stats = computed(() => counts(root.value))
 const ordered = computed(() => (errors.value.length ? [] : normalize(root.value)))
-const listMode = computed(() => stageWidth.value < 1000)
+const listMode = computed(() => stageWidth.value < LIST_BREAKPOINT)
 
 const root = shallowRef<CrewAgent>(project.value.root)
 const handoffs = ref<CrewHandoff[]>(props.handoffs ?? initialHandoffs())
@@ -42,7 +42,7 @@ const now = ref(Date.now())
 const stageRef = ref<HTMLElement | null>(null)
 const lastFocus = ref<HTMLElement | null>(null)
 const seenHandoffs = ref(new Set<string>())
-const stageWidth = ref(960)
+const stageWidth = ref(1008)
 const localDark = ref(false)
 const localDarkThemes = new Set(['meadow', 'sentinel', 'brief'])
 
@@ -92,25 +92,44 @@ function applyLayout(): { rects: CrewRect[]; height: number; width: number; wire
 
 const layout = computed(applyLayout)
 
+const treeScale = computed(() => {
+  if (listMode.value) return 1
+  return treeScaleForWidth(stageWidth.value, layout.value.width)
+})
+
+const canvasStyle = computed(() => {
+  if (listMode.value) return undefined
+  const scale = treeScale.value
+  return {
+    width: `${layout.value.width}px`,
+    height: `${layout.value.height}px`,
+    transform: scale < 1 ? `scale(${scale})` : undefined,
+  }
+})
+
 const selectedAgent = computed(() => ordered.value.find(a => a.id === selection.value) ?? null)
 const selectedRect = computed(() => layout.value.rects.find(r => r.id === selection.value))
 
 const dialogStyle = computed(() => {
   if (listMode.value || !selectedRect.value) return undefined
   const rect = selectedRect.value
-  const left = Math.max(16, Math.min(rect.left, Math.max(16, layout.value.width - 300 - 16)))
+  const scale = treeScale.value
+  const dialogWidth = Math.min(300, Math.max(240, stageWidth.value - 32))
+  const left = Math.max(16, Math.min(rect.left * scale, Math.max(16, stageWidth.value - dialogWidth - 16)))
   return {
-    left: `${left}px`,
-    top: `${rect.top + rect.height + 12}px`,
-    width: '300px',
+    left: `${Math.round(left)}px`,
+    top: `${Math.round((rect.top + rect.height) * scale + 12)}px`,
+    width: `${dialogWidth}px`,
   }
 })
 
 const stageStyle = computed(() => {
   if (listMode.value) return undefined
+  const scale = treeScale.value
+  const scaledHeight = Math.ceil(layout.value.height * scale)
   const minHeight = dialogOpen.value && selectedRect.value
-    ? Math.max(layout.value.height, selectedRect.value.top + selectedRect.value.height + 280)
-    : layout.value.height
+    ? Math.max(scaledHeight, Math.ceil((selectedRect.value.top + selectedRect.value.height) * scale + 310))
+    : scaledHeight
   return { minHeight: `${minHeight}px` }
 })
 
@@ -254,7 +273,9 @@ function stepOnce() {
 
 function measureStage() {
   if (!stageRef.value) return
-  stageWidth.value = Math.max(320, stageRef.value.clientWidth)
+  const width = stageRef.value.clientWidth
+  if (width <= 0) return
+  stageWidth.value = Math.max(320, width)
 }
 
 onMounted(() => {
@@ -302,26 +323,28 @@ onMounted(() => {
     </div>
     <div v-if="errors.length" class="crew-error" role="status">{{ errors.join('; ') }}</div>
     <div v-else ref="stageRef" class="crew__stage" :class="{ 'is-list': listMode }" :style="stageStyle" tabindex="0">
-      <svg v-if="!listMode" class="crew__wires" :width="layout.width" :height="layout.height" aria-hidden="true">
-        <path
-          v-for="wire in layout.wires"
-          :key="`${wire.parent}:${wire.child}`"
-          class="crew-wire-line"
-          :data-wire="`${wire.parent}:${wire.child}`"
-          :d="wire.d"
+      <div class="crew__canvas" :style="canvasStyle">
+        <svg v-if="!listMode" class="crew__wires" :width="layout.width" :height="layout.height" aria-hidden="true">
+          <path
+            v-for="wire in layout.wires"
+            :key="`${wire.parent}:${wire.child}`"
+            class="crew-wire-line"
+            :data-wire="`${wire.parent}:${wire.child}`"
+            :d="wire.d"
+          />
+        </svg>
+        <AgentCrewCard
+          v-for="rect in layout.rects"
+          :key="rect.id"
+          :agent="ordered.find(a => a.id === rect.id) ?? root"
+          :level="rect.level"
+          :selected="selection === rect.id"
+          :dialog-open="dialogOpen && selection === rect.id"
+          :now="now"
+          :style="listMode ? undefined : { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px` }"
+          @select="el => setSelection(rect.id, el)"
         />
-      </svg>
-      <AgentCrewCard
-        v-for="rect in layout.rects"
-        :key="rect.id"
-        :agent="ordered.find(a => a.id === rect.id) ?? root"
-        :level="rect.level"
-        :selected="selection === rect.id"
-        :dialog-open="dialogOpen && selection === rect.id"
-        :now="now"
-        :style="listMode ? undefined : { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px` }"
-        @select="el => setSelection(rect.id, el)"
-      />
+      </div>
       <AgentCrewDialog
         v-if="dialogOpen && selectedAgent && selectedRect"
         :agent="selectedAgent"

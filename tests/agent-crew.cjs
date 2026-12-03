@@ -112,11 +112,45 @@ fs.mkdirSync(out, { recursive: true })
           text: getComputedStyle(el).color,
           card: getComputedStyle(el.querySelector('.crew-card')).backgroundColor
         }))
-        for (const width of [1720, 390]) {
+        for (const width of item.name === 'Margin' ? [1920, 1440, 390] : [1720, 390]) {
           await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 })
           await host.scrollIntoViewIfNeeded()
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${item.name} overflow ${variant} ${width}`)
           await assertNoCardOverlaps(host, `${item.name}-${variant}-${width}`)
+          if (item.name === 'Margin') {
+            const check = await host.evaluate(el => {
+              const stage = el.querySelector('.crew__stage')
+              const wires = el.querySelector('.crew__wires')
+              const sidebar = document.querySelector('.VPSidebar')
+              const aside = document.querySelector('.VPDocAsideOutline')
+              const byId = Object.fromEntries([...el.querySelectorAll('[data-crew-card]')].map(c => [c.dataset.crewCard, c.getBoundingClientRect()]))
+              const clipped = [...el.querySelectorAll('[data-crew-card]')].filter(c => {
+                const m = c.querySelector('.crew-card__metric > span:last-child')
+                return m && (m.scrollWidth > m.clientWidth + 1 || m.getBoundingClientRect().right > c.getBoundingClientRect().right + 1)
+              }).map(c => c.dataset.crewCard)
+              return {
+                isList: stage?.classList.contains('is-list') ?? false,
+                wiresVisible: wires ? getComputedStyle(wires).display !== 'none' : false,
+                stageOverflowX: stage ? stage.scrollWidth - stage.clientWidth : 0,
+                sidebarVisible: sidebar ? getComputedStyle(sidebar).display !== 'none' && sidebar.getBoundingClientRect().width > 100 : false,
+                asideVisible: aside ? getComputedStyle(aside).display !== 'none' && aside.getBoundingClientRect().width > 50 : false,
+                byId,
+                clipped,
+              }
+            })
+            assert.deepEqual(check.clipped, [], `Margin ${variant} ${width} clipped metrics`)
+            assert.ok(check.stageOverflowX <= 1, `Margin ${variant} ${width} stage horizontal overflow`)
+            if (width >= 1440) {
+              assert.equal(check.sidebarVisible, true, `Margin ${variant} ${width} left sidebar must stay visible`)
+              assert.equal(check.asideVisible, true, `Margin ${variant} ${width} right outline must stay visible`)
+              assert.equal(check.isList, false, `Margin ${variant} ${width} must render tree layout, not list`)
+              assert.equal(check.wiresVisible, true, `Margin ${variant} ${width} must render connector wires`)
+              assert.ok(check.byId.lead.bottom < check.byId.coder.top, `Margin ${variant} ${width} Lead must sit above Coder`)
+              assert.ok(check.byId.researcher.right < check.byId.coder.left && check.byId.coder.right < check.byId.reviewer.left, `Margin ${variant} ${width} Researcher, Coder, Reviewer must sit side by side`)
+            } else {
+              assert.equal(check.isList, true, `Margin ${variant} ${width} phone width should use list mode`)
+            }
+          }
           await host.screenshot({ path: path.join(out, `${item.name.toLowerCase().replace(/\s+/g, '-')}-${variant}-${width}.png`) })
         }
       }

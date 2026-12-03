@@ -170,3 +170,22 @@ test('tree layout prevents overlaps even when leaves have trays or deeper descen
   const layout = g.layoutTree(deep, 'tree', 1200)
   assertNoOverlaps(layout.rects, 'deep-tree')
 })
+
+test('desktop docs columns stay in scaled tree mode while phone widths use list mode', () => {
+  assert.ok(g.LIST_BREAKPOINT <= 560 && g.LIST_BREAKPOINT >= 480)
+  assert.ok(340 < g.LIST_BREAKPOINT, 'phone stage width must use list mode')
+  assert.ok(678 >= g.LIST_BREAKPOINT, 'docs column width with both sidebars must use tree mode')
+
+  const root = s.applyStep('onboarding', s.STEP_COUNT - 1).root
+  const narrowDesktop = g.layoutTree(root, 'tree', 678)
+  const scale = g.treeScaleForWidth(678, narrowDesktop.width)
+  assert.ok(scale > 0 && scale < 1, 'narrow desktop column scales tree down to fit')
+  assert.ok(narrowDesktop.width * scale <= 678 + 0.01, 'scaled tree fits stage without overflow')
+  assertNoOverlaps(
+    narrowDesktop.rects.map(r => ({ ...r, left: r.left * scale, top: r.top * scale, width: r.width * scale, height: r.height * scale })),
+    'scaled-docs-column@678',
+  )
+
+  const wideDesktop = g.layoutTree(root, 'tree', 1400)
+  assert.equal(g.treeScaleForWidth(1400, wideDesktop.width), 1)
+})
