@@ -1,0 +1,98 @@
+{
+  "type": "affectui-pattern",
+  "slug": "agent-queue",
+  "meta": {
+    "eyebrow": "Relay · Queue",
+    "title": "Agent queue",
+    "subtitle": "FIFO work with visible slot capacity.",
+    "badges": [
+      "auto-worker"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Queued",
+      "value": "8",
+      "detail": "FIFO order"
+    },
+    {
+      "label": "Running",
+      "value": "3",
+      "detail": "2 review · 1 resolve"
+    },
+    {
+      "label": "Slots",
+      "value": "3/5",
+      "detail": "available"
+    }
+  ],
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Active slots",
+      "items": [
+        {
+          "title": "Review slot 1",
+          "body": "PR #517 · lifecycle sync verification",
+          "meta": "running",
+          "chips": [
+            "review"
+          ],
+          "status": "success"
+        },
+        {
+          "title": "Review slot 2",
+          "body": "PR #522 · comments triage",
+          "meta": "running",
+          "chips": [
+            "review"
+          ],
+          "status": "success"
+        },
+        {
+          "title": "Resolve slot 1",
+          "body": "Task pipeline · submit phase",
+          "meta": "running",
+          "chips": [
+            "resolve"
+          ],
+          "status": "warning"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "Queued next",
+      "items": [
+        {
+          "title": "General Tasks stats polish",
+          "body": "Waiting for first free review slot.",
+          "meta": "#1 in queue",
+          "chips": [
+            "queued"
+          ],
+          "status": "neutral"
+        },
+        {
+          "title": "Worktree cleanup follow-up",
+          "body": "Blocked behind one resolve lane.",
+          "meta": "#2 in queue",
+          "chips": [
+            "queued"
+          ],
+          "status": "neutral"
+        },
+        {
+          "title": "PR hover-card adoption",
+          "body": "Ready to claim once review slots drain.",
+          "meta": "#3 in queue",
+          "chips": [
+            "queued"
+          ],
+          "status": "neutral"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Make slot pressure visible so operators understand why a ready job has not started yet."
+}

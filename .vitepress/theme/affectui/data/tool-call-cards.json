@@ -1,0 +1,114 @@
+{
+  "type": "affectui-pattern",
+  "slug": "tool-call-cards",
+  "meta": {
+    "eyebrow": "Relay · Thinking",
+    "title": "Tool call activity",
+    "subtitle": "Grouped tool-call cards for one agent turn.",
+    "badges": [
+      "read-only",
+      "synthetic"
+    ]
+  },
+  "controls": [
+    {
+      "id": "phase",
+      "label": "Phase",
+      "options": [
+        "Running",
+        "Review"
+      ],
+      "selected": "Running"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Calls",
+      "value": "6",
+      "detail": "3 groups"
+    },
+    {
+      "label": "Latency",
+      "value": "1.8s",
+      "detail": "p95 sample"
+    }
+  ],
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Grouped calls",
+      "items": [
+        {
+          "title": "ClickUp task sync",
+          "body": "Fetched task details, status map, and related PR hints.",
+          "meta": "3 calls · 420 ms",
+          "chips": [
+            "ClickUp",
+            "read"
+          ],
+          "status": "success"
+        },
+        {
+          "title": "GitHub context",
+          "body": "Loaded PR title, branch, and unresolved review notes.",
+          "meta": "2 calls · 640 ms",
+          "chips": [
+            "GitHub",
+            "review"
+          ],
+          "status": "warning"
+        },
+        {
+          "title": "Render follow-up",
+          "body": "Prepared a deterministic next-step summary for the operator.",
+          "meta": "1 call · 210 ms",
+          "chips": [
+            "Summary"
+          ],
+          "status": "success"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "timeline",
+      "title": "Thinking loader",
+      "items": [
+        {
+          "time": "00:00",
+          "title": "Loader started",
+          "detail": "Queued grouped tool calls for the active turn.",
+          "status": "success"
+        },
+        {
+          "time": "00:01",
+          "title": "GitHub call slowed down",
+          "detail": "One request fell back to cached PR metadata.",
+          "status": "warning"
+        },
+        {
+          "time": "00:02",
+          "title": "Summary assembled",
+          "detail": "The card rolls up the group into a single readable block.",
+          "status": "success"
+        }
+      ],
+      "when": {
+        "phase": "Running"
+      }
+    },
+    {
+      "type": "callout",
+      "title": "Review mode",
+      "detail": "Swap from live progress to a compact audit view once the agent turn finishes.",
+      "actions": [
+        "Hide timings",
+        "Show sources"
+      ],
+      "when": {
+        "phase": "Review"
+      }
+    }
+  ],
+  "footerNote": "Use grouped tool cards when the operator cares about the outcome of related calls, not every raw line."
+}

@@ -1,0 +1,61 @@
+{
+  "type": "affectui-pattern",
+  "slug": "agent-recap",
+  "meta": {
+    "eyebrow": "Relay · Hoy",
+    "title": "Agent recap",
+    "subtitle": "What changed while you were away.",
+    "badges": [
+      "away summary"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Completed",
+      "value": "7",
+      "detail": "since 09:00"
+    },
+    {
+      "label": "Blocked",
+      "value": "2",
+      "detail": "need human input"
+    }
+  ],
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Notable changes",
+      "items": [
+        {
+          "title": "3 PR reviews finished",
+          "body": "One lifecycle sync shipped, two more are ready for final review.",
+          "meta": "latest",
+          "status": "success"
+        },
+        {
+          "title": "1 worktree stalled",
+          "body": "A stale branch could not be submitted and needs cleanup.",
+          "meta": "needs attention",
+          "status": "warning"
+        },
+        {
+          "title": "Queue drained by 5",
+          "body": "Review slots stayed saturated through the morning.",
+          "meta": "trend",
+          "status": "success"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Next best action",
+      "detail": "Open the stalled worktree first, then approve the ready lifecycle sync follow-up.",
+      "actions": [
+        "Open queue",
+        "Open worktree"
+      ]
+    }
+  ],
+  "footerNote": "A recap should feel like a useful briefing, not a random collection of events."
+}

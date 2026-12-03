@@ -1,0 +1,75 @@
+{
+  "type": "affectui-pattern",
+  "slug": "agent-observability",
+  "meta": {
+    "eyebrow": "Relay · Observability",
+    "title": "Agent observability",
+    "subtitle": "Time and cost split for one run.",
+    "badges": [
+      "waterfall"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Run time",
+      "value": "4m 18s",
+      "detail": "end to end"
+    },
+    {
+      "label": "Cost",
+      "value": "$0.74",
+      "detail": "single run"
+    }
+  ],
+  "panels": [
+    {
+      "type": "meters",
+      "title": "Time split",
+      "items": [
+        {
+          "label": "Context gathering",
+          "value": "29%",
+          "percent": 29,
+          "detail": "fetch + parse"
+        },
+        {
+          "label": "Model reasoning",
+          "value": "47%",
+          "percent": 47,
+          "detail": "main synthesis"
+        },
+        {
+          "label": "Verification",
+          "value": "24%",
+          "percent": 24,
+          "detail": "tests + checks"
+        }
+      ]
+    },
+    {
+      "type": "meters",
+      "title": "Cost waterfall",
+      "items": [
+        {
+          "label": "Context gathering",
+          "value": "$0.12",
+          "percent": 16,
+          "detail": "tool-heavy"
+        },
+        {
+          "label": "Model reasoning",
+          "value": "$0.48",
+          "percent": 65,
+          "detail": "largest slice"
+        },
+        {
+          "label": "Verification",
+          "value": "$0.14",
+          "percent": 19,
+          "detail": "final checks"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Observability views should help users decide what to optimize next."
+}

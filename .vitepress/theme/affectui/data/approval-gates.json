@@ -1,0 +1,63 @@
+{
+  "type": "affectui-pattern",
+  "slug": "approval-gates",
+  "meta": {
+    "eyebrow": "Relay · Decisions",
+    "title": "Approval gates",
+    "subtitle": "Human decisions before risky writes.",
+    "badges": [
+      "approve",
+      "reject"
+    ]
+  },
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Decision inbox",
+      "items": [
+        {
+          "title": "Complete ClickUp task after merge",
+          "body": "relay#517 is merged and ready to close the linked task.",
+          "meta": "awaiting decision",
+          "chips": [
+            "write action"
+          ],
+          "status": "warning"
+        },
+        {
+          "title": "Submit review comment batch",
+          "body": "A pre-review agent assembled 4 suggested findings.",
+          "meta": "awaiting decision",
+          "chips": [
+            "review"
+          ],
+          "status": "warning"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "kv",
+      "title": "Approval card",
+      "items": [
+        {
+          "label": "Trigger",
+          "value": "PR merged"
+        },
+        {
+          "label": "Risk",
+          "value": "External task write"
+        },
+        {
+          "label": "Primary choices",
+          "value": "Approve · Reject · Open details"
+        },
+        {
+          "label": "Timeout",
+          "value": "No auto-expire"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Approval gates should say exactly what will happen if the user approves."
+}

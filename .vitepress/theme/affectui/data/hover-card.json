@@ -1,0 +1,61 @@
+{
+  "type": "affectui-pattern",
+  "slug": "hover-card",
+  "meta": {
+    "eyebrow": "Relay · GitHub",
+    "title": "Hover card",
+    "subtitle": "Preview a PR from a chip before opening it.",
+    "badges": [
+      "chip preview"
+    ]
+  },
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Related PR chips",
+      "items": [
+        {
+          "title": "relay#517",
+          "body": "ClickUp lifecycle sync for merged PRs.",
+          "meta": "open",
+          "chips": [
+            "Related PR"
+          ],
+          "status": "success"
+        },
+        {
+          "title": "relay#522",
+          "body": "Queue worker slot counters.",
+          "meta": "draft",
+          "chips": [
+            "Related PR"
+          ],
+          "status": "warning"
+        }
+      ]
+    },
+    {
+      "type": "kv",
+      "title": "Hover card preview",
+      "items": [
+        {
+          "label": "Title",
+          "value": "Sync merged PR lifecycle back to ClickUp"
+        },
+        {
+          "label": "Branch",
+          "value": "feat/clickup-lifecycle-sync"
+        },
+        {
+          "label": "Review",
+          "value": "2 approvals · 1 unresolved note"
+        },
+        {
+          "label": "Next action",
+          "value": "Open in Relay"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Touch and keyboard users should always have a non-hover path to the same details."
+}

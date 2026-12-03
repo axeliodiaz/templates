@@ -1,0 +1,108 @@
+{
+  "type": "affectui-pattern",
+  "slug": "model-picker",
+  "meta": {
+    "eyebrow": "Relay · Maestro",
+    "title": "Model picker",
+    "subtitle": "Pick the right model for the next run.",
+    "badges": [
+      "balanced defaults"
+    ]
+  },
+  "controls": [
+    {
+      "id": "profile",
+      "label": "Profile",
+      "options": [
+        "Fast",
+        "Balanced",
+        "Deep"
+      ],
+      "selected": "Balanced"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Default",
+      "value": "Claude Sonnet 5.5",
+      "detail": "general work"
+    },
+    {
+      "label": "Fastest",
+      "value": "Gemini 2.5 Flash",
+      "detail": "low-cost scans"
+    }
+  ],
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Available models",
+      "items": [
+        {
+          "title": "Claude Sonnet 5.5",
+          "body": "Best default for PR reviews, summaries, and deterministic edits.",
+          "meta": "Balanced · 200k context",
+          "chips": [
+            "Default",
+            "quality"
+          ],
+          "status": "success"
+        },
+        {
+          "title": "Gemini 2.5 Flash",
+          "body": "Low-latency option for queue triage and first-pass scans.",
+          "meta": "Fast · low cost",
+          "chips": [
+            "speed"
+          ],
+          "status": "neutral"
+        },
+        {
+          "title": "Claude Opus 5.5",
+          "body": "Use when the run needs deeper planning or synthesis.",
+          "meta": "Deep · highest cost",
+          "chips": [
+            "planning"
+          ],
+          "status": "warning"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Selection guidance",
+      "detail": "Balanced is preselected for most Relay tasks; operators can still override when latency or depth matters.",
+      "actions": [
+        "Keep default",
+        "Pin per workflow"
+      ],
+      "when": {
+        "profile": "Balanced"
+      }
+    },
+    {
+      "type": "callout",
+      "title": "Fast profile",
+      "detail": "Bias toward low-latency models when the surface is scanning many small items.",
+      "actions": [
+        "Use flash models"
+      ],
+      "when": {
+        "profile": "Fast"
+      }
+    },
+    {
+      "type": "callout",
+      "title": "Deep profile",
+      "detail": "Bias toward models with stronger planning and synthesis when the run will produce a multi-step plan.",
+      "actions": [
+        "Use opus models"
+      ],
+      "when": {
+        "profile": "Deep"
+      }
+    }
+  ],
+  "footerNote": "Model pickers should explain trade-offs in plain language instead of exposing only provider names."
+}

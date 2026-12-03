@@ -1,0 +1,61 @@
+{
+  "type": "affectui-pattern",
+  "slug": "usage-meter",
+  "meta": {
+    "eyebrow": "Relay · Quotas",
+    "title": "Usage meter",
+    "subtitle": "Quota, windows, and rate planning.",
+    "badges": [
+      "budget",
+      "tokens"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Today",
+      "value": "74%",
+      "detail": "of token budget"
+    },
+    {
+      "label": "Next reset",
+      "value": "02:00",
+      "detail": "local time"
+    }
+  ],
+  "panels": [
+    {
+      "type": "meters",
+      "title": "Current usage",
+      "items": [
+        {
+          "label": "Review agents",
+          "value": "74%",
+          "percent": 74,
+          "detail": "18 of 24 review runs used"
+        },
+        {
+          "label": "Resolve agents",
+          "value": "42%",
+          "percent": 42,
+          "detail": "8 of 19 resolve runs used"
+        },
+        {
+          "label": "Burst limit",
+          "value": "60%",
+          "percent": 60,
+          "detail": "6 of 10 high-cost slots used"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Run-window planner",
+      "detail": "Defer the heaviest jobs until the next reset window if current budget is under pressure.",
+      "actions": [
+        "Hold deep runs",
+        "Open queue"
+      ]
+    }
+  ],
+  "footerNote": "Quota surfaces should help the operator make a better scheduling decision immediately."
+}

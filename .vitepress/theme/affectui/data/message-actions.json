@@ -1,0 +1,75 @@
+{
+  "type": "affectui-pattern",
+  "slug": "message-actions",
+  "meta": {
+    "eyebrow": "Relay · Sessions",
+    "title": "Message actions",
+    "subtitle": "Quick actions for useful chat output.",
+    "badges": [
+      "copy",
+      "follow-up"
+    ]
+  },
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Message action bar",
+      "items": [
+        {
+          "title": "Open in Relay",
+          "body": "Jump from a PR summary into the matching Relay detail view.",
+          "meta": "inline action",
+          "chips": [
+            "open",
+            "context"
+          ],
+          "status": "success"
+        },
+        {
+          "title": "Create follow-up",
+          "body": "Turn the current summary into a new agent run or review item.",
+          "meta": "secondary action",
+          "chips": [
+            "branch",
+            "review"
+          ],
+          "status": "neutral"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Code block polish",
+      "detail": "Give code snippets a clear header with language, copy, expand, and run-safe affordances.",
+      "actions": [
+        "Copy block",
+        "Expand",
+        "Compare diff"
+      ]
+    },
+    {
+      "type": "columns",
+      "title": "Suggested actions",
+      "columns": [
+        {
+          "title": "Message",
+          "items": [
+            "Reply",
+            "Open file",
+            "Summarize diff"
+          ]
+        },
+        {
+          "title": "Code block",
+          "items": [
+            "Copy",
+            "Expand",
+            "Show structure"
+          ]
+        }
+      ]
+    }
+  ],
+  "footerNote": "Only show actions that clearly follow from the message content and operator intent."
+}

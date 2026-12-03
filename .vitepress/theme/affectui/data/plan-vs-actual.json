@@ -1,0 +1,48 @@
+{
+  "type": "affectui-pattern",
+  "slug": "plan-vs-actual",
+  "meta": {
+    "eyebrow": "Relay · Plans",
+    "title": "Plan vs actual",
+    "subtitle": "Compare intended and observed execution.",
+    "badges": [
+      "drift"
+    ]
+  },
+  "panels": [
+    {
+      "type": "columns",
+      "title": "Comparison",
+      "columns": [
+        {
+          "title": "Planned",
+          "items": [
+            "Collect context",
+            "Patch renderer",
+            "Run tests",
+            "Push branch"
+          ]
+        },
+        {
+          "title": "Actual",
+          "items": [
+            "Collected context",
+            "Patched renderer",
+            "Added iOS parity",
+            "Paused before push"
+          ]
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Drift summary",
+      "detail": "Actual execution added an iOS parity step before push because the desktop change touched a shared flow.",
+      "actions": [
+        "Open timeline"
+      ]
+    }
+  ],
+  "footerNote": "Plan-vs-actual panels are most useful when they explain drift, not merely display it."
+}
