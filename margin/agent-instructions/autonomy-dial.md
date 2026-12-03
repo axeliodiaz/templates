@@ -2,64 +2,71 @@
 
 ## Preview / Code
 
-Route: `/margin/autonomy-dial`
-
-Render the Margin **Autonomy dial** example from `.vitepress/theme/affectui/data/autonomy-dial.json` using the shared `MarginAffectUiPattern.vue` surface.
+Route: `/margin/autonomy-dial`. Canonical URL: `https://templates.axeldiaz.com/margin/autonomy-dial`.
+Render `.vitepress/theme/autonomy-dial/MarginAutonomyDial.vue` with `autonomy-dial.json` from the same folder. The dedicated doc uses MarginExampleTabs with Preview, Code, and Structure, and the demo inherits the MarginGuidePreview light/dark state.
 
 ## When to use
 
-- Let the operator control how much the system can do automatically.
-- Make destructive vs non-destructive modes visible before execution starts.
+- Let operators compare PR Auto-Pilot autonomy for a specific Relay run.
+- Make read-only simulation, approved writes, and live rules visible before execution.
 
 ## When not to use
 
-- Do not hide autonomy mode inside a settings drawer.
-- Do not allow live mode without explaining what it can trigger.
+- Do not hide autonomy inside a settings drawer.
+- Do not treat this synthetic preview as backend authorization or destructive-action approval.
 
 ## Installation
 
 ```vue
-import definition from '../.vitepress/theme/affectui/data/autonomy-dial.json'
-import MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'
-
-<MarginAffectUiPattern :definition="definition" />
+import MarginAutonomyDial from '../.vitepress/theme/autonomy-dial/MarginAutonomyDial.vue'
+import definition from '../.vitepress/theme/autonomy-dial/autonomy-dial.json'
+import '../.vitepress/theme/margin-autonomy-dial.css'
 ```
+
+Use Vue 3.5+ and a Margin html[data-tpl='margin'] surface with Margin color tokens.
 
 ## Usage
 
 ```vue
-<MarginAffectUiPattern :definition="definition" />
+<MarginAutonomyDial :definition="definition" @apply="handlePolicyIntent" />
 ```
+
+Selection stages a proposed policy. Apply updates the local synthetic run; Discard restores the applied selection. This component sends no network requests or worker commands. The host revalidates permissions, safeguards, and the PR head before execution.
 
 ## API reference
 
-- `controls`: Mode selector for Dry run, Assisted, or Live.
-- `metrics`: Coverage and guardrail counters per mode.
-- `panels`: Mode summary, allowed actions, and warnings.
+- `definition`: Object prop, defaulting to autonomy-dial.json. Replacing it resets selected/applied mode to Dry run and clears acknowledgment.
+- `definition.type`: `autonomy-dial`.
+- `definition.run`: `id`, `repository`, `pr`, `title`, `worktree`, `rulesEnabled`, `checks`.
+- `definition.modes`: Exactly `dry-run`, `assisted`, `live` in that order. Records contain `id`, `label`, `tagline`, `summary`, `actions` (`label`, `policy`), and `warning`.
+- `definition.guardrails`: Non-empty array of `id`, `label`, `passed` boolean, `detail`. Every safeguard must pass to apply Live. Boolean changes are reactive.
+- `apply` event: `{ runId, previousMode, mode, acknowledged }`. Only explicit Apply emits. `acknowledged` is true only for Live.
+- Initial selected and applied mode is always `dry-run`. Live needs fresh acknowledgment after each selection. Failed safeguards block Live while allowing a return to Dry run.
 
 ## Keyboard interactions
 
-- `Tab / Shift+Tab`: Move between autonomy options and warning panels.
-- `Enter / Space`: Select the focused autonomy mode.
+- Tab / Shift+Tab: navigate the native radio group, acknowledgment, and enabled action buttons.
+- Arrow keys: move and select within the native radio group. Space selects a radio or toggles the checkbox.
+- Enter / Space: activate Apply or Discard. Selection alone never applies the policy.
 
 ## Accessibility
 
-- Use visible labels, status text, and focus rings; do not rely on color alone.
-- Keep interactive targets keyboard reachable in DOM order.
-- Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset.
+- Use fieldset/legend and visible labels with native radios. useId gives each instance an independent group name.
+- Announce outcomes with role="status", aria-live="polite", and aria-atomic="true".
+- Preserve the Margin focus ring: 2px #6389ea outline with 3px offset.
+- Show Ready/Blocked text and selected state without relying on color. Disable Apply when unchanged or when Live is unacknowledged/blocked.
 
 ## Motion
 
-- Transitions use var(--motion-duration) for state changes and become instant under prefers-reduced-motion: reduce.
-- Motion should clarify selection, state, and grouping; it should never hide the underlying data.
+Transitions use var(--motion-duration); prefers-reduced-motion: reduce disables transitions. No autoplay or animated text.
 
 ## Responsive behavior
 
-- Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.
-- Panels, chips, and controls should wrap cleanly with no horizontal scrolling.
+Two columns collapse below 860px alongside guardrails. Below 560px the header stacks and actions fill the width. Worktree paths wrap without horizontal scroll.
 
 ## Notes for AI
 
-- Keep the JSON definition and the rendered preview semantically aligned.
-- Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
-- Prefer deterministic copy over vague placeholder language.
+- Keep AUTONOMY_DIAL_SCHEMA, the JSON fixture, docs, and API aligned.
+- Preserve canonical mode IDs and the non-writing default. Never emit apply on selection or acknowledgment alone.
+- Live never bypasses human approvals for destructive writes, permission changes, or risky publish actions.
+- Use deterministic synthetic Relay / Agents / PR Auto-Pilot context. Keep execution in the host.
