@@ -1,0 +1,60 @@
+{
+  "type": "affectui-pattern",
+  "slug": "conflict-radar",
+  "meta": {
+    "eyebrow": "Relay · Git",
+    "title": "Conflict radar",
+    "subtitle": "Spot risky drift before a merge fails.",
+    "badges": [
+      "merge risk"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Conflict score",
+      "value": "67",
+      "detail": "medium"
+    },
+    {
+      "label": "Touched files",
+      "value": "9",
+      "detail": "3 hotspots"
+    }
+  ],
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Hot spots",
+      "items": [
+        {
+          "title": "renderer/styles.css",
+          "body": "Touched by both the PR branch and a newer develop commit.",
+          "meta": "highest pressure",
+          "status": "warning"
+        },
+        {
+          "title": "renderer/app.js",
+          "body": "One adjacent menu section changed in parallel.",
+          "meta": "watch closely",
+          "status": "warning"
+        },
+        {
+          "title": "electron/main.mjs",
+          "body": "IPC additions overlap but do not yet conflict.",
+          "meta": "low pressure",
+          "status": "neutral"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Suggested path",
+      "detail": "Rebase early, regenerate derived artifacts, and re-run the affected UI tests before submit.",
+      "actions": [
+        "Rebase now",
+        "Open diff"
+      ]
+    }
+  ],
+  "footerNote": "Conflict radar should make the next safe recovery step obvious."
+}

@@ -1,0 +1,74 @@
+{
+  "type": "affectui-pattern",
+  "slug": "toaster-stack",
+  "meta": {
+    "eyebrow": "Relay · Notifications",
+    "title": "Toaster stack",
+    "subtitle": "Promise toasts for local agent work.",
+    "badges": [
+      "async",
+      "non-modal"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Visible",
+      "value": "3",
+      "detail": "1 pending"
+    },
+    {
+      "label": "Queue",
+      "value": "2",
+      "detail": "waiting"
+    }
+  ],
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Visible toasts",
+      "items": [
+        {
+          "title": "Syncing PR lifecycle",
+          "body": "Relay is comparing GitHub phase changes with the local task state.",
+          "meta": "pending",
+          "chips": [
+            "promise",
+            "background"
+          ],
+          "status": "warning"
+        },
+        {
+          "title": "Tests passed",
+          "body": "47 checks completed in 58 seconds.",
+          "meta": "success",
+          "chips": [
+            "CI",
+            "done"
+          ],
+          "status": "success"
+        },
+        {
+          "title": "Worktree cleanup failed",
+          "body": "One stale worktree could not be removed.",
+          "meta": "retry available",
+          "chips": [
+            "cleanup",
+            "retry"
+          ],
+          "status": "danger"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Toast rules",
+      "detail": "Keep the stack small, preserve a retry path for failures, and auto-dismiss only when the outcome is clearly safe.",
+      "actions": [
+        "Retry",
+        "Open details"
+      ]
+    }
+  ],
+  "footerNote": "Promise toasts are for feedback, not for core navigation or durable records."
+}

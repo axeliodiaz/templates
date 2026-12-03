@@ -1,0 +1,50 @@
+{
+  "type": "affectui-pattern",
+  "slug": "running-now",
+  "meta": {
+    "eyebrow": "Relay · Header",
+    "title": "Running now",
+    "subtitle": "One compact live-status pill.",
+    "badges": [
+      "header pill"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Active jobs",
+      "value": "3",
+      "detail": "1 highlighted"
+    }
+  ],
+  "panels": [
+    {
+      "type": "callout",
+      "title": "Header pill",
+      "detail": "Running now · Resolve lifecycle sync for relay#517 · 2m 14s · Open queue",
+      "actions": [
+        "Open queue",
+        "Pause worker"
+      ],
+      "span": 2
+    },
+    {
+      "type": "rows",
+      "title": "Fallback states",
+      "items": [
+        {
+          "title": "Idle",
+          "body": "No active jobs; hide the pill or switch to a calm idle state.",
+          "meta": "quiet",
+          "status": "neutral"
+        },
+        {
+          "title": "Blocked",
+          "body": "Swap the accent to a warning tone and expose the blocking reason.",
+          "meta": "needs attention",
+          "status": "warning"
+        }
+      ]
+    }
+  ],
+  "footerNote": "The running-now pill should summarize one thing well, not many things badly."
+}

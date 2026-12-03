@@ -1,0 +1,44 @@
+{
+  "type": "affectui-pattern",
+  "slug": "memory-panel",
+  "meta": {
+    "eyebrow": "Relay · Memory",
+    "title": "Memory panel",
+    "subtitle": "What the system is carrying forward.",
+    "badges": [
+      "memory hygiene"
+    ]
+  },
+  "panels": [
+    {
+      "type": "columns",
+      "title": "Memory groups",
+      "columns": [
+        {
+          "title": "Durable facts",
+          "items": [
+            "Preferred model: Claude Sonnet 5.5",
+            "Target branch: develop"
+          ]
+        },
+        {
+          "title": "Transient hints",
+          "items": [
+            "Current PR focus: lifecycle sync",
+            "Latest blocker: one unresolved review note"
+          ]
+        },
+        {
+          "title": "Actions",
+          "items": [
+            "Pin",
+            "Forget",
+            "Refresh from source"
+          ]
+        }
+      ],
+      "span": 2
+    }
+  ],
+  "footerNote": "Memory panels should make it easy to see what will carry over and why."
+}

@@ -1,0 +1,40 @@
+{
+  "type": "affectui-pattern",
+  "slug": "agent-findings",
+  "meta": {
+    "eyebrow": "Relay · Review",
+    "title": "Agent findings",
+    "subtitle": "Pre-review risks clustered by severity.",
+    "badges": [
+      "pre-review"
+    ]
+  },
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Findings",
+      "items": [
+        {
+          "title": "Medium · Missing reduced-motion fallback",
+          "body": "The new queue animation needs a reduced-motion branch.",
+          "meta": "UI risk",
+          "status": "warning"
+        },
+        {
+          "title": "Low · Test gap around empty state copy",
+          "body": "No contract test yet for the no-results branch.",
+          "meta": "test gap",
+          "status": "neutral"
+        },
+        {
+          "title": "Medium · iOS parity not updated",
+          "body": "Desktop label changed but the SwiftUI copy still uses the old name.",
+          "meta": "parity",
+          "status": "warning"
+        }
+      ],
+      "span": 2
+    }
+  ],
+  "footerNote": "Findings surfaces should help a human reviewer focus faster, not replace the review."
+}

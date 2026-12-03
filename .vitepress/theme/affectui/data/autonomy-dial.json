@@ -1,0 +1,96 @@
+{
+  "type": "affectui-pattern",
+  "slug": "autonomy-dial",
+  "meta": {
+    "eyebrow": "Relay · PR Auto-Pilot",
+    "title": "Autonomy dial",
+    "subtitle": "Set how far automation can go for this run.",
+    "badges": [
+      "guardrails"
+    ]
+  },
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Autonomy",
+      "options": [
+        "Dry run",
+        "Assisted",
+        "Live"
+      ],
+      "selected": "Dry run"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Rules enabled",
+      "value": "12",
+      "detail": "current setup"
+    },
+    {
+      "label": "Auto-apply",
+      "value": "0",
+      "detail": "dry run"
+    }
+  ],
+  "panels": [
+    {
+      "type": "callout",
+      "title": "Dry run",
+      "detail": "Simulate actions, show what would happen, and never write changes or submit reviews.",
+      "actions": [
+        "Review preview",
+        "Compare rules"
+      ],
+      "when": {
+        "mode": "Dry run"
+      },
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Assisted",
+      "detail": "Prepare actions and artifacts, but wait for an operator to confirm before writes.",
+      "actions": [
+        "Require approval",
+        "Preview commands"
+      ],
+      "when": {
+        "mode": "Assisted"
+      },
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Live",
+      "detail": "Allow the worker to execute its enabled rules directly once safeguards are satisfied.",
+      "actions": [
+        "Show safeguards",
+        "Audit actions"
+      ],
+      "when": {
+        "mode": "Live"
+      },
+      "span": 2
+    },
+    {
+      "type": "rows",
+      "title": "Guardrails",
+      "items": [
+        {
+          "title": "Destructive writes",
+          "body": "Only available in Live when approvals are satisfied.",
+          "meta": "guarded",
+          "status": "warning"
+        },
+        {
+          "title": "Human approvals",
+          "body": "Always required for permission changes and risky publish actions.",
+          "meta": "enforced",
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Autonomy dials should be obvious, reversible, and explained in plain operator language."
+}

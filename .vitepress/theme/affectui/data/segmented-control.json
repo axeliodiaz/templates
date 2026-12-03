@@ -1,0 +1,83 @@
+{
+  "type": "affectui-pattern",
+  "slug": "segmented-control",
+  "meta": {
+    "eyebrow": "Relay · Controls",
+    "title": "Segmented control",
+    "subtitle": "Small, clear, context-preserving view switches.",
+    "badges": [
+      "shared control"
+    ]
+  },
+  "controls": [
+    {
+      "id": "density",
+      "label": "Density",
+      "options": [
+        "Default",
+        "Compact",
+        "Status"
+      ],
+      "selected": "Default"
+    }
+  ],
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Examples",
+      "items": [
+        {
+          "title": "Hoy summary",
+          "body": "Overview · Queue · Risks",
+          "meta": "text-only",
+          "chips": [
+            "small"
+          ],
+          "status": "neutral"
+        },
+        {
+          "title": "Session transcript",
+          "body": "Preview · Code · Structure",
+          "meta": "developer surface",
+          "chips": [
+            "docs"
+          ],
+          "status": "success"
+        },
+        {
+          "title": "PR inbox",
+          "body": "All · Waiting · Mine",
+          "meta": "status-aware",
+          "chips": [
+            "filter"
+          ],
+          "status": "warning"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Compact mode",
+      "detail": "Bias toward short labels and preserve enough padding for touch targets.",
+      "actions": [
+        "Use for tabs"
+      ],
+      "when": {
+        "density": "Compact"
+      }
+    },
+    {
+      "type": "callout",
+      "title": "Status mode",
+      "detail": "Use muted status cues to show counts or urgency without turning the control into a chart.",
+      "actions": [
+        "Show counts"
+      ],
+      "when": {
+        "density": "Status"
+      }
+    }
+  ],
+  "footerNote": "Segmented controls are best when the user can predict the result of each option immediately."
+}

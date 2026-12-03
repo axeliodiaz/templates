@@ -1,0 +1,80 @@
+{
+  "type": "affectui-pattern",
+  "slug": "agent-steering",
+  "meta": {
+    "eyebrow": "Relay · Runs",
+    "title": "Agent steering",
+    "subtitle": "Steer a run without losing context.",
+    "badges": [
+      "pause",
+      "guide",
+      "resume"
+    ]
+  },
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Steering",
+      "options": [
+        "Observe",
+        "Guide",
+        "Pause"
+      ],
+      "selected": "Observe"
+    }
+  ],
+  "panels": [
+    {
+      "type": "callout",
+      "title": "Observe",
+      "detail": "Show progress and next planned action while the agent continues autonomously.",
+      "actions": [
+        "Watch",
+        "Open details"
+      ],
+      "when": {
+        "mode": "Observe"
+      },
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Guide",
+      "detail": "Let the operator inject a constraint or redirect the next step before the run continues.",
+      "actions": [
+        "Add instruction",
+        "Change target"
+      ],
+      "when": {
+        "mode": "Guide"
+      },
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Pause",
+      "detail": "Freeze new steps, keep the current state visible, and expose safe recovery options.",
+      "actions": [
+        "Resume",
+        "Abort"
+      ],
+      "when": {
+        "mode": "Pause"
+      },
+      "span": 2
+    },
+    {
+      "type": "rows",
+      "title": "Current run",
+      "items": [
+        {
+          "title": "Lifecycle sync review",
+          "body": "Checking branch, PR, and task parity before the next write.",
+          "meta": "2m 14s elapsed",
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Steering controls should feel like guardrails, not like hidden debugging switches."
+}

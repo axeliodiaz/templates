@@ -1,0 +1,58 @@
+{
+  "type": "affectui-pattern",
+  "slug": "number-ticker",
+  "meta": {
+    "eyebrow": "Relay · Hoy",
+    "title": "Number ticker",
+    "subtitle": "Small KPI movement with readable deltas.",
+    "badges": [
+      "KPI"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Queued reviews",
+      "value": "14",
+      "detail": "+3 since 09:00"
+    },
+    {
+      "label": "Open approvals",
+      "value": "5",
+      "detail": "-1 in the last hour"
+    },
+    {
+      "label": "Auto-worker slots",
+      "value": "3/5",
+      "detail": "2 free"
+    }
+  ],
+  "panels": [
+    {
+      "type": "callout",
+      "title": "Ticker guidance",
+      "detail": "Animate only the delta or the last changed digits so the operator notices movement without losing the exact value.",
+      "actions": [
+        "Use for KPIs"
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "Why it moved",
+      "items": [
+        {
+          "title": "Queue grew",
+          "body": "Three new PR reviews entered the FIFO queue after lunch.",
+          "meta": "recent change",
+          "status": "warning"
+        },
+        {
+          "title": "Approvals dropped",
+          "body": "One PR moved from waiting approvals to ready to merge.",
+          "meta": "recent change",
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "footerNote": "A number ticker should emphasize clarity over spectacle."
+}

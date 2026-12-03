@@ -1,0 +1,40 @@
+{
+  "type": "affectui-pattern",
+  "slug": "agent-checkpoints",
+  "meta": {
+    "eyebrow": "Relay · Agents",
+    "title": "Agent checkpoints",
+    "subtitle": "Resume long work from explicit safe points.",
+    "badges": [
+      "resume-safe"
+    ]
+  },
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Checkpoints",
+      "items": [
+        {
+          "title": "Context gathered",
+          "body": "PR, task, and worktree state captured and safe to resume.",
+          "meta": "resume-safe",
+          "status": "success"
+        },
+        {
+          "title": "Patch drafted",
+          "body": "Files edited locally; tests not run yet.",
+          "meta": "needs verification",
+          "status": "warning"
+        },
+        {
+          "title": "Submit blocked",
+          "body": "Push requires human approval before publish.",
+          "meta": "handoff required",
+          "status": "danger"
+        }
+      ],
+      "span": 2
+    }
+  ],
+  "footerNote": "Checkpoints should tell the next operator what is safe, what is pending, and what is blocked."
+}

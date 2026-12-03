@@ -30,6 +30,7 @@ const keyboardRows = [
   ['Enter / Space', 'Activate a filter chip or select a playbook card.'],
   ['Cmd/Ctrl+Enter', 'Insert the assembled prompt when all required variables are valid.'],
 ]
+
 </script>
 
 <template>
