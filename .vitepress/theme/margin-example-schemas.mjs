@@ -234,3 +234,9 @@ export const EMPTY_STATE_SCHEMA = [
   { field: 'newSession', role: 'Synthetic row shown by start-session (id, title, detail, status, owner).' },
   { field: 'footerNote', role: 'Guidance below the local preview.' },
 ]
+export const NUMBER_TICKER_SCHEMA = [
+  { field: 'type', role: 'Discriminator `number-ticker`.' },
+  { field: 'meta', role: 'Header eyebrow, title, subtitle.' },
+  { field: 'metrics', role: 'Unique id, label, detail and optional positive integer capacity.' },
+  { field: 'snapshots', role: 'Ordered id, label, reason and values keyed by metric id; nonnegative safe integers within capacity.' },
+]
