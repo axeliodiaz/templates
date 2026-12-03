@@ -1,0 +1,20 @@
+/** Re-exports from the JSON-backed lifecycle definition (pr-lifecycle.json). */
+export {
+  LIFECYCLE_DEF,
+  PR_META,
+  PHASES,
+  SPINE,
+  CHECKS,
+  REVIEWERS,
+  THREADS,
+  LOOPS,
+  FOCUS_ORDER,
+  AUTOPLAY_STEPS,
+  GALLERY_STATES,
+  MOBILE_GALLERY,
+  freshModel,
+  phaseById,
+  notchFor,
+  gridColumnFor,
+  loopById,
+} from './lifecycle-definition.mjs'

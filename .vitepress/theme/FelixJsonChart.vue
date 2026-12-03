@@ -9,6 +9,10 @@ import {
 const props = defineProps({
   spec: { type: Object, required: true },
   sources: { type: Object, required: true },
+  embedded: { type: Boolean, default: false },
+  motionReady: { type: Boolean, default: true },
+  hideChrome: { type: Boolean, default: false },
+  previewState: { type: String, default: "" },
 });
 function sampleSources() {
   return JSON.parse(
@@ -29,6 +33,13 @@ const uid = useId(),
   revision = ref(0),
   state = ref("ready"),
   dataView = ref(false);
+watch(
+  () => props.previewState,
+  (v) => {
+    if (v) state.value = v;
+  },
+  { immediate: true },
+);
 watch(() => props.spec, reset);
 const result = computed(() => {
   try {
@@ -46,6 +57,11 @@ const model = computed(() => result.value.model),
         })
       : null,
   );
+const isArcMeter = computed(
+  () =>
+    applied.value.component === "felix-arc" ||
+    model.value?.component === "arc",
+);
 const status = computed(() => {
   if (markReadout.value) return markReadout.value;
   const m = model.value;
@@ -91,6 +107,40 @@ function reset() {
   state.value = "ready";
   dataView.value = false;
 }
+function replay() {
+  selected.value = -1;
+  markReadout.value = "";
+  revision.value++;
+}
+function shuffleNumeric(sourceRows, headers) {
+  const numeric = headers.filter((h) =>
+    sourceRows.some((r) => typeof r[h] === "number"),
+  );
+  if (!numeric.length) return sourceRows;
+  return sourceRows.map((row) => {
+    const next = { ...row };
+    for (const h of numeric) {
+      if (typeof row[h] !== "number") continue;
+      const spread = Math.max(1, Math.abs(row[h]) * 0.35);
+      next[h] = Math.round(row[h] + (Math.random() - 0.5) * spread * 2);
+    }
+    return next;
+  });
+}
+function shuffleData() {
+  const src = props.spec.data.source;
+  const block = localSources.value[src];
+  if (!block?.rows?.length) return;
+  const headers = block.headers || Object.keys(block.rows[0] || {});
+  localSources.value = {
+    ...localSources.value,
+    [src]: { ...block, rows: shuffleNumeric(block.rows, headers) },
+  };
+  selected.value = -1;
+  markReadout.value = "";
+  revision.value++;
+}
+defineExpose({ replay, shuffleData, reset, state, revision, dataView });
 function keyTab(e, i) {
   if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
   e.preventDefault();
@@ -182,13 +232,18 @@ function markAttrs(mark) {
     stroke: color,
     "stroke-width": strokeWidth ?? (type === "path" ? 2.5 : 1),
     "stroke-dasharray": dash,
+    "stroke-linecap": mark.strokeLinecap,
     opacity: opacity ?? 1,
   };
 }
 </script>
 <template>
-  <section class="fj-chart" :aria-label="model?.title || 'JSON chart'">
-    <div class="fj-tabs" role="tablist" aria-label="Chart documentation">
+  <section
+    class="fj-chart"
+    :class="{ 'fj-chart--embedded': embedded, 'fj-chart--chromeless': hideChrome }"
+    :aria-label="model?.title || 'JSON chart'"
+  >
+  <div v-if="!embedded" class="fj-tabs" role="tablist" aria-label="Chart documentation">
       <button
         v-for="(name, i) in ['Preview', 'Spec', 'Example']"
         :id="uid + '-tab-' + i"
@@ -212,14 +267,14 @@ function markAttrs(mark) {
       "
       tabindex="0"
     >
-      <div v-if="tab === 'Preview'">
+      <div v-if="embedded || tab === 'Preview'">
         <p v-if="result.error" role="alert">{{ result.error }}</p>
         <template v-else>
-          <header class="fj-head">
+          <header v-if="!hideChrome" class="fj-head">
             <h3>{{ model.title }}</h3>
             <p v-if="model.subtitle">{{ model.subtitle }}</p>
           </header>
-          <div class="fj-toolbar">
+          <div v-if="!hideChrome && !embedded" class="fj-toolbar">
             <button type="button" @click="revision++">Replay motion</button
             ><button
               type="button"
@@ -281,10 +336,18 @@ function markAttrs(mark) {
             No rows match this spec. Change its filters or source.
           </p>
           <template v-else>
-            <svg
+            <div
               v-if="!dataView"
+              class="fj-plot-stack"
+              :class="{ 'fj-plot-stack--arc': isArcMeter }"
+            >
+            <svg
               :key="revision"
               class="fj-plot"
+              :class="{
+                'fj-plot--motion-ready': motionReady,
+                'fj-plot--arc': isArcMeter,
+              }"
               :viewBox="`0 0 ${geometry.width} ${geometry.height}`"
               role="img"
               :aria-label="model.title + '. Exact values are in Data view.'"
@@ -298,7 +361,15 @@ function markAttrs(mark) {
                 v-for="(m, i) in geometry.marks"
                 :key="'mark' + i"
                 v-bind="markAttrs(m)"
-                :class="{ 'fj-selected': selected === m.index }"
+                :class="{
+                  'fj-selected': selected === m.index,
+                  'fj-arc-series': m.seriesIndex != null,
+                }"
+                :style="
+                  m.seriesIndex != null
+                    ? { '--mg-arc-stagger': m.seriesIndex }
+                    : undefined
+                "
                 tabindex="0"
                 role="button"
                 :aria-label="describe(m)"
@@ -320,6 +391,27 @@ function markAttrs(mark) {
                 {{ t.value }}
               </text>
             </svg>
+            <ul
+              v-if="geometry.legend?.length"
+              class="fj-legend"
+              :class="{ 'fj-legend--arc': isArcMeter }"
+              role="list"
+              aria-label="Chart legend"
+            >
+              <li
+                v-for="(row, i) in geometry.legend"
+                :key="'leg' + i"
+                class="fj-legend-row"
+                :class="{ 'is-unavailable': row.unavailable }"
+                role="listitem"
+              >
+                <span class="fj-legend-dot" :style="{ background: row.color }" aria-hidden="true" />
+                <span class="fj-legend-label">{{ row.label }}</span>
+                <strong class="fj-legend-value">{{ row.valueText }}</strong>
+                <small v-if="row.note" class="fj-legend-note">{{ row.note }}</small>
+              </li>
+            </ul>
+            </div>
             <p class="fj-readout" role="status">{{ status }}</p>
             <div
               v-if="dataView"
@@ -512,6 +604,61 @@ function markAttrs(mark) {
   background: var(--fj-card);
   color: var(--fj-ink);
 }
+.fj-chart--embedded {
+  margin: 0;
+  min-width: 0;
+}
+.fj-chart--chromeless .fj-insight,
+.fj-chart--chromeless .fj-source,
+.fj-chart--chromeless .fj-warning {
+  display: none;
+}
+.fj-legend {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.fj-legend-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 2px 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.fj-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  grid-row: span 2;
+}
+.fj-legend-note {
+  grid-column: 2 / -1;
+  color: var(--fj-muted);
+  font-size: 12px;
+}
+.fj-legend-row.is-unavailable .fj-legend-value {
+  color: var(--fj-muted);
+}
+.fj-plot-stack--arc {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+}
+.fj-plot.fj-plot--arc {
+  width: 280px;
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 0;
+  border-radius: 16px;
+}
+.fj-legend--arc {
+  width: 280px;
+  max-width: 100%;
+  margin: 10px auto 0;
+}
 .fj-plot {
   display: block;
   width: 100%;
@@ -522,7 +669,10 @@ function markAttrs(mark) {
   border-radius: 22px;
   margin-top: 16px;
   overflow: visible;
-  animation: fj-reveal 0.35s ease-out;
+}
+.fj-plot.fj-plot--motion-ready {
+  animation: fj-reveal var(--mg-chart-enter-duration, 0.35s)
+    var(--mg-chart-enter-ease, ease-out);
 }
 .fj-plot text {
   fill: var(--fj-ink);
@@ -648,7 +798,8 @@ function markAttrs(mark) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fj-plot {
+  .fj-plot,
+  .fj-plot.fj-plot--motion-ready {
     animation: none;
   }
   .fj-plot [tabindex] {

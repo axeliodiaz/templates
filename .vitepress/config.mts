@@ -1,7 +1,90 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { pageThemeForFile } from './theme/page-themes'
 
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const agentPub = path.join(repoRoot, 'public/margin/agents')
+const llmsTxt = path.join(repoRoot, 'public/margin/llms.txt')
+const llmsFull = path.join(repoRoot, 'public/margin/llms-full.txt')
+
+function marginAgentStaticMiddleware(
+  req: import('node:http').IncomingMessage,
+  res: import('node:http').ServerResponse,
+  next: () => void,
+) {
+  const url = req.url?.split('?')[0] ?? ''
+  if (url === '/margin/llms.txt' && fs.existsSync(llmsTxt)) {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+    res.end(fs.readFileSync(llmsTxt))
+    return
+  }
+  if (url === '/margin/llms-full.txt' && fs.existsSync(llmsFull)) {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+    res.end(fs.readFileSync(llmsFull))
+    return
+  }
+  const agentPrefix = '/margin/agents/'
+  if (url.startsWith(agentPrefix) && url.endsWith('.md')) {
+    const rel = url.slice(agentPrefix.length)
+    if (rel.includes('..')) {
+      next()
+      return
+    }
+    const file = path.join(agentPub, rel)
+    if (fs.existsSync(file)) {
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+      res.end(fs.readFileSync(file))
+      return
+    }
+  }
+  next()
+}
+
+function marginAgentStaticPlugin(distRoot?: string) {
+  return {
+    name: 'margin-agent-static',
+    configureServer(server: { middlewares: { use: (fn: typeof marginAgentStaticMiddleware) => void } }) {
+      server.middlewares.use(marginAgentStaticMiddleware)
+    },
+    configurePreviewServer(server: { middlewares: { use: (fn: typeof marginAgentStaticMiddleware) => void } }) {
+      if (!distRoot) return
+      const previewAgents = path.join(distRoot, 'margin/agents')
+      const previewLlms = path.join(distRoot, 'margin/llms.txt')
+      const previewLlmsFull = path.join(distRoot, 'margin/llms-full.txt')
+      server.middlewares.use((req, res, next) => {
+        const url = req.url?.split('?')[0] ?? ''
+        if (url === '/margin/llms.txt' && fs.existsSync(previewLlms)) {
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+          res.end(fs.readFileSync(previewLlms))
+          return
+        }
+        if (url === '/margin/llms-full.txt' && fs.existsSync(previewLlmsFull)) {
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+          res.end(fs.readFileSync(previewLlmsFull))
+          return
+        }
+        const agentPrefix = '/margin/agents/'
+        if (url.startsWith(agentPrefix) && url.endsWith('.md')) {
+          const rel = url.slice(agentPrefix.length)
+          if (!rel.includes('..')) {
+            const file = path.join(previewAgents, rel)
+            if (fs.existsSync(file)) {
+              res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+              res.end(fs.readFileSync(file))
+              return
+            }
+          }
+        }
+        next()
+      })
+    },
+  }
+}
+
 export default defineConfig({
+  srcExclude: ['margin/agent-instructions/**'],
   transformHtml(code, _id, ctx) {
     const pt = pageThemeForFile(ctx.page)
     if (pt) return code.replace('<html ', `<html data-tpl="${pt.id}" `).replace(/(<html[^>]*?class=")/, pt.defaultDark ? '$1tpl-dark ' : '$1')
@@ -71,10 +154,9 @@ export default defineConfig({
       '/badges': [{ text: 'Component guides', items: [{ text: 'Buttons', link: '/buttons' }, { text: 'Button group', link: '/button-group' }, { text: 'Badge', link: '/badges' }, { text: 'Alerts', link: '/alerts' }, { text: 'Card', link: '/cards' }, { text: 'Forms', link: '/forms' }, { text: 'Input group', link: '/input-group' }, { text: 'Validation', link: '/validation' }, { text: 'Select', link: '/select' }, { text: 'Choice controls', link: '/choices' }, { text: 'Range slider', link: '/range-slider' }, { text: 'Navs and tabs', link: '/navs-tabs' }, { text: 'Pagination', link: '/pagination' }, { text: 'Breadcrumb', link: '/breadcrumb' }, { text: 'Language select', link: '/language-select' }, { text: 'Dropdowns', link: '/dropdowns' }, { text: 'Modal', link: '/modals' }, { text: 'Offcanvas', link: '/offcanvas' }, { text: 'Drawer', link: '/drawer' }, { text: 'Sheet', link: '/sheet' }, { text: 'Tooltips', link: '/tooltips' }, { text: 'Popovers', link: '/popovers' }, { text: 'Hover card', link: '/hover-card' }, { text: 'Progress', link: '/progress' }, { text: 'Spinners and loaders', link: '/spinners' }, { text: 'Skeletons', link: '/skeletons' }, { text: 'List group', link: '/list-group' }, { text: 'Accordion guide', link: '/accordion' }, { text: 'Collapse guide', link: '/collapse' }, { text: 'Toasts guide', link: '/toasts' }, { text: 'Notifications guide', link: '/notifications' }, { text: 'Carousel guide', link: '/carousel' }, { text: 'Avatars guide', link: '/avatars' }, { text: 'Steps and keys guide', link: '/steps-keys' }, { text: 'Navbar and footer guide', link: '/navbar-footer' }, { text: 'Close button guide', link: '/close-button' }, { text: 'Scrollspy guide', link: '/scrollspy' }, { text: 'Attachments guide', link: '/attachments' }, { text: 'Date picker guide', link: '/date-picker' }, { text: 'Choice card guide', link: '/choice-card' }, { text: 'Stepper guide', link: '/stepper' }, { text: 'Navigation menu guide', link: '/navigation-menu' }, { text: 'Sidebar and footer guide', link: '/sidebar-footer' }, { text: 'Message guide', link: '/message' }, { text: 'Error and retry guide', link: '/error-retry' }, { text: 'Empty state guide', link: '/empty-state' }, { text: 'Amount guide', link: '/amount' }, { text: 'Bubble guide', link: '/bubble' }] }],
       '/button-group': [{ text: 'Component guides', items: [{ text: 'Buttons', link: '/buttons' }, { text: 'Button group', link: '/button-group' }, { text: 'Badge', link: '/badges' }, { text: 'Alerts', link: '/alerts' }, { text: 'Card', link: '/cards' }, { text: 'Forms', link: '/forms' }, { text: 'Input group', link: '/input-group' }, { text: 'Validation', link: '/validation' }, { text: 'Select', link: '/select' }, { text: 'Choice controls', link: '/choices' }, { text: 'Range slider', link: '/range-slider' }, { text: 'Navs and tabs', link: '/navs-tabs' }, { text: 'Pagination', link: '/pagination' }, { text: 'Breadcrumb', link: '/breadcrumb' }, { text: 'Language select', link: '/language-select' }, { text: 'Dropdowns', link: '/dropdowns' }, { text: 'Modal', link: '/modals' }, { text: 'Offcanvas', link: '/offcanvas' }, { text: 'Drawer', link: '/drawer' }, { text: 'Sheet', link: '/sheet' }, { text: 'Tooltips', link: '/tooltips' }, { text: 'Popovers', link: '/popovers' }, { text: 'Hover card', link: '/hover-card' }, { text: 'Progress', link: '/progress' }, { text: 'Spinners and loaders', link: '/spinners' }, { text: 'Skeletons', link: '/skeletons' }, { text: 'List group', link: '/list-group' }, { text: 'Accordion guide', link: '/accordion' }, { text: 'Collapse guide', link: '/collapse' }, { text: 'Toasts guide', link: '/toasts' }, { text: 'Notifications guide', link: '/notifications' }, { text: 'Carousel guide', link: '/carousel' }, { text: 'Avatars guide', link: '/avatars' }, { text: 'Steps and keys guide', link: '/steps-keys' }, { text: 'Navbar and footer guide', link: '/navbar-footer' }, { text: 'Close button guide', link: '/close-button' }, { text: 'Scrollspy guide', link: '/scrollspy' }, { text: 'Attachments guide', link: '/attachments' }, { text: 'Date picker guide', link: '/date-picker' }, { text: 'Choice card guide', link: '/choice-card' }, { text: 'Stepper guide', link: '/stepper' }, { text: 'Navigation menu guide', link: '/navigation-menu' }, { text: 'Sidebar and footer guide', link: '/sidebar-footer' }, { text: 'Message guide', link: '/message' }, { text: 'Error and retry guide', link: '/error-retry' }, { text: 'Empty state guide', link: '/empty-state' }, { text: 'Amount guide', link: '/amount' }, { text: 'Bubble guide', link: '/bubble' }] }],
       '/buttons': [{ text: 'Component guides', items: [{ text: 'Buttons', link: '/buttons' }, { text: 'Button group', link: '/button-group' }, { text: 'Badge', link: '/badges' }, { text: 'Alerts', link: '/alerts' }, { text: 'Card', link: '/cards' }, { text: 'Forms', link: '/forms' }, { text: 'Input group', link: '/input-group' }, { text: 'Validation', link: '/validation' }, { text: 'Select', link: '/select' }, { text: 'Choice controls', link: '/choices' }, { text: 'Range slider', link: '/range-slider' }, { text: 'Navs and tabs', link: '/navs-tabs' }, { text: 'Pagination', link: '/pagination' }, { text: 'Breadcrumb', link: '/breadcrumb' }, { text: 'Language select', link: '/language-select' }, { text: 'Dropdowns', link: '/dropdowns' }, { text: 'Modal', link: '/modals' }, { text: 'Offcanvas', link: '/offcanvas' }, { text: 'Drawer', link: '/drawer' }, { text: 'Sheet', link: '/sheet' }, { text: 'Tooltips', link: '/tooltips' }, { text: 'Popovers', link: '/popovers' }, { text: 'Hover card', link: '/hover-card' }, { text: 'Progress', link: '/progress' }, { text: 'Spinners and loaders', link: '/spinners' }, { text: 'Skeletons', link: '/skeletons' }, { text: 'List group', link: '/list-group' }, { text: 'Accordion guide', link: '/accordion' }, { text: 'Collapse guide', link: '/collapse' }, { text: 'Toasts guide', link: '/toasts' }, { text: 'Notifications guide', link: '/notifications' }, { text: 'Carousel guide', link: '/carousel' }, { text: 'Avatars guide', link: '/avatars' }, { text: 'Steps and keys guide', link: '/steps-keys' }, { text: 'Navbar and footer guide', link: '/navbar-footer' }, { text: 'Close button guide', link: '/close-button' }, { text: 'Scrollspy guide', link: '/scrollspy' }, { text: 'Attachments guide', link: '/attachments' }, { text: 'Date picker guide', link: '/date-picker' }, { text: 'Choice card guide', link: '/choice-card' }, { text: 'Stepper guide', link: '/stepper' }, { text: 'Navigation menu guide', link: '/navigation-menu' }, { text: 'Sidebar and footer guide', link: '/sidebar-footer' }, { text: 'Message guide', link: '/message' }, { text: 'Error and retry guide', link: '/error-retry' }, { text: 'Empty state guide', link: '/empty-state' }, { text: 'Amount guide', link: '/amount' }, { text: 'Bubble guide', link: '/bubble' }] }],
-      '/home-care': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/home-care/agent-orchestration' }, { text: 'Agent crew', link: '/home-care/agent-crew' }, { text: 'Payment ticket', link: '/home-care/payment-ticket' }] }, { text: 'Meadow home care', items: [{ text: 'Operations workspace', link: '/home-care' }, { text: 'Component kit', link: '/home-care/components' }] }],
+      '/home-care': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/home-care/agent-orchestration' }, { text: 'Agent crew', link: '/home-care/agent-crew' }, { text: 'Payment ticket', link: '/home-care/payment-ticket' }, { text: 'Agent toasts', link: '/home-care/agent-toasts' }] }, { text: 'Meadow home care', items: [{ text: 'Operations workspace', link: '/home-care' }, { text: 'Component kit', link: '/home-care/components' }] }],
       '/margin': [
-        { text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/margin/agent-orchestration' }, { text: 'Agent crew', link: '/margin/agent-crew' }, { text: 'Payment ticket', link: '/margin/payment-ticket' }] },
-        { text: 'Margin', items: [{ text: 'Overview', link: '/margin' }, { text: 'Analytics', link: '/margin/analytics' }, { text: 'Transactional emails', link: '/margin/correos' }] },
+        { text: 'Margin', items: [{ text: 'Overview', link: '/margin' }, { text: 'Analytics', link: '/margin/analytics' }] },
         { text: 'Getting started', collapsed: true, link: '/margin/getting-started/', items: [
           { text: 'Introduction', link: '/margin/getting-started/' },
           { text: 'Approach', link: '/margin/getting-started/approach' },
@@ -90,7 +172,7 @@ export default defineConfig({
           { text: 'Contribute', link: '/margin/guides/contribute' },
         ]},
         { text: 'Customize', collapsed: true, link: '/margin/customize/', items: [
-          { text: 'Overview', link: '/margin/customize/overview' },
+          { text: 'Overview', link: '/margin/customize/' },
           { text: 'Sass', link: '/margin/customize/sass' },
           { text: 'Color', link: '/margin/customize/color' },
           { text: 'Color modes', link: '/margin/customize/color-modes' },
@@ -103,7 +185,7 @@ export default defineConfig({
           { text: 'Transitions', link: '/margin/customize/transitions' },
         ]},
         { text: 'Layout', collapsed: true, link: '/margin/layout/', items: [
-          { text: 'Breakpoints', link: '/margin/layout/breakpoints' },
+          { text: 'Breakpoints', link: '/margin/layout/' },
           { text: 'Containers', link: '/margin/layout/containers' },
           { text: 'Grid', link: '/margin/layout/grid' },
           { text: 'Columns', link: '/margin/layout/columns' },
@@ -113,14 +195,14 @@ export default defineConfig({
           { text: 'Z-index', link: '/margin/layout/z-index' },
         ]},
         { text: 'Content', collapsed: true, link: '/margin/content/', items: [
-          { text: 'Reboot', link: '/margin/content/reboot' },
+          { text: 'Reboot', link: '/margin/content/' },
           { text: 'Typography', link: '/margin/content/typography' },
           { text: 'Images', link: '/margin/content/images' },
           { text: 'Tables', link: '/margin/content/tables' },
           { text: 'Prose', link: '/margin/content/prose' },
         ]},
         { text: 'Forms', collapsed: true, link: '/margin/forms/', items: [
-          { text: 'Overview', link: '/margin/forms/overview' },
+          { text: 'Overview', link: '/margin/forms/' },
           { text: 'Form control', link: '/margin/forms/form-control' },
           { text: 'Field', link: '/margin/forms/field' },
           { text: 'Form adorn', link: '/margin/forms/form-adorn' },
@@ -138,7 +220,7 @@ export default defineConfig({
           { text: 'Password strength', link: '/margin/forms/password-strength' },
         ]},
         { text: 'Components', collapsed: true, link: '/margin/components/', items: [
-          { text: 'Accordion', link: '/margin/components/accordion' },
+          { text: 'Accordion', link: '/margin/components/' },
           { text: 'Alert', link: '/margin/components/alert' },
           { text: 'Avatar', link: '/margin/components/avatar' },
           { text: 'Badge', link: '/margin/components/badge' },
@@ -169,8 +251,61 @@ export default defineConfig({
           { text: 'Toggler', link: '/margin/components/toggler' },
           { text: 'Tooltip', link: '/margin/components/tooltip' },
         ]},
+        { text: 'Graphs', collapsed: true, link: '/margin/graphs/', items: [
+          { text: 'Overview', link: '/margin/graphs/' },
+          { text: 'Arc meter', link: '/margin/graphs/arc' },
+          { text: 'Area chart', link: '/margin/graphs/area' },
+          { text: 'Bar chart', link: '/margin/graphs/bar' },
+          { text: 'Box plot', link: '/margin/graphs/boxplot' },
+          { text: 'Bubble chart', link: '/margin/graphs/bubble' },
+          { text: 'Bullet chart', link: '/margin/graphs/bullet' },
+          { text: 'Candlestick', link: '/margin/graphs/candlestick' },
+          { text: 'Cohort chart', link: '/margin/graphs/cohort' },
+          { text: 'Column chart', link: '/margin/graphs/column' },
+          { text: 'Combo / dual axis', link: '/margin/graphs/combo' },
+          { text: 'Contribution skyline', link: '/margin/graphs/contribution-skyline' },
+          { text: 'Dependency graph', link: '/margin/graphs/dependency' },
+          { text: 'Donut chart', link: '/margin/graphs/donut' },
+          { text: 'Dumbbell', link: '/margin/graphs/dumbbell' },
+          { text: 'Flowchart', link: '/margin/graphs/flowchart' },
+          { text: 'Funnel', link: '/margin/graphs/funnel' },
+          { text: 'Gantt timeline', link: '/margin/graphs/gantt' },
+          { text: 'Grouped bar', link: '/margin/graphs/grouped' },
+          { text: 'Heatmap', link: '/margin/graphs/heatmap' },
+          { text: 'Heatmap (variant B)', link: '/margin/graphs/heatmap-b' },
+          { text: 'Heatmap (variant C)', link: '/margin/graphs/heatmap-c' },
+          { text: 'Histogram', link: '/margin/graphs/histogram' },
+          { text: 'Day × hour heatmap', link: '/margin/graphs/hourmap' },
+          { text: 'Hybrid bar + line', link: '/margin/graphs/hybrid' },
+          { text: 'KPI with sparkline', link: '/margin/graphs/kpi' },
+          { text: 'Line chart', link: '/margin/graphs/line' },
+          { text: 'Dot-matrix heatmap', link: '/margin/graphs/matrix' },
+          { text: 'Pie chart', link: '/margin/graphs/pie' },
+          { text: 'Polar chart', link: '/margin/graphs/polar' },
+          { text: 'Process graph', link: '/margin/graphs/process' },
+          { text: 'Pyramid chart', link: '/margin/graphs/pyramid' },
+          { text: 'Radar chart', link: '/margin/graphs/radar' },
+          { text: 'Radial bar', link: '/margin/graphs/radial' },
+          { text: 'Range chart', link: '/margin/graphs/range' },
+          { text: 'Concentric gauge (rings)', link: '/margin/graphs/rings' },
+          { text: 'Sankey', link: '/margin/graphs/sankey' },
+          { text: 'Scatter chart', link: '/margin/graphs/scatter' },
+          { text: 'Series trend', link: '/margin/graphs/series-trend' },
+          { text: 'Sparkline', link: '/margin/graphs/sparkline' },
+          { text: 'Speedometer', link: '/margin/graphs/speed' },
+          { text: 'Stacked bar', link: '/margin/graphs/stacked' },
+          { text: 'State diagram', link: '/margin/graphs/state-diagram' },
+          { text: 'Status funnel', link: '/margin/graphs/status-funnel' },
+          { text: 'Status gauge', link: '/margin/graphs/status-gauge' },
+          { text: 'Step chart', link: '/margin/graphs/step' },
+          { text: 'Stream chart', link: '/margin/graphs/stream' },
+          { text: 'Sunburst', link: '/margin/graphs/sunburst' },
+          { text: 'Telemetry (multi-line)', link: '/margin/graphs/telemetry' },
+          { text: 'Treemap', link: '/margin/graphs/treemap' },
+          { text: 'Waterfall', link: '/margin/graphs/waterfall' },
+        ]},
         { text: 'Helpers', collapsed: true, link: '/margin/helpers/', items: [
-          { text: 'Focus ring', link: '/margin/helpers/focus-ring' },
+          { text: 'Focus ring', link: '/margin/helpers/' },
           { text: 'Hover lift', link: '/margin/helpers/hover-lift' },
           { text: 'Icon link', link: '/margin/helpers/icon-link' },
           { text: 'Position', link: '/margin/helpers/position' },
@@ -181,7 +316,7 @@ export default defineConfig({
           { text: 'Visually hidden', link: '/margin/helpers/visually-hidden' },
         ]},
         { text: 'Utilities', collapsed: true, link: '/margin/utilities/', items: [
-          { text: 'Utilities API', link: '/margin/utilities/api' },
+          { text: 'Utilities API', link: '/margin/utilities/' },
           { text: 'Align content', link: '/margin/utilities/align-content' },
           { text: 'Align items', link: '/margin/utilities/align-items' },
           { text: 'Align self', link: '/margin/utilities/align-self' },
@@ -257,23 +392,62 @@ export default defineConfig({
           { text: 'Drawer', link: '/margin/modules/drawer' },
           { text: 'Emails', link: '/margin/modules/emails' },
         ]},
+        { text: 'Examples & Demos', items: [
+          { text: 'Examples', items: [
+              { text: 'Agent orchestration', link: '/margin/agent-orchestration' },
+              { text: 'Agent crew', link: '/margin/agent-crew' },
+              { text: 'Payment ticket', link: '/margin/payment-ticket' },
+              { text: 'Agent toasts', link: '/margin/agent-toasts' },
+              { text: 'Transactional emails', link: '/margin/correos' },
+              { text: 'Squash → force push', link: '/margin/squash-force-push' },
+              { text: 'Squash sub-modules', link: '/margin/squash-force-push/submodules' },
+              { text: 'Agent Router', link: '/margin/agent-router' },
+              { text: 'Agent Flame Graph', link: '/margin/agent-flame-graph' },
+              { text: 'PR lifecycle', link: '/margin/pr-lifecycle' },
+          ]},
+          { text: 'Demos', collapsed: true, link: '/margin/demos/', items: [
+              { text: 'Overview', link: '/margin/demos/' },
+              { text: 'Gauges', link: '/margin/demos/gauges' },
+              { text: 'Operations dashboard', link: '/margin/demos/ops-dashboard' },
+              { text: 'Waste dashboard', link: '/margin/demos/waste-dashboard' },
+              { text: 'Project dashboard', link: '/margin/demos/project-dashboard' },
+              { text: 'Forecast', link: '/margin/demos/forecast' },
+              { text: 'Order view', link: '/margin/demos/order-view' },
+              { text: 'Dashboard blocks', link: '/margin/demos/blocks' },
+              { text: 'Sales dashboard', link: '/margin/demos/sales-dashboard' },
+              { text: 'Accounts payable dashboard', link: '/margin/demos/ap-dashboard' },
+              { text: 'Log an entry', link: '/margin/demos/log-entry' },
+              { text: 'Workflow operations', link: '/margin/demos/workflow-ops' },
+              { text: 'Messaging', link: '/margin/demos/messaging' },
+              { text: 'Calendar', link: '/margin/demos/calendar' },
+              { text: 'Project workspaces', link: '/margin/demos/projects' },
+              { text: 'Dependency graph', link: '/margin/demos/dependencies' },
+              { text: 'Node flow builder', link: '/margin/demos/node-flow' },
+              { text: 'Workflow progress', link: '/margin/demos/workflow-progress' },
+              { text: 'Decision tree', link: '/margin/demos/decision-tree' },
+              { text: 'Finance overview', link: '/margin/demos/finance' },
+              { text: 'Reports and analytics', link: '/margin/demos/reports' },
+              { text: 'Order shipping', link: '/margin/demos/shipping' },
+              { text: 'Pricing', link: '/margin/demos/pricing' },
+          ]},
+        ]},
       ],
-      '/evertrue': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/evertrue/agent-orchestration' }, { text: 'Agent crew', link: '/evertrue/agent-crew' }, { text: 'Payment ticket', link: '/evertrue/payment-ticket' }] }, {"text": "Evertrue", "items": [{"text": "Overview", "link": "/evertrue"}]}],
-      '/agent-security': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/agent-security/agent-orchestration' }, { text: 'Agent crew', link: '/agent-security/agent-crew' }, { text: 'Payment ticket', link: '/agent-security/payment-ticket' }] }, {"text": "Agent Security", "items": [{"text": "Overview", "link": "/agent-security"}]}],
-      '/agent-onboarding': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/agent-onboarding/agent-orchestration' }, { text: 'Agent crew', link: '/agent-onboarding/agent-crew' }, { text: 'Payment ticket', link: '/agent-onboarding/payment-ticket' }] }, {"text": "Agent Onboarding", "items": [{"text": "Overview", "link": "/agent-onboarding"}]}],
-      '/fitness': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/pace/agent-orchestration' }, { text: 'Agent crew', link: '/pace/agent-crew' }, { text: 'Payment ticket', link: '/pace/payment-ticket' }] }, {"text": "Fitness", "items": [{"text": "Overview", "link": "/fitness"}, {"text": "Pace guide", "link": "/pace"}]}],
-      '/trade-finance': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/trade-finance/agent-orchestration' }, { text: 'Agent crew', link: '/trade-finance/agent-crew' }, { text: 'Payment ticket', link: '/trade-finance/payment-ticket' }] }, {"text": "Trade Finance", "items": [{"text": "Overview", "link": "/trade-finance"}]}],
-      '/trial-journey': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/trial-journey/agent-orchestration' }, { text: 'Agent crew', link: '/trial-journey/agent-crew' }, { text: 'Payment ticket', link: '/trial-journey/payment-ticket' }] }, {"text": "Trial Journey", "items": [{"text": "Overview", "link": "/trial-journey"}]}],
+      '/evertrue': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/evertrue/agent-orchestration' }, { text: 'Agent crew', link: '/evertrue/agent-crew' }, { text: 'Payment ticket', link: '/evertrue/payment-ticket' }, { text: 'Agent toasts', link: '/evertrue/agent-toasts' }] }, {"text": "Evertrue", "items": [{"text": "Overview", "link": "/evertrue"}]}],
+      '/agent-security': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/agent-security/agent-orchestration' }, { text: 'Agent crew', link: '/agent-security/agent-crew' }, { text: 'Payment ticket', link: '/agent-security/payment-ticket' }, { text: 'Agent toasts', link: '/agent-security/agent-toasts' }] }, {"text": "Agent Security", "items": [{"text": "Overview", "link": "/agent-security"}]}],
+      '/agent-onboarding': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/agent-onboarding/agent-orchestration' }, { text: 'Agent crew', link: '/agent-onboarding/agent-crew' }, { text: 'Payment ticket', link: '/agent-onboarding/payment-ticket' }, { text: 'Agent toasts', link: '/agent-onboarding/agent-toasts' }] }, {"text": "Agent Onboarding", "items": [{"text": "Overview", "link": "/agent-onboarding"}]}],
+      '/fitness': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/pace/agent-orchestration' }, { text: 'Agent crew', link: '/pace/agent-crew' }, { text: 'Payment ticket', link: '/pace/payment-ticket' }, { text: 'Agent toasts', link: '/pace/agent-toasts' }] }, {"text": "Fitness", "items": [{"text": "Overview", "link": "/fitness"}, {"text": "Pace guide", "link": "/pace"}]}],
+      '/trade-finance': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/trade-finance/agent-orchestration' }, { text: 'Agent crew', link: '/trade-finance/agent-crew' }, { text: 'Payment ticket', link: '/trade-finance/payment-ticket' }, { text: 'Agent toasts', link: '/trade-finance/agent-toasts' }] }, {"text": "Trade Finance", "items": [{"text": "Overview", "link": "/trade-finance"}]}],
+      '/trial-journey': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/trial-journey/agent-orchestration' }, { text: 'Agent crew', link: '/trial-journey/agent-crew' }, { text: 'Payment ticket', link: '/trial-journey/payment-ticket' }, { text: 'Agent toasts', link: '/trial-journey/agent-toasts' }] }, {"text": "Trial Journey", "items": [{"text": "Overview", "link": "/trial-journey"}]}],
       '/graph-components': [{"text": "Graph Components", "items": [{"text": "Overview", "link": "/graph-components"}]}],
-      '/agent-orchestration': [{ text: 'Module', items: [{ text: 'Agent orchestration contract', link: '/agent-orchestration' }, { text: 'Agent crew contract', link: '/agent-crew' }, { text: 'Payment ticket contract', link: '/payment-ticket' }] }],
-      '/agent-crew': [{ text: 'Module', items: [{ text: 'Agent crew contract', link: '/agent-crew' }, { text: 'Payment ticket contract', link: '/payment-ticket' }, { text: 'Agent orchestration contract', link: '/agent-orchestration' }] }],
+      '/agent-orchestration': [{ text: 'Module', items: [{ text: 'Agent orchestration contract', link: '/agent-orchestration' }, { text: 'Agent crew contract', link: '/agent-crew' }, { text: 'Payment ticket contract', link: '/payment-ticket' }, { text: 'Agent toasts contract', link: '/agent-toasts' }] }],
+      '/agent-crew': [{ text: 'Module', items: [{ text: 'Agent crew contract', link: '/agent-crew' }, { text: 'Payment ticket contract', link: '/payment-ticket' }, { text: 'Agent toasts contract', link: '/agent-toasts' }, { text: 'Agent orchestration contract', link: '/agent-orchestration' }] }],
 
-      '/assay': [{ text: 'Assay evaluation lab', items: [{ text: 'Overview', link: '/assay' }, { text: 'Foundations', link: '/assay/foundations' }, { text: 'Dashboard', link: '/assay/dashboard' }, { text: 'Agent orchestration', link: '/assay/agent-orchestration' }, { text: 'Agent crew', link: '/assay/agent-crew' }, { text: 'Payment ticket', link: '/assay/payment-ticket' }] }],
-      '/relay': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/relay/agent-orchestration' }, { text: 'Agent crew', link: '/relay/agent-crew' }, { text: 'Payment ticket', link: '/relay/payment-ticket' }] }, { text: 'Relay foundations', items: [{ text: 'Overview', link: '/relay' }, { text: 'Color, type, and tokens', link: '/relay/foundations' }, { text: 'CSS implementation', link: '/relay/tokens' }, { text: 'Motion', link: '/relay/motion' }] }, { text: 'Relay components', items: [{ text: 'Full live catalog', link: '/relay/components' }, { text: 'Workflow progress', link: '/relay/workflow-progress' }, { text: 'Flow graph (tool access map)', link: '/relay/flow-graph' }, { text: 'Buttons usage guide', link: '/buttons' }, { text: 'Button group guide', link: '/button-group' }, { text: 'Badge guide', link: '/badges' }, { text: 'Alerts guide', link: '/alerts' }, { text: 'Card guide', link: '/cards' }, { text: 'Forms guide', link: '/forms' }, { text: 'Input group guide', link: '/input-group' }, { text: 'Validation guide', link: '/validation' }, { text: 'Select guide', link: '/select' }, { text: 'Choice controls guide', link: '/choices' }, { text: 'Range slider guide', link: '/range-slider' }, { text: 'Navs and tabs guide', link: '/navs-tabs' }, { text: 'Pagination guide', link: '/pagination' }, { text: 'Breadcrumb guide', link: '/breadcrumb' }, { text: 'Language select guide', link: '/language-select' }, { text: 'Dropdowns guide', link: '/dropdowns' }, { text: 'Modal guide', link: '/modals' }, { text: 'Offcanvas guide', link: '/offcanvas' }, { text: 'Drawer guide', link: '/drawer' }, { text: 'Sheet guide', link: '/sheet' }, { text: 'Charts', link: '/relay/charts' }, { text: 'Layouts', link: '/relay/layouts' }, { text: 'Control room', link: '/relay/overview' }] }],
-      '/folio': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/folio/agent-orchestration' }, { text: 'Agent crew', link: '/folio/agent-crew' }, { text: 'Payment ticket', link: '/folio/payment-ticket' }] }, { text: 'Folio foundations', items: [{ text: 'Overview', link: '/folio' }, { text: 'Principles and tokens', link: '/folio/foundations' }, { text: 'CSS implementation', link: '/folio/tokens' }] }, { text: 'Folio components', items: [{ text: 'Full live catalog', link: '/folio/components' }, { text: 'Workflow progress', link: '/folio/workflow-progress' }, { text: 'Buttons usage guide', link: '/buttons' }, { text: 'Button group guide', link: '/button-group' }, { text: 'Badge guide', link: '/badges' }, { text: 'Alerts guide', link: '/alerts' }, { text: 'Card guide', link: '/cards' }, { text: 'Forms guide', link: '/forms' }, { text: 'Input group guide', link: '/input-group' }, { text: 'Validation guide', link: '/validation' }, { text: 'Select guide', link: '/select' }, { text: 'Choice controls guide', link: '/choices' }, { text: 'Range slider guide', link: '/range-slider' }, { text: 'Navs and tabs guide', link: '/navs-tabs' }, { text: 'Pagination guide', link: '/pagination' }, { text: 'Breadcrumb guide', link: '/breadcrumb' }, { text: 'Language select guide', link: '/language-select' }, { text: 'Dropdowns guide', link: '/dropdowns' }, { text: 'Modal guide', link: '/modals' }, { text: 'Offcanvas guide', link: '/offcanvas' }, { text: 'Drawer guide', link: '/drawer' }, { text: 'Sheet guide', link: '/sheet' }, { text: 'Charts', link: '/folio/charts' },  { text: 'Layouts', link: '/folio/layouts' }, { text: 'Dashboard', link: '/folio/overview' }] }],
+      '/assay': [{ text: 'Assay evaluation lab', items: [{ text: 'Overview', link: '/assay' }, { text: 'Foundations', link: '/assay/foundations' }, { text: 'Dashboard', link: '/assay/dashboard' }, { text: 'Agent orchestration', link: '/assay/agent-orchestration' }, { text: 'Agent crew', link: '/assay/agent-crew' }, { text: 'Payment ticket', link: '/assay/payment-ticket' }, { text: 'Agent toasts', link: '/assay/agent-toasts' }] }],
+      '/relay': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/relay/agent-orchestration' }, { text: 'Agent crew', link: '/relay/agent-crew' }, { text: 'Payment ticket', link: '/relay/payment-ticket' }, { text: 'Agent toasts', link: '/relay/agent-toasts' }] }, { text: 'Relay foundations', items: [{ text: 'Overview', link: '/relay' }, { text: 'Color, type, and tokens', link: '/relay/foundations' }, { text: 'CSS implementation', link: '/relay/tokens' }, { text: 'Motion', link: '/relay/motion' }] }, { text: 'Relay components', items: [{ text: 'Full live catalog', link: '/relay/components' }, { text: 'Workflow progress', link: '/relay/workflow-progress' }, { text: 'Flow graph (tool access map)', link: '/relay/flow-graph' }, { text: 'Buttons usage guide', link: '/buttons' }, { text: 'Button group guide', link: '/button-group' }, { text: 'Badge guide', link: '/badges' }, { text: 'Alerts guide', link: '/alerts' }, { text: 'Card guide', link: '/cards' }, { text: 'Forms guide', link: '/forms' }, { text: 'Input group guide', link: '/input-group' }, { text: 'Validation guide', link: '/validation' }, { text: 'Select guide', link: '/select' }, { text: 'Choice controls guide', link: '/choices' }, { text: 'Range slider guide', link: '/range-slider' }, { text: 'Navs and tabs guide', link: '/navs-tabs' }, { text: 'Pagination guide', link: '/pagination' }, { text: 'Breadcrumb guide', link: '/breadcrumb' }, { text: 'Language select guide', link: '/language-select' }, { text: 'Dropdowns guide', link: '/dropdowns' }, { text: 'Modal guide', link: '/modals' }, { text: 'Offcanvas guide', link: '/offcanvas' }, { text: 'Drawer guide', link: '/drawer' }, { text: 'Sheet guide', link: '/sheet' }, { text: 'Charts', link: '/relay/charts' }, { text: 'Layouts', link: '/relay/layouts' }, { text: 'Control room', link: '/relay/overview' }] }],
+      '/folio': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/folio/agent-orchestration' }, { text: 'Agent crew', link: '/folio/agent-crew' }, { text: 'Payment ticket', link: '/folio/payment-ticket' }, { text: 'Agent toasts', link: '/folio/agent-toasts' }] }, { text: 'Folio foundations', items: [{ text: 'Overview', link: '/folio' }, { text: 'Principles and tokens', link: '/folio/foundations' }, { text: 'CSS implementation', link: '/folio/tokens' }] }, { text: 'Folio components', items: [{ text: 'Full live catalog', link: '/folio/components' }, { text: 'Workflow progress', link: '/folio/workflow-progress' }, { text: 'Buttons usage guide', link: '/buttons' }, { text: 'Button group guide', link: '/button-group' }, { text: 'Badge guide', link: '/badges' }, { text: 'Alerts guide', link: '/alerts' }, { text: 'Card guide', link: '/cards' }, { text: 'Forms guide', link: '/forms' }, { text: 'Input group guide', link: '/input-group' }, { text: 'Validation guide', link: '/validation' }, { text: 'Select guide', link: '/select' }, { text: 'Choice controls guide', link: '/choices' }, { text: 'Range slider guide', link: '/range-slider' }, { text: 'Navs and tabs guide', link: '/navs-tabs' }, { text: 'Pagination guide', link: '/pagination' }, { text: 'Breadcrumb guide', link: '/breadcrumb' }, { text: 'Language select guide', link: '/language-select' }, { text: 'Dropdowns guide', link: '/dropdowns' }, { text: 'Modal guide', link: '/modals' }, { text: 'Offcanvas guide', link: '/offcanvas' }, { text: 'Drawer guide', link: '/drawer' }, { text: 'Sheet guide', link: '/sheet' }, { text: 'Charts', link: '/folio/charts' },  { text: 'Layouts', link: '/folio/layouts' }, { text: 'Dashboard', link: '/folio/overview' }] }],
       '/pace': [{ text: 'Pace foundations', items: [{ text: 'Overview', link: '/pace' }, { text: 'Principles and tokens', link: '/pace/foundations' }, { text: 'CSS implementation', link: '/pace/tokens' }, { text: 'Motion', link: '/pace/motion' }] }, { text: 'Pace components', items: [{ text: 'Full live catalog', link: '/pace/components' }, { text: 'Workflow progress', link: '/pace/workflow-progress' }, { text: 'Buttons usage guide', link: '/buttons' }, { text: 'Button group guide', link: '/button-group' }, { text: 'Badge guide', link: '/badges' }, { text: 'Alerts guide', link: '/alerts' }, { text: 'Card guide', link: '/cards' }, { text: 'Forms guide', link: '/forms' }, { text: 'Input group guide', link: '/input-group' }, { text: 'Validation guide', link: '/validation' }, { text: 'Select guide', link: '/select' }, { text: 'Choice controls guide', link: '/choices' }, { text: 'Range slider guide', link: '/range-slider' }, { text: 'Navs and tabs guide', link: '/navs-tabs' }, { text: 'Pagination guide', link: '/pagination' }, { text: 'Breadcrumb guide', link: '/breadcrumb' }, { text: 'Language select guide', link: '/language-select' }, { text: 'Dropdowns guide', link: '/dropdowns' }, { text: 'Modal guide', link: '/modals' }, { text: 'Offcanvas guide', link: '/offcanvas' }, { text: 'Drawer guide', link: '/drawer' }, { text: 'Sheet guide', link: '/sheet' }, { text: 'Charts', link: '/pace/charts' }, { text: 'Layouts', link: '/pace/layouts' }, { text: 'Emails', link: '/pace/emails' }, { text: 'Member app demo', link: '/fitness' }] }],
-      '/spark': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/spark/agent-orchestration' }, { text: 'Agent crew', link: '/spark/agent-crew' }, { text: 'Payment ticket', link: '/spark/payment-ticket' }] }, { text: 'Spark foundations', items: [{ text: 'Overview', link: '/spark' }, { text: 'Principles and tokens', link: '/spark/foundations' }, { text: 'CSS implementation', link: '/spark/tokens' }] }, { text: 'Spark components', items: [{ text: 'Full live catalog', link: '/spark/components' }, { text: 'Workflow progress', link: '/spark/workflow-progress' }, { text: 'Buttons usage guide', link: '/buttons' }, { text: 'Button group guide', link: '/button-group' }, { text: 'Badge guide', link: '/badges' }, { text: 'Alerts guide', link: '/alerts' }, { text: 'Card guide', link: '/cards' }, { text: 'Forms guide', link: '/forms' }, { text: 'Input group guide', link: '/input-group' }, { text: 'Validation guide', link: '/validation' }, { text: 'Select guide', link: '/select' }, { text: 'Choice controls guide', link: '/choices' }, { text: 'Range slider guide', link: '/range-slider' }, { text: 'Navs and tabs guide', link: '/navs-tabs' }, { text: 'Pagination guide', link: '/pagination' }, { text: 'Breadcrumb guide', link: '/breadcrumb' }, { text: 'Language select guide', link: '/language-select' }, { text: 'Dropdowns guide', link: '/dropdowns' }, { text: 'Modal guide', link: '/modals' }, { text: 'Offcanvas guide', link: '/offcanvas' }, { text: 'Drawer guide', link: '/drawer' }, { text: 'Sheet guide', link: '/sheet' }, { text: 'Charts', link: '/spark/charts' },  { text: 'Layouts', link: '/spark/layouts' }, { text: 'Dashboard', link: '/spark/overview' }] }],
-      '/bastion': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/bastion/agent-orchestration' }, { text: 'Agent crew', link: '/bastion/agent-crew' }, { text: 'Payment ticket', link: '/bastion/payment-ticket' }] }, { text: 'Bastion foundations', items: [{ text: 'Overview', link: '/bastion' }, { text: 'Color', link: '/bastion/color' }, { text: 'Typography', link: '/bastion/typography' }, { text: 'Tokens', link: '/bastion/tokens' }, { text: 'Usage', link: '/bastion/usage' }, { text: 'Motion', link: '/bastion/motion' }] }, { text: 'Bastion components', items: [{ text: 'Catalog', link: '/bastion/components' }, { text: 'Workflow progress', link: '/bastion/workflow-progress' }, { text: 'Buttons usage guide', link: '/buttons' }, { text: 'Button group guide', link: '/button-group' }, { text: 'Badge guide', link: '/badges' }, { text: 'Alerts guide', link: '/alerts' }, { text: 'Card guide', link: '/cards' }, { text: 'Forms guide', link: '/forms' }, { text: 'Input group guide', link: '/input-group' }, { text: 'Validation guide', link: '/validation' }, { text: 'Select guide', link: '/select' }, { text: 'Choice controls guide', link: '/choices' }, { text: 'Range slider guide', link: '/range-slider' }, { text: 'Navs and tabs guide', link: '/navs-tabs' }, { text: 'Pagination guide', link: '/pagination' }, { text: 'Breadcrumb guide', link: '/breadcrumb' }, { text: 'Language select guide', link: '/language-select' }, { text: 'Dropdowns guide', link: '/dropdowns' }, { text: 'Modal guide', link: '/modals' }, { text: 'Offcanvas guide', link: '/offcanvas' }, { text: 'Drawer guide', link: '/drawer' }, { text: 'Sheet guide', link: '/sheet' }, { text: 'Charts and meters', link: '/bastion/charts' }, { text: 'Ops dashboard', link: '/bastion/dashboard' }] }],
+      '/spark': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/spark/agent-orchestration' }, { text: 'Agent crew', link: '/spark/agent-crew' }, { text: 'Payment ticket', link: '/spark/payment-ticket' }, { text: 'Agent toasts', link: '/spark/agent-toasts' }] }, { text: 'Spark foundations', items: [{ text: 'Overview', link: '/spark' }, { text: 'Principles and tokens', link: '/spark/foundations' }, { text: 'CSS implementation', link: '/spark/tokens' }] }, { text: 'Spark components', items: [{ text: 'Full live catalog', link: '/spark/components' }, { text: 'Workflow progress', link: '/spark/workflow-progress' }, { text: 'Buttons usage guide', link: '/buttons' }, { text: 'Button group guide', link: '/button-group' }, { text: 'Badge guide', link: '/badges' }, { text: 'Alerts guide', link: '/alerts' }, { text: 'Card guide', link: '/cards' }, { text: 'Forms guide', link: '/forms' }, { text: 'Input group guide', link: '/input-group' }, { text: 'Validation guide', link: '/validation' }, { text: 'Select guide', link: '/select' }, { text: 'Choice controls guide', link: '/choices' }, { text: 'Range slider guide', link: '/range-slider' }, { text: 'Navs and tabs guide', link: '/navs-tabs' }, { text: 'Pagination guide', link: '/pagination' }, { text: 'Breadcrumb guide', link: '/breadcrumb' }, { text: 'Language select guide', link: '/language-select' }, { text: 'Dropdowns guide', link: '/dropdowns' }, { text: 'Modal guide', link: '/modals' }, { text: 'Offcanvas guide', link: '/offcanvas' }, { text: 'Drawer guide', link: '/drawer' }, { text: 'Sheet guide', link: '/sheet' }, { text: 'Charts', link: '/spark/charts' },  { text: 'Layouts', link: '/spark/layouts' }, { text: 'Dashboard', link: '/spark/overview' }] }],
+      '/bastion': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/bastion/agent-orchestration' }, { text: 'Agent crew', link: '/bastion/agent-crew' }, { text: 'Payment ticket', link: '/bastion/payment-ticket' }, { text: 'Agent toasts', link: '/bastion/agent-toasts' }] }, { text: 'Bastion foundations', items: [{ text: 'Overview', link: '/bastion' }, { text: 'Color', link: '/bastion/color' }, { text: 'Typography', link: '/bastion/typography' }, { text: 'Tokens', link: '/bastion/tokens' }, { text: 'Usage', link: '/bastion/usage' }, { text: 'Motion', link: '/bastion/motion' }] }, { text: 'Bastion components', items: [{ text: 'Catalog', link: '/bastion/components' }, { text: 'Workflow progress', link: '/bastion/workflow-progress' }, { text: 'Buttons usage guide', link: '/buttons' }, { text: 'Button group guide', link: '/button-group' }, { text: 'Badge guide', link: '/badges' }, { text: 'Alerts guide', link: '/alerts' }, { text: 'Card guide', link: '/cards' }, { text: 'Forms guide', link: '/forms' }, { text: 'Input group guide', link: '/input-group' }, { text: 'Validation guide', link: '/validation' }, { text: 'Select guide', link: '/select' }, { text: 'Choice controls guide', link: '/choices' }, { text: 'Range slider guide', link: '/range-slider' }, { text: 'Navs and tabs guide', link: '/navs-tabs' }, { text: 'Pagination guide', link: '/pagination' }, { text: 'Breadcrumb guide', link: '/breadcrumb' }, { text: 'Language select guide', link: '/language-select' }, { text: 'Dropdowns guide', link: '/dropdowns' }, { text: 'Modal guide', link: '/modals' }, { text: 'Offcanvas guide', link: '/offcanvas' }, { text: 'Drawer guide', link: '/drawer' }, { text: 'Sheet guide', link: '/sheet' }, { text: 'Charts and meters', link: '/bastion/charts' }, { text: 'Ops dashboard', link: '/bastion/dashboard' }] }],
 
       '/felix': [
         {
@@ -458,7 +632,7 @@ export default defineConfig({
             { text: 'Node flow', link: '/felix/node-flow' },
             { text: 'Agent orchestration', link: '/felix/agent-orchestration' },
             { text: 'Agent crew', link: '/felix/agent-crew' },
-            { text: 'Payment ticket', link: '/felix/payment-ticket' }, { text: 'Payment ticket', link: '/felix/payment-ticket' },
+            { text: 'Payment ticket', link: '/felix/payment-ticket' }, { text: 'Agent toasts', link: '/felix/agent-toasts' }, { text: 'Payment ticket', link: '/felix/payment-ticket' },
             { text: 'Workflow progress', link: '/felix/workflow-progress' },
             { text: 'Decision tree', link: '/felix/decision-tree' },
             { text: 'Finance', link: '/felix/finance' },
@@ -468,7 +642,7 @@ export default defineConfig({
           ]
         }
       ],
-      '/lumen': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/lumen/agent-orchestration' }, { text: 'Agent crew', link: '/lumen/agent-crew' }, { text: 'Payment ticket', link: '/lumen/payment-ticket' }] },
+      '/lumen': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/lumen/agent-orchestration' }, { text: 'Agent crew', link: '/lumen/agent-crew' }, { text: 'Payment ticket', link: '/lumen/payment-ticket' }, { text: 'Agent toasts', link: '/lumen/agent-toasts' }] },
         { text: 'Lumen', items: [
             { text: 'Foundations', link: '/lumen' },
         ] },
@@ -537,7 +711,7 @@ export default defineConfig({
             { text: 'Settings', link: '/lumen/settings' }
         ] }
       ],
-      '/scopecraft': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/scopecraft/agent-orchestration' }, { text: 'Agent crew', link: '/scopecraft/agent-crew' }, { text: 'Payment ticket', link: '/scopecraft/payment-ticket' }] },
+      '/scopecraft': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/scopecraft/agent-orchestration' }, { text: 'Agent crew', link: '/scopecraft/agent-crew' }, { text: 'Payment ticket', link: '/scopecraft/payment-ticket' }, { text: 'Agent toasts', link: '/scopecraft/agent-toasts' }] },
         { text: 'Scopecraft', items: [
             { text: 'Foundations', link: '/scopecraft' },
         ] },
@@ -614,7 +788,7 @@ export default defineConfig({
             { text: 'Activity', link: '/scopecraft/activity' }
         ] }
       ],
-      '/pawprint': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/pawprint/agent-orchestration' }, { text: 'Agent crew', link: '/pawprint/agent-crew' }, { text: 'Payment ticket', link: '/pawprint/payment-ticket' }] },
+      '/pawprint': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/pawprint/agent-orchestration' }, { text: 'Agent crew', link: '/pawprint/agent-crew' }, { text: 'Payment ticket', link: '/pawprint/payment-ticket' }, { text: 'Agent toasts', link: '/pawprint/agent-toasts' }] },
         {
           text: 'Pawprint',
           items: [
@@ -649,7 +823,7 @@ export default defineConfig({
           { text: 'Motion notes', link: '/pawprint/motion' },
         ] },
       ],
-      '/pulsefit': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/pulsefit/agent-orchestration' }, { text: 'Agent crew', link: '/pulsefit/agent-crew' }, { text: 'Payment ticket', link: '/pulsefit/payment-ticket' }] },
+      '/pulsefit': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/pulsefit/agent-orchestration' }, { text: 'Agent crew', link: '/pulsefit/agent-crew' }, { text: 'Payment ticket', link: '/pulsefit/payment-ticket' }, { text: 'Agent toasts', link: '/pulsefit/agent-toasts' }] },
         {
           text: 'PulseFit',
           items: [
@@ -706,7 +880,7 @@ export default defineConfig({
           ]
         }
       ],
-      '/lustro': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/lustro/agent-orchestration' }, { text: 'Agent crew', link: '/lustro/agent-crew' }, { text: 'Payment ticket', link: '/lustro/payment-ticket' }] },
+      '/lustro': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/lustro/agent-orchestration' }, { text: 'Agent crew', link: '/lustro/agent-crew' }, { text: 'Payment ticket', link: '/lustro/payment-ticket' }, { text: 'Agent toasts', link: '/lustro/agent-toasts' }] },
       { text: 'Getting started', items: [{ text: 'Introducción', link: '/lustro/introduccion' }] },
       { text: 'Fundamentos', items: [
         { text: 'Colores', link: '/lustro/fundamentos/colores' },
@@ -817,6 +991,7 @@ export default defineConfig({
         { text: 'Agent orchestration', link: '/agent-orchestration' },
         { text: 'Agent crew', link: '/agent-crew' },
         { text: 'Payment ticket', link: '/payment-ticket' },
+        { text: 'Agent toasts', link: '/agent-toasts' },
       ] },
       { text: 'Examples', collapsed: false, items: [
         { text: 'Messaging', link: '/messaging' },
@@ -863,5 +1038,8 @@ export default defineConfig({
     socialLinks: [
       { icon: 'github', link: 'https://github.com/axeliodiaz/templates' }
     ]
-  }
+  },
+  vite: {
+    plugins: [marginAgentStaticPlugin(path.join(repoRoot, '.vitepress/dist'))],
+  },
 })

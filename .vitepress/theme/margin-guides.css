@@ -67,6 +67,105 @@ html[data-tpl='margin'].margin-scoped-guide .vp-doc > :is(h1, h2, h3, h4) {
   scroll-margin-top: calc(var(--vp-nav-height, 64px) + 24px);
 }
 
+/* Agent instructions panel (embedded in preview card) */
+.mg-guide-preview .mg-agent-panel__body {
+  border-top: 1px solid var(--line, #e0e3e9);
+  background: var(--surface, #fff);
+  color: var(--ink, #22252b);
+  padding: 12px 14px 16px;
+}
+.mg-guide-preview.lab-dark .mg-agent-panel__body {
+  background: var(--surface, #242833);
+  border-top-color: var(--line, #404757);
+  color: var(--ink, #f1f3f8);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mg-agents-panel-enter-active,
+  .mg-agents-panel-leave-active {
+    overflow: hidden;
+    transition:
+      opacity 0.28s ease,
+      max-height 0.32s ease;
+  }
+  .mg-agents-panel-enter-from,
+  .mg-agents-panel-leave-to {
+    opacity: 0;
+    max-height: 0;
+  }
+  .mg-agents-panel-enter-to,
+  .mg-agents-panel-leave-from {
+    opacity: 1;
+    max-height: min(70vh, 560px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-agents-panel-enter-active,
+  .mg-agents-panel-leave-active {
+    transition: opacity 0.15s ease;
+  }
+}
+.mg-agent-panel__body {
+  padding: 12px 14px 16px;
+}
+.mg-agent-panel__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.mg-agent-panel__modes button {
+  border: 1px solid var(--line, #e0e3e9);
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.mg-agent-panel__modes button.active {
+  border-color: #6389ea;
+  background: color-mix(in srgb, #6389ea 12%, transparent);
+}
+.mg-agent-panel__copy {
+  margin-left: auto;
+}
+.mg-agent-panel__raw {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #e0e3e9);
+  background: var(--soft, #eceef5);
+  overflow: auto;
+  font-size: 11px;
+  line-height: 1.45;
+  max-height: min(60vh, 480px);
+}
+.mg-agent-panel__render {
+  font-size: 13px;
+  line-height: 1.55;
+  max-height: min(60vh, 480px);
+  overflow: auto;
+}
+.mg-agent-panel__render :is(h1, h2, h3) {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 1rem;
+  border: 0;
+  padding: 0;
+}
+.mg-agent-panel__render pre {
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--soft, #eceef5);
+  overflow: auto;
+  font-size: 11px;
+}
+.mg-agent-panel__error {
+  color: #b84d6f;
+  font-size: 13px;
+}
+
 /* WCAG AA: Margin guide inline + fenced code on light/dark template pages */
 html[data-tpl='margin'] .vp-doc :not(pre) > code {
   color: #1a2744;

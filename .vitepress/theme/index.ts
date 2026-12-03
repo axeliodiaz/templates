@@ -3,7 +3,7 @@ import './assay.css'
 import { h, nextTick, watchEffect } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import TemplateSideDrawer from './TemplateSideDrawer.vue'
-import { inBrowser, useRoute } from 'vitepress'
+import { inBrowser, useData, useRoute } from 'vitepress'
 import './batch2-bs6.bootstrap.css'
 import './bastion-bs6.bootstrap.css'
 import './relay-bs6.bootstrap.css'
@@ -38,7 +38,14 @@ import './reference-dashboards.css'
 import './margin.css'
 import './margin-guides.css'
 import './margin-bs6.css'
+import './margin-layout-grid.css'
 import './margin-motion.css'
+import './margin-graphs.css'
+import './margin-squash-force-push.css'
+import './margin-agent-router.css'
+import './margin-agent-flame-graph.css'
+import './margin-pr-lifecycle.css'
+import './margin-demos.css'
 import './evertrue.css'
 import './pulse-dashboard.css'
 import './crestway-dashboard.css'
@@ -286,6 +293,7 @@ export default {
   },
   Layout() {
     const route = useRoute()
+    const { page } = useData()
     if (inBrowser) {
       watchEffect(() => {
         const onFelix = route.path === '/felix' || route.path.startsWith('/felix/')
