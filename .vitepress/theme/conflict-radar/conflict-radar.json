@@ -1,0 +1,69 @@
+{
+  "type": "conflict-radar",
+  "radar": {
+    "repository": "relay-desktop",
+    "baseBranch": "develop",
+    "snapshot": "Synthetic snapshot \u00b7 Hoy, 10:42",
+    "staleAfterHours": 24,
+    "pairs": [
+      {
+        "id": "styles",
+        "risk": "high",
+        "branch": "feature/session-sidebar",
+        "competingBranch": "feature/maestro-panel",
+        "owner": "Sessions \u00b7 Lina",
+        "worktree": "relay-session-sidebar",
+        "behind": 18,
+        "ageHours": 31,
+        "summary": "Both branches reshape the sidebar layout and shared spacing tokens.",
+        "files": [
+          {
+            "path": "renderer/styles.css",
+            "detail": "Overlapping sidebar selectors; inspect both diffs before rebasing."
+          },
+          {
+            "path": "renderer/app.js",
+            "detail": "Adjacent menu sections changed in parallel."
+          }
+        ],
+        "recovery": "Coordinate sidebar ownership, rebase onto develop, regenerate derived styles, and run affected UI tests."
+      },
+      {
+        "id": "ipc",
+        "risk": "watch",
+        "branch": "feature/worktree-cleanup",
+        "competingBranch": "feature/pr-auto-pilot",
+        "owner": "PR Auto-Pilot \u00b7 Mateo",
+        "worktree": "relay-worktree-cleanup",
+        "behind": 7,
+        "ageHours": 12,
+        "summary": "IPC additions share a file but may merge cleanly.",
+        "files": [
+          {
+            "path": "electron/main.mjs",
+            "detail": "Separate handlers near the worktree lifecycle hooks."
+          }
+        ],
+        "recovery": "Compare IPC handlers, refresh the worktree base, and run lifecycle tests before submit."
+      },
+      {
+        "id": "tasks",
+        "risk": "low",
+        "branch": "feature/general-tasks",
+        "competingBranch": "feature/clickup-links",
+        "owner": "General Tasks \u00b7 Alex",
+        "worktree": "relay-general-tasks",
+        "behind": 2,
+        "ageHours": 3,
+        "summary": "Shared task model imports; no overlapping hunks observed.",
+        "files": [
+          {
+            "path": "renderer/task-model.js",
+            "detail": "Independent imports; confidence remains provisional."
+          }
+        ],
+        "recovery": "Monitor the next base update and re-run task model tests before merging."
+      }
+    ]
+  }
+}
