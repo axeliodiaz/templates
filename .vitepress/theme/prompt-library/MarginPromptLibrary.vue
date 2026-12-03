@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
                 :aria-label="variable.label"
                 @input="setValue(variable.key, $event.target.value)"
               />
-              <small>{{ '{{' }}{{ variable.key }}{{ '}}' }}</small>
+              <small>&#123;&#123;{{ variable.key }}&#125;&#125;</small>
             </label>
           </div>
           <p v-if="missingRequired.length" class="mg-pl__validation" role="alert">

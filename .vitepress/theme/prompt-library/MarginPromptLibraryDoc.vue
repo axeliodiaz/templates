@@ -36,7 +36,7 @@ const keyboardRows = [
   <div class="mg-pl-doc">
     <p>
       A reusable Prompt Library for Relay and Maestro. It lets operators choose a playbook, fill inline
-      <code>{{ '{{variable}}' }}</code> slots, preview the fully assembled prompt, and only enable
+      <code v-pre>{{variable}}</code> slots, preview the fully assembled prompt, and only enable
       insertion once required context is complete.
     </p>
 
@@ -132,7 +132,7 @@ const keyboardRows = [
     <h2 id="notes-for-ai">Notes for AI</h2>
     <ul>
       <li>Keep the final prompt deterministic: the assembled preview should match the emitted insert payload byte-for-byte.</li>
-      <li>Preserve <code>{{ '{{variable}}' }}</code> tokens in source templates and only replace them at render time.</li>
+      <li>Preserve <code v-pre>{{variable}}</code> tokens in source templates and only replace them at render time.</li>
       <li>Block insertion when any required variable is empty, but allow optional fields to remain blank.</li>
     </ul>
   </div>
