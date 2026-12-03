@@ -123,3 +123,11 @@ export const AGENT_CHECKPOINTS_SCHEMA = [
   { field: 'checkpoints[].state', role: 'Initial: resume-safe, needs-verification, handoff-required. Local: running, handed-over.' },
   { field: 'checkpoints[].context', role: 'Captured context as a string array; nextStep and gate explain pending work and recovery restrictions.' },
 ]
+export const FLOW_BUILDER_SCHEMA = [
+  { field: 'type', role: 'Discriminator `flow-builder`.' },
+  { field: 'meta', role: 'Header eyebrow, title, and subtitle.' },
+  { field: 'flow', role: 'Draft id, name, repo, and ordered blocks. Fixed trigger → condition → action topology.' },
+  { field: 'flow.blocks', role: 'Exactly three blocks: id equals kind (trigger, condition, action), editable label and operation value.' },
+  { field: 'options', role: 'Operation catalogs keyed by block kind; each entry has value, label, detail.' },
+  { field: 'scenarios', role: 'Synthetic events with unique id, label, pr, event, taskLinked, checksPassed.' },
+]
