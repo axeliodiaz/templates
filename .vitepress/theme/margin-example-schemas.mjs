@@ -41,3 +41,8 @@ export const PRL_SCHEMA = [
   { field: 'type', role: 'Discriminator `lifecycle`.' },
   { field: 'phases', role: 'Track nodes, lanes, loops, panels — see PR lifecycle doc.' },
 ]
+export const FLAME_GRAPH_SCHEMA = [
+  { field: 'type', role: 'Discriminator `flame-graph`.' },
+  { field: 'run', role: 'Run header summary, metric axes, playhead, and initial focus.' },
+  { field: 'spans', role: 'Ordered span records (id, parentId, kind, depth, timing, tokens, cost).' },
+]

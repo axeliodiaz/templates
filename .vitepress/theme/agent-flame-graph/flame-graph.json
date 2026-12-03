@@ -1,0 +1,173 @@
+{
+  "type": "flame-graph",
+  "run": {
+    "id": "ship-v2-4",
+    "title": "Ship v2.4",
+    "status": "live",
+    "statusLabel": "Live",
+    "durationSummary": "1m 34s",
+    "tokensSummary": "137.1K tokens",
+    "costSummary": "$2.50",
+    "axis": {
+      "time": {
+        "max": 45,
+        "ticks": [0, 15, 30, 45],
+        "playhead": 32.4
+      },
+      "tokens": {
+        "max": 60000,
+        "ticks": [0, 20000, 40000, 60000],
+        "playhead": 41200
+      },
+      "cost": {
+        "max": 1.05,
+        "ticks": [0, 0.35, 0.7, 1.05],
+        "playhead": 0.74
+      }
+    },
+    "defaultSelectedId": "orchestrator",
+    "defaultBreadcrumbIds": ["researcher", "gemini-2-5-pro"]
+  },
+  "spans": [
+    {
+      "id": "orchestrator",
+      "parentId": null,
+      "name": "Orchestrator",
+      "kind": "agent",
+      "status": "running",
+      "depth": 0,
+      "startSec": 0,
+      "durationSec": 32.4,
+      "selfSec": 4.1,
+      "selfPct": 13,
+      "tokens": 41200,
+      "cost": 0.74
+    },
+    {
+      "id": "planner",
+      "parentId": "orchestrator",
+      "name": "Planner",
+      "kind": "agent",
+      "status": "complete",
+      "depth": 1,
+      "startSec": 0,
+      "durationSec": 8.7,
+      "selfSec": 5.1,
+      "selfPct": 59,
+      "tokens": 10800,
+      "cost": 0.2
+    },
+    {
+      "id": "claude-opus-4-5",
+      "parentId": "planner",
+      "name": "claude-opus-4.5",
+      "kind": "model",
+      "status": "complete",
+      "depth": 2,
+      "startSec": 0.7,
+      "durationSec": 3.6,
+      "selfSec": 3.6,
+      "selfPct": 100,
+      "tokens": 7400,
+      "cost": 0.15
+    },
+    {
+      "id": "researcher",
+      "parentId": "orchestrator",
+      "name": "Researcher",
+      "kind": "agent",
+      "status": "complete",
+      "depth": 1,
+      "startSec": 8.7,
+      "durationSec": 14.2,
+      "selfSec": 10.1,
+      "selfPct": 71,
+      "tokens": 15600,
+      "cost": 0.26
+    },
+    {
+      "id": "gemini-2-5-pro",
+      "parentId": "researcher",
+      "name": "gemini-2.5-pro",
+      "kind": "model",
+      "status": "complete",
+      "depth": 2,
+      "startSec": 9.3,
+      "durationSec": 4.1,
+      "selfSec": 2.0,
+      "selfPct": 49,
+      "tokens": 9800,
+      "cost": 0.16
+    },
+    {
+      "id": "github-get-file",
+      "parentId": "gemini-2-5-pro",
+      "name": "github.get_file",
+      "kind": "tool",
+      "status": "complete",
+      "depth": 3,
+      "startSec": 9.6,
+      "durationSec": 1.3,
+      "selfSec": 1.3,
+      "selfPct": 100,
+      "tokens": 2400,
+      "cost": 0.03
+    },
+    {
+      "id": "notion-fetch-page",
+      "parentId": "gemini-2-5-pro",
+      "name": "notion.fetch_page",
+      "kind": "tool",
+      "status": "complete",
+      "depth": 3,
+      "startSec": 11.2,
+      "durationSec": 0.8,
+      "selfSec": 0.8,
+      "selfPct": 100,
+      "tokens": 1600,
+      "cost": 0.02
+    },
+    {
+      "id": "coder",
+      "parentId": "orchestrator",
+      "name": "Coder",
+      "kind": "agent",
+      "status": "complete",
+      "depth": 1,
+      "startSec": 22.9,
+      "durationSec": 7.1,
+      "selfSec": 4.9,
+      "selfPct": 69,
+      "tokens": 8900,
+      "cost": 0.16
+    },
+    {
+      "id": "gpt-5",
+      "parentId": "coder",
+      "name": "gpt-5",
+      "kind": "model",
+      "status": "complete",
+      "depth": 2,
+      "startSec": 23.3,
+      "durationSec": 2.2,
+      "selfSec": 2.2,
+      "selfPct": 100,
+      "tokens": 6100,
+      "cost": 0.11
+    },
+    {
+      "id": "test-runner",
+      "parentId": "orchestrator",
+      "name": "Test Runner",
+      "kind": "agent",
+      "status": "running",
+      "depth": 1,
+      "startSec": 30.0,
+      "durationSec": 2.4,
+      "selfSec": 2.4,
+      "selfPct": 100,
+      "tokens": 3100,
+      "cost": 0.05
+    }
+  ]
+}
