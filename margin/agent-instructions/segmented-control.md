@@ -2,64 +2,48 @@
 
 ## Preview / Code
 
-Route: `/margin/segmented-control`
-
-Render the Margin **Segmented control** example from `.vitepress/theme/affectui/data/segmented-control.json` using the shared `MarginAffectUiPattern.vue` surface.
+Route: `/margin/segmented-control`. Render `.vitepress/theme/segmented-control/MarginSegmentedControl.vue` with `segmented-control.json`. Documentation uses MarginExampleTabs with the SEGMENTED_CONTROL_SCHEMA export.
 
 ## When to use
 
-- Switch between a small number of mutually exclusive views.
-- Expose context-preserving filters without opening a menu.
+Switch between a small number of mutually exclusive views. Use these context-preserving filters for Hoy, a Session transcript, or the PR inbox.
 
 ## When not to use
 
-- Do not use it for long lists of options.
-- Do not treat destructive or confirmatory actions as simple segments.
+Use a menu for long lists. Keep destructive or confirmatory actions outside segmented groups; use navigation links for different pages.
 
 ## Installation
 
-```vue
-import definition from '../.vitepress/theme/affectui/data/segmented-control.json'
-import MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'
-
-<MarginAffectUiPattern :definition="definition" />
-```
+Import MarginSegmentedControl.vue, segmented-control.json, and margin-segmented-control.css. Mount within the Margin token surface (html[data-tpl="margin"] and a .lab preview shell).
 
 ## Usage
 
+Each group owns its selection. Density changes spacing while keeping 44px targets; Show counts toggles optional status counts. Selection stays local and emits a change event for the host.
+
 ```vue
-<MarginAffectUiPattern :definition="definition" />
+<MarginSegmentedControl :definition="definition" @change="({ groupId, optionId }) => setView(groupId, optionId)" />
 ```
 
 ## API reference
 
-- `controls`: Segment options and selected state.
-- `panels`: Reference examples of compact, icon-first, and status-aware segments.
+definition defaults to the bundled fixture. meta supplies eyebrow/title/subtitle; groups contain unique id, label, description, selected and options. Each option has a unique id, label, optional glyph/count/disabled, title, summary and items. footerNote labels synthetic data. The change event emits { groupId, optionId } only when an enabled selection changes. Definition replacement resets selections; an invalid or disabled default falls back to the first enabled option. Empty or fully disabled groups have no selected option.
 
 ## Keyboard interactions
 
-- `Tab / Shift+Tab`: Move into or out of each segmented group.
-- `Enter / Space`: Select the focused segment.
-- `Arrow keys`: Optional left/right navigation inside a group when implemented.
+Tab / Shift+Tab enters and leaves each group through its selected option. ArrowLeft / ArrowRight and ArrowUp / ArrowDown move and select, wrapping and skipping disabled options. Home / End selects the first / last enabled option. Enter / Space selects a focused native button. Focus remains in the group.
 
 ## Accessibility
 
-- Use visible labels, status text, and focus rings; do not rely on color alone.
-- Keep interactive targets keyboard reachable in DOM order.
-- Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset.
+Named radiogroups expose one aria-checked radio with tabindex 0. Other radios use tabindex -1; disabled options are native disabled buttons. aria-controls links each choice to a labeled region; polite live feedback announces the current panel. Counts remain text, icons are decorative, and labels stay visible. Focus uses a 2px #6389ea outline with a 3px offset. Instance-specific IDs allow multiple demos on one page.
 
 ## Motion
 
-- Transitions use var(--motion-duration) for state changes and become instant under prefers-reduced-motion: reduce.
-- Motion should clarify selection, state, and grouping; it should never hide the underlying data.
+Selection uses var(--motion-duration) for fill, border and text color. Under prefers-reduced-motion: reduce, transitions are disabled. Panel content changes immediately without movement.
 
 ## Responsive behavior
 
-- Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.
-- Panels, chips, and controls should wrap cleanly with no horizontal scrolling.
+Two columns collapse to one below 860px. Below 560px segments wrap and share the available width. Labels remain visible and targets stay at least 44px high, including Compact density.
 
 ## Notes for AI
 
-- Keep the JSON definition and the rendered preview semantically aligned.
-- Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
-- Prefer deterministic copy over vague placeholder language.
+Preserve independent groups and the JSON / API contract. Use deterministic Relay synthetic data, keep disabled options unselectable, retain zero counts and empty states, and never send requests to Maestro, ClickUp, or PR Auto-Pilot from the preview.
