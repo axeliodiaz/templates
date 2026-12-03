@@ -15,6 +15,12 @@ export const RAIL = 12
 export const TOP_PAD = 24
 export const SIDE_PAD = 16
 export const BOTTOM_PAD = 32
+export const LIST_BREAKPOINT = 520
+
+export function treeScaleForWidth(stageWidth: number, layoutWidth: number): number {
+  if (stageWidth <= 0 || layoutWidth <= 0) return 1
+  return Math.min(1, stageWidth / layoutWidth)
+}
 
 export interface CrewRect { id: string; left: number; top: number; width: number; height: number; level: number }
 export type LayoutMode = 'tree' | 'list'
