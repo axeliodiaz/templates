@@ -272,3 +272,12 @@ export const FILTER_MENU_SCHEMA = [
   { field: 'items', role: 'Synthetic tasks with unique id, title, context, status, owner and source matching the group options.' },
   { field: 'footerNote', role: 'Persistent preview explanation.' },
 ]
+export const MODEL_PICKER_SCHEMA = [
+  { field: 'type', role: 'Discriminator `model-picker`.' },
+  { field: 'picker.title', role: 'Visible picker heading.' },
+  { field: 'picker.subtitle', role: 'Visible introduction.' },
+  { field: 'picker.defaultModelId', role: 'Available initial model ID in defaultProfile; already applied.' },
+  { field: 'picker.defaultProfile', role: 'Initial task profile from profiles.' },
+  { field: 'picker.profiles', role: 'Ordered native radio options: Fast, Balanced, Deep.' },
+  { field: 'picker.models', role: 'Unique id, name, profile, summary, speed, quality, cost, context, useCase, available. Synthetic comparison strings; unavailable models cannot be applied.' },
+]
