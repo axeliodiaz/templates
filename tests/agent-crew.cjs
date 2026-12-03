@@ -71,11 +71,35 @@ fs.mkdirSync(out, { recursive: true })
       })
       assert.deepEqual(overlaps, [], `${label} overlapping cards`)
     }
+    const assertNoticeAligned = async (container, label) => {
+      const info = await container.evaluate(el => {
+        const notice = el.querySelector('.crew__notice')
+        const project = el.querySelector('.crew__project')
+        const firstButton = el.querySelector('.crew__tools button')
+        const range = document.createRange()
+        range.selectNodeContents(notice)
+        const noticeTextLeft = range.getBoundingClientRect().left
+        const ns = getComputedStyle(notice)
+        return {
+          noticeTextLeft,
+          projectLeft: project.getBoundingClientRect().left,
+          buttonLeft: firstButton.getBoundingClientRect().left,
+          paddingLeft: parseFloat(ns.paddingLeft),
+          paddingRight: parseFloat(ns.paddingRight),
+          borderBottomWidth: parseFloat(ns.borderBottomWidth),
+        }
+      })
+      assert.ok(info.paddingLeft >= 19 && info.paddingRight >= 19, `${label} notice horizontal padding missing (${info.paddingLeft}/${info.paddingRight})`)
+      assert.ok(info.borderBottomWidth >= 1, `${label} notice bottom border missing`)
+      assert.ok(Math.abs(info.noticeTextLeft - info.projectLeft) <= 1, `${label} notice left (${info.noticeTextLeft}) must align with title (${info.projectLeft})`)
+      assert.ok(Math.abs(info.noticeTextLeft - info.buttonLeft) <= 1, `${label} notice left (${info.noticeTextLeft}) must align with toolbar buttons (${info.buttonLeft})`)
+    }
     for (const width of [1720, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 })
       await demo.scrollIntoViewIfNeeded()
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `overflow at ${width}`)
       await assertNoCardOverlaps(demo, `canonical-${width}`)
+      await assertNoticeAligned(demo, `canonical-${width}`)
       await demo.screenshot({ path: path.join(out, `canonical-${width}.png`) })
     }
     const inventory = JSON.parse(fs.readFileSync(path.join(root, '.vitepress/theme/agent-crew/inventory.json')))
@@ -117,6 +141,7 @@ fs.mkdirSync(out, { recursive: true })
           await host.scrollIntoViewIfNeeded()
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${item.name} overflow ${variant} ${width}`)
           await assertNoCardOverlaps(host, `${item.name}-${variant}-${width}`)
+          await assertNoticeAligned(host, `${item.name}-${variant}-${width}`)
           if (item.name === 'Margin') {
             const check = await host.evaluate(el => {
               const stage = el.querySelector('.crew__stage')
