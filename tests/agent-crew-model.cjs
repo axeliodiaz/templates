@@ -4,7 +4,11 @@ const { test } = require('node:test')
 const { mkdirSync } = require('node:fs')
 mkdirSync('.artifacts', { recursive: true })
 execFileSync('node_modules/.bin/esbuild', ['.vitepress/theme/agent-crew/crew.model.ts', '--bundle', '--platform=node', '--format=cjs', '--outfile=.artifacts/agent-crew-model.cjs'])
+execFileSync('node_modules/.bin/esbuild', ['.vitepress/theme/agent-crew/crew.geometry.ts', '--bundle', '--platform=node', '--format=cjs', '--outfile=.artifacts/agent-crew-geometry.cjs'])
+execFileSync('node_modules/.bin/esbuild', ['.vitepress/theme/agent-crew/crew.sample.ts', '--bundle', '--platform=node', '--format=cjs', '--outfile=.artifacts/agent-crew-sample.cjs'])
 const m = require('../.artifacts/agent-crew-model.cjs')
+const g = require('../.artifacts/agent-crew-geometry.cjs')
+const s = require('../.artifacts/agent-crew-sample.cjs')
 function agent(id, overrides = {}) {
   return { id, name: id, model: null, hue: 'c1', status: 'idle', activity: '', context: { used: null, limit: null }, tools: [], ...overrides }
 }
@@ -91,4 +95,78 @@ test('formatting never rounds up token capacity or shows a negative context', ()
   assert.equal(m.formatTokens(1999), '1k')
   assert.equal(m.formatContext({ used: -1, limit: 200000 }), '0 / 200k')
   assert.equal(m.formatContext({ used: 999500, limit: 1000000 }), '999k / 1000k')
+})
+
+function assertNoOverlaps(rects, label) {
+  for (let i = 0; i < rects.length; i++) {
+    for (let j = i + 1; j < rects.length; j++) {
+      const a = rects[i], b = rects[j]
+      const xOverlap = Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left)
+      const yOverlap = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top)
+      assert.ok(xOverlap <= 0 || yOverlap <= 0, `${label}: ${a.id} overlaps ${b.id} (${xOverlap}x${yOverlap})`)
+    }
+  }
+}
+
+test('tree layout stacks sibling leaves vertically under their parent with zero overlaps', () => {
+  const allTrees = [
+    ...s.projects().map(p => ({ label: p.id, root: p.root })),
+    { label: 'onboarding-completed', root: s.applyStep('onboarding', s.STEP_COUNT - 1).root },
+  ]
+  for (const { label, root } of allTrees) {
+    for (const width of [1440, 1200, 1000]) {
+      const layout = g.layoutTree(root, 'tree', width)
+      assertNoOverlaps(layout.rects, `${label}@${width}`)
+      const wires = g.childWires(root, layout.rects)
+      assert.equal(wires.length, m.normalize(root).length - 1)
+    }
+    const listLayout = g.layoutTree(root, 'list', 390)
+    assertNoOverlaps(listLayout.rects, `${label}-list@390`)
+  }
+
+  const completed = s.applyStep('onboarding', s.STEP_COUNT - 1).root
+  const byId = new Map(g.layoutTree(completed, 'tree', 1440).rects.map(r => [r.id, r]))
+  const researcher = byId.get('researcher')
+  const webSearch = byId.get('web-search')
+  const coder = byId.get('coder')
+  const linter = byId.get('linter')
+  const testRunner = byId.get('test-runner')
+  const reviewer = byId.get('reviewer')
+  const docsWriter = byId.get('docs-writer')
+
+  assert.ok(webSearch.left > researcher.left && webSearch.left + webSearch.width < coder.left)
+  assert.ok(linter.left > coder.left && linter.left === testRunner.left)
+  assert.ok(testRunner.top >= linter.top + linter.height)
+  assert.ok(testRunner.left + testRunner.width < reviewer.left)
+  assert.ok(docsWriter.left > reviewer.left)
+})
+
+test('completed onboarding state puts Test runner handoff on Coder, not as a self-handoff on Test runner', () => {
+  const completed = s.applyStep('onboarding', s.STEP_COUNT - 1).root
+  const byId = new Map(m.normalize(completed).map(a => [a.id, a]))
+  assert.equal(byId.get('lead').activity, 'Merge PR #318?')
+  assert.equal(byId.get('lead').status, 'needs_you')
+  assert.deepEqual(byId.get('coder').last, { from: 'Test runner', text: '214/214 pass' })
+  assert.equal(byId.get('test-runner').last, undefined)
+})
+
+test('tree layout prevents overlaps even when leaves have trays or deeper descendants', () => {
+  const deep = agent('lead', {
+    tools: [{ id: 't', name: 'Tool', icon: 'x' }],
+    children: [
+      agent('a', {
+        tools: [{ id: 't1', name: 'Tool', icon: 'x' }],
+        children: [
+          agent('a1', {
+            last: { from: 'a', text: 'handoff' },
+            children: [agent('a1-sub', { last: { from: 'a1', text: 'nested' } })],
+          }),
+          agent('a2', { last: { from: 'a', text: 'second' } }),
+        ],
+      }),
+      agent('b', { children: [agent('b1'), agent('b2'), agent('b3')] }),
+    ],
+  })
+  const layout = g.layoutTree(deep, 'tree', 1200)
+  assertNoOverlaps(layout.rects, 'deep-tree')
 })

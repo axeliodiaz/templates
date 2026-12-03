@@ -20,7 +20,7 @@
 .crew-handoff-pulse{fill:none;stroke:var(--crew-wire-on);stroke-width:3;stroke-linecap:round;pointer-events:none}
 .crew-wire-dot{fill:var(--crew-canvas);stroke:var(--crew-wire);stroke-width:1.5}
 .crew-wire-dot.crew-wire-active{stroke:var(--crew-wire-on)}
-.crew-card{position:absolute;display:flex;flex-direction:column;background:var(--crew-card);border:1px solid var(--crew-line);border-radius:var(--crew-radius);overflow:hidden;min-width:280px;max-width:300px;text-align:left}
+.crew-card{position:absolute;display:flex;flex-direction:column;background:var(--crew-card);border:1px solid var(--crew-line);border-radius:var(--crew-radius);overflow:hidden;min-width:240px;max-width:300px;text-align:left}
 .crew-card[data-level="2"]{border-radius:var(--crew-radius-md)}
 .crew-card.is-selected,.crew-card.is-dialog{outline:2px solid var(--crew-text);outline-offset:2px}
 .crew-card__body{position:relative;z-index:1;padding:14px 16px 12px;display:grid;gap:8px}
@@ -101,11 +101,20 @@ html.felix-dark .crew-felix,html.dark.felix-dark .crew-felix{--crew-bg:#082422;-
    dark palette only under each template's real mode control. */
 html.tpl-dark :is(.crew-bastion,.crew-relay,.crew-folio,.crew-spark,.crew-margin,.crew-pace,.crew-cargo,.crew-umail,.crew-fixtrack,.crew-crestway),
 html.lmn-dark .crew-lumen,html.sc-dark .crew-scopecraft,html.pp-dark .crew-pawprint,html.pf-dark .crew-pulsefit,html:not(.lu-light) .crew-lustro{--crew-bg:#1b1b1f;--crew-panel:#2e2e33;--crew-card:#252529;--crew-text:#e8e8ed;--crew-muted:#b0b4c0;--crew-line:#3b3b42;--crew-accent:#a8b1ff;--crew-warn:#f5c57a;--crew-danger:#ffb899;--crew-bar-work:#a8b1ff;--crew-bar-late:#f5c57a;--crew-bar-over:#ffb899;--crew-bar-idle:#8b919c;--crew-pill-work-bg:#2a2f52;--crew-pill-work-ink:#d4d9ff;--crew-pill-idle-bg:#2e2e33;--crew-pill-idle-ink:#c0c4ce;--crew-pill-needs-bg:#3d3015;--crew-pill-needs-ink:#f5c57a;--crew-pill-done-bg:#2a2f52;--crew-pill-done-ink:#d4d9ff;--crew-pill-fail-bg:#442218;--crew-pill-fail-ink:#ffb899;--crew-count-work:#d4d9ff}
+.crew__stage.is-list{min-height:280px;padding:16px}
+.crew__stage.is-list .crew-card{position:relative;left:auto;top:auto;width:auto;min-width:0;max-width:none;margin:0 0 12px}
+.crew__stage.is-list .crew-card[data-level="1"]{margin-left:14px}
+.crew__stage.is-list .crew-card[data-level="2"]{margin-left:28px}
+.crew__stage.is-list .crew-card:last-of-type{margin-bottom:0}
+.crew__stage.is-list .crew__wires{display:none}
+.crew__stage.is-list .crew-dialog{position:relative;left:auto;top:auto;min-width:0;width:100%;max-width:100%;margin:0 0 14px}
 @container (max-width:1000px){
  .crew__stage{min-height:280px;padding:16px}
- .crew-card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;max-width:none;margin:0 0 14px}
+ .crew-card{position:relative!important;left:auto!important;top:auto!important;width:auto!important;min-width:0;max-width:none;margin:0 0 12px}
+ .crew-card[data-level="1"]{margin-left:14px}
+ .crew-card[data-level="2"]{margin-left:28px}
  .crew__wires{display:none}
- .crew-dialog{position:relative;min-width:min(100%,300px);max-width:100%;margin:0 0 14px}
+ .crew-dialog{position:relative;left:auto!important;top:auto!important;min-width:0;width:100%;max-width:100%;margin:0 0 14px}
 }
 @media(prefers-reduced-motion:reduce){.crew *{animation:none!important;transition:none!important}.crew-icon--spin{animation:none}}
 @media(forced-colors:active){.crew-card.is-selected,.crew-card.is-dialog,.crew :focus-visible{outline:2px solid Highlight}}
