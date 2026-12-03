@@ -137,9 +137,10 @@ Motion is powered by `motion` (`crew.motion.ts`) and CSS keyframes in `crew.css`
 ## Responsive behavior
 
 - The `.crew` root declares `container-type: inline-size` and tracks stage width with a `ResizeObserver`.
-- **Wide containers (> 1000px)**: Cards render in the positioned tree layout (`CARD_W = 300px`, `ROW_GAP = 54px`, card width `280–300px`) connected by rounded SVG elbow wires.
-- **Compact containers (≤ 1000px)**: At `@container (max-width: 1000px)` (and when `stageWidth < 1000`), SVG wires hide, cards stack vertically at `100%` width (`position: relative; margin-bottom: 14px`), and the detail dialog renders inline in document flow.
-- **Margin docs shell**: On desktop viewports, the left Margin sidebar and right **On this page** outline frame the centered docs column (matching Agent Router), so the embedded preview uses the compact stacked layout with zero horizontal overflow. On mobile viewports (`< 960px`, tested at `390px`), the left sidebar collapses into the standard Margin `VPLocalNav` **Menu** drawer.
+- **Wide containers (≥ 1008px)**: Cards render at native scale (`scale = 1`, `CARD_W = 300px`, `LEAF_W = 272px`, `ROW_GAP = 54px`) in the positioned branching tree layout connected by rounded SVG elbow wires.
+- **Desktop docs columns (520px – 1007px)**: The positioned branching tree (`Lead` on top, branch columns side by side, leaf cards stacked under their parents with SVG elbow wires) stays active and scales proportionally (`transform: scale(stageWidth / layout.width)`) to fit the available column with zero horizontal overflow, while the detail dialog stays unscaled for readability.
+- **Phone / compact containers (< 520px)**: Below `520px` (and at `@container (max-width: 520px)`), SVG wires hide, cards stack vertically at full width with indentation by depth, and the detail dialog renders inline in document flow.
+- **Margin docs shell**: On desktop viewports (including `1440px` and `1920px`), the left Margin sidebar and right **On this page** outline remain visible and frame the centered docs column while the embedded preview renders the scaled branching tree with zero horizontal overflow. On mobile viewports (`< 960px`, tested at `390px`), the left sidebar collapses into the standard Margin `VPLocalNav` **Menu** drawer and the crew switches to the compact vertical list.
 
 ## Notes for AI
 

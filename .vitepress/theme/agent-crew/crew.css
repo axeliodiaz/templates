@@ -13,7 +13,8 @@
 .crew__counts .is-needs{color:var(--crew-warn)}
 .crew__notice{padding:8px 20px;font-size:var(--crew-fs-sm);color:var(--crew-muted);border-bottom:1px solid var(--crew-line);background:var(--crew-card)}
 .crew__tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;border-bottom:1px solid var(--crew-line);font-size:var(--crew-fs-sm)}
-.crew__stage{position:relative;background:var(--crew-canvas);background-image:radial-gradient(color-mix(in srgb,var(--crew-text) 12%,transparent) .8px,transparent .8px);background-size:16px 16px;min-height:360px;overflow:auto;padding:32px 16px}
+.crew__stage{position:relative;background:var(--crew-canvas);background-image:radial-gradient(color-mix(in srgb,var(--crew-text) 12%,transparent) .8px,transparent .8px);background-size:16px 16px;min-height:240px;overflow:hidden;padding:0}
+.crew__canvas{position:absolute;top:0;left:0;transform-origin:top left}
 .crew__wires{position:absolute;inset:0;overflow:visible;pointer-events:none}
 .crew-wire-line{fill:none;stroke:var(--crew-wire);stroke-width:1.5;transition:stroke .2s}
 .crew-wire-line.crew-wire-active{stroke:var(--crew-wire-on)}
@@ -41,9 +42,10 @@
 .crew-card__activity.is-warn{color:var(--crew-warn)}
 .crew-card__activity.is-bad{color:var(--crew-danger)}
 .crew-card__metric{display:flex;align-items:center;gap:10px;font-size:var(--crew-fs-sm);color:var(--crew-muted);font-variant-numeric:tabular-nums}
+.crew-card__metric>span:last-child{flex:none;white-space:nowrap}
 .crew-card__metric.is-late{color:var(--crew-warn)}
 .crew-card__metric.is-over{color:var(--crew-danger)}
-.crew-bar{flex:1;height:4px;border-radius:2px;background:var(--crew-track);overflow:hidden}
+.crew-bar{flex:1;min-width:24px;height:4px;border-radius:2px;background:var(--crew-track);overflow:hidden}
 .crew-bar i{display:block;height:100%;border-radius:2px;background:var(--crew-bar-idle);width:0}
 .crew-bar--work i{background:var(--crew-bar-work)}
 .crew-bar--late i{background:var(--crew-bar-late)}
@@ -102,14 +104,16 @@ html.felix-dark .crew-felix,html.dark.felix-dark .crew-felix{--crew-bg:#082422;-
 html.tpl-dark :is(.crew-bastion,.crew-relay,.crew-folio,.crew-spark,.crew-margin,.crew-pace,.crew-cargo,.crew-umail,.crew-fixtrack,.crew-crestway),
 html.lmn-dark .crew-lumen,html.sc-dark .crew-scopecraft,html.pp-dark .crew-pawprint,html.pf-dark .crew-pulsefit,html:not(.lu-light) .crew-lustro{--crew-bg:#1b1b1f;--crew-panel:#2e2e33;--crew-card:#252529;--crew-text:#e8e8ed;--crew-muted:#b0b4c0;--crew-line:#3b3b42;--crew-accent:#a8b1ff;--crew-warn:#f5c57a;--crew-danger:#ffb899;--crew-bar-work:#a8b1ff;--crew-bar-late:#f5c57a;--crew-bar-over:#ffb899;--crew-bar-idle:#8b919c;--crew-pill-work-bg:#2a2f52;--crew-pill-work-ink:#d4d9ff;--crew-pill-idle-bg:#2e2e33;--crew-pill-idle-ink:#c0c4ce;--crew-pill-needs-bg:#3d3015;--crew-pill-needs-ink:#f5c57a;--crew-pill-done-bg:#2a2f52;--crew-pill-done-ink:#d4d9ff;--crew-pill-fail-bg:#442218;--crew-pill-fail-ink:#ffb899;--crew-count-work:#d4d9ff}
 .crew__stage.is-list{min-height:280px;padding:16px}
+.crew__stage.is-list .crew__canvas{position:static;width:auto!important;height:auto!important;transform:none!important}
 .crew__stage.is-list .crew-card{position:relative;left:auto;top:auto;width:auto;min-width:0;max-width:none;margin:0 0 12px}
 .crew__stage.is-list .crew-card[data-level="1"]{margin-left:14px}
 .crew__stage.is-list .crew-card[data-level="2"]{margin-left:28px}
 .crew__stage.is-list .crew-card:last-of-type{margin-bottom:0}
 .crew__stage.is-list .crew__wires{display:none}
 .crew__stage.is-list .crew-dialog{position:relative;left:auto;top:auto;min-width:0;width:100%;max-width:100%;margin:0 0 14px}
-@container (max-width:1000px){
+@container (max-width:520px){
  .crew__stage{min-height:280px;padding:16px}
+ .crew__canvas{position:static;width:auto!important;height:auto!important;transform:none!important}
  .crew-card{position:relative!important;left:auto!important;top:auto!important;width:auto!important;min-width:0;max-width:none;margin:0 0 12px}
  .crew-card[data-level="1"]{margin-left:14px}
  .crew-card[data-level="2"]{margin-left:28px}
