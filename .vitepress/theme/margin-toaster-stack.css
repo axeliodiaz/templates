@@ -1,0 +1,84 @@
+html[data-tpl='margin'] .mg-ts,
+html[data-tpl='margin'] .mg-ts-demo {
+  box-sizing: border-box;
+  color: var(--ink, #22252b);
+  text-align: left;
+  min-width: 0;
+  width: 100%;
+}
+html[data-tpl='margin'] .mg-ts-demo *,
+html[data-tpl='margin'] .mg-ts * { box-sizing: border-box; }
+html[data-tpl='margin'] .mg-ts-demo {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 24px;
+  max-width: 1040px;
+  margin: auto;
+  padding: 24px;
+  background: var(--bg, #f5f5f7);
+  border: 1px solid var(--line, #e0e3e9);
+  border-radius: 22px;
+}
+html[data-tpl='margin'] .mg-ts-demo__intro { grid-column: 1; }
+html[data-tpl='margin'] .mg-ts-demo__intro h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.03em; margin: 8px 0 16px; }
+html[data-tpl='margin'] .mg-ts-demo__intro p,
+html[data-tpl='margin'] .mg-ts-demo__controls p { color: var(--muted, #676e7b); line-height: 1.6; }
+html[data-tpl='margin'] .mg-ts-demo__controls { display: grid; align-content: start; gap: 10px; grid-column: 1; }
+html[data-tpl='margin'] .mg-ts-demo__controls label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; }
+html[data-tpl='margin'] .mg-ts-demo__controls input { accent-color: #6389ea; width: 18px; height: 18px; }
+html[data-tpl='margin'] .mg-ts-demo > .mg-ts { grid-column: 2; grid-row: 1 / span 2; }
+html[data-tpl='margin'] .mg-ts { padding: 20px; background: var(--surface, #fff); border: 1px solid var(--line, #e0e3e9); border-radius: 18px; box-shadow: 0 16px 40px #18223b0a; }
+html[data-tpl='margin'] .mg-ts__header { display: flex; align-items: start; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+html[data-tpl='margin'] .mg-ts__header h3 { margin: 4px 0 8px; font-size: 20px; letter-spacing: -.02em; }
+html[data-tpl='margin'] .mg-ts__header p { margin: 0; color: var(--muted, #676e7b); font-size: 13px; }
+html[data-tpl='margin'] .mg-ts__eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .09em; font-size: 10px; font-weight: 700; color: var(--muted, #676e7b); }
+html[data-tpl='margin'] .mg-ts__badge { background: var(--soft, #eceef5); border-radius: 30px; padding: 6px 10px; font-size: 11px; }
+html[data-tpl='margin'] .mg-ts__toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 22px 0 12px; font-size: 12px; color: var(--muted, #676e7b); }
+html[data-tpl='margin'] .mg-ts__list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
+html[data-tpl='margin'] .mg-ts__toast { display: flex; align-items: start; gap: 12px; margin: 0; padding: 16px; border: 1px solid var(--line, #e0e3e9); border-radius: 14px; background: var(--bg, #f5f5f7); }
+html[data-tpl='margin'] .mg-ts__icon { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--surface, #fff); color: var(--ink, #22252b); font-weight: 700; border: 1px solid currentColor; }
+html[data-tpl='margin'] .mg-ts__toast[data-status='pending'] { border-left: 3px solid #6389ea; }
+html[data-tpl='margin'] .mg-ts__toast[data-status='success'] { border-left: 3px solid #39996a; }
+html[data-tpl='margin'] .mg-ts__toast[data-status='failure'] { border-left: 3px solid #cf6374; }
+html[data-tpl='margin'] .mg-ts__body { min-width: 0; overflow-wrap: anywhere; flex: 1; }
+html[data-tpl='margin'] .mg-ts__body strong { display: block; margin: 4px 0; font-size: 14px; }
+html[data-tpl='margin'] .mg-ts__body small,
+html[data-tpl='margin'] .mg-ts__body p,
+html[data-tpl='margin'] .mg-ts__hint { color: var(--muted, #676e7b); font-size: 12px; line-height: 1.5; }
+html[data-tpl='margin'] .mg-ts__body p { margin: 6px 0 12px; }
+html[data-tpl='margin'] .mg-ts__state { font-size: 11px; font-weight: 650; }
+html[data-tpl='margin'] .mg-ts__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+html[data-tpl='margin'] .mg-ts button,
+html[data-tpl='margin'] .mg-ts-demo__controls button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line, #e0e3e9); border-radius: 10px; background: var(--surface, #fff); color: var(--ink, #22252b); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease; }
+html[data-tpl='margin'] .mg-ts button:hover,
+html[data-tpl='margin'] .mg-ts-demo__controls button:hover { border-color: #6389ea; background: var(--soft, #eceef5); }
+html[data-tpl='margin'] .mg-ts button[aria-disabled='true'] { opacity: .55; cursor: default; }
+html[data-tpl='margin'] .mg-ts button:focus-visible,
+html[data-tpl='margin'] .mg-ts-demo__controls :focus-visible { outline: 2px solid #6389ea; outline-offset: 3px; }
+html[data-tpl='margin'] .mg-ts__notice { font-size: 12px; line-height: 1.5; margin-top: 16px; }
+html[data-tpl='margin'] .mg-ts__empty { padding: 24px 12px; border: 1px dashed var(--line, #e0e3e9); border-radius: 12px; font-size: 14px; }
+html[data-tpl='margin'] .mg-ts-toast-enter-active,
+html[data-tpl='margin'] .mg-ts-toast-leave-active,
+html[data-tpl='margin'] .mg-ts-toast-move { transition: opacity var(--motion-duration) ease, transform var(--motion-duration) ease; }
+html[data-tpl='margin'] .mg-ts-toast-enter-from,
+html[data-tpl='margin'] .mg-ts-toast-leave-to { opacity: 0; transform: translateY(8px); }
+@media (max-width: 860px) {
+  html[data-tpl='margin'] .mg-ts-demo { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  html[data-tpl='margin'] .mg-ts-demo > .mg-ts { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 560px) {
+  html[data-tpl='margin'] .mg-ts__header,
+  html[data-tpl='margin'] .mg-ts__toolbar { flex-direction: column; align-items: stretch; }
+  html[data-tpl='margin'] .mg-ts { padding: 12px; }
+  html[data-tpl='margin'] .mg-ts__toast { padding: 12px; gap: 8px; }
+  html[data-tpl='margin'] .mg-ts__actions button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-tpl='margin'] .mg-ts button,
+  html[data-tpl='margin'] .mg-ts-demo__controls button,
+  html[data-tpl='margin'] .mg-ts-toast-enter-active,
+  html[data-tpl='margin'] .mg-ts-toast-leave-active,
+  html[data-tpl='margin'] .mg-ts-toast-move { transition: none; }
+  html[data-tpl='margin'] .mg-ts-toast-enter-from,
+  html[data-tpl='margin'] .mg-ts-toast-leave-to { transform: none; }
+}
