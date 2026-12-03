@@ -1,0 +1,71 @@
+{
+  "type": "prompt-library",
+  "library": {
+    "title": "Maestro playbooks",
+    "subtitle": "Reusable Relay prompts with inline variables for PR Auto-Pilot, ClickUp handoffs, and worktree recovery.",
+    "filters": ["All", "PR Auto-Pilot", "ClickUp", "Worktrees"],
+    "playbooks": [
+      {
+        "id": "merge-sync",
+        "category": "PR Auto-Pilot",
+        "title": "PR merge sync",
+        "summary": "Close the linked ClickUp task, post a Relay recap, and stop if the PR is still unassigned.",
+        "model": "Claude Sonnet 5.5",
+        "shortcut": "Cmd/Ctrl+Enter",
+        "tags": ["Auto-run", "ClickUp", "Merge"],
+        "template": "Repository: {{repo}}\nPR: #{{pr_number}}\nClickUp: {{task_id}}\nGoal: After merge, summarize what shipped, confirm whether the ClickUp ticket can be completed, and add any follow-up for Hoy.\nConstraints:\n- Keep the summary deterministic.\n- Prefer Relay links over raw GitHub URLs.\n- If no ClickUp task is linked, explain why and stop.",
+        "variables": [
+          { "key": "repo", "label": "Repository", "required": true, "example": "relay" },
+          { "key": "pr_number", "label": "PR number", "required": true, "example": "491" },
+          { "key": "task_id", "label": "ClickUp task", "required": true, "example": "CU-2AB4M1C" }
+        ]
+      },
+      {
+        "id": "review-follow-up",
+        "category": "PR Auto-Pilot",
+        "title": "Review unresolved feedback",
+        "summary": "Ask Maestro to triage unresolved comments and propose the next concrete patch.",
+        "model": "Gemini 2.5 Pro",
+        "shortcut": "Cmd/Ctrl+Enter",
+        "tags": ["Review", "Follow-up", "PR"],
+        "template": "Repository: {{repo}}\nPR: #{{pr_number}}\nReviewer focus: {{reviewer_focus}}\nTask: Review the unresolved feedback, group it into blocking vs polish, and recommend the smallest safe next patch.\nOutput:\n1. Blocking findings\n2. Suggested implementation order\n3. Risks if we defer any comment",
+        "variables": [
+          { "key": "repo", "label": "Repository", "required": true, "example": "relay" },
+          { "key": "pr_number", "label": "PR number", "required": true, "example": "504" },
+          { "key": "reviewer_focus", "label": "Reviewer focus", "required": true, "example": "unresolved bugbot comments" }
+        ]
+      },
+      {
+        "id": "clickup-handoff",
+        "category": "ClickUp",
+        "title": "ClickUp handoff summary",
+        "summary": "Assemble a clean handoff for a teammate with status, PR links, and next actions.",
+        "model": "Claude Opus 5.5",
+        "shortcut": "Cmd/Ctrl+Enter",
+        "tags": ["Handoff", "Tasks", "Summary"],
+        "template": "Task: {{task_id}}\nOwner: {{owner}}\nProject: {{project}}\nContext: Prepare a handoff for the next person opening Relay.\nInclude:\n- What moved today\n- Open PRs or worktrees\n- Blockers and approvals\n- The next highest-leverage action",
+        "variables": [
+          { "key": "task_id", "label": "ClickUp task", "required": true, "example": "CU-9V7Q2RB" },
+          { "key": "owner", "label": "Owner", "required": true, "example": "Felix" },
+          { "key": "project", "label": "Project", "required": false, "example": "General Tasks" }
+        ]
+      },
+      {
+        "id": "worktree-recovery",
+        "category": "Worktrees",
+        "title": "Worktree recovery",
+        "summary": "Reconstruct context from a stranded worktree and decide whether to resume, squash, or abandon it.",
+        "model": "Gemini 2.5 Flash",
+        "shortcut": "Cmd/Ctrl+Enter",
+        "tags": ["Worktrees", "Recovery", "Context"],
+        "template": "Repo: {{repo}}\nWorktree: {{worktree}}\nBranch: {{branch}}\nProblem: {{problem}}\nTask: Inspect the worktree state, summarize what was attempted, list any uncommitted risk, and recommend the next safe recovery step.",
+        "variables": [
+          { "key": "repo", "label": "Repository", "required": true, "example": "relay" },
+          { "key": "worktree", "label": "Worktree name", "required": true, "example": "resolve-pr-504" },
+          { "key": "branch", "label": "Branch", "required": true, "example": "feat/pr-clickup-merge-sync" },
+          { "key": "problem", "label": "Problem", "required": true, "example": "tests passed locally but branch never got submitted" }
+        ]
+      }
+    ]
+  }
+}

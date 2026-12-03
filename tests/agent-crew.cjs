@@ -52,10 +52,30 @@ fs.mkdirSync(out, { recursive: true })
     await page.waitForTimeout(4000)
     const live = await demo.locator('.crew-live').innerText()
     assert.match(live, /handed/i)
+    const assertNoCardOverlaps = async (container, label) => {
+      const overlaps = await container.evaluate(el => {
+        const cards = [...el.querySelectorAll('[data-crew-card]')].map(card => ({
+          id: card.dataset.crewCard,
+          rect: card.getBoundingClientRect(),
+        }))
+        const hits = []
+        for (let i = 0; i < cards.length; i++) {
+          for (let j = i + 1; j < cards.length; j++) {
+            const a = cards[i].rect, b = cards[j].rect
+            const x = Math.min(a.right, b.right) - Math.max(a.left, b.left)
+            const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)
+            if (x > 0.5 && y > 0.5) hits.push(`${cards[i].id}↔${cards[j].id}`)
+          }
+        }
+        return hits
+      })
+      assert.deepEqual(overlaps, [], `${label} overlapping cards`)
+    }
     for (const width of [1720, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 })
       await demo.scrollIntoViewIfNeeded()
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `overflow at ${width}`)
+      await assertNoCardOverlaps(demo, `canonical-${width}`)
       await demo.screenshot({ path: path.join(out, `canonical-${width}.png`) })
     }
     const inventory = JSON.parse(fs.readFileSync(path.join(root, '.vitepress/theme/agent-crew/inventory.json')))
@@ -96,6 +116,7 @@ fs.mkdirSync(out, { recursive: true })
           await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 })
           await host.scrollIntoViewIfNeeded()
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${item.name} overflow ${variant} ${width}`)
+          await assertNoCardOverlaps(host, `${item.name}-${variant}-${width}`)
           await host.screenshot({ path: path.join(out, `${item.name.toLowerCase().replace(/\s+/g, '-')}-${variant}-${width}.png`) })
         }
       }

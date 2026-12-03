@@ -394,6 +394,7 @@ export default defineConfig({
         ]},
         { text: 'Examples & Demos', items: [
           { text: 'Examples', items: [
+              { text: 'Prompt library', link: '/margin/prompt-library' },
               { text: 'Agent orchestration', link: '/margin/agent-orchestration' },
               { text: 'Agent crew', link: '/margin/agent-crew' },
               { text: 'Payment ticket', link: '/margin/payment-ticket' },

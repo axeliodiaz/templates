@@ -1,12 +1,31 @@
 import type { CrewAgent } from './crew.model'
 
 export const CARD_W = 300
-export const CARD_H = 148
+export const LEAF_W = 272
+export const CARD_H = 152
+export const CARD_H_COMPACT = 120
 export const ROW_GAP = 54
+export const COL_GAP = 32
+export const SUB_GAP = 24
+export const STACK_GAP = 16
+export const LEAF_INDENT = 32
+export const RAIL_OFFSET = 20
+export const LEAF_ANCHOR_Y = 33
 export const RAIL = 12
+export const TOP_PAD = 24
+export const SIDE_PAD = 16
+export const BOTTOM_PAD = 32
 
 export interface CrewRect { id: string; left: number; top: number; width: number; height: number; level: number }
 export type LayoutMode = 'tree' | 'list'
+
+export function hasTray(agent: Pick<CrewAgent, 'tools' | 'last'>): boolean {
+  return agent.tools.length > 0 || Boolean(agent.last)
+}
+
+export function cardHeight(agent: Pick<CrewAgent, 'tools' | 'last'>): number {
+  return hasTray(agent) ? CARD_H : CARD_H_COMPACT
+}
 
 function walk(root: CrewAgent, level = 0, out: Array<{ agent: CrewAgent; level: number }> = []) {
   out.push({ agent: root, level })
@@ -14,39 +33,89 @@ function walk(root: CrewAgent, level = 0, out: Array<{ agent: CrewAgent; level: 
   return out
 }
 
-export function layoutTree(root: CrewAgent, mode: LayoutMode, width = 960): { rects: CrewRect[]; height: number } {
+function subtreeColumnWidth(node: CrewAgent, depthFromCol = 0): number {
+  let maxRight = depthFromCol === 0 ? CARD_W : depthFromCol * LEAF_INDENT + LEAF_W
+  for (const child of node.children ?? []) {
+    maxRight = Math.max(maxRight, subtreeColumnWidth(child, depthFromCol + 1))
+  }
+  return maxRight
+}
+
+export function layoutTree(
+  root: CrewAgent,
+  mode: LayoutMode,
+  width = 960,
+): { rects: CrewRect[]; height: number; width: number } {
   const rects: CrewRect[] = []
   if (mode === 'list') {
     let y = 16
     for (const { agent, level } of walk(root)) {
-      rects.push({ id: agent.id, left: 16 + level * 24, top: y, width: Math.min(CARD_W, width - 32 - level * 24), height: CARD_H, level })
-      y += CARD_H + 14
+      const h = cardHeight(agent)
+      const indent = Math.min(level, 2) * 14
+      rects.push({
+        id: agent.id,
+        left: SIDE_PAD + indent,
+        top: y,
+        width: Math.max(200, width - SIDE_PAD * 2 - indent),
+        height: h,
+        level,
+      })
+      y += h + 12
     }
-    return { rects, height: y + 16 }
+    return { rects, height: y + 16, width }
   }
-  const leadTop = 0
-  const leadLeft = Math.max(16, (width - CARD_W) / 2)
-  rects.push({ id: root.id, left: leadLeft, top: leadTop, width: CARD_W, height: CARD_H, level: 0 })
+
+  const rootH = cardHeight(root)
   const children = root.children ?? []
-  const childTop = CARD_H + ROW_GAP
-  const totalChildWidth = children.length * CARD_W + Math.max(0, children.length - 1) * 30
-  let childLeft = Math.max(16, (width - totalChildWidth) / 2)
-  for (const child of children) {
-    rects.push({ id: child.id, left: childLeft, top: childTop, width: CARD_W, height: CARD_H, level: 1 })
-    const tools = child.children ?? []
-    if (tools.length) {
-      const toolTop = childTop + CARD_H + ROW_GAP
-      const toolSpan = tools.length * CARD_W + Math.max(0, tools.length - 1) * 20
-      let toolLeft = childLeft + (CARD_W - toolSpan) / 2
-      for (const tool of tools) {
-        rects.push({ id: tool.id, left: toolLeft, top: toolTop, width: CARD_W, height: CARD_H, level: 2 })
-        toolLeft += CARD_W + 20
-      }
-    }
-    childLeft += CARD_W + 30
+  const colWidths = children.map(child => subtreeColumnWidth(child, 0))
+  const totalChildWidth = colWidths.reduce((sum, w) => sum + w, 0) + Math.max(0, children.length - 1) * COL_GAP
+  const contentWidth = Math.max(CARD_W, totalChildWidth)
+  const stageW = Math.max(width, contentWidth + SIDE_PAD * 2)
+
+  const colStart = Math.max(SIDE_PAD, (stageW - totalChildWidth) / 2)
+  const childTop = TOP_PAD + rootH + ROW_GAP
+
+  let leadLeft = Math.max(SIDE_PAD, (stageW - CARD_W) / 2)
+  if (children.length > 0) {
+    const firstCenter = colStart + CARD_W / 2
+    let lastColLeft = colStart
+    for (let i = 0; i < children.length - 1; i++) lastColLeft += colWidths[i] + COL_GAP
+    const lastCenter = lastColLeft + CARD_W / 2
+    leadLeft = Math.max(SIDE_PAD, (firstCenter + lastCenter) / 2 - CARD_W / 2)
   }
-  const height = Math.max(...rects.map(r => r.top + r.height), CARD_H) + 48
-  return { rects, height }
+
+  rects.push({ id: root.id, left: leadLeft, top: TOP_PAD, width: CARD_W, height: rootH, level: 0 })
+
+  const placeStackedDescendants = (parent: CrewAgent, parentLeft: number, parentBottom: number, level: number): number => {
+    let cursorY = parentBottom
+    const kids = parent.children ?? []
+    for (let i = 0; i < kids.length; i++) {
+      const kid = kids[i]
+      const kidTop = cursorY + (i === 0 ? SUB_GAP : STACK_GAP)
+      const kidLeft = parentLeft + LEAF_INDENT
+      const kidH = cardHeight(kid)
+      rects.push({ id: kid.id, left: kidLeft, top: kidTop, width: LEAF_W, height: kidH, level })
+      cursorY = placeStackedDescendants(kid, kidLeft, kidTop + kidH, level + 1)
+    }
+    return cursorY
+  }
+
+  let colLeft = colStart
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i]
+    const childH = cardHeight(child)
+    rects.push({ id: child.id, left: colLeft, top: childTop, width: CARD_W, height: childH, level: 1 })
+    placeStackedDescendants(child, colLeft, childTop + childH, 2)
+    colLeft += colWidths[i] + COL_GAP
+  }
+
+  const maxRight = Math.max(...rects.map(r => r.left + r.width), CARD_W)
+  const maxBottom = Math.max(...rects.map(r => r.top + r.height), TOP_PAD + rootH)
+  return {
+    rects,
+    height: maxBottom + BOTTOM_PAD,
+    width: Math.max(width, maxRight + SIDE_PAD),
+  }
 }
 
 export function anchorParent(rect: CrewRect) {
@@ -57,15 +126,26 @@ export function anchorChild(rect: CrewRect) {
   return { x: rect.left + rect.width / 2, y: rect.top }
 }
 
-/** Rounded vertical elbow between parent and child card anchors. */
+/** Rounded elbow connector between parent and child card anchors. */
 export function wirePath(parent: CrewRect, child: CrewRect, level: number): string {
-  const p = anchorParent(parent)
-  const c = anchorChild(child)
-  const bend = Math.max(RAIL, 12 + level * 2)
-  const midY = p.y + Math.max(16, (c.y - p.y) / 2)
   const f = (n: number) => n.toFixed(1)
+  if (level >= 1) {
+    const startX = parent.left + RAIL_OFFSET
+    const startY = parent.top + parent.height - 2
+    const endX = child.left + 1
+    const endY = child.top + Math.min(LEAF_ANCHOR_Y, child.height / 2)
+    const dx = Math.max(0, endX - startX)
+    const dy = Math.max(0, endY - startY)
+    const r = Math.min(8, dx, dy)
+    if (dx < 1) return `M ${f(startX)} ${f(startY)} V ${f(endY)}`
+    return `M ${f(startX)} ${f(startY)} V ${f(endY - r)} Q ${f(startX)} ${f(endY)} ${f(startX + r)} ${f(endY)} H ${f(endX)}`
+  }
+  const p = { x: parent.left + parent.width / 2, y: parent.top + parent.height - 2 }
+  const c = { x: child.left + child.width / 2, y: child.top + 1 }
+  const midY = p.y + Math.max(16, (c.y - p.y) / 2)
   if (Math.abs(p.x - c.x) < 1) return `M ${f(p.x)} ${f(p.y)} V ${f(c.y)}`
   const dir = c.x > p.x ? 1 : -1
+  const bend = Math.min(RAIL, Math.abs(c.x - p.x) / 2, Math.abs(midY - p.y), Math.abs(c.y - midY))
   const elbowX = p.x + dir * bend
   const elbowX2 = c.x - dir * bend
   return `M ${f(p.x)} ${f(p.y)} V ${f(midY - bend)} Q ${f(p.x)} ${f(midY)} ${f(elbowX)} ${f(midY)} H ${f(elbowX2)} Q ${f(c.x)} ${f(midY)} ${f(c.x)} ${f(midY + bend)} V ${f(c.y)}`
