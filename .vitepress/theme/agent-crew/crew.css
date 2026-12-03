@@ -11,7 +11,7 @@
 .crew__counts{display:flex;flex-wrap:wrap;gap:14px;font-size:var(--crew-fs-md);font-weight:500;color:var(--crew-muted);font-variant-numeric:tabular-nums}
 .crew__counts .is-working{color:var(--crew-count-work,var(--crew-pill-work-ink))}
 .crew__counts .is-needs{color:var(--crew-warn)}
-.crew__notice{padding:8px 20px;font-size:var(--crew-fs-sm);color:var(--crew-muted);border-bottom:1px solid var(--crew-line);background:var(--crew-card)}
+.crew p.crew__notice,.vp-doc .crew p.crew__notice{padding:8px 20px;font-size:var(--crew-fs-sm);line-height:1.4;color:var(--crew-muted);border-bottom:1px solid var(--crew-line);background:var(--crew-card)}
 .crew__tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;border-bottom:1px solid var(--crew-line);font-size:var(--crew-fs-sm)}
 .crew__stage{position:relative;background:var(--crew-canvas);background-image:radial-gradient(color-mix(in srgb,var(--crew-text) 12%,transparent) .8px,transparent .8px);background-size:16px 16px;min-height:240px;overflow:hidden;padding:0}
 .crew__canvas{position:absolute;top:0;left:0;transform-origin:top left}
