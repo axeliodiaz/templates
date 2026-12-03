@@ -336,7 +336,7 @@ const STEPS: Array<(root: CrewAgent, handoffs: CrewHandoff[]) => StepResult> = [
     return { root, handoffs, announce: 'Test runner 214/214 pass' }
   },
   (root, handoffs) => {
-    patch(root, 'test-runner', { status: 'done', activity: '214/214 pass', last: { from: 'Test runner', text: '214/214 pass' } })
+    patch(root, 'test-runner', { status: 'done', activity: '214/214 pass' })
     patch(root, 'coder', {
       status: 'done',
       activity: 'Opened PR #318',

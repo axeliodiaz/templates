@@ -84,7 +84,7 @@ function syncClock() {
   }
 }
 
-function applyLayout(): { rects: CrewRect[]; height: number; wires: ReturnType<typeof childWires> } {
+function applyLayout(): { rects: CrewRect[]; height: number; width: number; wires: ReturnType<typeof childWires> } {
   const mode = listMode.value ? 'list' : 'tree'
   const layout = layoutTree(root.value, mode, stageWidth.value)
   return { ...layout, wires: childWires(root.value, layout.rects) }
@@ -94,6 +94,25 @@ const layout = computed(applyLayout)
 
 const selectedAgent = computed(() => ordered.value.find(a => a.id === selection.value) ?? null)
 const selectedRect = computed(() => layout.value.rects.find(r => r.id === selection.value))
+
+const dialogStyle = computed(() => {
+  if (listMode.value || !selectedRect.value) return undefined
+  const rect = selectedRect.value
+  const left = Math.max(16, Math.min(rect.left, Math.max(16, layout.value.width - 300 - 16)))
+  return {
+    left: `${left}px`,
+    top: `${rect.top + rect.height + 12}px`,
+    width: '300px',
+  }
+})
+
+const stageStyle = computed(() => {
+  if (listMode.value) return undefined
+  const minHeight = dialogOpen.value && selectedRect.value
+    ? Math.max(layout.value.height, selectedRect.value.top + selectedRect.value.height + 280)
+    : layout.value.height
+  return { minHeight: `${minHeight}px` }
+})
 
 function loadProject(id: string, reenter = false) {
   const match = allProjects.value.find(p => p.id === id)
@@ -235,7 +254,7 @@ function stepOnce() {
 
 function measureStage() {
   if (!stageRef.value) return
-  stageWidth.value = Math.max(320, stageRef.value.clientWidth - 32)
+  stageWidth.value = Math.max(320, stageRef.value.clientWidth)
 }
 
 onMounted(() => {
@@ -282,8 +301,8 @@ onMounted(() => {
       >{{ localDark ? 'Light mode' : 'Dark mode' }}</button>
     </div>
     <div v-if="errors.length" class="crew-error" role="status">{{ errors.join('; ') }}</div>
-    <div v-else ref="stageRef" class="crew__stage" :style="{ minHeight: `${layout.height}px` }" tabindex="0">
-      <svg v-if="!listMode" class="crew__wires" :width="stageWidth" :height="layout.height" aria-hidden="true">
+    <div v-else ref="stageRef" class="crew__stage" :class="{ 'is-list': listMode }" :style="stageStyle" tabindex="0">
+      <svg v-if="!listMode" class="crew__wires" :width="layout.width" :height="layout.height" aria-hidden="true">
         <path
           v-for="wire in layout.wires"
           :key="`${wire.parent}:${wire.child}`"
@@ -307,16 +326,10 @@ onMounted(() => {
         v-if="dialogOpen && selectedAgent && selectedRect"
         :agent="selectedAgent"
         :now="now"
-        :style="listMode ? undefined : { left: `${selectedRect.left}px`, top: `${selectedRect.top + selectedRect.height + 12}px`, width: '300px' }"
+        :style="dialogStyle"
         @close="closeDialog"
       />
     </div>
     <p class="crew-live" aria-live="polite">{{ liveText }}</p>
   </section>
 </template>
-
-<style scoped>
-@container (max-width: 1000px) {
-  :deep(.crew-card) { position: relative !important; inset: auto !important; width: 100% !important; }
-}
-</style>
