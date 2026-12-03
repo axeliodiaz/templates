@@ -1,0 +1,193 @@
+html[data-tpl='margin'] .mg-dt {
+  --dt-surface: var(--surface, #fff); --dt-bg: var(--bg, #f5f5f7); --dt-ink: var(--ink, #22252b); --dt-muted: var(--muted, #676e7b); --dt-line: var(--line, #e0e3e9); --dt-soft: var(--soft, #eceef5);
+  width: 100%; max-width: 1060px; margin: 0 auto; color: var(--dt-ink); text-align: left; font-size: 14px; line-height: 1.5;
+}
+
+html[data-tpl='margin'] .mg-dt * {
+  box-sizing: border-box;
+}
+
+html[data-tpl='margin'] .mg-dt p {
+  margin: 8px 0;
+}
+
+html[data-tpl='margin'] .mg-dt h3 {
+  margin: 4px 0; font-size: 26px; line-height: 1.2; letter-spacing: -.03em;
+}
+
+html[data-tpl='margin'] .mg-dt h4 {
+  margin: 10px 0; font-size: 20px; line-height: 1.3;
+}
+
+html[data-tpl='margin'] .mg-dt__header,
+html[data-tpl='margin'] .mg-dt__detail-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+}
+
+html[data-tpl='margin'] .mg-dt__header {
+  padding: 20px 0;
+}
+
+html[data-tpl='margin'] .mg-dt .mg-dt__eyebrow {
+  margin: 0; color: var(--dt-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+}
+
+html[data-tpl='margin'] .mg-dt__badge,
+html[data-tpl='margin'] .mg-dt__state {
+  display: inline-block; padding: 4px 9px; border: 1px solid var(--dt-line); border-radius: 6px; background: var(--dt-soft); font-size: 11px;
+}
+
+html[data-tpl='margin'] .mg-dt__badge {
+  white-space: nowrap;
+}
+
+html[data-tpl='margin'] .mg-dt__pr {
+  padding: 16px 20px; border: 1px solid var(--dt-line); border-radius: 12px; background: var(--dt-surface); overflow-wrap: anywhere;
+}
+
+html[data-tpl='margin'] .mg-dt__pr > strong {
+  font-size: 16px;
+}
+
+html[data-tpl='margin'] .mg-dt__pr p,
+html[data-tpl='margin'] .mg-dt__byline,
+html[data-tpl='margin'] .mg-dt__footer,
+html[data-tpl='margin'] .mg-dt__notice {
+  color: var(--dt-muted); font-size: 12px;
+}
+
+html[data-tpl='margin'] .mg-dt__metrics,
+html[data-tpl='margin'] .mg-dt__filters {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+
+html[data-tpl='margin'] .mg-dt__metrics {
+  padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--dt-line); gap: 18px;
+}
+
+html[data-tpl='margin'] .mg-dt__filters {
+  margin: 20px 0;
+}
+
+html[data-tpl='margin'] .mg-dt button {
+  font: inherit; color: var(--dt-ink); cursor: pointer; border: 1px solid var(--dt-line); background: var(--dt-surface); transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease;
+}
+
+html[data-tpl='margin'] .mg-dt__filters button,
+html[data-tpl='margin'] .mg-dt__finding button {
+  min-height: 40px; padding: 8px 12px; border-radius: 8px;
+}
+
+html[data-tpl='margin'] .mg-dt button:hover {
+  border-color: #6389ea;
+}
+
+html[data-tpl='margin'] .mg-dt button[aria-pressed="true"] {
+  border-color: #6389ea; background: color-mix(in srgb, #6389ea 13%, var(--dt-surface));
+}
+
+html[data-tpl='margin'] .mg-dt button:focus-visible {
+  outline: 2px solid #6389ea; outline-offset: 3px;
+}
+
+html[data-tpl='margin'] .mg-dt__layout {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 24px; align-items: start;
+}
+
+html[data-tpl='margin'] .mg-dt__history,
+html[data-tpl='margin'] .mg-dt__detail {
+  min-width: 0;
+}
+
+html[data-tpl='margin'] .mg-dt__history ol {
+  list-style: none; padding: 0 0 0 14px; margin: 16px 0; border-left: 1px solid var(--dt-line);
+}
+
+html[data-tpl='margin'] .mg-dt__history li {
+  padding: 0; margin: 0 0 10px; position: relative;
+}
+
+html[data-tpl='margin'] .mg-dt__history li::before {
+  content: ""; position: absolute; width: 7px; height: 7px; left: -18px; top: 24px; border-radius: 50%; background: var(--dt-muted);
+}
+
+html[data-tpl='margin'] .mg-dt__event {
+  display: grid; gap: 7px; width: 100%; padding: 12px; text-align: left; border-radius: 10px; overflow-wrap: anywhere;
+}
+
+html[data-tpl='margin'] .mg-dt__event-meta {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--dt-muted); font-size: 11px;
+}
+
+html[data-tpl='margin'] .mg-dt__state {
+  justify-self: start;
+}
+
+html[data-tpl='margin'] .mg-dt__detail {
+  padding: 20px; border: 1px solid var(--dt-line); border-radius: 12px; background: var(--dt-surface); overflow-wrap: anywhere;
+}
+
+html[data-tpl='margin'] .mg-dt__stats {
+  white-space: nowrap; font-family: monospace;
+}
+
+html[data-tpl='margin'] .mg-dt__file {
+  margin-top: 20px; border: 1px solid var(--dt-line); border-radius: 8px; overflow: hidden;
+}
+
+html[data-tpl='margin'] .mg-dt__file p {
+  padding: 10px 12px; margin: 0; background: var(--dt-soft); font-size: 12px;
+}
+
+html[data-tpl='margin'] .mg-dt .mg-dt__file pre {
+  padding: 12px 0; margin: 0; overflow-x: auto; background: var(--dt-bg); color: var(--dt-ink); font-size: 12px; line-height: 1.8;
+}
+
+html[data-tpl='margin'] .mg-dt .mg-dt__file code {
+  padding: 0; background: transparent; color: inherit;
+}
+
+html[data-tpl='margin'] .mg-dt__line {
+  display: block; min-width: max-content; padding: 0 12px;
+}
+
+html[data-tpl='margin'] .mg-dt__line[data-kind="add"] {
+  background: color-mix(in srgb, #38996b 14%, var(--dt-bg));
+}
+
+html[data-tpl='margin'] .mg-dt__line[data-kind="remove"] {
+  background: color-mix(in srgb, #c65869 14%, var(--dt-bg));
+}
+
+html[data-tpl='margin'] .mg-dt__finding {
+  padding: 12px; margin-top: 20px; border-left: 3px solid #6389ea; background: var(--dt-bg);
+}
+
+html[data-tpl='margin'] .mg-dt__empty {
+  padding: 20px; background: var(--dt-soft); border-radius: 10px;
+}
+
+html[data-tpl='margin'] .mg-dt__notice {
+  padding-top: 14px; border-top: 1px solid var(--dt-line);
+}
+
+@media (max-width: 860px) {
+html[data-tpl='margin'] .mg-dt__layout {
+  grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 560px) {
+html[data-tpl='margin'] .mg-dt__header {
+  flex-direction: column;
+}
+html[data-tpl='margin'] .mg-dt__detail {
+  padding: 14px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+html[data-tpl='margin'] .mg-dt button {
+  transition: none;
+}
+}

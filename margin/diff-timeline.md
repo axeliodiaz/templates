@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginDiffTimelineDoc from '../.vitepress/theme/affectui/MarginDiffTimelineDoc.vue'
+import MarginDiffTimelineDoc from '../.vitepress/theme/diff-timeline/MarginDiffTimelineDoc.vue'
 </script>
 
 # Diff timeline
