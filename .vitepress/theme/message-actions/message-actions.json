@@ -1,0 +1,26 @@
+{
+  "type": "message-actions",
+  "slug": "message-actions",
+  "session": {
+    "title": "PR Auto-Pilot \u00b7 Retry guard",
+    "context": "Relay / Sessions / Hoy",
+    "worktree": "payments-api \u00b7 feature/retry-guard"
+  },
+  "message": {
+    "id": "msg-review-024",
+    "author": "Maestro",
+    "model": "Review agent",
+    "time": "14:32",
+    "status": "complete",
+    "body": "The retry guard is ready for review. Duplicate delivery now returns the existing result before another payment is scheduled. The worktree contains a focused change and a regression test.",
+    "code": {
+      "id": "retry-guard",
+      "filename": "src/payments/retry.ts",
+      "language": "typescript",
+      "previewLines": 5,
+      "text": "export async function schedulePayment(event: PaymentEvent) {\n  const existing = await ledger.findByKey(event.idempotencyKey)\n  if (existing) {\n    return existing\n  }\n\n  return ledger.transaction(async (tx) => {\n    return tx.payments.create({\n      idempotencyKey: event.idempotencyKey,\n      amount: event.amount,\n      status: 'scheduled',\n    })\n  })\n}"
+    },
+    "followUp": "Review the retry guard diff and verify duplicate-delivery coverage before opening a PR."
+  },
+  "footerNote": "Only show actions that clearly follow from the message content and operator intent."
+}

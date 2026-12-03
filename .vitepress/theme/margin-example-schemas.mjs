@@ -212,3 +212,17 @@ export const SEGMENTED_CONTROL_SCHEMA = [
   { field: 'groups[].options', role: 'Unique id, label, optional glyph/count/disabled, and local panel title, summary, items.' },
   { field: 'footerNote', role: 'Synthetic-data notice below the examples.' },
 ]
+export const MESSAGE_ACTIONS_SCHEMA = [
+  { field: 'type', role: 'Discriminator `message-actions`.' },
+  { field: 'slug', role: 'Canonical route slug `message-actions`.' },
+  { field: 'session', role: 'Relay session title, context, and worktree.' },
+  { field: 'message.id', role: 'Stable message identity included in all event payloads.' },
+  { field: 'message.author', role: 'Assistant name.' },
+  { field: 'message.model', role: 'Agent label.' },
+  { field: 'message.time', role: 'Display time for this synthetic response.' },
+  { field: 'message.status', role: '`complete` or `streaming`; only complete enables message actions.' },
+  { field: 'message.body', role: 'Plain-text assistant response.' },
+  { field: 'message.code', role: 'Code id, filename, language, positive integer previewLines, and original text.' },
+  { field: 'message.followUp', role: 'Draft text emitted by insert; never executed or sent.' },
+  { field: 'footerNote', role: 'Guidance on surfacing relevant actions.' },
+]
