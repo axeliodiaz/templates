@@ -4,61 +4,48 @@
 
 Route: `/margin/running-now`
 
-Render the Margin **Running now** example from `.vitepress/theme/affectui/data/running-now.json` using the shared `MarginAffectUiPattern.vue` surface.
+Render `.vitepress/theme/running-now/MarginRunningNow.vue` with `.vitepress/theme/running-now/running-now.json`. Use `RUNNING_NOW_SCHEMA` from `.vitepress/theme/margin-example-schemas.mjs`.
 
 ## When to use
 
-- Expose the single most important active job in a compact surface.
-- Keep background work visible without opening a full queue view.
+Expose the single most important active job in a compact header. Keep background work visible without opening a full queue view.
 
 ## When not to use
 
-- Do not try to summarize many unrelated jobs in one pill.
-- Do not use it as the only place to manage failures.
+Do not summarize many unrelated jobs in one pill or use it as the only place to manage failures. Keep blocked reasons available in the detailed run view.
 
 ## Installation
 
-```vue
-import definition from '../.vitepress/theme/affectui/data/running-now.json'
-import MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'
-
-<MarginAffectUiPattern :definition="definition" />
-```
+Import MarginRunningNow.vue, running-now.json, and margin-running-now.css from .vitepress/theme. Mount inside a Margin token scope (data-tpl="margin").
 
 ## Usage
 
+Open the pill to inspect progress, pause or resume the worker, and complete the next step. The demo state selector exposes running, paused, blocked, completed, and idle states. All actions are local synthetic interactions; connect emitted events to your app.
+
 ```vue
-<MarginAffectUiPattern :definition="definition" />
+<MarginRunningNow :definition="definition" @open-queue="openQueue" @status-change="onStatusChange" />
 ```
 
 ## API reference
 
-- `metrics`: Small counters like active jobs or free slots.
-- `panels`: Header pill states and escalation path.
+definition (Object) defaults to running-now.json. definition.type is running-now. definition.run contains id, title, repository, branch, worker, elapsed (display string), status, completedSteps (integer), steps (string array), and blockedReason. definition.activeJobs is queue context metadata, not a live counter. status is running | paused | blocked | completed | idle. completedSteps must be between zero and steps.length. status-change emits { runId, status }; open-queue emits { runId }, with null for idle. Replacement or deep updates to definition reset local status and progress. Elapsed time is fixed synthetic copy. Pausing does not increment progress. Completing the final step changes status to completed. Blocked and idle states expose queue navigation without a resume action.
 
 ## Keyboard interactions
 
-- `Tab / Shift+Tab`: Move to the pill or its companion action.
-- `Enter / Space`: Open the detailed queue or run view.
+Tab / Shift+Tab moves through the pill and visible controls. Enter / Space activates native buttons. Escape inside the component closes details and restores focus to the pill. Finishing the last step also returns focus to the pill. The state selector uses native select keyboard behavior. No global shortcuts are installed.
 
 ## Accessibility
 
-- Use visible labels, status text, and focus rings; do not rely on color alone.
-- Keep interactive targets keyboard reachable in DOM order.
-- Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset.
+The disclosure exposes aria-expanded and a unique aria-controls target per instance. Hidden details leave the tab order. The inline region is nonmodal and does not trap focus. A polite status message announces local actions; visible text distinguishes every state without relying on color. Native progress has an accessible label; the current step uses aria-current. Focus uses a 2px #6389ea outline with a 3px offset.
 
 ## Motion
 
-- Transitions use var(--motion-duration) for state changes and become instant under prefers-reduced-motion: reduce.
-- Motion should clarify selection, state, and grouping; it should never hide the underlying data.
+Transitions use var(--motion-duration). Under prefers-reduced-motion: reduce all component transitions are disabled. Progress changes without continuous animation, timers, or flashing.
 
 ## Responsive behavior
 
-- Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.
-- Panels, chips, and controls should wrap cleanly with no horizontal scrolling.
+The pill truncates its summary on desktop while the expanded details preserve the full title. Below 560px the header stacks, controls wrap, and elapsed copy is hidden in the pill but remains in details. Long branch names wrap; the panel stays inline without horizontal scrolling.
 
 ## Notes for AI
 
-- Keep the JSON definition and the rendered preview semantically aligned.
-- Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
-- Prefer deterministic copy over vague placeholder language.
+Preserve the canonical /margin/running-now route and realistic Relay vocabulary: Maestro, PR Auto-Pilot, worktrees, and queue. Keep the component, fixture, schema, and these instructions aligned. Do not add network calls or imply a real worker was paused. Use a new definition object for a new run and keep the pill focused on one highlighted job.
