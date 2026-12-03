@@ -46,3 +46,9 @@ export const FLAME_GRAPH_SCHEMA = [
   { field: 'run', role: 'Run header summary, metric axes, playhead, and initial focus.' },
   { field: 'spans', role: 'Ordered span records (id, parentId, kind, depth, timing, tokens, cost).' },
 ]
+export const PROMPT_LIBRARY_SCHEMA = [
+  { field: 'type', role: 'Discriminator `prompt-library`.' },
+  { field: 'library.filters', role: 'Segmented categories for the playbook rail (All, PR Auto-Pilot, ClickUp, Worktrees).' },
+  { field: 'library.playbooks', role: 'Prompt definitions with category, summary, tags, template text, and variables.' },
+  { field: 'library.playbooks[].variables', role: 'Inline `{{variable}}` slots with label, required flag, and example value.' },
+]
