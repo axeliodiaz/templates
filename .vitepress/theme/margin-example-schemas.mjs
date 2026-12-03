@@ -295,3 +295,11 @@ export const RUNNING_NOW_SCHEMA = [
   { field: 'run.blockedReason', role: 'Visible explanation in blocked state.' },
   { field: 'activeJobs', role: 'Synthetic queue context metadata; not a live counter.' },
 ]
+export const APPROVAL_GATES_SCHEMA = [
+  { field: 'type', role: 'Discriminator `approval-gates`.' },
+  { field: 'meta', role: 'Header eyebrow, title, and subtitle.' },
+  { field: 'requests', role: 'Approval requests with unique id, immutable revision, title, source, requestedBy, requestedAt, risk, target, action, consequence, summary, checks, evidence, status, and note.' },
+  { field: 'requests[].checks', role: 'Prerequisites: label and passed boolean. Every check must pass before approval.' },
+  { field: 'requests[].status', role: 'pending, approved, rejected, or changes-requested. Decided requests are locked.' },
+  { field: 'requests[].note', role: 'Decision reason; mandatory for rejected and changes-requested states.' },
+]

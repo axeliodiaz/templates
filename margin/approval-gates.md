@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginApprovalGatesDoc from '../.vitepress/theme/affectui/MarginApprovalGatesDoc.vue'
+import MarginApprovalGatesDoc from '../.vitepress/theme/approval-gates/MarginApprovalGatesDoc.vue'
 </script>
 
 # Approval gates
