@@ -2,63 +2,78 @@
 
 ## Preview / Code
 
-Route: `/margin/agent-queue`
-
-Render the Margin **Agent queue** example from `.vitepress/theme/affectui/data/agent-queue.json` using the shared `MarginAffectUiPattern.vue` surface.
+Route: `/margin/agent-queue`. Render `.vitepress/theme/agent-queue/MarginAgentQueue.vue` with `.vitepress/theme/agent-queue/agent-queue.json`. The doc uses MarginExampleTabs, MarginGuidePreview, and MarginAgentQueueDemo.
 
 ## When to use
 
-- Show which jobs are queued, running, or waiting for slots.
-- Explain concurrency limits without forcing the user into logs or settings.
+- Show Maestro FIFO work, running Auto-Workers, blocked jobs, and available capacity.
+- Explain slot pressure across PR Auto-Pilot, ClickUp, General Tasks, Sessions, Hoy, and worktrees.
 
 ## When not to use
 
-- Do not use it for full historical auditing.
-- Do not mix queue order with project priorities unless that relationship is explicit.
+- Use a separate audit view for durable execution history.
+- Use a scheduler for priorities, dependencies, and per-lane quotas.
 
 ## Installation
 
 ```vue
-import definition from '../.vitepress/theme/affectui/data/agent-queue.json'
-import MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'
+import MarginAgentQueue from '../.vitepress/theme/agent-queue/MarginAgentQueue.vue'
+import definition from '../.vitepress/theme/agent-queue/agent-queue.json'
+import '../.vitepress/theme/margin-agent-queue.css'
 
-<MarginAffectUiPattern :definition="definition" />
+<MarginAgentQueue :definition="definition" />
 ```
+
+Load Margin tokens on `html[data-tpl='margin']`. Component CSS is scoped to `.mg-aq`.
 
 ## Usage
 
 ```vue
-<MarginAffectUiPattern :definition="definition" />
+<MarginAgentQueue :definition="definition" theme="margin" @change="handleQueueChange" />
 ```
+
+Dispatch next claims the oldest ready job into the first free slot. Pause prevents dispatch; running jobs can complete. Retry appends blocked work to the FIFO tail. Concurrency cannot shrink past any occupied slot. Reset preview restores the fixture. All actions are local and manual.
 
 ## API reference
 
-- `metrics`: Queued, running, and blocked counters.
-- `panels`: Lane rows for FIFO items and active worker slots.
+- `definition`: Object, defaults to agent-queue.json. Changes reset the simulation.
+- `theme`: String, default `margin`; exposed as a data attribute.
+- `queue.title`, `queue.subtitle`: heading and explanatory copy.
+- `queue.concurrency`: initial integer slot count from 1 to `queue.maxConcurrency`.
+- `queue.maxConcurrency`: positive integer maximum slot count.
+- `queue.paused`: initial Boolean dispatch state.
+- `queue.jobs`: array whose order defines ready FIFO. Each record has unique `id`, `title`, `project`, `reference`, `kind` (`review` or `resolve`), `status` (`queued`, `running`, `blocked`, `completed`), `slot`, optional `reason`.
+- Running slots are unique integers from 1 to concurrency; other jobs have `slot: null`.
+- `change`: detached `{ action, jobId, jobs, concurrency, paused }` snapshot. Actions: `dispatch`, `complete`, `retry`, `pause`, `concurrency`, `reset`. `jobId` is null for queue-wide actions.
+- Schema export: `AGENT_QUEUE_SCHEMA` in margin-example-schemas.mjs.
 
 ## Keyboard interactions
 
-- `Tab / Shift+Tab`: Move through queue controls and lane cards.
-- `Enter / Space`: Activate the focused lane action or filter.
+- Tab / Shift+Tab traverses native controls in DOM order.
+- Enter / Space activates buttons; Arrow keys operate the native Concurrency select.
+- Filters use grouped toggle buttons, not a tablist. No global shortcuts.
+- Completion moves focus to Pause/Resume. Retry restores focus to the active status filter.
 
 ## Accessibility
 
-- Use visible labels, status text, and focus rings; do not rely on color alone.
-- Keep interactive targets keyboard reachable in DOM order.
+- Use visible text for every status, ordered ready jobs, and definition-list counters.
+- Pause and filters expose aria-pressed; action labels include job titles.
+- Announce actions in a polite, atomic status region.
 - Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset.
 
 ## Motion
 
-- Transitions use var(--motion-duration) for state changes and become instant under prefers-reduced-motion: reduce.
-- Motion should clarify selection, state, and grouping; it should never hide the underlying data.
+- Color transitions use var(--motion-duration); remove them under prefers-reduced-motion: reduce.
+- Never imply live execution through autoplay or background timers.
 
 ## Responsive behavior
 
-- Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.
-- Panels, chips, and controls should wrap cleanly with no horizontal scrolling.
+- Collapse backlog and workers to one column below 860px.
+- Below 560px use two metric columns and full-width toolbar controls. Wrap long references.
 
 ## Notes for AI
 
-- Keep the JSON definition and the rendered preview semantically aligned.
-- Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
-- Prefer deterministic copy over vague placeholder language.
+- Derive counts from current jobs. Preserve FIFO, unique IDs, and valid slot assignments.
+- Blocked work consumes no slots; retry appends at the tail. Pausing leaves running jobs intact.
+- Keep the input fixture immutable and emitted snapshots detached from internal state.
+- This synthetic preview makes no external requests. Production needs an authoritative scheduler and failure handling.

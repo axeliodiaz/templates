@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginAgentQueueDoc from '../.vitepress/theme/affectui/MarginAgentQueueDoc.vue'
+import MarginAgentQueueDoc from '../.vitepress/theme/agent-queue/MarginAgentQueueDoc.vue'
 </script>
 
 # Agent queue
