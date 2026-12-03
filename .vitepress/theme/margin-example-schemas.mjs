@@ -192,3 +192,9 @@ export const CONFLICT_RADAR_SCHEMA = [
   { field: 'radar.pairs', role: 'Pairs with unique id, risk (high/watch/low), branch, competingBranch, owner, worktree, behind, ageHours, summary, files, recovery.' },
   { field: 'radar.pairs[].files', role: 'Shared file records with path and evidence detail.' },
 ]
+export const AGENT_LANES_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-lanes`.' },
+  { field: 'mission', role: 'id, title, subtitle, worktree, slots (positive integer), ticks (ordered labels), defaultSelectedId.' },
+  { field: 'lanes', role: 'Ordered ownership rows with unique id, name, role, and phases.' },
+  { field: 'lanes[].phases', role: 'Unique id, title, status (completed, running, blocked, queued), start/end integer slots, time, detail; optional dependsOn phase id and blocker text. Start is inclusive, end exclusive; 0 ≤ start < end ≤ mission.slots.' },
+]
