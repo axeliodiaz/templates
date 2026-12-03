@@ -1,0 +1,98 @@
+{
+  "type": "affectui-pattern",
+  "slug": "thinking-state",
+  "meta": {
+    "eyebrow": "Relay · Sessions",
+    "title": "Thinking state",
+    "subtitle": "Visible progress for long-running reasoning.",
+    "badges": [
+      "operator view"
+    ]
+  },
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "options": [
+        "Investigating",
+        "Composing"
+      ],
+      "selected": "Investigating"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Confidence",
+      "value": "82%",
+      "detail": "after 4 checks"
+    },
+    {
+      "label": "Risk",
+      "value": "Low",
+      "detail": "read-only so far"
+    },
+    {
+      "label": "Elapsed",
+      "value": "2m 14s",
+      "detail": "live sample"
+    }
+  ],
+  "panels": [
+    {
+      "type": "steps",
+      "title": "Active checks",
+      "items": [
+        {
+          "label": "Collect PR context",
+          "detail": "Opened review summary, checks, and linked worktrees.",
+          "status": "success"
+        },
+        {
+          "label": "Cross-check task state",
+          "detail": "Comparing ClickUp task status with PR readiness.",
+          "status": "warning"
+        },
+        {
+          "label": "Assemble operator summary",
+          "detail": "Preparing the final concise explanation.",
+          "status": "neutral"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "rows",
+      "title": "Visible hypotheses",
+      "items": [
+        {
+          "title": "The PR is blocked by approvals",
+          "body": "Two comments are resolved, but one approval gate is still open.",
+          "meta": "current best lead",
+          "status": "warning"
+        },
+        {
+          "title": "The task can advance after sync",
+          "body": "No code risk found once lifecycle state matches GitHub.",
+          "meta": "secondary lead",
+          "status": "success"
+        }
+      ],
+      "when": {
+        "mode": "Investigating"
+      }
+    },
+    {
+      "type": "callout",
+      "title": "Composing mode",
+      "detail": "Collapse the checks into one operator-ready explanation before the next action fires.",
+      "actions": [
+        "Generate recap",
+        "Keep watching"
+      ],
+      "when": {
+        "mode": "Composing"
+      }
+    }
+  ],
+  "footerNote": "Thinking-state panels should expose useful operator-facing progress without dumping raw reasoning."
+}

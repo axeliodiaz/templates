@@ -1,0 +1,77 @@
+{
+  "type": "affectui-pattern",
+  "slug": "agent-lanes",
+  "meta": {
+    "eyebrow": "Relay · Agents",
+    "title": "Agent lanes",
+    "subtitle": "Who owns what across the mission timeline.",
+    "badges": [
+      "ownership"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Lanes",
+      "value": "4",
+      "detail": "1 blocked"
+    }
+  ],
+  "panels": [
+    {
+      "type": "columns",
+      "title": "Mission lanes",
+      "columns": [
+        {
+          "title": "Planner",
+          "items": [
+            "Parsed request",
+            "Opened task context",
+            "Delegated resolve"
+          ]
+        },
+        {
+          "title": "Reviewer",
+          "items": [
+            "Checked diff",
+            "Requested one change",
+            "Handed back"
+          ]
+        },
+        {
+          "title": "Resolver",
+          "items": [
+            "Patched files",
+            "Ran tests",
+            "Waiting submit slot"
+          ]
+        },
+        {
+          "title": "Human",
+          "items": [
+            "Approve final push"
+          ]
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "timeline",
+      "title": "Timeline",
+      "items": [
+        {
+          "time": "10:14",
+          "title": "Planner claimed task",
+          "detail": "Opened the Obsidian plan and reserved the mission.",
+          "status": "success"
+        },
+        {
+          "time": "10:21",
+          "title": "Resolver waiting on submit slot",
+          "detail": "No free submit lane yet.",
+          "status": "warning"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Lanes help the operator answer “who owns this now?” without opening logs."
+}

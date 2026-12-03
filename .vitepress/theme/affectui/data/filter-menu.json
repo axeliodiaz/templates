@@ -1,0 +1,90 @@
+{
+  "type": "affectui-pattern",
+  "slug": "filter-menu",
+  "meta": {
+    "eyebrow": "Relay · Controls",
+    "title": "Filter menu",
+    "subtitle": "One menu, visible active state.",
+    "badges": [
+      "status",
+      "owner",
+      "source"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Active filters",
+      "value": "3",
+      "detail": "status · owner · source"
+    }
+  ],
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Active filters",
+      "items": [
+        {
+          "title": "Status: Waiting review",
+          "body": "PR inbox narrowed to unresolved review work.",
+          "meta": "active",
+          "chips": [
+            "status"
+          ],
+          "status": "warning"
+        },
+        {
+          "title": "Owner: Felix",
+          "body": "Only items currently assigned to the signed-in operator.",
+          "meta": "active",
+          "chips": [
+            "owner"
+          ],
+          "status": "success"
+        },
+        {
+          "title": "Source: ClickUp",
+          "body": "General Tasks hidden for the current slice.",
+          "meta": "active",
+          "chips": [
+            "source"
+          ],
+          "status": "neutral"
+        }
+      ]
+    },
+    {
+      "type": "columns",
+      "title": "Menu groups",
+      "columns": [
+        {
+          "title": "Status",
+          "items": [
+            "All",
+            "Waiting review",
+            "Blocked",
+            "Ready"
+          ]
+        },
+        {
+          "title": "Owner",
+          "items": [
+            "Anyone",
+            "Felix",
+            "Me",
+            "Unassigned"
+          ]
+        },
+        {
+          "title": "Source",
+          "items": [
+            "All",
+            "ClickUp",
+            "General Tasks",
+            "PR Auto-Pilot"
+          ]
+        }
+      ]
+    }
+  ],
+  "footerNote": "Always mirror the selected filters as visible chips or summary text once the menu closes."
+}

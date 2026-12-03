@@ -1,0 +1,46 @@
+{
+  "type": "affectui-pattern",
+  "slug": "empty-state",
+  "meta": {
+    "eyebrow": "Relay · Shared",
+    "title": "Empty state",
+    "subtitle": "Action-oriented empty surfaces.",
+    "badges": [
+      "first use",
+      "no results"
+    ]
+  },
+  "panels": [
+    {
+      "type": "empty",
+      "title": "No sessions yet",
+      "detail": "Start a new Maestro session or open an existing thread from the sidebar.",
+      "actions": [
+        "Start session",
+        "Open history"
+      ],
+      "icon": "○"
+    },
+    {
+      "type": "empty",
+      "title": "No results for current filters",
+      "detail": "Clear the active owner and status filters to widen the current view.",
+      "actions": [
+        "Clear filters",
+        "Edit menu"
+      ],
+      "icon": "⌕"
+    },
+    {
+      "type": "empty",
+      "title": "All clear",
+      "detail": "There are no waiting approvals right now. Use this quiet state to review queued follow-up work.",
+      "actions": [
+        "Open queue",
+        "View Hoy"
+      ],
+      "icon": "✓"
+    }
+  ],
+  "footerNote": "Empty states should always answer: what happened, why, and what should the operator do next?"
+}

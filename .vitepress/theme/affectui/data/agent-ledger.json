@@ -1,0 +1,52 @@
+{
+  "type": "affectui-pattern",
+  "slug": "agent-ledger",
+  "meta": {
+    "eyebrow": "Relay · Costs",
+    "title": "Agent ledger",
+    "subtitle": "Exact per-run cost and token accounting.",
+    "badges": [
+      "ledger"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Today",
+      "value": "$12.44",
+      "detail": "41 runs"
+    },
+    {
+      "label": "Highest run",
+      "value": "$0.91",
+      "detail": "review synthesis"
+    }
+  ],
+  "panels": [
+    {
+      "type": "rows",
+      "title": "Ledger rows",
+      "items": [
+        {
+          "title": "Review synthesis · relay#517",
+          "body": "Claude Sonnet 5.5 · 48k input / 9k output tokens.",
+          "meta": "$0.91",
+          "status": "warning"
+        },
+        {
+          "title": "Queue triage sweep",
+          "body": "Gemini 2.5 Flash · 13k input / 2k output tokens.",
+          "meta": "$0.08",
+          "status": "success"
+        },
+        {
+          "title": "Worktree recovery recap",
+          "body": "Claude Sonnet 5.5 · 22k input / 4k output tokens.",
+          "meta": "$0.31",
+          "status": "neutral"
+        }
+      ],
+      "span": 2
+    }
+  ],
+  "footerNote": "Ledgers should optimize for exactness and scanability, not decoration."
+}

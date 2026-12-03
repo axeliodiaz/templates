@@ -1,0 +1,78 @@
+{
+  "type": "affectui-pattern",
+  "slug": "flow-builder",
+  "meta": {
+    "eyebrow": "Relay · Auto-Pilot",
+    "title": "Flow builder",
+    "subtitle": "Visual rule editing for PR automation.",
+    "badges": [
+      "builder"
+    ]
+  },
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "options": [
+        "Inspect",
+        "Edit"
+      ],
+      "selected": "Inspect"
+    }
+  ],
+  "panels": [
+    {
+      "type": "steps",
+      "title": "Rule blocks",
+      "items": [
+        {
+          "label": "Trigger: PR merged",
+          "detail": "Starts when GitHub transitions the PR to MERGED.",
+          "status": "success"
+        },
+        {
+          "label": "Condition: linked ClickUp task exists",
+          "detail": "Skips if the PR is explicitly unassigned.",
+          "status": "warning"
+        },
+        {
+          "label": "Action: complete task and notify",
+          "detail": "Writes the task status and posts the local toast.",
+          "status": "success"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "kv",
+      "title": "Block properties",
+      "items": [
+        {
+          "label": "Retry policy",
+          "value": "Deterministic, no LLM"
+        },
+        {
+          "label": "Destructive hint",
+          "value": "false"
+        },
+        {
+          "label": "Review mode",
+          "value": "Operator can inspect before enable"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Edit mode",
+      "detail": "When editing, expose validation and dependency hints right beside the selected block.",
+      "actions": [
+        "Edit block",
+        "Duplicate"
+      ],
+      "when": {
+        "mode": "Edit"
+      }
+    }
+  ],
+  "footerNote": "A flow builder should make automation safer, not more opaque."
+}

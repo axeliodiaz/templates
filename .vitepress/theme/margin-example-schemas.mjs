@@ -52,3 +52,11 @@ export const PROMPT_LIBRARY_SCHEMA = [
   { field: 'library.playbooks', role: 'Prompt definitions with category, summary, tags, template text, and variables.' },
   { field: 'library.playbooks[].variables', role: 'Inline `{{variable}}` slots with label, required flag, and example value.' },
 ]
+export const AFFECT_UI_PATTERN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `affectui-pattern`.' },
+  { field: 'meta', role: 'Eyebrow, title, subtitle, and badge copy for the preview header.' },
+  { field: 'controls', role: 'Optional segmented toggles or filters shown above the surface.' },
+  { field: 'metrics', role: 'Top-line KPI cards or summary counters.' },
+  { field: 'panels', role: 'Panel definitions rendered as rows, stats, meters, steps, timelines, columns, key/value lists, or empty states.' },
+  { field: 'footerNote', role: 'Short explanatory note below the preview.' },
+]

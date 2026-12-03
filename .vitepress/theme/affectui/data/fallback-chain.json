@@ -1,0 +1,45 @@
+{
+  "type": "affectui-pattern",
+  "slug": "fallback-chain",
+  "meta": {
+    "eyebrow": "Relay · Reliability",
+    "title": "Fallback chain",
+    "subtitle": "Explain what happens when the primary path fails.",
+    "badges": [
+      "fallbacks"
+    ]
+  },
+  "panels": [
+    {
+      "type": "steps",
+      "title": "Fallback stages",
+      "items": [
+        {
+          "label": "Primary: Claude Sonnet 5.5",
+          "detail": "Default path for structured review and edits.",
+          "status": "success"
+        },
+        {
+          "label": "Fallback: Gemini 2.5 Flash",
+          "detail": "Used for lower-cost or lower-latency recovery.",
+          "status": "warning"
+        },
+        {
+          "label": "Final stop: human review required",
+          "detail": "Escalate when the run would become unsafe or lossy.",
+          "status": "danger"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Reliability note",
+      "detail": "Operators should know exactly when Relay will degrade gracefully and when it will stop instead.",
+      "actions": [
+        "Open policy"
+      ]
+    }
+  ],
+  "footerNote": "Fallback chains should make loss of capability explicit, not hidden."
+}

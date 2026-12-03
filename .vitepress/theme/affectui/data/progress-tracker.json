@@ -1,0 +1,52 @@
+{
+  "type": "affectui-pattern",
+  "slug": "progress-tracker",
+  "meta": {
+    "eyebrow": "Relay · Setup",
+    "title": "Progress tracker",
+    "subtitle": "Environment checks and setup guidance.",
+    "badges": [
+      "health"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Ready",
+      "value": "5/7",
+      "detail": "2 blocked"
+    }
+  ],
+  "panels": [
+    {
+      "type": "steps",
+      "title": "Setup guide",
+      "items": [
+        {
+          "label": "GitHub auth connected",
+          "detail": "Ready for PR operations.",
+          "status": "success"
+        },
+        {
+          "label": "Playwright browser installed",
+          "detail": "Ready for browser verification tests.",
+          "status": "success"
+        },
+        {
+          "label": "Xcode simulator available",
+          "detail": "Still blocked on local environment setup.",
+          "status": "warning"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Next blocker",
+      "detail": "Install or point Relay to a working Xcode simulator target before enabling iOS verification in the same flow.",
+      "actions": [
+        "Open setup docs"
+      ]
+    }
+  ],
+  "footerNote": "Setup guides should make the next missing prerequisite unmissable."
+}

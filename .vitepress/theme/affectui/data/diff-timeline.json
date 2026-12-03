@@ -1,0 +1,66 @@
+{
+  "type": "affectui-pattern",
+  "slug": "diff-timeline",
+  "meta": {
+    "eyebrow": "Relay · Review",
+    "title": "Diff timeline",
+    "subtitle": "Track how a PR changed across review loops.",
+    "badges": [
+      "history"
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Pushes",
+      "value": "4",
+      "detail": "since draft"
+    },
+    {
+      "label": "Open findings",
+      "value": "1",
+      "detail": "after latest push"
+    }
+  ],
+  "panels": [
+    {
+      "type": "timeline",
+      "title": "Timeline",
+      "items": [
+        {
+          "time": "Draft",
+          "title": "Initial patch",
+          "detail": "Added ClickUp lifecycle sync scaffolding.",
+          "status": "success"
+        },
+        {
+          "time": "Review 1",
+          "title": "Bugbot requested deterministic guard",
+          "detail": "One blocking finding opened.",
+          "status": "warning"
+        },
+        {
+          "time": "Push 3",
+          "title": "Guard added",
+          "detail": "Finding resolved after tests passed.",
+          "status": "success"
+        },
+        {
+          "time": "Push 4",
+          "title": "iOS parity patch",
+          "detail": "One follow-up comment still open.",
+          "status": "warning"
+        }
+      ],
+      "span": 2
+    },
+    {
+      "type": "callout",
+      "title": "Reviewer context",
+      "detail": "Show what changed between checkpoints so a reviewer does not have to reconstruct the whole loop mentally.",
+      "actions": [
+        "Open diff checkpoint"
+      ]
+    }
+  ],
+  "footerNote": "Diff timelines should answer “what changed since I last looked?” first."
+}
