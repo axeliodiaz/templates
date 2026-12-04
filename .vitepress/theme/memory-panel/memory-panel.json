@@ -1,0 +1,70 @@
+{
+  "type": "memory-panel",
+  "memory": {
+    "title": "What Relay remembers",
+    "subtitle": "Inspect what carries into the next session, and why.",
+    "workspace": "relay / lifecycle-sync",
+    "items": [
+      {
+        "id": "target-branch",
+        "group": "Durable facts",
+        "title": "Target branch",
+        "value": "Use develop as the base for PR Auto-Pilot work.",
+        "source": "General Tasks \u00b7 workspace preferences",
+        "capturedAt": "2026-12-02 \u00b7 09:20",
+        "retention": "Until changed by the operator",
+        "reason": "Keeps follow-up worktrees aligned with the integration branch.",
+        "pinned": true,
+        "reviewed": true
+      },
+      {
+        "id": "preferred-model",
+        "group": "Durable facts",
+        "title": "Preferred model",
+        "value": "Claude Sonnet 5.5 for Maestro follow-ups.",
+        "source": "Maestro \u00b7 operator preference",
+        "capturedAt": "2026-12-01 \u00b7 14:10",
+        "retention": "Until changed by the operator",
+        "reason": "Preserves the explicitly chosen model between sessions.",
+        "pinned": false,
+        "reviewed": true
+      },
+      {
+        "id": "pr-focus",
+        "group": "Transient hints",
+        "title": "Current PR focus",
+        "value": "Review lifecycle sync before starting another run.",
+        "source": "Sessions \u00b7 lifecycle-sync \u00b7 run 08",
+        "capturedAt": "2026-12-03 \u00b7 10:42",
+        "retention": "This follow-up only",
+        "reason": "Carries the latest review focus into the next session.",
+        "pinned": false,
+        "reviewed": false
+      },
+      {
+        "id": "review-blocker",
+        "group": "Transient hints",
+        "title": "Latest blocker",
+        "value": "One unresolved review note needs an operator decision.",
+        "source": "PR Auto-Pilot \u00b7 synthetic PR #218",
+        "capturedAt": "2026-12-03 \u00b7 10:45",
+        "retention": "Until the next source review",
+        "reason": "Prevents a follow-up from assuming that review is complete.",
+        "pinned": false,
+        "reviewed": false
+      },
+      {
+        "id": "worktree",
+        "group": "Transient hints",
+        "title": "Active worktree",
+        "value": "Continue in worktrees/lifecycle-sync; keep General Tasks separate.",
+        "source": "Hoy \u00b7 worktree handoff",
+        "capturedAt": "2026-12-03 \u00b7 11:00",
+        "retention": "This session and its follow-up",
+        "reason": "Avoids mixing changes across concurrent tasks.",
+        "pinned": true,
+        "reviewed": true
+      }
+    ]
+  }
+}
