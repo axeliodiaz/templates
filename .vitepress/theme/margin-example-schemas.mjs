@@ -106,3 +106,13 @@ export const THINKING_STATE_SCHEMA = [
   { field: 'run.steps', role: 'Ordered snapshots: id, title, elapsed, progress (0–100), confidence (0–100), risk (Low or Review required), summary, hypotheses.' },
   { field: 'run.steps[].hypotheses', role: 'Evidence records: unique id, title, status (Checking, Supported, Ruled out, Needs review), evidence.' },
 ]
+export const AGENT_LEDGER_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-ledger`.' },
+  { field: 'ledger.date', role: 'Snapshot date in YYYY-MM-DD format; timestamps are UTC.' },
+  { field: 'ledger.subtitle', role: 'Visible description of the ledger.' },
+  { field: 'ledger.costSource', role: 'Source, currency, and exclusions for reported costs.' },
+  { field: 'ledger.runs', role: 'Run records with unique id, title, project, owner, workflow, model, inputTokens, outputTokens, costUsd, status, outcome, worktree, and startedAt.' },
+  { field: 'ledger.runs[].status', role: 'Completed, Failed, or Running. Running costs are provisional.' },
+  { field: 'ledger.runs[].costUsd', role: 'Nonnegative reported USD amount; never inferred from tokens.' },
+  { field: 'ledger.runs[].startedAt', role: 'ISO 8601 UTC timestamp, used for newest-first ordering.' },
+]
