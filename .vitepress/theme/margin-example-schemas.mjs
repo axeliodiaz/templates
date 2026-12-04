@@ -96,3 +96,13 @@ export const AGENT_FINDINGS_SCHEMA = [
   { field: 'review', role: 'Synthetic scan context: title, repository, pullRequest, headSha, agent, scope.' },
   { field: 'findings', role: 'Ordered findings with unique id, severity (High/Medium/Low), status (Open/Acknowledged/Dismissed), title, file, line, category, confidence (0–100), summary, evidence, reason, suggestion.' },
 ]
+export const THINKING_STATE_SCHEMA = [
+  { field: 'type', role: 'Discriminator `thinking-state`.' },
+  { field: 'run.id', role: 'Stable session id included in change events.' },
+  { field: 'run.eyebrow', role: 'Relay surface label.' },
+  { field: 'run.title', role: 'Operator investigation question.' },
+  { field: 'run.context', role: 'Synthetic session, repository, and worktree context.' },
+  { field: 'run.initialStep', role: 'Zero-based initial checkpoint, clamped to available steps.' },
+  { field: 'run.steps', role: 'Ordered snapshots: id, title, elapsed, progress (0–100), confidence (0–100), risk (Low or Review required), summary, hypotheses.' },
+  { field: 'run.steps[].hypotheses', role: 'Evidence records: unique id, title, status (Checking, Supported, Ruled out, Needs review), evidence.' },
+]

@@ -1,0 +1,77 @@
+html[data-tpl='margin'] .mg-ts {
+  --ts-surface: var(--surface, #fff);
+  --ts-ink: var(--ink, #22252b);
+  --ts-muted: var(--muted, #676e7b);
+  --ts-line: var(--line, #e0e3e9);
+  --ts-soft: var(--soft, #eceef5);
+  --ts-accent: var(--accent, #6389ea);
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  border: 1px solid var(--ts-line);
+  border-radius: 20px;
+  background: var(--ts-surface);
+  color: var(--ts-ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+  box-shadow: 0 16px 48px rgb(20 25 40 / 7%);
+}
+html[data-tpl='margin'] .mg-ts *,
+html[data-tpl='margin'] .mg-ts *::before,
+html[data-tpl='margin'] .mg-ts *::after { box-sizing: border-box; }
+html[data-tpl='margin'] .mg-ts__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px; }
+html[data-tpl='margin'] .mg-ts h3 { margin: 8px 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; letter-spacing: -.035em; }
+html[data-tpl='margin'] .mg-ts__eyebrow { margin: 0; color: var(--ts-muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+html[data-tpl='margin'] .mg-ts__context { color: var(--ts-muted); font-size: 12px; line-height: 1.6; margin: 6px 0 14px; }
+html[data-tpl='margin'] .mg-ts__badge { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--ts-line); border-radius: 30px; background: var(--ts-soft); font-size: 11px; }
+html[data-tpl='margin'] .mg-ts__badge[data-state='Investigating'] { border-color: var(--ts-accent); }
+html[data-tpl='margin'] .mg-ts__metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 24px 24px; gap: 16px; }
+html[data-tpl='margin'] .mg-ts__metrics > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; border-left: 2px solid var(--ts-line); padding-left: 12px; }
+html[data-tpl='margin'] .mg-ts__metrics span { font-size: 11px; color: var(--ts-muted); }
+html[data-tpl='margin'] .mg-ts__metrics strong { font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+html[data-tpl='margin'] .mg-ts small { font-size: 11px; color: var(--ts-muted); font-weight: 400; }
+html[data-tpl='margin'] .mg-ts__metrics strong.mg-ts__risk { font-size: 16px; }
+html[data-tpl='margin'] .mg-ts progress { accent-color: var(--ts-accent); width: 100%; height: 6px; }
+html[data-tpl='margin'] .mg-ts__layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; padding: 20px 24px; background: var(--bg, #f5f5f7); border-block: 1px solid var(--ts-line); }
+html[data-tpl='margin'] .mg-ts__panel { min-width: 0; padding: 18px; border: 1px solid var(--ts-line); border-radius: 14px; background: var(--ts-surface); }
+html[data-tpl='margin'] .mg-ts h4 { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; margin: 10px 0 12px; }
+html[data-tpl='margin'] .mg-ts__checks { list-style: none; padding: 0; margin: 16px 0 0; }
+html[data-tpl='margin'] .mg-ts__checks li { display: flex; gap: 12px; margin: 0; padding: 13px 8px; border-radius: 10px; }
+html[data-tpl='margin'] .mg-ts__checks li.is-current { background: var(--ts-soft); }
+html[data-tpl='margin'] .mg-ts__marker { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border: 1px solid var(--ts-line); border-radius: 50%; font-size: 10px; color: var(--ts-muted); }
+html[data-tpl='margin'] .mg-ts__checks .is-current .mg-ts__marker,
+html[data-tpl='margin'] .mg-ts__checks .is-done .mg-ts__marker { border-color: var(--ts-accent); color: var(--ts-ink); }
+html[data-tpl='margin'] .mg-ts__checks strong { font-size: 12px; display: block; }
+html[data-tpl='margin'] .mg-ts__checks small { display: block; margin-top: 4px; }
+html[data-tpl='margin'] .mg-ts__views { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 20px; }
+html[data-tpl='margin'] .mg-ts button { min-height: 40px; padding: 8px 12px; border: 1px solid var(--ts-line); border-radius: 9px; font: inherit; font-size: 12px; background: var(--ts-surface); color: var(--ts-ink); cursor: pointer; transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease; }
+html[data-tpl='margin'] .mg-ts button:hover:not(:disabled),
+html[data-tpl='margin'] .mg-ts button[aria-pressed='true'] { background: var(--ts-soft); border-color: var(--ts-accent); }
+html[data-tpl='margin'] .mg-ts button.mg-ts__primary { background: var(--ts-accent); color: #0f1528; border-color: var(--ts-accent); font-weight: 600; }
+html[data-tpl='margin'] .mg-ts button:disabled { opacity: .55; cursor: not-allowed; }
+html[data-tpl='margin'] .mg-ts button:focus-visible,
+html[data-tpl='margin'] .mg-ts summary:focus-visible { outline: 2px solid #6389ea; outline-offset: 3px; }
+html[data-tpl='margin'] .mg-ts__hypothesis { border-top: 1px solid var(--ts-line); }
+html[data-tpl='margin'] .mg-ts summary { cursor: pointer; padding: 14px 0; font-size: 12px; line-height: 1.6; }
+html[data-tpl='margin'] .mg-ts summary small { display: block; margin-left: 14px; }
+html[data-tpl='margin'] .mg-ts__hypothesis p,
+html[data-tpl='margin'] .mg-ts__recap { font-size: 12px; line-height: 1.7; margin: 0 0 14px; }
+html[data-tpl='margin'] .mg-ts__boundary { border-left: 2px solid var(--ts-accent); padding: 4px 12px; margin-top: 18px; font-size: 11px; }
+html[data-tpl='margin'] .mg-ts__boundary p { color: var(--ts-muted); margin: 4px 0; line-height: 1.6; }
+html[data-tpl='margin'] .mg-ts__now { padding: 20px 24px; }
+html[data-tpl='margin'] .mg-ts__now p { font-size: 13px; line-height: 1.7; margin: 6px 0 0; }
+html[data-tpl='margin'] .mg-ts__footer { padding: 0 24px 20px; }
+html[data-tpl='margin'] .mg-ts__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-tpl='margin'] .mg-ts__notice { font-size: 12px; margin: 12px 0 6px; }
+@media (max-width: 860px) {
+  html[data-tpl='margin'] .mg-ts__layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  html[data-tpl='margin'] .mg-ts__header { flex-direction: column; padding: 18px; }
+  html[data-tpl='margin'] .mg-ts__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 18px 18px; }
+  html[data-tpl='margin'] .mg-ts__layout { padding: 14px; }
+  html[data-tpl='margin'] .mg-ts__actions { flex-direction: column; }
+  html[data-tpl='margin'] .mg-ts__actions button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-tpl='margin'] .mg-ts button { transition: none; }
+}
