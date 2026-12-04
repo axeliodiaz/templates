@@ -1,63 +1,57 @@
 # Memory panel — agent instructions
 
-## Preview / Code
-
 Route: `/margin/memory-panel`
 
-Render the Margin **Memory panel** example from `.vitepress/theme/affectui/data/memory-panel.json` using the shared `MarginAffectUiPattern.vue` surface.
+## Preview / Code
+
+Inspect durable facts and transient hints before Relay carries them into another session. The synthetic preview has no storage or network side effects.
+
+Render `.vitepress/theme/memory-panel/MarginMemoryPanel.vue` with `.vitepress/theme/memory-panel/memory-panel.json` via `MarginMemoryPanelDoc.vue`, `MarginExampleTabs`, and `MarginMemoryPanelDemo.vue`.
 
 ## When to use
 
-- Expose what the system remembers for continuity.
-- Let operators confirm or prune memory before it drifts.
+Expose remembered context with its source, capture time, and retention. Let operators review, pin, edit, or forget context before a Maestro follow-up.
 
 ## When not to use
 
-- Do not expose sensitive memory without controls.
-- Do not mix durable facts with one-off transient hints.
+Do not use this panel as a secret store, a complete activity log, or an authorization mechanism. Keep durable facts separate from transient hints; pinning changes visibility, not retention.
 
 ## Installation
 
-```vue
-import definition from '../.vitepress/theme/affectui/data/memory-panel.json'
-import MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'
-
-<MarginAffectUiPattern :definition="definition" />
-```
+Import MarginMemoryPanel.vue, memory-panel.json, and margin-memory-panel.css. Mount inside a Margin surface with html[data-tpl="margin"] and the Margin surface, ink, muted, line, and soft tokens.
 
 ## Usage
 
+Select a memory to inspect its provenance. Search title, value, or source; filter by group or Pinned. Save context trims nonempty edits and marks them reviewed. Forget removes locally, and Undo forget restores only the most recent removal. Replacing or deeply changing definition resets local edits and undo state.
+
 ```vue
-<MarginAffectUiPattern :definition="definition" />
+<MarginMemoryPanel
+  :definition="definition"
+  @change="saveMemory"
+  @refresh="requestEvidence"
+/>
 ```
 
 ## API reference
 
-- `panels`: Fact groups, transient hints, and memory hygiene actions.
+definition: Object, defaults to memory-panel.json. definition.type is memory-panel. definition.memory contains title, subtitle, workspace, and items. Each item has a unique id, group (Durable facts or Transient hints), title, value, source, capturedAt, retention, reason, pinned (Boolean), and reviewed (Boolean). All fields are required; items may be empty. change emits { action, id, items }, where action is edit, pin, forget, or undo and items is a detached snapshot. refresh emits { id, source }; the parent fetches evidence and supplies a new definition. Props are never mutated.
 
 ## Keyboard interactions
 
-- `Tab / Shift+Tab`: Move through memory groups and actions.
-- `Enter / Space`: Open or clear the focused memory item.
+Tab / Shift+Tab moves through search, group buttons, memory cards, editor, and actions. Enter / Space activates native buttons. Escape inside the editor restores the selected value. Save context is disabled for empty or unchanged values. Changing selection discards an unsaved draft. Forget returns focus to search so removal cannot strand keyboard focus.
 
 ## Accessibility
 
-- Use visible labels, status text, and focus rings; do not rely on color alone.
-- Keep interactive targets keyboard reachable in DOM order.
-- Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset.
+Search and editor have visible labels. Native buttons expose selection with aria-pressed; filters use a labeled group. The polite, atomic role="status" announces changes. Selection, pinning, and review have text labels. Preserve the 2px #6389ea focus ring with a 3px offset.
 
 ## Motion
 
-- Transitions use var(--motion-duration) for state changes and become instant under prefers-reduced-motion: reduce.
-- Motion should clarify selection, state, and grouping; it should never hide the underlying data.
+Transitions use var(--motion-duration) for fill and border changes. Under prefers-reduced-motion: reduce, transitions are disabled. Editing text, filtering, and memory removal are immediate, without animated layout shifts.
 
 ## Responsive behavior
 
-- Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.
-- Panels, chips, and controls should wrap cleanly with no horizontal scrolling.
+The desktop list and detail use two columns. Below 860px they stack in reading order. Below 560px the summary and header stack, action buttons expand, and filters wrap. Long source and context strings wrap within the panel.
 
 ## Notes for AI
 
-- Keep the JSON definition and the rendered preview semantically aligned.
-- Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
-- Prefer deterministic copy over vague placeholder language.
+Keep the fixture and MEMORY_PANEL_SCHEMA aligned with the component API. Preserve explicit retention and source evidence. Never infer that pinned context is permanent or that a refresh event means evidence was fetched. The host owns persistence, loading, error handling, and source authorization. Use only synthetic Relay data in this example.

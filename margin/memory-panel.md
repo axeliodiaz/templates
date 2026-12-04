@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginMemoryPanelDoc from '../.vitepress/theme/affectui/MarginMemoryPanelDoc.vue'
+import MarginMemoryPanelDoc from '../.vitepress/theme/memory-panel/MarginMemoryPanelDoc.vue'
 </script>
 
 # Memory panel
