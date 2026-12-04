@@ -82,3 +82,12 @@ export const FALLBACK_CHAIN_SCHEMA = [
   { field: 'stages', role: 'Ordered primary, secondary, final-safe policies: id, label, target, purpose, capabilities, limitation, budget.' },
   { field: 'scenarios', role: 'Named simulations: id, label, outcomes and reasons aligned by stage index. Terminal success or stopped ends execution.' },
 ]
+export const PROGRESS_TRACKER_SCHEMA = [
+  { field: 'type', role: 'Discriminator `progress-tracker`.' },
+  { field: 'environment.id', role: 'Stable environment identifier for complete and reset events.' },
+  { field: 'environment.title', role: 'Visible setup guide heading.' },
+  { field: 'environment.subtitle', role: 'Workspace context; use synthetic data in examples.' },
+  { field: 'environment.checks', role: 'Ordered prerequisites with unique id, label, tool, detail, instruction, readyDetail and usedBy.' },
+  { field: 'environment.checks[].status', role: 'Initial state: ready, blocked or pending. Readiness is derived from these states.' },
+  { field: 'environment.checks[].result', role: 'Deterministic recheck result for pending items: ready or blocked.' },
+]
