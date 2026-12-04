@@ -67,3 +67,11 @@ export const MEMORY_PANEL_SCHEMA = [
   { field: 'memory.workspace', role: 'Workspace scope label.' },
   { field: 'memory.items', role: 'Memory records; unique id, group (Durable facts or Transient hints), title, value, source, capturedAt, retention, reason, pinned, reviewed.' },
 ]
+export const PLAN_VS_ACTUAL_SCHEMA = [
+  { field: 'type', role: 'Discriminator `plan-vs-actual`.' },
+  { field: 'run', role: 'Synthetic run: title, task, session, worktree, state, summary, nextAction.' },
+  { field: 'steps', role: 'Ordered aligned records with unique id, status, planned, actual, reason, evidence.' },
+  { field: 'steps[].status', role: 'matched, added, skipped, or pending; every non-matched record counts as drift.' },
+  { field: 'steps[].planned', role: 'Original title and minutes budget, or null for an added step.' },
+  { field: 'steps[].actual', role: 'Observed title, minutes effort and at (display time), or null for skipped/pending steps.' },
+]
