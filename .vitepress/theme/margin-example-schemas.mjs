@@ -91,3 +91,8 @@ export const PROGRESS_TRACKER_SCHEMA = [
   { field: 'environment.checks[].status', role: 'Initial state: ready, blocked or pending. Readiness is derived from these states.' },
   { field: 'environment.checks[].result', role: 'Deterministic recheck result for pending items: ready or blocked.' },
 ]
+export const AGENT_FINDINGS_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-findings`.' },
+  { field: 'review', role: 'Synthetic scan context: title, repository, pullRequest, headSha, agent, scope.' },
+  { field: 'findings', role: 'Ordered findings with unique id, severity (High/Medium/Low), status (Open/Acknowledged/Dismissed), title, file, line, category, confidence (0–100), summary, evidence, reason, suggestion.' },
+]
