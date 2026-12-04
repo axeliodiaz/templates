@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginAgentLedgerDoc from '../.vitepress/theme/affectui/MarginAgentLedgerDoc.vue'
+import MarginAgentLedgerDoc from '../.vitepress/theme/agent-ledger/MarginAgentLedgerDoc.vue'
 </script>
 
 # Agent ledger

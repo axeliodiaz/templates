@@ -1,0 +1,85 @@
+{
+  "type": "agent-ledger",
+  "ledger": {
+    "date": "2026-12-03",
+    "subtitle": "Exact per-run cost and token accounting.",
+    "costSource": "Source: synthetic provider usage receipts; USD, no tax or credits.",
+    "runs": [
+      {
+        "id": "run-517",
+        "title": "Review synthesis \u00b7 relay#517",
+        "project": "Relay",
+        "owner": "Axel",
+        "workflow": "PR Auto-Pilot",
+        "model": "Claude Sonnet 5.5",
+        "inputTokens": 48000,
+        "outputTokens": 9000,
+        "costUsd": 0.91,
+        "status": "Completed",
+        "outcome": "Review complete; two findings ready for follow-up.",
+        "worktree": "relay/pr-517",
+        "startedAt": "2026-12-03T14:42:00Z"
+      },
+      {
+        "id": "run-516",
+        "title": "Queue triage sweep",
+        "project": "Maestro",
+        "owner": "Luc\u00eda",
+        "workflow": "ClickUp",
+        "model": "Gemini 2.5 Flash",
+        "inputTokens": 13000,
+        "outputTokens": 2000,
+        "costUsd": 0.08,
+        "status": "Completed",
+        "outcome": "Six General Tasks routed to their project owners.",
+        "worktree": "maestro/triage",
+        "startedAt": "2026-12-03T14:30:00Z"
+      },
+      {
+        "id": "run-515",
+        "title": "Worktree recovery recap",
+        "project": "Relay",
+        "owner": "Axel",
+        "workflow": "Worktrees",
+        "model": "Claude Sonnet 5.5",
+        "inputTokens": 22000,
+        "outputTokens": 4000,
+        "costUsd": 0.31,
+        "status": "Completed",
+        "outcome": "Recovered Sessions summarized for the next handoff.",
+        "worktree": "relay/recovery",
+        "startedAt": "2026-12-03T14:12:00Z"
+      },
+      {
+        "id": "run-514",
+        "title": "Contract test repair",
+        "project": "Templates",
+        "owner": "Sam",
+        "workflow": "General Tasks",
+        "model": "GPT-5",
+        "inputTokens": 31000,
+        "outputTokens": 6000,
+        "costUsd": 0.52,
+        "status": "Failed",
+        "outcome": "Test runner exited; reported usage still counts toward spend.",
+        "worktree": "templates/contracts",
+        "startedAt": "2026-12-03T13:50:00Z"
+      },
+      {
+        "id": "run-513",
+        "title": "Session handoff notes",
+        "project": "Maestro",
+        "owner": "Luc\u00eda",
+        "workflow": "Sessions",
+        "model": "Gemini 2.5 Flash",
+        "inputTokens": 8000,
+        "outputTokens": 1000,
+        "costUsd": 0.04,
+        "status": "Running",
+        "outcome": "Preparing handoff notes; final usage has not arrived.",
+        "worktree": "maestro/handoff",
+        "startedAt": "2026-12-03T13:40:00Z"
+      }
+    ]
+  }
+}
