@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginFallbackChainDoc from '../.vitepress/theme/affectui/MarginFallbackChainDoc.vue'
+import MarginFallbackChainDoc from '../.vitepress/theme/fallback-chain/MarginFallbackChainDoc.vue'
 </script>
 
 # Fallback chain
