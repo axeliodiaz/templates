@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginAgentCheckpointsDoc from '../.vitepress/theme/affectui/MarginAgentCheckpointsDoc.vue'
+import MarginAgentCheckpointsDoc from '../.vitepress/theme/agent-checkpoints/MarginAgentCheckpointsDoc.vue'
 </script>
 
 # Agent checkpoints
