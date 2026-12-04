@@ -116,3 +116,10 @@ export const AGENT_LEDGER_SCHEMA = [
   { field: 'ledger.runs[].costUsd', role: 'Nonnegative reported USD amount; never inferred from tokens.' },
   { field: 'ledger.runs[].startedAt', role: 'ISO 8601 UTC timestamp, used for newest-first ordering.' },
 ]
+export const AGENT_CHECKPOINTS_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-checkpoints`.' },
+  { field: 'run', role: 'Relay session metadata: id, title, task, agent, worktree.' },
+  { field: 'checkpoints', role: 'Ordered snapshots: id, title, summary, state, savedAt, timeLabel, owner, ref, context, nextStep, gate.' },
+  { field: 'checkpoints[].state', role: 'Initial: resume-safe, needs-verification, handoff-required. Local: running, handed-over.' },
+  { field: 'checkpoints[].context', role: 'Captured context as a string array; nextStep and gate explain pending work and recovery restrictions.' },
+]
