@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginAgentFindingsDoc from '../.vitepress/theme/affectui/MarginAgentFindingsDoc.vue'
+import MarginAgentFindingsDoc from '../.vitepress/theme/agent-findings/MarginAgentFindingsDoc.vue'
 </script>
 
 # Agent findings
