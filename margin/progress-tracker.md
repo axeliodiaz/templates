@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginProgressTrackerDoc from '../.vitepress/theme/affectui/MarginProgressTrackerDoc.vue'
+import MarginProgressTrackerDoc from '../.vitepress/theme/progress-tracker/MarginProgressTrackerDoc.vue'
 </script>
 
 # Progress tracker
