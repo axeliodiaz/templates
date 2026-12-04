@@ -1,0 +1,96 @@
+html[data-tpl='margin'] .mg-pva {
+  --pva-surface: var(--surface, #fff);
+  --pva-soft: var(--soft, #eceef5);
+  --pva-ink: var(--ink, #22252b);
+  --pva-muted: var(--muted, #676e7b);
+  --pva-line: var(--line, #e0e3e9);
+  width: min(100%, 980px);
+  margin: 0 auto;
+  color: var(--pva-ink);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+}
+html[data-tpl='margin'] .mg-pva *,
+html[data-tpl='margin'] .mg-pva *::before,
+html[data-tpl='margin'] .mg-pva *::after { box-sizing: border-box; }
+html[data-tpl='margin'] .mg-pva :is(p, h3, h4, dl, dd, ol) { margin: 0; }
+html[data-tpl='margin'] .mg-pva :is(button, input, summary):focus-visible {
+  outline: 2px solid #6389ea;
+  outline-offset: 3px;
+}
+html[data-tpl='margin'] .mg-pva :is(button, summary) {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease;
+}
+html[data-tpl='margin'] .mg-pva__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--pva-line);
+  border-radius: 18px;
+  background: var(--pva-surface);
+}
+html[data-tpl='margin'] .mg-pva__header h3 { font-size: 24px; letter-spacing: -.025em; margin: 6px 0; }
+html[data-tpl='margin'] .mg-pva :is(code, strong, span) { overflow-wrap: anywhere; }
+html[data-tpl='margin'] .mg-pva__header code { display: block; margin-top: 8px; font-size: 12px; }
+html[data-tpl='margin'] .mg-pva__eyebrow { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--pva-muted); }
+html[data-tpl='margin'] .mg-pva__badge {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid var(--pva-line);
+  background: var(--pva-soft);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+html[data-tpl='margin'] .mg-pva__badge[data-status='added'] { border-style: dashed; }
+html[data-tpl='margin'] .mg-pva__badge[data-status='pending'] { border-color: #6389ea; }
+html[data-tpl='margin'] .mg-pva__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 16px; border: 1px solid var(--pva-line); border-radius: 14px; overflow: hidden; background: var(--pva-line); }
+html[data-tpl='margin'] .mg-pva__metrics div { padding: 16px; background: var(--pva-surface); }
+html[data-tpl='margin'] .mg-pva__metrics dt { color: var(--pva-muted); font-size: 12px; }
+html[data-tpl='margin'] .mg-pva__metrics dd { margin-top: 6px; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+html[data-tpl='margin'] .mg-pva small { font-size: 12px; font-weight: 400; color: var(--pva-muted); }
+html[data-tpl='margin'] .mg-pva__toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 20px 0 8px; }
+html[data-tpl='margin'] .mg-pva__toolbar label { display: flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+html[data-tpl='margin'] .mg-pva input { accent-color: #6389ea; width: 18px; height: 18px; }
+html[data-tpl='margin'] .mg-pva__toolbar button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--pva-line); border-radius: 9px; background: var(--pva-surface); }
+html[data-tpl='margin'] .mg-pva__count { color: var(--pva-muted); font-size: 12px; }
+html[data-tpl='margin'] .mg-pva__columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 16px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--pva-muted); }
+html[data-tpl='margin'] .mg-pva__steps { list-style: none; padding: 0; display: grid; gap: 8px; }
+html[data-tpl='margin'] .mg-pva__steps li { margin: 0; }
+html[data-tpl='margin'] .mg-pva__step { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 16px; text-align: left; border: 1px solid var(--pva-line); border-radius: 12px; background: var(--pva-surface); }
+html[data-tpl='margin'] .mg-pva__step:is(:hover, .is-selected) { border-color: #6389ea; background: color-mix(in srgb, #6389ea 8%, var(--pva-surface)); }
+html[data-tpl='margin'] .mg-pva__lane { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+html[data-tpl='margin'] .mg-pva__lane + .mg-pva__lane { border-left: 1px solid var(--pva-line); padding-left: 24px; }
+html[data-tpl='margin'] .mg-pva__detail { padding: 20px; margin-top: 16px; border: 1px solid var(--pva-line); border-radius: 12px; background: var(--pva-surface); }
+html[data-tpl='margin'] .mg-pva__detail h4 { margin: 6px 0; font-size: 17px; }
+html[data-tpl='margin'] .mg-pva__evidence { display: grid; gap: 6px; margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--pva-soft); font-size: 12px; }
+html[data-tpl='margin'] .mg-pva__summary { padding: 16px 20px; margin: 16px 0; border-left: 3px solid #6389ea; background: var(--pva-soft); border-radius: 0 12px 12px 0; }
+html[data-tpl='margin'] .mg-pva__summary p { margin-top: 8px; }
+html[data-tpl='margin'] .mg-pva__timeline { border: 1px solid var(--pva-line); border-radius: 12px; background: var(--pva-surface); padding: 4px 16px; }
+html[data-tpl='margin'] .mg-pva__timeline summary { padding: 12px 0; min-height: 44px; font-weight: 600; }
+html[data-tpl='margin'] .mg-pva__timeline ol { list-style: none; padding: 0 0 12px; }
+html[data-tpl='margin'] .mg-pva__timeline li { display: flex; gap: 16px; margin: 8px 0; }
+html[data-tpl='margin'] .mg-pva__timeline time { color: var(--pva-muted); font-variant-numeric: tabular-nums; }
+html[data-tpl='margin'] .mg-pva__footnote,
+html[data-tpl='margin'] .mg-pva__empty { margin-top: 16px; font-size: 12px; color: var(--pva-muted); }
+@media (max-width: 860px) {
+  html[data-tpl='margin'] .mg-pva__columns { display: none; }
+  html[data-tpl='margin'] .mg-pva__steps { margin-top: 16px; }
+  html[data-tpl='margin'] .mg-pva__step { grid-template-columns: 1fr; gap: 14px; }
+  html[data-tpl='margin'] .mg-pva__lane + .mg-pva__lane { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--pva-line); }
+}
+@media (max-width: 560px) {
+  html[data-tpl='margin'] .mg-pva__header { flex-direction: column; padding: 16px; }
+  html[data-tpl='margin'] .mg-pva__metrics { grid-template-columns: 1fr; }
+  html[data-tpl='margin'] .mg-pva__toolbar button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-tpl='margin'] .mg-pva :is(button, summary) { transition: none; }
+}
