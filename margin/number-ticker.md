@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginNumberTickerDoc from '../.vitepress/theme/affectui/MarginNumberTickerDoc.vue'
+import MarginNumberTickerDoc from '../.vitepress/theme/number-ticker/MarginNumberTickerDoc.vue'
 </script>
 
 # Number ticker
