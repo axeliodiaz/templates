@@ -248,3 +248,10 @@ export const TOOL_CALL_CARDS_SCHEMA = [
   { field: 'groups[].calls[]', role: 'Unique id, name, description, status (queued/running/success/failed), latencyMs (number or null), source (provider/context), input, output.' },
   { field: 'footerNote', role: 'Synthetic-data and timing explanation.' },
 ]
+export const AUTONOMY_DIAL_SCHEMA = [
+  { field: 'type', role: 'Discriminator `autonomy-dial`.' },
+  { field: 'run', role: 'Synthetic PR context: id, repository, pr, title, worktree, rulesEnabled, checks.' },
+  { field: 'modes', role: 'Ordered dry-run, assisted, live records: id, label, tagline, summary, actions, warning.' },
+  { field: 'modes[].actions', role: 'Permission rows with label and policy for the selected mode.' },
+  { field: 'guardrails', role: 'Non-empty safeguards: id, label, passed boolean, detail. All must pass to apply Live.' },
+]

@@ -1,0 +1,84 @@
+html[data-tpl='margin'] .mg-ad {
+  --ad-surface: var(--surface, #fff);
+  --ad-ink: var(--ink, #22252b);
+  --ad-muted: var(--muted, #676e7b);
+  --ad-line: var(--line, #e0e3e9);
+  --ad-soft: var(--soft, #eceef5);
+  --ad-accent: #6389ea;
+  color: var(--ad-ink);
+  background: var(--bg, #f5f5f7);
+  border-radius: 16px;
+  padding: 20px;
+  width: min(100%, 980px);
+  margin: auto;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+}
+html[data-tpl='margin'] .mg-ad *,
+html[data-tpl='margin'] .mg-ad *::before,
+html[data-tpl='margin'] .mg-ad *::after { box-sizing: border-box; }
+html[data-tpl='margin'] section.mg-ad p,
+html[data-tpl='margin'] section.mg-ad li { color: var(--ad-ink); }
+html[data-tpl='margin'] .mg-ad h3,
+html[data-tpl='margin'] .mg-ad h4,
+html[data-tpl='margin'] .mg-ad p { margin: 0; }
+html[data-tpl='margin'] section.mg-ad h3 { color: var(--ad-ink); font-size: 26px; letter-spacing: -0.03em; line-height: 1.2; }
+html[data-tpl='margin'] .mg-ad h4 { color: var(--ad-ink); font-size: 18px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__header,
+html[data-tpl='margin'] .mg-ad .mg-ad__context,
+html[data-tpl='margin'] .mg-ad .mg-ad__guardrail-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+html[data-tpl='margin'] .mg-ad .mg-ad__header { margin-bottom: 20px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__header p,
+html[data-tpl='margin'] .mg-ad .mg-ad__context p,
+html[data-tpl='margin'] .mg-ad .mg-ad__hint,
+html[data-tpl='margin'] .mg-ad .mg-ad__notice,
+html[data-tpl='margin'] .mg-ad .mg-ad__scope p,
+html[data-tpl='margin'] .mg-ad .mg-ad__guardrails p { color: var(--ad-muted); }
+html[data-tpl='margin'] .mg-ad .mg-ad__eyebrow { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ad-muted); margin-bottom: 8px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__badge { border: 1px solid var(--ad-line); padding: 5px 10px; border-radius: 999px; font-size: 12px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__context { padding: 16px; background: var(--ad-soft); border-radius: 12px; overflow-wrap: anywhere; }
+html[data-tpl='margin'] .mg-ad .mg-ad__layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px; margin-top: 16px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__panel,
+html[data-tpl='margin'] .mg-ad .mg-ad__guardrails { min-width: 0; padding: 20px; border: 1px solid var(--ad-line); background: var(--ad-surface); border-radius: 16px; box-shadow: 0 8px 24px #1c202c08; }
+html[data-tpl='margin'] .mg-ad .mg-ad__modes { border: 0; padding: 0; margin: 0; min-width: 0; }
+html[data-tpl='margin'] .mg-ad .mg-ad__modes legend { font-weight: 600; padding: 0 0 12px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__mode { display: flex; align-items: center; gap: 10px; padding: 16px 12px; border: 1px solid var(--ad-line); border-radius: 12px; cursor: pointer; margin-bottom: 10px; transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease; }
+html[data-tpl='margin'] .mg-ad .mg-ad__mode.is-selected { border-color: var(--ad-accent); background: color-mix(in srgb, var(--ad-accent) 12%, var(--ad-surface)); }
+html[data-tpl='margin'] .mg-ad .mg-ad__mode small { display: block; color: var(--ad-muted); }
+html[data-tpl='margin'] .mg-ad .mg-ad__step { color: var(--ad-muted); font: 12px monospace; }
+html[data-tpl='margin'] .mg-ad input { accent-color: var(--ad-accent); flex-shrink: 0; width: 18px; height: 18px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__scope { margin-top: 24px; overflow-wrap: anywhere; }
+html[data-tpl='margin'] .mg-ad .mg-ad__scope code { font-size: 12px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__policy > p { margin-bottom: 12px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__permissions { list-style: none; padding: 0; margin: 18px 0; }
+html[data-tpl='margin'] .mg-ad .mg-ad__permissions li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding: 10px 0; border-bottom: 1px solid var(--ad-line); }
+html[data-tpl='margin'] .mg-ad .mg-ad__warning { border-left: 3px solid var(--ad-accent); padding: 10px 12px; background: var(--ad-soft); border-radius: 0 8px 8px 0; }
+html[data-tpl='margin'] .mg-ad .mg-ad__ack { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; cursor: pointer; }
+html[data-tpl='margin'] .mg-ad .mg-ad__blocked { font-weight: 600; }
+html[data-tpl='margin'] .mg-ad .mg-ad__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+html[data-tpl='margin'] .mg-ad button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--ad-line); border-radius: 10px; color: var(--ad-ink); background: var(--ad-surface); font: inherit; font-weight: 600; cursor: pointer; transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease; }
+html[data-tpl='margin'] .mg-ad button:hover:enabled { border-color: var(--ad-accent); }
+html[data-tpl='margin'] .mg-ad button.mg-ad__primary { background: var(--ad-accent); color: #101a33; border-color: var(--ad-accent); }
+html[data-tpl='margin'] .mg-ad button:disabled { opacity: 0.5; cursor: not-allowed; }
+html[data-tpl='margin'] .mg-ad input:focus-visible,
+html[data-tpl='margin'] .mg-ad button:focus-visible { outline: 2px solid #6389ea; outline-offset: 3px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__hint { font-size: 12px; margin-top: 12px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__guardrails { margin-top: 16px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__guardrail-title span { color: var(--ad-muted); font-size: 12px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__guardrails ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 16px 0 0; }
+html[data-tpl='margin'] .mg-ad .mg-ad__guardrails li { font-size: 12px; }
+html[data-tpl='margin'] .mg-ad .mg-ad__notice { font-size: 12px; margin-top: 14px; }
+@media (max-width: 860px) {
+  html[data-tpl='margin'] .mg-ad .mg-ad__layout,
+  html[data-tpl='margin'] .mg-ad .mg-ad__guardrails ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  html[data-tpl='margin'] .mg-ad .mg-ad__header { align-items: flex-start; flex-direction: column; }
+  html[data-tpl='margin'] .mg-ad .mg-ad__panel { padding: 14px; }
+  html[data-tpl='margin'] .mg-ad .mg-ad__actions button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-tpl='margin'] .mg-ad .mg-ad__mode,
+  html[data-tpl='margin'] .mg-ad button { transition: none; }
+}
