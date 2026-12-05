@@ -1,0 +1,43 @@
+{
+  "type": "toaster-stack",
+  "stack": {
+    "title": "Toaster stack",
+    "subtitle": "Promise toasts for local agent work.",
+    "maxVisible": 4,
+    "actions": [
+      {
+        "id": "sync",
+        "label": "Sync PR lifecycle",
+        "context": "PR Auto-Pilot \u00b7 relay #491",
+        "pending": "Syncing PR lifecycle",
+        "success": "PR lifecycle synced",
+        "failure": "PR lifecycle sync failed",
+        "detail": "GitHub phase changes and local task state for relay #491."
+      },
+      {
+        "id": "tests",
+        "label": "Run checks",
+        "context": "Sessions \u00b7 templates",
+        "pending": "Running checks",
+        "success": "Tests passed",
+        "failure": "Checks failed",
+        "detail": "47 checks for the templates session. Results stay visible until dismissed."
+      },
+      {
+        "id": "cleanup",
+        "label": "Clean worktree",
+        "context": "General Tasks \u00b7 worktrees",
+        "pending": "Cleaning worktree",
+        "success": "Worktree cleaned up",
+        "failure": "Worktree cleanup failed",
+        "detail": "Cleanup preserves worktrees with local changes. Retry after resolving the lock."
+      }
+    ],
+    "initial": [
+      {
+        "id": "tests",
+        "status": "success"
+      }
+    ]
+  }
+}

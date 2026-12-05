@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginToasterStackDoc from '../.vitepress/theme/affectui/MarginToasterStackDoc.vue'
+import MarginToasterStackDoc from '../.vitepress/theme/toaster-stack/MarginToasterStackDoc.vue'
 </script>
 
 # Toaster stack
