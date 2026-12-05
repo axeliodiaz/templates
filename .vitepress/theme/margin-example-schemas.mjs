@@ -281,3 +281,17 @@ export const MODEL_PICKER_SCHEMA = [
   { field: 'picker.profiles', role: 'Ordered native radio options: Fast, Balanced, Deep.' },
   { field: 'picker.models', role: 'Unique id, name, profile, summary, speed, quality, cost, context, useCase, available. Synthetic comparison strings; unavailable models cannot be applied.' },
 ]
+export const RUNNING_NOW_SCHEMA = [
+  { field: 'type', role: 'Discriminator `running-now`.' },
+  { field: 'run.id', role: 'Stable run identifier used in event payloads.' },
+  { field: 'run.title', role: 'One highlighted background job.' },
+  { field: 'run.repository', role: 'Relay repository name.' },
+  { field: 'run.branch', role: 'Worktree branch name.' },
+  { field: 'run.worker', role: 'Worker and workflow display label.' },
+  { field: 'run.elapsed', role: 'Fixed synthetic elapsed display string.' },
+  { field: 'run.status', role: 'running | paused | blocked | completed | idle.' },
+  { field: 'run.completedSteps', role: 'Integer from zero through steps.length.' },
+  { field: 'run.steps', role: 'Ordered array of step label strings.' },
+  { field: 'run.blockedReason', role: 'Visible explanation in blocked state.' },
+  { field: 'activeJobs', role: 'Synthetic queue context metadata; not a live counter.' },
+]

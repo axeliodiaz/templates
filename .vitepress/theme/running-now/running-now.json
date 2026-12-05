@@ -1,0 +1,22 @@
+{
+  "type": "running-now",
+  "run": {
+    "id": "relay-517",
+    "title": "Resolve lifecycle sync for relay#517",
+    "repository": "relay",
+    "branch": "fix/lifecycle-sync",
+    "worker": "Maestro \u00b7 PR Auto-Pilot",
+    "elapsed": "2m 14s",
+    "status": "running",
+    "completedSteps": 2,
+    "steps": [
+      "Read unresolved feedback",
+      "Prepare worktree",
+      "Apply lifecycle patch",
+      "Run contract tests",
+      "Prepare handoff"
+    ],
+    "blockedReason": "Approval needed before updating the protected worktree."
+  },
+  "activeJobs": 3
+}
