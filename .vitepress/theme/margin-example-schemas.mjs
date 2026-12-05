@@ -183,3 +183,12 @@ export const AGENT_STEERING_SCHEMA = [
   { field: 'suggestions', role: 'Instruction presets with id, label, and instruction (1–600 characters).' },
   { field: 'history', role: 'Initial ordered checkpoint records with unique id, title, and detail.' },
 ]
+export const CONFLICT_RADAR_SCHEMA = [
+  { field: 'type', role: 'Discriminator `conflict-radar`.' },
+  { field: 'radar.repository', role: 'Repository label.' },
+  { field: 'radar.baseBranch', role: 'Target Git branch for recovery requests.' },
+  { field: 'radar.snapshot', role: 'Synthetic snapshot label; no live polling.' },
+  { field: 'radar.staleAfterHours', role: 'Inclusive staleness threshold in hours.' },
+  { field: 'radar.pairs', role: 'Pairs with unique id, risk (high/watch/low), branch, competingBranch, owner, worktree, behind, ageHours, summary, files, recovery.' },
+  { field: 'radar.pairs[].files', role: 'Shared file records with path and evidence detail.' },
+]

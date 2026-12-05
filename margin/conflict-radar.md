@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginConflictRadarDoc from '../.vitepress/theme/affectui/MarginConflictRadarDoc.vue'
+import MarginConflictRadarDoc from '../.vitepress/theme/conflict-radar/MarginConflictRadarDoc.vue'
 </script>
 
 # Conflict radar
