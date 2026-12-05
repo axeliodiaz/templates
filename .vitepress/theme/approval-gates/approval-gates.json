@@ -1,0 +1,117 @@
+{
+  "type": "approval-gates",
+  "meta": {
+    "eyebrow": "Relay · GitHub / Decisions",
+    "title": "Your call before the next step",
+    "subtitle": "Review the scope. Make the decision. Relay waits for you."
+  },
+  "requests": [
+    {
+      "id": "gate-517",
+      "revision": "head-a72c9e1",
+      "title": "Merge relay#517",
+      "source": "PR Auto-Pilot · relay",
+      "requestedBy": "Maestro",
+      "requestedAt": "Hoy · 14:32",
+      "risk": "High",
+      "target": "GitHub · axeliodiaz/relay · develop",
+      "action": "Squash-merge PR #517 into develop at head a72c9e1.",
+      "consequence": "Updates the shared branch and closes the PR. Deployment follows the repository policy.",
+      "summary": "The worktree cleanup fix is ready for a human decision.",
+      "checks": [
+        {
+          "label": "Required CI checks passed",
+          "passed": true
+        },
+        {
+          "label": "Review threads resolved",
+          "passed": true
+        }
+      ],
+      "evidence": [
+        "3 files changed · +48 / −12",
+        "Head a72c9e1 · base develop"
+      ],
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": "gate-review",
+      "revision": "batch-04",
+      "title": "Submit review comment batch",
+      "source": "Sessions · pre-review",
+      "requestedBy": "Review agent",
+      "requestedAt": "Hoy · 14:28",
+      "risk": "Medium",
+      "target": "GitHub · axeliodiaz/relay · PR #521",
+      "action": "Publish 4 review comments on PR #521 as a single review.",
+      "consequence": "Notifies the PR author. Published findings are visible to repository collaborators.",
+      "summary": "Four suggested findings are waiting for your review.",
+      "checks": [
+        {
+          "label": "Findings attached to current diff",
+          "passed": true
+        },
+        {
+          "label": "Human verified all four findings",
+          "passed": false
+        }
+      ],
+      "evidence": [
+        "2 correctness findings · 2 maintainability findings",
+        "Batch 04 · head 98bf023"
+      ],
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": "gate-task",
+      "revision": "merge-517",
+      "title": "Complete ClickUp task after merge",
+      "source": "General Tasks · merge sync",
+      "requestedBy": "Maestro",
+      "requestedAt": "Hoy · 14:20",
+      "risk": "Medium",
+      "target": "ClickUp · synthetic task RELAY-42",
+      "action": "Change synthetic task RELAY-42 from In progress to Complete.",
+      "consequence": "Closes the linked task and notifies its watchers. No other task fields change.",
+      "summary": "relay#517 must be merged before the linked task can close.",
+      "checks": [
+        {
+          "label": "Linked pull request merged",
+          "passed": false
+        }
+      ],
+      "evidence": [
+        "Linked PR: relay#517",
+        "Task status: In progress"
+      ],
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": "gate-docs",
+      "revision": "head-b812e0a",
+      "title": "Publish documentation review",
+      "source": "PR Auto-Pilot · templates",
+      "requestedBy": "Review agent",
+      "requestedAt": "Hoy · 13:54",
+      "risk": "Low",
+      "target": "GitHub · axeliodiaz/templates · PR #480",
+      "action": "Publish one documentation review comment on PR #480.",
+      "consequence": "Notifies the documentation author.",
+      "summary": "A previous decision stays available for context.",
+      "checks": [
+        {
+          "label": "Comment matches current diff",
+          "passed": true
+        }
+      ],
+      "evidence": [
+        "1 comment · documentation only"
+      ],
+      "status": "approved",
+      "note": "Verified the installation example against the current head."
+    }
+  ]
+}
