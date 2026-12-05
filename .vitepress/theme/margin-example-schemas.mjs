@@ -148,3 +148,23 @@ export const DIFF_TIMELINE_SCHEMA = [
   { field: 'defaultEventId', role: 'Initial selection; falls back to the first visible event when missing or invalid.' },
   { field: 'footerNote', role: 'Reviewer guidance below the live selection notice.' },
 ]
+export const AGENT_OBSERVABILITY_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-observability`.' },
+  { field: 'runs', role: 'Synthetic sessions; empty array renders an empty state.' },
+  { field: 'runs[].id', role: 'Unique stable run id.' },
+  { field: 'runs[].title', role: 'Session picker label.' },
+  { field: 'runs[].status', role: 'Visible run status.' },
+  { field: 'runs[].context', role: 'Relay worktree and session context.' },
+  { field: 'runs[].durationMs', role: 'Positive end-to-end elapsed milliseconds.' },
+  { field: 'runs[].spans', role: 'Chronological, non-overlapping leaf spans that partition run time; ids unique per run.' },
+  { field: 'runs[].spans[].id', role: 'Stable span id for select-span payload.' },
+  { field: 'runs[].spans[].name', role: 'Visible step name.' },
+  { field: 'runs[].spans[].phase', role: 'Phase label for filtering and time split.' },
+  { field: 'runs[].spans[].kind', role: 'Tool or model label.' },
+  { field: 'runs[].spans[].startMs', role: 'Non-negative run-relative offset.' },
+  { field: 'runs[].spans[].durationMs', role: 'Non-negative elapsed duration.' },
+  { field: 'runs[].spans[].costUsd', role: 'Non-negative incremental USD cost; never a cumulative value.' },
+  { field: 'runs[].spans[].tokens', role: 'Non-negative integer token count.' },
+  { field: 'runs[].spans[].detail', role: 'Explanation shown on selection.' },
+  { field: 'runs[].spans[].status', role: 'Text status; never communicated by color alone.' },
+]

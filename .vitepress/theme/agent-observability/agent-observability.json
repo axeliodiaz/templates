@@ -1,0 +1,95 @@
+{
+  "type": "agent-observability",
+  "runs": [
+    {
+      "id": "relay-pr-1842",
+      "title": "PR Auto-Pilot \u00b7 templates #1842",
+      "status": "complete",
+      "context": "Maestro / Sessions \u00b7 worktree: feature/trace-inspector",
+      "durationMs": 258000,
+      "spans": [
+        {
+          "id": "context",
+          "name": "Gather repository context",
+          "phase": "Context gathering",
+          "kind": "tool",
+          "startMs": 0,
+          "durationMs": 75000,
+          "costUsd": 0.12,
+          "tokens": 8200,
+          "detail": "Read worktree changes, PR comments, and project instructions.",
+          "status": "complete"
+        },
+        {
+          "id": "reason",
+          "name": "Plan and implement",
+          "phase": "Model reasoning",
+          "kind": "model",
+          "startMs": 75000,
+          "durationMs": 121000,
+          "costUsd": 0.48,
+          "tokens": 24600,
+          "detail": "Maestro synthesized a scoped patch from repository context.",
+          "status": "complete"
+        },
+        {
+          "id": "verify",
+          "name": "Run contract checks",
+          "phase": "Verification",
+          "kind": "tool",
+          "startMs": 196000,
+          "durationMs": 62000,
+          "costUsd": 0.14,
+          "tokens": 4100,
+          "detail": "Contract tests and build checks passed before review.",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "id": "relay-task-92",
+      "title": "General Tasks \u00b7 ClickUp triage",
+      "status": "needs attention",
+      "context": "Maestro / Sessions \u00b7 worktree: task/triage",
+      "durationMs": 96000,
+      "spans": [
+        {
+          "id": "fetch",
+          "name": "Read ClickUp context",
+          "phase": "Context gathering",
+          "kind": "tool",
+          "startMs": 0,
+          "durationMs": 12000,
+          "costUsd": 0.02,
+          "tokens": 1800,
+          "detail": "Loaded synthetic task requirements.",
+          "status": "complete"
+        },
+        {
+          "id": "draft",
+          "name": "Draft implementation plan",
+          "phase": "Model reasoning",
+          "kind": "model",
+          "startMs": 12000,
+          "durationMs": 54000,
+          "costUsd": 0.18,
+          "tokens": 9600,
+          "detail": "Prepared a plan with acceptance criteria.",
+          "status": "complete"
+        },
+        {
+          "id": "check",
+          "name": "Check linked references",
+          "phase": "Verification",
+          "kind": "tool",
+          "startMs": 66000,
+          "durationMs": 30000,
+          "costUsd": 0.03,
+          "tokens": 2100,
+          "detail": "A referenced PR is unavailable. Operator review is needed.",
+          "status": "warning"
+        }
+      ]
+    }
+  ]
+}
