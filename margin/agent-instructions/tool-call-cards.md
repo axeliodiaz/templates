@@ -2,65 +2,44 @@
 
 ## Preview / Code
 
-Route: `/margin/tool-call-cards`
-
-Render the Margin **Tool call cards** example from `.vitepress/theme/affectui/data/tool-call-cards.json` using the shared `MarginAffectUiPattern.vue` surface.
+Route: `/margin/tool-call-cards`. Render `.vitepress/theme/tool-call-cards/MarginToolCallCards.vue` with `tool-call-cards.json`. Use `MarginExampleTabs` in the documentation preview.
 
 ## When to use
 
-- Show structured tool activity inside a single agent step.
-- Summarize multiple related tool calls without flooding the transcript.
+Group related tool calls inside a Relay agent turn. Keep outcomes, latency, and source context visible while Maestro is thinking.
 
 ## When not to use
 
-- Do not use it for raw logs or full traces.
-- Do not flatten approvals and human input into tool rows.
+Use a trace viewer for raw logs or full execution trees. Keep approvals and human input in their own workflow surfaces.
 
 ## Installation
 
-```vue
-import definition from '../.vitepress/theme/affectui/data/tool-call-cards.json'
-import MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'
-
-<MarginAffectUiPattern :definition="definition" />
-```
+Import the component, JSON fixture, and margin-tool-call-cards.css. Mount under html[data-tpl="margin"] with Margin surface, ink, muted, line, soft, and bg tokens.
 
 ## Usage
 
-```vue
-<MarginAffectUiPattern :definition="definition" />
-```
+Pass a definition snapshot from the session host. The preview uses manual Advance demo and Reset demo controls; Retry call queues a failed synthetic call. No network requests or timers execute tools. Timings are fixture samples, not a live clock.
 
 ## API reference
 
-- `meta`: Header copy, badges, and route context.
-- `controls`: Optional grouped view switches like Running vs Review.
-- `panels`: Grouped rows and timelines for tool bundles and follow-up events.
-- `footerNote`: Short note clarifying what the demo is showing.
+definition: Object, defaults to tool-call-cards.json. Top-level fields: type, meta, session, groups, footerNote. Each group has id, title, calls. Each call has a globally unique id, name, description, status (queued, running, success, failed), latencyMs (nonnegative milliseconds or null), source (provider, context), input, and output. The retry event emits { callId, groupId }; the host owns status updates. Local filters and display toggles never mutate definition. Replace the snapshot to update a turn; group and call IDs must remain stable.
 
 ## Keyboard interactions
 
-- `Tab / Shift+Tab`: Move between grouped view toggles and interactive cards.
-- `Enter / Space`: Activate a grouped control.
+Tab / Shift+Tab move through filters, display toggles, disclosure summaries, and retry actions. Enter / Space activate buttons and expand or collapse native details/summary disclosures. There are no global shortcuts or focus traps.
 
 ## Accessibility
 
-- Use visible labels, status text, and focus rings; do not rely on color alone.
-- Keep interactive targets keyboard reachable in DOM order.
-- Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset.
+Native buttons expose aria-pressed for filters and display toggles. Native details/summary exposes expanded state without duplicate ARIA. A polite, atomic status announces completion counts; the progress element has a visible summary and an accessible label. Every status has text as well as a visual border. Retry has a call-specific accessible label. Preserve the 2px #6389ea focus outline and 3px offset. Collapsed results stay out of keyboard order.
 
 ## Motion
 
-- Transitions use var(--motion-duration) for state changes and become instant under prefers-reduced-motion: reduce.
-- Motion should clarify selection, state, and grouping; it should never hide the underlying data.
+Transitions use var(--motion-duration). The thinking dot pulses only while calls are active. Under prefers-reduced-motion: reduce, animations and transitions stop; status text and the progress value still communicate activity.
 
 ## Responsive behavior
 
-- Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.
-- Panels, chips, and controls should wrap cleanly with no horizontal scrolling.
+Below 860px, timings wrap below call names. Below 560px, the header stacks, the progress bar fills its row, and group padding shrinks. Tool inputs, worktree paths, and source context wrap without horizontal scrolling.
 
 ## Notes for AI
 
-- Keep the JSON definition and the rendered preview semantically aligned.
-- Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
-- Prefer deterministic copy over vague placeholder language.
+Preserve the /margin/tool-call-cards route and the dedicated TOOL_CALL_CARDS_SCHEMA. Keep all six calls across ClickUp task sync, GitHub context, and Render follow-up aligned with the JSON fixture. Use synthetic Relay, Hoy, Maestro, Sessions, PR Auto-Pilot, General Tasks, and worktree context. Never execute tools from the preview. Do not sum parallel call timings into turn latency. Render untrusted input and output as text, never HTML. Retries are host requests; do not claim success before a host update.

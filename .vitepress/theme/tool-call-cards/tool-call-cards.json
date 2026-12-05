@@ -1,0 +1,111 @@
+{
+  "type": "tool-call-cards",
+  "meta": {
+    "title": "Tool call activity",
+    "subtitle": "Grouped tool-call cards for one agent turn."
+  },
+  "session": {
+    "id": "demo-session-42",
+    "label": "PR Auto-Pilot \u00b7 turn 04",
+    "worktree": "relay/review-128"
+  },
+  "groups": [
+    {
+      "id": "clickup",
+      "title": "ClickUp task sync",
+      "calls": [
+        {
+          "id": "task",
+          "name": "get_task",
+          "description": "Fetch task details",
+          "status": "success",
+          "latencyMs": 180,
+          "input": "taskId: demo-842",
+          "output": "Task context loaded for PR Auto-Pilot.",
+          "source": {
+            "provider": "ClickUp",
+            "context": "General Tasks / synthetic task 842"
+          }
+        },
+        {
+          "id": "status",
+          "name": "list_statuses",
+          "description": "Resolve the status map",
+          "status": "success",
+          "latencyMs": 120,
+          "input": "listId: demo-general",
+          "output": "6 statuses available.",
+          "source": {
+            "provider": "ClickUp",
+            "context": "General Tasks / status map"
+          }
+        },
+        {
+          "id": "hints",
+          "name": "get_related_tasks",
+          "description": "Find related PR hints",
+          "status": "success",
+          "latencyMs": 120,
+          "input": "taskId: demo-842",
+          "output": "Found one related PR reference.",
+          "source": {
+            "provider": "ClickUp",
+            "context": "General Tasks / related work"
+          }
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "title": "GitHub context",
+      "calls": [
+        {
+          "id": "pr",
+          "name": "get_pull_request",
+          "description": "Load branch and review context",
+          "status": "running",
+          "latencyMs": 640,
+          "input": "repo: relay, pull: 128",
+          "output": "Waiting for PR metadata.",
+          "source": {
+            "provider": "GitHub",
+            "context": "relay / PR #128"
+          }
+        },
+        {
+          "id": "reviews",
+          "name": "list_review_threads",
+          "description": "Read unresolved review notes",
+          "status": "failed",
+          "latencyMs": 1800,
+          "input": "repo: relay, pull: 128",
+          "output": "Request timed out. Cached metadata is available; review notes need a retry.",
+          "source": {
+            "provider": "GitHub",
+            "context": "relay / PR #128 / reviews"
+          }
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "Render follow-up",
+      "calls": [
+        {
+          "id": "summary",
+          "name": "compose_summary",
+          "description": "Prepare an operator next step",
+          "status": "queued",
+          "latencyMs": null,
+          "input": "session: demo-session-42",
+          "output": "Waiting for operator playback. No summary has been generated.",
+          "source": {
+            "provider": "Relay",
+            "context": "Hoy / Maestro / Sessions"
+          }
+        }
+      ]
+    }
+  ],
+  "footerNote": "Synthetic session data. Calls may run in parallel; individual timings are not total turn latency."
+}
