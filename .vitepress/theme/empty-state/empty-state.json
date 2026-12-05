@@ -1,0 +1,139 @@
+{
+  "type": "empty-state",
+  "scenarios": [
+    {
+      "id": "first-use",
+      "number": "01",
+      "label": "First use",
+      "surface": "Sessions",
+      "context": "A fresh workspace",
+      "title": "No sessions yet",
+      "detail": "Start a new Maestro session or open an existing thread from the sidebar.",
+      "icon": "○",
+      "reason": "No Maestro sessions have been started.",
+      "guidance": "Start a session with a clean worktree, or browse recent history.",
+      "resultTitle": "Recent Maestro sessions",
+      "initialQuery": "",
+      "primary": {
+        "id": "start-session",
+        "label": "Start session"
+      },
+      "secondary": {
+        "id": "open-history",
+        "label": "Open history"
+      },
+      "items": [
+        {
+          "id": "session-pr",
+          "title": "PR Auto-Pilot · Review #184",
+          "detail": "templates · worktrees/pr-184 · Maestro",
+          "status": "Ready",
+          "owner": "You"
+        },
+        {
+          "id": "session-tasks",
+          "title": "General Tasks · Plan next iteration",
+          "detail": "Relay · ClickUp intake · Maestro",
+          "status": "Draft",
+          "owner": "Team"
+        }
+      ],
+      "initialFilters": {
+        "owner": "All",
+        "status": "All"
+      }
+    },
+    {
+      "id": "no-results",
+      "number": "02",
+      "label": "No results",
+      "surface": "Sessions",
+      "context": "Search & filters",
+      "title": "No results for current filters",
+      "detail": "Clear the active owner and status filters to widen the current view.",
+      "icon": "⌕",
+      "reason": "The current search and filters exclude every session.",
+      "guidance": "Clear the search and owner/status filters or edit them without leaving the current surface.",
+      "resultTitle": "Matching sessions",
+      "initialQuery": "deployment",
+      "primary": {
+        "id": "clear-filters",
+        "label": "Clear filters"
+      },
+      "secondary": {
+        "id": "edit-menu",
+        "label": "Edit menu"
+      },
+      "items": [
+        {
+          "id": "session-pr",
+          "title": "PR Auto-Pilot · Review #184",
+          "detail": "templates · worktrees/pr-184 · Maestro",
+          "status": "Ready",
+          "owner": "You"
+        },
+        {
+          "id": "session-tasks",
+          "title": "General Tasks · Plan next iteration",
+          "detail": "Relay · ClickUp intake · Maestro",
+          "status": "Draft",
+          "owner": "Team"
+        }
+      ],
+      "initialFilters": {
+        "owner": "You",
+        "status": "Waiting"
+      }
+    },
+    {
+      "id": "cleared",
+      "number": "03",
+      "label": "All clear",
+      "surface": "Approvals",
+      "context": "Nothing waiting on you",
+      "title": "All clear",
+      "detail": "There are no waiting approvals right now. Use this quiet state to review queued follow-up work.",
+      "icon": "✓",
+      "reason": "Every approval in this preview has been reviewed.",
+      "guidance": "Open the follow-up queue or review the same work in Hoy.",
+      "resultTitle": "Follow-up queue",
+      "initialQuery": "",
+      "primary": {
+        "id": "open-queue",
+        "label": "Open queue"
+      },
+      "secondary": {
+        "id": "view-hoy",
+        "label": "View Hoy"
+      },
+      "items": [
+        {
+          "id": "follow-up",
+          "title": "Review release notes",
+          "detail": "General Tasks · templates · Hoy",
+          "status": "Queued",
+          "owner": "You"
+        },
+        {
+          "id": "worktree",
+          "title": "Inspect worktree changes",
+          "detail": "PR Auto-Pilot · worktrees/pr-184",
+          "status": "Queued",
+          "owner": "Team"
+        }
+      ],
+      "initialFilters": {
+        "owner": "All",
+        "status": "All"
+      }
+    }
+  ],
+  "newSession": {
+    "id": "session-new",
+    "title": "Untitled Maestro session",
+    "detail": "templates · New worktree · Ready for your first prompt",
+    "status": "Draft",
+    "owner": "You"
+  },
+  "footerNote": "Empty states should always answer: what happened, why, and what should the operator do next?"
+}
