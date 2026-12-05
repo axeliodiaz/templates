@@ -131,3 +131,10 @@ export const FLOW_BUILDER_SCHEMA = [
   { field: 'options', role: 'Operation catalogs keyed by block kind; each entry has value, label, detail.' },
   { field: 'scenarios', role: 'Synthetic events with unique id, label, pr, event, taskLinked, checksPassed.' },
 ]
+export const USAGE_METER_SCHEMA = [
+  { field: 'type', role: 'Discriminator `usage-meter`.' },
+  { field: 'title', role: 'Visible quota header.' },
+  { field: 'subtitle', role: 'Run-window planning context.' },
+  { field: 'windows', role: 'Quota windows with unique id, label, unit, used ≥ 0, limit > 0, reset text, and warningAt ratio (0–1); numbers must be finite.' },
+  { field: 'agents', role: 'Agents with unique id, label, detail, and positive finite costs per run keyed by every window id.' },
+]
