@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginAgentLanesDoc from '../.vitepress/theme/affectui/MarginAgentLanesDoc.vue'
+import MarginAgentLanesDoc from '../.vitepress/theme/agent-lanes/MarginAgentLanesDoc.vue'
 </script>
 
 # Agent lanes
