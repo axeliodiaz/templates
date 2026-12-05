@@ -138,3 +138,13 @@ export const USAGE_METER_SCHEMA = [
   { field: 'windows', role: 'Quota windows with unique id, label, unit, used ≥ 0, limit > 0, reset text, and warningAt ratio (0–1); numbers must be finite.' },
   { field: 'agents', role: 'Agents with unique id, label, detail, and positive finite costs per run keyed by every window id.' },
 ]
+export const DIFF_TIMELINE_SCHEMA = [
+  { field: 'type', role: 'Discriminator `diff-timeline`.' },
+  { field: 'meta', role: 'Review header: eyebrow, title, subtitle, repo, pr, prTitle, base, branch, day.' },
+  { field: 'events', role: 'Chronological records: unique id, kind (push/comment/resolution), time, datetime (UTC), actor, title, detail, commit.' },
+  { field: 'events[].files', role: 'Push excerpts: path and lines with kind (context/add/remove) and text. Relative to the previous checkpoint.' },
+  { field: 'events[].path', role: 'Comment source location, including line number.' },
+  { field: 'events[].commentId', role: 'Resolution target: an earlier comment id. Seeds local resolved state.' },
+  { field: 'defaultEventId', role: 'Initial selection; falls back to the first visible event when missing or invalid.' },
+  { field: 'footerNote', role: 'Reviewer guidance below the live selection notice.' },
+]
