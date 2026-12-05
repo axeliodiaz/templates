@@ -1,0 +1,69 @@
+html[data-tpl='margin'] .mg-ma {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  color: var(--ink, #22252b);
+  text-align: left;
+}
+html[data-tpl='margin'] .mg-ma *,
+html[data-tpl='margin'] .mg-ma-demo__composer { box-sizing: border-box; min-width: 0; }
+html[data-tpl='margin'] .mg-ma__session,
+html[data-tpl='margin'] .mg-ma__author,
+html[data-tpl='margin'] .mg-ma__code-head,
+html[data-tpl='margin'] .mg-ma__actions,
+html[data-tpl='margin'] .mg-ma__feedback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+html[data-tpl='margin'] .mg-ma__session { justify-content: space-between; margin-bottom: 20px; }
+html[data-tpl='margin'] .mg-ma__session h3 { margin: 4px 0; font-size: 22px; letter-spacing: -0.02em; }
+html[data-tpl='margin'] .mg-ma__eyebrow { margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+html[data-tpl='margin'] .mg-ma__muted,
+html[data-tpl='margin'] .mg-ma__footnote { color: var(--muted); font-size: 12px; margin: 4px 0; }
+html[data-tpl='margin'] .mg-ma__badge { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; }
+html[data-tpl='margin'] .mg-ma__message { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+html[data-tpl='margin'] .mg-ma__author { font-size: 13px; }
+html[data-tpl='margin'] .mg-ma__author > :last-child { margin-left: auto; }
+html[data-tpl='margin'] .mg-ma__avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--soft); font-weight: 700; }
+html[data-tpl='margin'] .mg-ma__body { margin: 20px 0; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+html[data-tpl='margin'] .mg-ma__code { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; }
+html[data-tpl='margin'] .mg-ma__code-head { justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12px; }
+html[data-tpl='margin'] .mg-ma__code-head strong { overflow-wrap: anywhere; }
+html[data-tpl='margin'] .mg-ma__language { display: block; color: var(--muted); font-size: 11px; }
+html[data-tpl='margin'] .mg-ma pre { margin: 0; padding: 18px; overflow: auto; max-height: 420px; background: transparent; color: var(--ink); line-height: 1.65; font-size: 12px; white-space: pre; }
+html[data-tpl='margin'] .mg-ma pre code { padding: 0; background: transparent; color: inherit; font: inherit; font-family: var(--vp-font-family-mono, monospace); }
+html[data-tpl='margin'] .mg-ma button {
+  min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer;
+  transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease;
+}
+html[data-tpl='margin'] .mg-ma button:hover,
+html[data-tpl='margin'] .mg-ma button[aria-pressed='true'] { border-color: #6389ea; background: var(--soft); }
+html[data-tpl='margin'] .mg-ma .mg-ma__primary { margin-left: auto; background: var(--ink); color: var(--surface); }
+html[data-tpl='margin'] .mg-ma .mg-ma__expand { width: 100%; border-radius: 0; border-width: 1px 0 0; background: transparent; }
+html[data-tpl='margin'] .mg-ma__actions { margin-top: 18px; gap: 8px; }
+html[data-tpl='margin'] .mg-ma__feedback { gap: 4px; }
+html[data-tpl='margin'] .mg-ma button:disabled { opacity: 0.5; cursor: not-allowed; }
+html[data-tpl='margin'] .mg-ma button:focus-visible,
+html[data-tpl='margin'] .mg-ma pre:focus-visible,
+html[data-tpl='margin'] .mg-ma-demo__composer textarea:focus-visible { outline: 2px solid #6389ea; outline-offset: 3px; }
+html[data-tpl='margin'] .mg-ma__notice { margin: 16px 0 8px; font-size: 13px; }
+html[data-tpl='margin'] .mg-ma-demo__composer { display: grid; gap: 8px; width: min(100%, 900px); margin: 20px auto 0; color: var(--muted); font-size: 12px; }
+html[data-tpl='margin'] .mg-ma-demo__composer textarea { width: 100%; resize: vertical; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--surface); color: var(--ink); font: inherit; }
+@media (max-width: 560px) {
+  html[data-tpl='margin'] .mg-ma__message { padding: 14px; }
+  html[data-tpl='margin'] .mg-ma__actions { align-items: stretch; flex-direction: column; }
+  html[data-tpl='margin'] .mg-ma .mg-ma__primary { margin-left: 0; }
+  html[data-tpl='margin'] .mg-ma__feedback > button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-tpl='margin'] .mg-ma button { transition: none; }
+}
+/* Keep preview text independent of the surrounding VitePress prose palette. */
+html[data-tpl='margin'] section.mg-ma :is(h3, p, strong) { color: var(--ink); }
+html[data-tpl='margin'] .mg-ma .mg-ma__eyebrow,
+html[data-tpl='margin'] .mg-ma .mg-ma__muted,
+html[data-tpl='margin'] .mg-ma .mg-ma__footnote { color: var(--muted); }
+html[data-tpl='margin'] .mg-ma button.mg-ma__primary,
+html[data-tpl='margin'] .mg-ma button.mg-ma__primary:hover { background: var(--ink); color: var(--surface); -webkit-text-fill-color: currentColor; }
