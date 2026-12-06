@@ -53,6 +53,10 @@ The colors come from the live Umail stylesheet and Bootstrap 2 build, mapped to 
 - Bootstrap and Motion load from jsDelivr with Bootstrap pinned and integrity-checked.
 
 
+## Payment ticket
+
+[Open the Umail payment ticket demo](/umail/payment-ticket) for a synthetic payment confirmation as a perforated comprobante with ticket number, card preview, scan and tear-off stub in this template language.
+
 ## Agent orchestration
 
 [Open the Umail orchestration demo](/umail/agent-orchestration) for a simulated multi-agent run, trace, usage and events in this template language.

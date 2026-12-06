@@ -31,9 +31,32 @@ Payment ticket confirms a payment and shows a perforated comprobante with ticket
 
 ## Catalog scope matrix {#catalog-scope-matrix}
 
-| Template | Demo route | Variants | Adapter |
-| --- | --- | --- | --- |
-| See inventory in `.vitepress/theme/payment-ticket/inventory.json` | `/<template>/payment-ticket` | Per template | Host tokens via `.ticket-<id>` |
+Inventory from `.vitepress/theme/payment-ticket/inventory.json`. Each distinct template language has a nested `/…/payment-ticket` route.
+
+| Template | Source | Demo route | Variants | Adapter |
+| --- | --- | --- | --- | --- |
+| Assay | /assay | [/assay/payment-ticket](/assay/payment-ticket) | Light only | Assay evaluation lab palette |
+| Felix | /felix | [/felix/payment-ticket](/felix/payment-ticket) | Light + dark | Felix route tokens |
+| Meadow | /home-care | [/home-care/payment-ticket](/home-care/payment-ticket) | Light + local dark | Local homecare palette |
+| Margin | /margin | [/margin/payment-ticket](/margin/payment-ticket) | Light + dark | Page-theme tokens |
+| Evertrue | /evertrue | [/evertrue/payment-ticket](/evertrue/payment-ticket) | Light only | Fixed cream terminal palette |
+| Sentinel | /agent-security | [/agent-security/payment-ticket](/agent-security/payment-ticket) | Light + local dark | Local lab palette |
+| Brief | /agent-onboarding | [/agent-onboarding/payment-ticket](/agent-onboarding/payment-ticket) | Light + local dark | Local lab palette |
+| Pace | /fitness; /pace | [/pace/payment-ticket](/pace/payment-ticket) | Light + dark | Shared page-theme family |
+| Cargo | /trade-finance | [/trade-finance/payment-ticket](/trade-finance/payment-ticket) | Light + dark | Page-theme tokens |
+| Trial journey | /trial-journey | [/trial-journey/payment-ticket](/trial-journey/payment-ticket) | Dark only | Chart example dark shell |
+| Relay | /relay | [/relay/payment-ticket](/relay/payment-ticket) | Light + dark | Page-theme tokens |
+| Folio | /folio; /trading-panel | [/folio/payment-ticket](/folio/payment-ticket) | Light + dark | Shared page-theme family |
+| Spark | /spark; /spark-analytics | [/spark/payment-ticket](/spark/payment-ticket) | Light + dark | Shared page-theme family |
+| Bastion | /bastion | [/bastion/payment-ticket](/bastion/payment-ticket) | Light + dark | Page-theme tokens |
+| Lustro | /lustro | [/lustro/payment-ticket](/lustro/payment-ticket) | Light + dark | Default shell and Lustro switch |
+| PulseFit | /pulsefit | [/pulsefit/payment-ticket](/pulsefit/payment-ticket) | Light + dark | Dedicated theme classes |
+| Scopecraft | /scopecraft | [/scopecraft/payment-ticket](/scopecraft/payment-ticket) | Light + dark | Dedicated theme classes |
+| Lumen | /lumen | [/lumen/payment-ticket](/lumen/payment-ticket) | Light + dark | Dedicated theme classes |
+| Pawprint | /pawprint | [/pawprint/payment-ticket](/pawprint/payment-ticket) | Light + dark | Dedicated theme classes |
+| Umail | /umail | [/umail/payment-ticket](/umail/payment-ticket) | Light + dark | Legacy page-theme tokens |
+| Fixtrack | /fixtrack | [/fixtrack/payment-ticket](/fixtrack/payment-ticket) | Light + dark | Legacy page-theme tokens |
+| Crestway | /crestway-financials | [/crestway-financials/payment-ticket](/crestway-financials/payment-ticket) | Light + dark | Legacy page-theme tokens |
 
 Screenshot evidence is produced by `tests/payment-ticket.cjs` for supported variants at 1720 and 390 px.
 

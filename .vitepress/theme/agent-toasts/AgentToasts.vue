@@ -3,7 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vu
 import AgentToaster from './AgentToaster.vue'
 import { createToastStore } from './toast.store'
 import { motionProfile } from './toast.motion'
-import { runCompactScript, runPlaySequence, runRetryScript, samples } from './toast.sample'
+import { placementOptions, resolvePlacement, type ToastPlacementId } from './toast.placement'
+import { applyPlayFinalState, runCompactScript, runPlaySequence, runRetryScript, samples } from './toast.sample'
 import type { AgentToastData } from './toast.model'
 import './toasts.css'
 
@@ -24,18 +25,19 @@ const localDark = ref(false)
 const forceReduced = ref(false)
 const reduced = ref(false)
 const spotlightId = ref<string | null>(null)
+const placementId = ref<ToastPlacementId>('stage-bottom-right')
 const playTimers: (() => void)[] = []
 let retryCancel: (() => void) | undefined
 let compactCancel: (() => void) | undefined
 let reducedMedia: MediaQueryList | undefined
 let reducedHandler: (() => void) | undefined
-let narrowMedia: MediaQueryList | undefined
-let narrowHandler: (() => void) | undefined
 let visibilityHandler: (() => void) | undefined
+let autoplayStarted = false
 
 const localDarkThemes = new Set(['meadow', 'sentinel', 'brief'])
 const showDark = computed(() => localDarkThemes.has(props.theme))
 const profile = computed(() => motionProfile(props.theme ?? 'lustro'))
+const placement = computed(() => resolvePlacement(placementId.value))
 
 const store = createToastStore()
 onMounted(() => {
@@ -53,7 +55,6 @@ watch(expanded, v => {
 })
 
 const items = computed(() => store.state.items)
-const placement = ref<'bottom-right' | 'bottom-center'>('bottom-right')
 
 function clearPlay() {
   playTimers.forEach(c => c())
@@ -70,6 +71,10 @@ function onClear() {
 
 function onPlay() {
   clearPlay()
+  if (reduced.value) {
+    applyPlayFinalState(d => store.push(d), () => store.clear())
+    return
+  }
   const cancel = runPlaySequence(d => store.push(d), (id, d) => store.update(id, d), () => store.clear())
   playTimers.push(cancel)
 }
@@ -103,8 +108,14 @@ function applyDemoState() {
 
 watch(() => props.demoState, applyDemoState)
 
+function startAutoplay() {
+  if (autoplayStarted || props.demoState) return
+  autoplayStarted = true
+  onPlay()
+}
+
 function onStagePointerDown(e: PointerEvent) {
-  const region = stageRef.value?.querySelector('.atoast__region')
+  const region = stageRef.value?.querySelector('.atoast__region--stage')
   if (!region || region.contains(e.target as Node)) return
   expanded.value = false
   toasterRef.value?.collapseTouch()
@@ -118,25 +129,19 @@ onMounted(() => {
   }
   reducedMedia.addEventListener('change', reducedHandler)
   reducedHandler()
-  narrowMedia = matchMedia('(max-width: 480px)')
-  narrowHandler = () => {
-    placement.value = narrowMedia!.matches ? 'bottom-center' : 'bottom-right'
-  }
-  narrowMedia.addEventListener('change', narrowHandler)
-  narrowHandler()
   visibilityHandler = () => {
     if (document.hidden) store.pause('hidden')
     else store.resume('hidden')
   }
   document.addEventListener('visibilitychange', visibilityHandler)
   applyDemoState()
+  if (!props.demoState) startAutoplay()
 })
 
 onBeforeUnmount(() => {
   clearPlay()
   store.dispose()
   reducedMedia?.removeEventListener('change', reducedHandler!)
-  narrowMedia?.removeEventListener('change', narrowHandler!)
   if (visibilityHandler) document.removeEventListener('visibilitychange', visibilityHandler)
 })
 
@@ -152,6 +157,12 @@ const rootClass = computed(() => [
 <template>
   <div :class="rootClass">
     <div class="atoast__bar" role="toolbar" aria-label="Toast demo controls">
+      <label class="atoast__field">
+        <span class="atoast__field-label">Placement</span>
+        <select v-model="placementId" class="atoast__select" aria-label="Placement">
+          <option v-for="opt in placementOptions" :key="opt.id" :value="opt.id">{{ opt.label }}</option>
+        </select>
+      </label>
       <button type="button" class="atoast__btn" @click="onPlay">Play sequence</button>
       <button type="button" class="atoast__btn" @click="pushOne(samples.session)">Session</button>
       <button type="button" class="atoast__btn" @click="pushOne(samples.testsPassed)">Tests</button>
@@ -178,11 +189,13 @@ const rootClass = computed(() => [
     <div ref="stageRef" class="atoast__stage" @pointerdown.capture="onStagePointerDown">
       <p v-if="!items.length" class="atoast__empty">No notifications yet. Use Play sequence or the buttons above.</p>
       <AgentToaster
+        v-if="placement.mode === 'stage'"
         ref="toasterRef"
         :items="items"
         :queued="store.queueCount()"
         v-model:expanded="expanded"
-        :placement="placement === 'bottom-center' ? 'bottom-center' : 'bottom-right'"
+        mode="stage"
+        :placement="placement.anchor"
         :reduced="reduced"
         :spotlight-id="spotlightId"
         @pause="r => store.pause(r)"
@@ -192,5 +205,21 @@ const rootClass = computed(() => [
         @spot="id => (spotlightId = id)"
       />
     </div>
+    <AgentToaster
+      v-if="placement.mode === 'viewport'"
+      ref="toasterRef"
+      :items="items"
+      :queued="store.queueCount()"
+      v-model:expanded="expanded"
+      mode="viewport"
+      :placement="placement.anchor"
+      :reduced="reduced"
+      :spotlight-id="spotlightId"
+      @pause="r => store.pause(r)"
+      @resume="r => store.resume(r)"
+      @dismiss="(id, r) => store.dismiss(id, r)"
+      @action="onAction"
+      @spot="id => (spotlightId = id)"
+    />
   </div>
 </template>
