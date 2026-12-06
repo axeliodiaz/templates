@@ -24,4 +24,4 @@ function reset(){dataset.value='A';state.value='ready';selected.value=0;sweep.va
 
 /* Felix-only native control accent. */
 :is(input[type=range],input[type=checkbox],input[type=radio]){accent-color:var(--vp-c-brand-1)}
-</style>
+@media(min-width:768px){.rbusage-demo :is(button,select){min-height:36px;box-sizing:border-box}}@media(max-width:767px){.rbusage-demo :is(button,select){min-height:44px;box-sizing:border-box}.rbusage-demo svg text{font-size:13px}.rbusage-demo label:has(input[type=checkbox]){min-height:44px;align-items:center}}</style>

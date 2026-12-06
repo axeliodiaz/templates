@@ -17,4 +17,4 @@ function reset(){dataset.value='A';state.value='ready';selected.value=0}
 
 <style scoped>
 @media(max-width:500px){.blusage-data :is(td,th){padding:4px!important;font-size:11px}.blusage-data td{overflow-wrap:anywhere}}
-</style>
+@media(min-width:768px){.blusage-demo :is(button,select){min-height:36px;box-sizing:border-box}}@media(max-width:767px){.blusage-demo :is(button,select){min-height:44px;box-sizing:border-box}.blusage-demo svg text{font-size:13px}.blusage-demo label:has(input[type=checkbox]){min-height:44px;align-items:center}}</style>
