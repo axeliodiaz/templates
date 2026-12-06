@@ -50,7 +50,7 @@ import AgentToasts from './.vitepress/theme/agent-toasts/AgentToasts.vue'
 
 ## Interaction, accessibility and motion
 
-Demo controls (`Play sequence`, per-variant triggers, `Expanded`, `Auto-hide`) live inside the module toolbar. **Play sequence** runs on click only. Persistent action toasts skip autodismiss. `prefers-reduced-motion: reduce` disables shimmer, blur spotlight, and transform transitions.
+Demo controls (`Placement`, `Play sequence`, per-variant triggers, `Expanded`, `Auto-hide`) live inside the module toolbar. The demo **autoplays** the sample sequence on load and **Play sequence** repeats it. Choose placement in the stage or fixed to the viewport (bottom right, bottom center, top right). Persistent action toasts skip autodismiss. With `prefers-reduced-motion: reduce`, autoplay and Play apply the final static stack without timed motion; shimmer, blur spotlight, and transform transitions stay off.
 
 | Reduced motion | Behavior |
 | --- | --- |

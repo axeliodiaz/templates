@@ -20,6 +20,10 @@ Select companies and metrics, inspect monthly EBITDA, expand variance drivers an
 Charts draw in on load. The shared layer adds a 4px entrance and color transitions on controls, without lifting cards: Crestway stays corporate. Reduced motion disables animation. Native dialogs support Escape. Layout stacks on narrow screens. Tokens are on `html[data-tpl="crestway"]` with `--m-hover: 0px`.
 
 
+## Payment ticket
+
+[Open the Crestway payment ticket demo](/crestway-financials/payment-ticket) for a synthetic payment confirmation as a perforated comprobante with ticket number, card preview, scan and tear-off stub in this template language.
+
 ## Agent orchestration
 
 [Open the Crestway orchestration demo](/crestway-financials/agent-orchestration) for a simulated multi-agent run, trace, usage and events in this template language.

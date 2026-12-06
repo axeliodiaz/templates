@@ -16,9 +16,17 @@
 .atoast__btn{height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--at-line);background:var(--at-paper);font-size:13px;font-weight:600;cursor:pointer;color:var(--at-ink)}
 .atoast__btn:hover{background:color-mix(in srgb,var(--at-ink) 6%,var(--at-paper))}
 .atoast__btn[aria-pressed="true"]{background:var(--at-ink);color:var(--at-paper)}
+.atoast__field{display:inline-flex;align-items:center;gap:6px}
+.atoast__field-label{font-size:12px;font-weight:600;color:var(--at-muted)}
+.atoast__select{height:32px;max-width:min(240px,100%);padding:0 10px;border-radius:999px;border:1px solid var(--at-line);background:var(--at-paper);font-size:13px;font-weight:600;color:var(--at-ink);cursor:pointer}
 .atoast__stage{position:relative;min-height:520px;height:520px;background:var(--at-stage);border:1px solid var(--at-line);border-radius:calc(var(--at-radius) + 6px);overflow:hidden}
 .atoast__empty{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--at-muted);font-size:13px;margin:0}
 .atoast__region{position:absolute;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);z-index:2}
+.atoast__region--top-right{top:16px;bottom:auto}
+.atoast__region--viewport{position:fixed;z-index:var(--vp-z-index-local-nav,50);max-height:min(568px,calc(100dvh - 24px))}
+.atoast__region--viewport.atoast__region--bottom-right{right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));left:auto}
+.atoast__region--viewport.atoast__region--bottom-center{left:50%;right:auto;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px))}
+.atoast__region--viewport.atoast__region--top-right{top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:auto;left:auto}
 .atoast__region--bottom-center{left:8px;right:8px;margin:0 auto}
 .atoast .atoast__list{list-style:none;margin:0;padding:0;position:relative;min-height:64px;pointer-events:none}
 .atoast .atoast__list--expanded{display:flex;flex-direction:column;gap:8px;max-height:456px;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;padding-top:4px}
@@ -57,7 +65,7 @@
 .atoast__stroke--ok{stroke:var(--at-ok)}.atoast__stroke--bad{stroke:var(--at-bad)}.atoast__stroke--info{stroke:var(--at-info)}.atoast__stroke--muted{stroke:color-mix(in srgb,var(--at-muted) 60%,transparent)}
 .atoast-page .VPDoc .container{max-width:1560px!important}
 .atoast-page .VPDoc .content,.atoast-page .VPDoc .content-container{max-width:none!important;width:100%}
-@media(max-width:480px){.atoast__stage{min-height:600px;height:600px}.atoast__region{left:8px;right:8px;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 8px))}.atoast__card{min-height:60px;gap:10px}.atoast__close::before{content:"";position:absolute;inset:-8px}}
+@media(max-width:480px){.atoast__stage{min-height:600px;height:600px}.atoast__region--stage.atoast__region--bottom-right,.atoast__region--stage.atoast__region--bottom-center{left:8px;right:8px;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 8px))}.atoast__region--stage.atoast__region--top-right{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px));right:8px;left:auto;bottom:auto}.atoast__card{min-height:60px;gap:10px}.atoast__close::before{content:"";position:absolute;inset:-8px}}
 @media(min-width:481px){.atoast__region--bottom-center{left:auto;right:16px;width:min(360px,calc(100% - 32px))}}
 @media(prefers-reduced-motion:reduce){.atoast__item{transition:none!important}.atoast__card--busy .atoast .atoast__title{animation:none}}
 html.tpl-dark .atoast{--at-shadow:0 0 0 1px var(--at-line),0 12px 32px rgba(0,0,0,.45);--at-warn:#fbbf24;--at-cell:color-mix(in srgb,var(--at-ink) 16%,var(--at-paper))}
@@ -130,6 +138,8 @@ html[data-tpl="crestway"].tpl-dark .atoast-crestway{--at-stage:#1c1d20;--at-pape
   .atoast .atoast__region { width:calc(100% - 16px); max-height:568px; }
   .atoast .atoast__bar button { min-height:44px; height:auto; padding:8px; }
   .atoast .atoast__act { max-width:92px; padding:0 8px; }
+  .atoast .atoast__field { flex:1 1 100%; min-width:0; }
+  .atoast .atoast__select { width:100%; max-width:100%; }
 }
 .atoast.is-reduced .atoast__item { transition:none!important; }
 .atoast.is-reduced .atoast__card { animation:none!important; }
