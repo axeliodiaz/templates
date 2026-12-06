@@ -46,7 +46,7 @@ A standalone original job economics template. Responsive, local interactive stat
 .lab :is(h2,h3,p){color:inherit;border:0;padding:0;margin:0 0 12px}
 .lab h2{font-size:25px;letter-spacing:-.5px;line-height:1.3}
 .lab h3{font-size:15px}
-.lab small{display:block;font-size:10px;color:var(--muted)}
+.lab small{display:block;font-size:11px;color:var(--muted)}
 .lab button,.lab input,.lab select,.lab textarea{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit}
 .lab button{cursor:pointer;transition:background .16s,border-color .16s}
 .lab button:hover:not(:disabled),.lab button.active{border-color:#6389ea;background:var(--soft)}
@@ -63,7 +63,7 @@ A standalone original job economics template. Responsive, local interactive stat
 .lab-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:18px;align-items:start}
 .lab-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;min-width:0}
 .lab-card footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:20px;padding-top:15px;font-size:11px}
-.lab-legend{font-size:10px;color:var(--muted);margin:15px 0!important}
+.lab-legend{font-size:11px;color:var(--muted);margin:15px 0!important}
 .lab-legend span{color:#1e4eaa;margin-left:10px}
 .lab-legend b{color:#c44186;margin-left:10px}
 .lab-cost{display:grid;grid-template-columns:1fr 1.1fr;gap:8px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
@@ -83,7 +83,7 @@ A standalone original job economics template. Responsive, local interactive stat
 .lab aside{background:var(--soft);padding:15px;border-radius:9px;margin:20px 0}
 .lab aside p{font-size:12px;margin:8px 0 15px}
 .lab-timeline{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:0!important;margin-top:20px}
-.lab-timeline li{border-top:2px solid #6389ea;padding:10px 0 0!important;font-size:10px;min-width:0}
+.lab-timeline li{border-top:2px solid #6389ea;padding:10px 0 0!important;font-size:11px;min-width:0}
 .lab-timeline li strong{display:block;margin:5px 0}
 .lab-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lab progress{display:block;width:100%;height:12px;accent-color:#6389ea;margin:15px 0}
@@ -92,7 +92,7 @@ A standalone original job economics template. Responsive, local interactive stat
 .lab-ticks .faint{opacity:.2}
 .lab-chart{display:flex;gap:10px;align-items:end;height:230px}
 .lab-chart>div{flex:1;display:flex;flex-direction:column;gap:3px;text-align:center}
-.lab-chart b{font-size:10px}
+.lab-chart b{font-size:11px}
 .lab-chart i{display:block;border-radius:5px;min-height:4px}
 .lab-chart .allowed{background:linear-gradient(#9acbff,#277ee7)}
 .lab-chart .blocked{background:linear-gradient(#ffa6a6,#e74d5e)}
@@ -114,7 +114,7 @@ A standalone original job economics template. Responsive, local interactive stat
 .lab-topology g.chosen rect,.lab-topology g:focus-visible rect{stroke:#6389ea;stroke-width:3}
 .lab-topology g:focus{outline:none}
 .lab-topology text{fill:var(--ink);font:600 12px system-ui,sans-serif}
-.lab-topology .node-small{font-size:10px;font-weight:400;fill:var(--muted)}
+.lab-topology .node-small{font-size:11px;font-weight:400;fill:var(--muted)}
 .lab-note{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 20px;margin:0 20px 20px;border:1px solid #6389ea;border-radius:9px;background:var(--surface)}
 .lab-placeholder{text-align:center;padding:50px 25px}
 @media(max-width:900px){.lab-grid{grid-template-columns:1fr}
@@ -141,7 +141,7 @@ A standalone original job economics template. Responsive, local interactive stat
 .lab small,.lab-title p{color:var(--muted)}
 .lab>header{position:relative}.lab button:focus-visible{outline:2px solid #6389ea;outline-offset:3px}
 .lab>header>div{margin-right:auto}.lab-brand{font-size:22px;letter-spacing:-1px}.lab main{padding:28px}
-@media(max-width:600px){.lab main{padding:16px}.lab-brand{font-size:20px}}
+@media(max-width:600px){.lab main{padding:16px}.lab-brand{font-size:20px}.lab button,.lab input,.lab select,.lab textarea{min-height:44px}}
 </style>
 
 <style>
