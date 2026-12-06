@@ -10,12 +10,13 @@ const props = withDefaults(
     items: StackItem[]
     queued: number
     max?: number
-    placement?: 'bottom-right' | 'bottom-center'
+    placement?: 'bottom-right' | 'bottom-center' | 'top-right'
+    mode?: 'stage' | 'viewport'
     expanded?: boolean
     reduced?: boolean
     spotlightId?: string | null
   }>(),
-  { max: 6, placement: 'bottom-right', expanded: false, reduced: false, spotlightId: null },
+  { max: 6, placement: 'bottom-right', mode: 'stage', expanded: false, reduced: false, spotlightId: null },
 )
 
 const emit = defineEmits<{
@@ -234,7 +235,11 @@ onBeforeUnmount(() => {
   <section
     ref="regionRef"
     class="atoast__region"
-    :class="[`atoast__region--${placement}`, { 'atoast__region--expanded': expandedNow }]"
+    :class="[
+      `atoast__region--${placement}`,
+      `atoast__region--${mode}`,
+      { 'atoast__region--expanded': expandedNow },
+    ]"
     role="region"
     aria-label="Agent notifications"
     @pointerenter="onEnter"

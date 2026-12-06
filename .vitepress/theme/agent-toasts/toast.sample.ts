@@ -112,6 +112,16 @@ export const playScript: PlayStep[] = [
   { at: 3500, push: samples.context },
 ]
 
+export function applyPlayFinalState(push: (d: AgentToastData) => void, clear: () => void) {
+  clear()
+  push(samples.session())
+  push(samples.testsPassed())
+  push(samples.pr())
+  push(samples.deployFail())
+  push(samples.build())
+  push(samples.context())
+}
+
 export function runPlaySequence(push: (d: AgentToastData) => void, update: (id: string, d: AgentToastData) => void, clear: () => void) {
   clear()
   const timers: ReturnType<typeof setTimeout>[] = []

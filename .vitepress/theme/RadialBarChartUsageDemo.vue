@@ -18,4 +18,4 @@ function reset(){dataset.value='A';state.value='ready';selected.value=0;sweep.va
 
 <style scoped>
 .rbusage-track{fill:none;stroke:var(--vp-c-divider);stroke-width:9}.rbusage-arc{fill:none;stroke:var(--vp-c-brand-1);stroke-width:9;stroke-linecap:butt;opacity:.6}.rbusage-arc.selected{opacity:1;stroke:var(--vp-c-text-1);stroke-width:11}.rbusage-zero{fill:var(--vp-c-text-1)}
-</style>
+@media(min-width:768px){.rbusage-demo :is(button,select){min-height:36px;box-sizing:border-box}}@media(max-width:767px){.rbusage-demo :is(button,select){min-height:44px;box-sizing:border-box}.rbusage-demo svg text{font-size:13px}.rbusage-demo label:has(input[type=checkbox]){min-height:44px;align-items:center}}</style>
