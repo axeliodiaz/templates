@@ -185,7 +185,7 @@ html.felix.felix-dark .dt,
 .dt-label {
   min-height: 1.2em;
   margin: 0 0 2px;
-  font: 600 10px/1.3 var(--dt-mono);
+  font: 600 11px/1.3 var(--dt-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dt-muted);
@@ -258,6 +258,7 @@ html.felix.felix-dark .dt,
   color: inherit;
   padding: 10px 12px;
   cursor: pointer;
+  min-height: 32px;
 }
 .dt-hit:focus { outline: none; }
 .dt-hit:focus-visible,
@@ -353,6 +354,10 @@ html.felix.felix-dark .dt,
   font-size: 13px;
   padding: 7px 14px;
   cursor: pointer;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .dt-again { margin-top: 8px; }
 
@@ -364,7 +369,7 @@ html.felix.felix-dark .dt,
   box-shadow: var(--dt-shadow-sm);
 }
 .dt-note-kicker {
-  font: 700 10px/1.3 var(--dt-mono);
+  font: 700 11px/1.3 var(--dt-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dt-warning-ink);
@@ -409,7 +414,7 @@ html.felix.felix-dark .dt,
   font-size: 12px;
 }
 .dt kbd {
-  font: 600 10px/1.4 var(--dt-mono);
+  font: 600 11px/1.4 var(--dt-mono);
   border: 1px solid var(--dt-line);
   border-bottom-width: 2px;
   border-radius: 4px;
@@ -436,8 +441,8 @@ html.felix.felix-dark .dt,
   color: var(--muted-foreground, #636158);
   font: 13px/1.4 var(--dt-font);
 }
-.dt-log span {
-  font: 600 10px var(--dt-mono);
+.dt-log > span {
+  font: 600 11px/1 var(--dt-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-right: 8px;
@@ -498,6 +503,14 @@ html.felix.felix-dark .dt,
   .dt-hit { width: 100%; }
   .dt-option.is-enter { animation-name: dt-enter-y; }
 }
+@media (max-width: 767px) {
+  .dt-hit,
+  .dt-send,
+  .dt-again {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 560px) {
   .dt-stage { width: 100%; transform: none !important; }
   .dt-columns { flex-direction: column; align-items: stretch; gap: 18px; width: 100%; }
