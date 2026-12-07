@@ -1,0 +1,90 @@
+{
+  "type": "plan-vs-actual",
+  "run": {
+    "title": "Restore renderer parity",
+    "task": "General Tasks / renderer parity",
+    "session": "Sessions \u00b7 Maestro #184",
+    "worktree": "worktrees/renderer-parity",
+    "state": "Paused before push",
+    "summary": "The desktop change touched a shared flow. Maestro added an iOS parity check, replaced the full test suite with focused checks, and paused before publishing.",
+    "nextAction": "Run the full suite, then request approval to push the branch."
+  },
+  "steps": [
+    {
+      "id": "context",
+      "status": "matched",
+      "planned": {
+        "title": "Collect context",
+        "minutes": 4
+      },
+      "actual": {
+        "title": "Collected context",
+        "minutes": 4,
+        "at": "09:10"
+      },
+      "reason": "Read the task plan and shared renderer entry points before editing.",
+      "evidence": "plan.md \u00b7 renderer/shared.ts"
+    },
+    {
+      "id": "patch",
+      "status": "matched",
+      "planned": {
+        "title": "Patch renderer",
+        "minutes": 8
+      },
+      "actual": {
+        "title": "Patched renderer",
+        "minutes": 9,
+        "at": "09:14"
+      },
+      "reason": "The shared renderer patch follows the original implementation scope.",
+      "evidence": "renderer/shared.ts \u00b7 +18 / \u22126"
+    },
+    {
+      "id": "ios",
+      "status": "added",
+      "planned": null,
+      "actual": {
+        "title": "Added iOS parity",
+        "minutes": 6,
+        "at": "09:23"
+      },
+      "reason": "The shared flow also feeds iOS. A parity check caught a missing fallback before publication.",
+      "evidence": "ios/parity.spec.ts \u00b7 3 checks passed"
+    },
+    {
+      "id": "suite",
+      "status": "skipped",
+      "planned": {
+        "title": "Run full test suite",
+        "minutes": 10
+      },
+      "actual": null,
+      "reason": "The full suite was deferred while the iOS mismatch was investigated. Focused checks do not establish full regression coverage.",
+      "evidence": "Full suite \u00b7 not run"
+    },
+    {
+      "id": "focused",
+      "status": "added",
+      "planned": null,
+      "actual": {
+        "title": "Ran focused renderer tests",
+        "minutes": 3,
+        "at": "09:29"
+      },
+      "reason": "Focused renderer checks passed after the parity correction. The original full-suite requirement remains open.",
+      "evidence": "renderer.spec.ts \u00b7 12 checks passed"
+    },
+    {
+      "id": "push",
+      "status": "pending",
+      "planned": {
+        "title": "Push branch",
+        "minutes": 1
+      },
+      "actual": null,
+      "reason": "Execution paused before push because full-suite verification and operator approval remain outstanding.",
+      "evidence": "Branch remains local \u00b7 no remote write"
+    }
+  ]
+}

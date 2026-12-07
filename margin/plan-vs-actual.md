@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginPlanVsActualDoc from '../.vitepress/theme/affectui/MarginPlanVsActualDoc.vue'
+import MarginPlanVsActualDoc from '../.vitepress/theme/plan-vs-actual/MarginPlanVsActualDoc.vue'
 </script>
 
 # Plan vs actual
