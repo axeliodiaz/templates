@@ -60,3 +60,10 @@ export const AFFECT_UI_PATTERN_SCHEMA = [
   { field: 'panels', role: 'Panel definitions rendered as rows, stats, meters, steps, timelines, columns, key/value lists, or empty states.' },
   { field: 'footerNote', role: 'Short explanatory note below the preview.' },
 ]
+export const MEMORY_PANEL_SCHEMA = [
+  { field: 'type', role: 'Discriminator `memory-panel`.' },
+  { field: 'memory.title', role: 'Memory panel heading.' },
+  { field: 'memory.subtitle', role: 'Continuity description.' },
+  { field: 'memory.workspace', role: 'Workspace scope label.' },
+  { field: 'memory.items', role: 'Memory records; unique id, group (Durable facts or Transient hints), title, value, source, capturedAt, retention, reason, pinned, reviewed.' },
+]
