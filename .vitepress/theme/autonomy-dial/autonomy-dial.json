@@ -1,0 +1,55 @@
+{
+  "type": "autonomy-dial",
+  "run": {
+    "id": "relay-pr-491",
+    "repository": "relay",
+    "pr": 491,
+    "title": "Keep PR Auto-Pilot review follow-ups in sync",
+    "worktree": "relay/pr-491-review-follow-up",
+    "rulesEnabled": 12,
+    "checks": 8
+  },
+  "modes": [
+    {
+      "id": "dry-run",
+      "label": "Dry run",
+      "tagline": "Inspect before acting",
+      "summary": "Simulate actions, show what would happen, and never write changes or submit reviews.",
+      "actions": [
+        { "label": "Inspect diff and checks", "policy": "Read only" },
+        { "label": "Prepare patch", "policy": "Simulated" },
+        { "label": "Submit review or push", "policy": "Blocked" }
+      ],
+      "warning": "No writes. Review the preview and compare rules before increasing autonomy."
+    },
+    {
+      "id": "assisted",
+      "label": "Assisted",
+      "tagline": "Prepare, then ask",
+      "summary": "Prepare actions and artifacts, but wait for an operator to confirm before writes.",
+      "actions": [
+        { "label": "Inspect diff and checks", "policy": "Automatic" },
+        { "label": "Prepare patch", "policy": "Local artifact" },
+        { "label": "Submit review or push", "policy": "Operator approval" }
+      ],
+      "warning": "Every write waits for confirmation. Preview commands before approving."
+    },
+    {
+      "id": "live",
+      "label": "Live",
+      "tagline": "Execute within guardrails",
+      "summary": "Allow the worker to execute its enabled rules directly once safeguards are satisfied.",
+      "actions": [
+        { "label": "Inspect diff and checks", "policy": "Automatic" },
+        { "label": "Prepare patch", "policy": "Automatic" },
+        { "label": "Submit review or push", "policy": "Enabled rules only" }
+      ],
+      "warning": "Live can write changes and submit reviews. Destructive writes, permission changes, and risky publish actions still require human approval."
+    }
+  ],
+  "guardrails": [
+    { "id": "checks", "label": "Required checks", "passed": true, "detail": "All 8 checks pass for the current PR head." },
+    { "id": "scope", "label": "Worktree scope", "passed": true, "detail": "Writes stay inside the selected PR worktree." },
+    { "id": "approval", "label": "Human approvals", "passed": true, "detail": "Permission changes and risky publish actions always require an operator." }
+  ]
+}
