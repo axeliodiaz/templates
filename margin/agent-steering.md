@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginAgentSteeringDoc from '../.vitepress/theme/affectui/MarginAgentSteeringDoc.vue'
+import MarginAgentSteeringDoc from '../.vitepress/theme/agent-steering/MarginAgentSteeringDoc.vue'
 </script>
 
 # Agent steering

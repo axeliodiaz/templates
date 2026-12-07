@@ -176,3 +176,10 @@ export const TOASTER_STACK_SCHEMA = [
   { field: 'stack.actions', role: 'Unique id, label, context, pending, success, failure, and detail copy.' },
   { field: 'stack.initial', role: 'Unique id/status snapshots referencing actions, with success or failure status.' },
 ]
+export const AGENT_STEERING_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-steering`.' },
+  { field: 'meta', role: 'Header eyebrow, title, and subtitle.' },
+  { field: 'run', role: 'Run identity, status (running | paused), checkpoint, currentAction, nextAction, elapsed, agent, queue, repository, worktree, and retained context.' },
+  { field: 'suggestions', role: 'Instruction presets with id, label, and instruction (1–600 characters).' },
+  { field: 'history', role: 'Initial ordered checkpoint records with unique id, title, and detail.' },
+]

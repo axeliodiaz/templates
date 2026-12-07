@@ -1,0 +1,51 @@
+{
+  "type": "agent-steering",
+  "meta": {
+    "eyebrow": "Relay \u00b7 Runs",
+    "title": "Agent steering",
+    "subtitle": "Steer a run without losing context."
+  },
+  "run": {
+    "id": "run-lifecycle-042",
+    "title": "Lifecycle sync review",
+    "agent": "Maestro",
+    "queue": "PR Auto-Pilot",
+    "repository": "templates",
+    "worktree": "feature/lifecycle-sync",
+    "status": "running",
+    "elapsed": "2m 14s",
+    "checkpoint": "checkpoint-07",
+    "currentAction": "Checking branch, PR, and task parity before the next write.",
+    "nextAction": "Prepare the review summary for PR #248.",
+    "context": [
+      "Session: Hoy / lifecycle sync",
+      "PR #248 \u00b7 develop",
+      "ClickUp parity checked \u00b7 synthetic data",
+      "7 checkpoints retained"
+    ]
+  },
+  "suggestions": [
+    {
+      "id": "tests",
+      "label": "Verify first",
+      "instruction": "Run the focused tests before preparing the review summary."
+    },
+    {
+      "id": "scope",
+      "label": "Narrow scope",
+      "instruction": "Review only lifecycle changes in the current worktree."
+    },
+    {
+      "id": "review",
+      "label": "Review only",
+      "instruction": "Prepare a review summary and wait for operator approval before any write."
+    }
+  ],
+  "history": [
+    {
+      "id": "initial",
+      "title": "Checkpoint saved",
+      "detail": "Branch and PR context captured at checkpoint-07."
+    }
+  ]
+}
