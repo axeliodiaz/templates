@@ -264,3 +264,11 @@ export const AGENT_QUEUE_SCHEMA = [
   { field: 'queue.paused', role: 'Initial dispatch pause state; does not cancel running work.' },
   { field: 'queue.jobs', role: 'FIFO ordered records: unique id, title, project, reference, kind, status, slot, optional reason. Running slots are unique integers within capacity; other slots are null.' },
 ]
+export const FILTER_MENU_SCHEMA = [
+  { field: 'type', role: 'Discriminator `filter-menu`.' },
+  { field: 'meta', role: 'Header eyebrow, title and subtitle.' },
+  { field: 'groups', role: 'Status, owner and source groups: key, label, options with unique string/null value and label. Null means unrestricted.' },
+  { field: 'initialFilters', role: 'Initial group values; omitted keys or null mean unrestricted.' },
+  { field: 'items', role: 'Synthetic tasks with unique id, title, context, status, owner and source matching the group options.' },
+  { field: 'footerNote', role: 'Persistent preview explanation.' },
+]
