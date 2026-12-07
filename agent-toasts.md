@@ -12,7 +12,7 @@ const demoState = ref('')
 
 <label>
   State
-  <select v-model="demoState">
+  <select v-model="demoState" class="atoast__select">
     <option value="">Default</option>
     <option value="busy">Busy</option>
     <option value="error">Error with action</option>
