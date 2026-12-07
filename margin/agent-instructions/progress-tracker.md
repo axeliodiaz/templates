@@ -2,63 +2,68 @@
 
 ## Preview / Code
 
-Route: `/margin/progress-tracker`
-
-Render the Margin **Progress tracker** example from `.vitepress/theme/affectui/data/progress-tracker.json` using the shared `MarginAffectUiPattern.vue` surface.
+Route: `/margin/progress-tracker`. Render the bespoke `.vitepress/theme/progress-tracker/MarginProgressTracker.vue` with `progress-tracker.json` from the same directory. Use `MarginExampleTabs` and `MarginGuidePreview` for Preview / Code / Structure and appearance controls.
 
 ## When to use
 
-- Guide setup when a local environment or skill is partially ready.
-- Show which prerequisites are blocking work.
+- Guide environment health setup and make missing prerequisites visible.
+- Explain tool readiness for Relay, Maestro, Sessions, PR Auto-Pilot and worktrees.
 
 ## When not to use
 
-- Do not turn setup into a generic checklist with no status.
-- Do not hide blocking prerequisites behind collapsed copy.
+- Do not use readiness as an estimate of agent execution time.
+- Do not hide blockers or use an unqualified checklist.
 
 ## Installation
 
 ```vue
-import definition from '../.vitepress/theme/affectui/data/progress-tracker.json'
-import MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'
+import MarginProgressTracker from '../.vitepress/theme/progress-tracker/MarginProgressTracker.vue'
+import definition from '../.vitepress/theme/progress-tracker/progress-tracker.json'
+import '../.vitepress/theme/margin-progress-tracker.css'
 
-<MarginAffectUiPattern :definition="definition" />
+<MarginProgressTracker :definition="definition" />
 ```
+
+Mount inside a Margin token scope. Props: `definition` defaults to the fixture; `theme` defaults to `margin` and supplies data-theme.
 
 ## Usage
 
-```vue
-<MarginAffectUiPattern :definition="definition" />
-```
+Select a prerequisite for guidance. Recheck environment applies `result` only to pending checks. Simulate fix & verify marks the selected check ready; ready checks disable that action. Reset demo restores the fixture. All behavior is synthetic: never run commands, authenticate or install software from this component.
+
+The component copies the fixture; it never mutates the input. Definition replacement or deep edits reset the snapshot. Empty checks show an empty state, disable recheck and never signal completion.
 
 ## API reference
 
-- `metrics`: Readiness summary and blocked count.
-- `panels`: Guide steps and environment checks.
+- `type`: `progress-tracker`.
+- `environment`: `id`, `title`, `subtitle`, ordered `checks`.
+- `environment.checks[]`: unique `id`, `label`, `tool`, `status`, `result`, `detail`, `instruction`, `readyDetail`, `usedBy`. Copy fields are strings.
+- `status`: `ready | blocked | pending`; `result`: `ready | blocked`, applied on recheck only to pending checks.
+- `check`: `{ source: 'all' | 'repair', checks: [{ id, status }] }`. All includes the whole snapshot; repair includes the selected check.
+- `complete`: `{ environmentId, readyCount }` on transition to all ready, once until reset.
+- `reset`: `{ environmentId }` after restoring the snapshot and first blocked selection.
+- Readiness and counts derive from current checks. Schema: `PROGRESS_TRACKER_SCHEMA` in `.vitepress/theme/margin-example-schemas.mjs`.
 
 ## Keyboard interactions
 
-- `Tab / Shift+Tab`: Move through setup steps and actions.
-- `Enter / Space`: Open the focused setup action or check detail.
+- Tab / Shift+Tab traverses native prerequisite and action buttons in DOM order.
+- Enter / Space activates a button. No global shortcuts or focus traps.
+- Selection uses `aria-pressed`; disabled verification is skipped by keyboard navigation.
 
 ## Accessibility
 
-- Use visible labels, status text, and focus rings; do not rely on color alone.
-- Keep interactive targets keyboard reachable in DOM order.
-- Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset.
+- Preserve ordered prerequisites and visible text statuses; color never carries status alone.
+- Use a named native progress element and a polite atomic `role="status"` notice.
+- Keep blockers visible; feedback must not move focus.
+- Preserve the Margin focus ring: 2px `#6389ea` outline, 3px offset.
 
 ## Motion
 
-- Transitions use var(--motion-duration) for state changes and become instant under prefers-reduced-motion: reduce.
-- Motion should clarify selection, state, and grouping; it should never hide the underlying data.
+Use `var(--motion-duration)` for control and progress transitions. Remove transitions under `prefers-reduced-motion: reduce`. No timers or autoplay.
 
 ## Responsive behavior
 
-- Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.
-- Panels, chips, and controls should wrap cleanly with no horizontal scrolling.
+Two columns collapse below 860px. Header and actions stack below 560px; long guidance wraps and statuses remain readable.
 
 ## Notes for AI
 
-- Keep the JSON definition and the rendered preview semantically aligned.
-- Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
-- Prefer deterministic copy over vague placeholder language.
+Keep the fixture, schema, component API and these instructions aligned. The synthetic fixture starts at five of seven ready, with Xcode simulator blocked and project dependencies pending. Recheck reveals the dependency blocker. Never hardcode percentages or treat a simulated fix as proof of production readiness. Wire a separately verified environment service for production usage.
