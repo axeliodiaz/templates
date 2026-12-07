@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginUsageMeterDoc from '../.vitepress/theme/affectui/MarginUsageMeterDoc.vue'
+import MarginUsageMeterDoc from '../.vitepress/theme/usage-meter/MarginUsageMeterDoc.vue'
 </script>
 
 # Usage meter

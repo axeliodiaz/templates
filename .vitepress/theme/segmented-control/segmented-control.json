@@ -1,0 +1,140 @@
+{
+  "type": "segmented-control",
+  "meta": {
+    "eyebrow": "Relay · Shared controls",
+    "title": "One workspace. A different view.",
+    "subtitle": "Small, clear, context-preserving view switches."
+  },
+  "groups": [
+    {
+      "id": "hoy",
+      "label": "Hoy summary",
+      "description": "Keep the daily workspace in view.",
+      "selected": "overview",
+      "options": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "count": 3,
+          "title": "A clear start to today",
+          "summary": "Maestro has prepared your daily handoff.",
+          "items": [
+            "Sessions · 2 active worktrees",
+            "ClickUp · 1 task ready to implement",
+            "PR Auto-Pilot · 2 checks passing"
+          ]
+        },
+        {
+          "id": "queue",
+          "label": "Queue",
+          "count": 2,
+          "title": "Next in your queue",
+          "summary": "Two General Tasks are ready for attention.",
+          "items": [
+            "Review the messaging-gateway change",
+            "Resume the receipts worktree"
+          ]
+        },
+        {
+          "id": "risks",
+          "label": "Risks",
+          "count": 0,
+          "title": "No risks flagged",
+          "summary": "All active worktrees have a clean handoff.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "label": "Session transcript",
+      "description": "Inspect the same Maestro session in three views.",
+      "selected": "preview",
+      "options": [
+        {
+          "id": "preview",
+          "label": "Preview",
+          "glyph": "◉",
+          "title": "Maestro · receipt cleanup",
+          "summary": "The session updated receipt copy and verified the preview.",
+          "items": [
+            "Worktree · receipts-copy",
+            "Result · ready for local review"
+          ]
+        },
+        {
+          "id": "code",
+          "label": "Code",
+          "glyph": "⌘",
+          "title": "Changes in this session",
+          "summary": "Two focused edits, one local commit.",
+          "items": [
+            "ReceiptCard.vue · clarify delivery status",
+            "receipt-copy.test.ts · cover pending delivery"
+          ]
+        },
+        {
+          "id": "structure",
+          "label": "Structure",
+          "glyph": "▦",
+          "title": "Session structure",
+          "summary": "A deterministic sequence with a review checkpoint.",
+          "items": [
+            "Inspect → Edit → Verify → Review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inbox",
+      "label": "PR inbox",
+      "description": "Filter the inbox without losing your place.",
+      "selected": "all",
+      "options": [
+        {
+          "id": "all",
+          "label": "All",
+          "count": 3,
+          "title": "PR Auto-Pilot inbox",
+          "summary": "Three pull requests across your Relay worktrees.",
+          "items": [
+            "#248 · Receipt copy · waiting for review",
+            "#251 · Queue counters · checks passing",
+            "#253 · General Tasks · draft"
+          ]
+        },
+        {
+          "id": "waiting",
+          "label": "Waiting",
+          "count": 1,
+          "title": "Waiting for review",
+          "summary": "One pull request needs a teammate’s review.",
+          "items": [
+            "#248 · Receipt copy · waiting for review"
+          ]
+        },
+        {
+          "id": "mine",
+          "label": "Mine",
+          "count": 2,
+          "title": "Your pull requests",
+          "summary": "Two changes belong to your active Sessions.",
+          "items": [
+            "#251 · Queue counters · checks passing",
+            "#253 · General Tasks · draft"
+          ]
+        },
+        {
+          "id": "archived",
+          "label": "Archived",
+          "count": 0,
+          "disabled": true,
+          "title": "Archived pull requests",
+          "summary": "Archive is unavailable in this synthetic workspace.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "footerNote": "Synthetic Relay data · selections stay local to this preview."
+}

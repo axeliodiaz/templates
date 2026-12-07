@@ -1,0 +1,87 @@
+{
+  "type": "progress-tracker",
+  "environment": {
+    "id": "relay-local",
+    "title": "A healthy environment, one step at a time",
+    "subtitle": "Local workspace \u00b7 templates \u00b7 synthetic snapshot",
+    "checks": [
+      {
+        "id": "github",
+        "label": "GitHub auth connected",
+        "tool": "GitHub CLI",
+        "status": "ready",
+        "result": "ready",
+        "detail": "Ready for PR operations.",
+        "instruction": "Connect GitHub CLI with your account.",
+        "readyDetail": "No action needed. This prerequisite is ready in the demo.",
+        "usedBy": "PR Auto-Pilot"
+      },
+      {
+        "id": "playwright",
+        "label": "Playwright browser installed",
+        "tool": "Playwright",
+        "status": "ready",
+        "result": "ready",
+        "detail": "Ready for browser verification tests.",
+        "instruction": "Install a compatible browser for Playwright.",
+        "readyDetail": "No action needed. This prerequisite is ready in the demo.",
+        "usedBy": "browser verification"
+      },
+      {
+        "id": "worktree",
+        "label": "Worktree writable",
+        "tool": "Git worktrees",
+        "status": "ready",
+        "result": "ready",
+        "detail": "The isolated checkout is available.",
+        "instruction": "Choose a writable worktree directory.",
+        "readyDetail": "No action needed. This prerequisite is ready in the demo.",
+        "usedBy": "Sessions"
+      },
+      {
+        "id": "runtime",
+        "label": "Agent runtime available",
+        "tool": "Cursor CLI",
+        "status": "ready",
+        "result": "ready",
+        "detail": "A local agent runtime is configured.",
+        "instruction": "Point Relay to your installed agent runtime.",
+        "readyDetail": "No action needed. This prerequisite is ready in the demo.",
+        "usedBy": "Maestro"
+      },
+      {
+        "id": "node",
+        "label": "Node runtime compatible",
+        "tool": "Node.js",
+        "status": "ready",
+        "result": "ready",
+        "detail": "The project runtime matches its manifest.",
+        "instruction": "Select the Node version required by this project.",
+        "readyDetail": "No action needed. This prerequisite is ready in the demo.",
+        "usedBy": "General Tasks"
+      },
+      {
+        "id": "simulator",
+        "label": "Xcode simulator available",
+        "tool": "Xcode",
+        "status": "blocked",
+        "result": "blocked",
+        "detail": "Still blocked on local environment setup.",
+        "instruction": "Install or point Relay to a working Xcode simulator target before enabling iOS verification in the same flow.",
+        "readyDetail": "No action needed. This prerequisite is ready in the demo.",
+        "usedBy": "iOS verification"
+      },
+      {
+        "id": "dependencies",
+        "label": "Project dependencies installed",
+        "tool": "Package manager",
+        "status": "pending",
+        "result": "blocked",
+        "detail": "Dependency verification has not run yet.",
+        "instruction": "Install the project dependencies in the selected worktree, then verify again.",
+        "readyDetail": "No action needed. This prerequisite is ready in the demo.",
+        "usedBy": "test runs"
+      }
+    ]
+  }
+}

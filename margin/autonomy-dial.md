@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginAutonomyDialDoc from '../.vitepress/theme/affectui/MarginAutonomyDialDoc.vue'
+import MarginAutonomyDialDoc from '../.vitepress/theme/autonomy-dial/MarginAutonomyDialDoc.vue'
 </script>
 
 # Autonomy dial

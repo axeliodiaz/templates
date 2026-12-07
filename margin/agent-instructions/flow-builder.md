@@ -2,63 +2,64 @@
 
 ## Preview / Code
 
-Route: `/margin/flow-builder`
-
-Render the Margin **Flow builder** example from `.vitepress/theme/affectui/data/flow-builder.json` using the shared `MarginAffectUiPattern.vue` surface.
+Route: `/margin/flow-builder`. Render `.vitepress/theme/flow-builder/MarginFlowBuilder.vue` with `flow-builder/flow-builder.json`. The dedicated demo is hosted by MarginExampleTabs in MarginFlowBuilderDoc.vue.
 
 ## When to use
 
-- Author or inspect automation flows visually.
-- Show rule branching without forcing raw JSON or YAML.
+Author or inspect automation flows visually. Show PR Auto-Pilot trigger, condition, action, and explicit no-match paths with realistic synthetic Relay events.
 
 ## When not to use
 
-- Do not hide advanced validation errors.
-- Do not use the builder for tiny one-toggle settings.
+Use a toggle for tiny settings and a full graph editor for arbitrary branching or loops. Never hide advanced validation errors.
 
 ## Installation
 
 ```vue
-import definition from '../.vitepress/theme/affectui/data/flow-builder.json'
-import MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'
+import MarginFlowBuilder from '../.vitepress/theme/flow-builder/MarginFlowBuilder.vue'
+import definition from '../.vitepress/theme/flow-builder/flow-builder.json'
+import '../.vitepress/theme/margin-flow-builder.css'
 
-<MarginAffectUiPattern :definition="definition" />
+<MarginFlowBuilder :definition="definition" />
 ```
+
+Mount inside `html[data-tpl='margin']` with Margin design tokens.
 
 ## Usage
 
+Select a block, switch Inspect to Edit, update properties, and choose Test rule. Save draft emits a snapshot; the host owns review, persistence, authorization, and enabling. Reset restores the supplied definition. Replacing the immutable definition prop reloads the draft. Neither action writes to GitHub or ClickUp.
+
 ```vue
-<MarginAffectUiPattern :definition="definition" />
+<MarginFlowBuilder :definition="definition" @save="({ flow }) => reviewDraft(flow)" @simulate="showDryRun" />
 ```
 
 ## API reference
 
-- `controls`: Mode switches for edit vs inspect.
-- `panels`: Trigger, condition, action, and validation panels.
+- `definition`: complete object (default fixture), with `type: flow-builder`, `meta` (eyebrow, title, subtitle), `flow`, `options`, `scenarios`.
+- `flow`: id, name, repo, blocks; exactly three ordered blocks with id equal to kind: trigger, condition, action. Each has independently editable label and operation value.
+- `options`: catalogs by kind containing value, label, detail. Supported operations: pr-merged / pr-opened; task-linked / checks-passed; complete-and-notify / notify. Do not add new operations without extending evaluation.
+- `scenarios`: id, label, pr, event, taskLinked, checksPassed. Empty scenarios disable testing.
+- `theme`: string, default margin, exposed as data-theme; styling uses the outer Margin scope.
+- `save`: `{ flow }`, isolated snapshot; unavailable in Inspect or with invalid labels/operations. Does not acknowledge persistence.
+- `simulate`: `{ flow, scenarioId, outcomes, summary }`; outcomes have id and status. Trigger mismatch skips downstream blocks; failed condition blocks actions. Completing a task additionally requires a linked task.
 
 ## Keyboard interactions
 
-- `Tab / Shift+Tab`: Move across the builder surface and property cards.
-- `Enter / Space`: Select the focused flow block.
+- Tab / Shift+Tab: move through modes, blocks, properties, test controls.
+- Enter / Space: activate a button. Native select arrow keys choose options.
+- Cmd/Ctrl+Enter: test a valid rule while focus is within this component.
 
 ## Accessibility
 
-- Use visible labels, status text, and focus rings; do not rely on color alone.
-- Keep interactive targets keyboard reachable in DOM order.
-- Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset.
+Use visible field labels, aria-pressed buttons, an ordered block list, role=alert validation, and polite live status feedback. Preserve the 2px #6389ea focus ring with a 3px offset. Keep state text alongside color. Inspect keeps text inputs readonly and operation selects disabled.
 
 ## Motion
 
-- Transitions use var(--motion-duration) for state changes and become instant under prefers-reduced-motion: reduce.
-- Motion should clarify selection, state, and grouping; it should never hide the underlying data.
+Transitions use var(--motion-duration); disable them under prefers-reduced-motion: reduce. Do not animate simulation text or move focus on outcomes.
 
 ## Responsive behavior
 
-- Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.
-- Panels, chips, and controls should wrap cleanly with no horizontal scrolling.
+Canvas and inspector stack below 860px. Header and test controls stack below 560px; fields and copy fit without horizontal scrolling.
 
 ## Notes for AI
 
-- Keep the JSON definition and the rendered preview semantically aligned.
-- Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
-- Prefer deterministic copy over vague placeholder language.
+Keep FLOW_BUILDER_SCHEMA in margin-example-schemas.mjs aligned with the fixture and API. Preserve the fixed topology and deterministic no-match exit. Never mutate definition or call external services. Draft and scenario changes invalidate old outcomes. Use synthetic identifiers only.

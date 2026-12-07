@@ -1,0 +1,55 @@
+{
+  "type": "agent-findings",
+  "review": {
+    "title": "Unify the running queue across Relay",
+    "repository": "relay",
+    "pullRequest": 504,
+    "headSha": "a17c9e2",
+    "agent": "Maestro \u00b7 Review agent",
+    "scope": "6 files \u00b7 synthetic scan"
+  },
+  "findings": [
+    {
+      "id": "motion",
+      "severity": "Medium",
+      "title": "Missing reduced-motion fallback",
+      "file": "src/queue/RunningQueue.vue",
+      "line": 84,
+      "category": "UI risk",
+      "confidence": 96,
+      "summary": "The queue entrance animates even when the system requests less motion.",
+      "evidence": "transition: transform 240ms ease;",
+      "reason": "The new transition has no reduced-motion override in this diff.",
+      "suggestion": "Add a prefers-reduced-motion: reduce branch that disables the transition and verify the queue remains readable.",
+      "status": "Open"
+    },
+    {
+      "id": "empty",
+      "severity": "Low",
+      "title": "Test gap around empty state copy",
+      "file": "tests/queue.spec.ts",
+      "line": 42,
+      "category": "Test gap",
+      "confidence": 88,
+      "summary": "The no-results branch changed without a matching assertion.",
+      "evidence": "expect(queue.getByText('Running now')).toBeVisible()",
+      "reason": "The current assertion covers populated queues only.",
+      "suggestion": "Add a no-results scenario and assert the new empty-state message and reset action.",
+      "status": "Open"
+    },
+    {
+      "id": "parity",
+      "severity": "Medium",
+      "title": "iOS parity not updated",
+      "file": "ios/Relay/QueueView.swift",
+      "line": 61,
+      "category": "Parity",
+      "confidence": 78,
+      "summary": "Desktop now uses Running now, while the iOS queue retains the old label.",
+      "evidence": "Text(\"Active agents\")",
+      "reason": "The desktop label changed in this patch; confirm whether the iOS divergence is intentional.",
+      "suggestion": "Align the SwiftUI label with Running now, or document the platform-specific wording before review.",
+      "status": "Open"
+    }
+  ]
+}

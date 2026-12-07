@@ -1,0 +1,51 @@
+{
+  "type": "agent-checkpoints",
+  "run": {
+    "id": "session-047",
+    "title": "Agent checkpoints",
+    "task": "PR Auto-Pilot · Repair reconciliation retry",
+    "agent": "Maestro / General Tasks",
+    "worktree": "worktrees/reconciliation-retry"
+  },
+  "checkpoints": [
+    {
+      "id": "context-gathered",
+      "title": "Context gathered",
+      "summary": "PR, task, and worktree state captured and safe to resume.",
+      "state": "resume-safe",
+      "savedAt": "2026-11-19T09:42:00Z",
+      "timeLabel": "09:42 UTC",
+      "owner": "Maestro",
+      "ref": "snapshot/a81c2e4",
+      "context": ["PR #248 targets develop; review notes captured.", "ClickUp acceptance criteria saved with the session.", "Clean worktree captured before patching."],
+      "nextStep": "Resume patch drafting from the captured context; check the current worktree first.",
+      "gate": "Resume only after confirming the saved snapshot still matches the working tree."
+    },
+    {
+      "id": "patch-drafted",
+      "title": "Patch drafted",
+      "summary": "Files edited locally; tests not run yet.",
+      "state": "needs-verification",
+      "savedAt": "2026-11-19T09:56:00Z",
+      "timeLabel": "09:56 UTC",
+      "owner": "Verification agent",
+      "ref": "snapshot/b92d3f5",
+      "context": ["Retry guard drafted in reconciliation worker.", "Two edited files retained in the isolated worktree.", "Verification interrupted before a result was recorded."],
+      "nextStep": "Retry the verification stage against the saved patch. Keep publish disabled until checks pass.",
+      "gate": "Unverified patch. A retry request is not evidence that tests passed."
+    },
+    {
+      "id": "submit-blocked",
+      "title": "Submit blocked",
+      "summary": "Push requires human approval before publish.",
+      "state": "handoff-required",
+      "savedAt": "2026-11-19T10:08:00Z",
+      "timeLabel": "10:08 UTC",
+      "owner": "Human operator",
+      "ref": "snapshot/c03e4a6",
+      "context": ["Local patch and verification report saved.", "No remote branch or pull request was created.", "Approval remains pending with the human operator."],
+      "nextStep": "Hand over the snapshot, verification report, and approval requirement to the human operator.",
+      "gate": "Human approval required. Preparing a handoff does not authorize publishing."
+    }
+  ]
+}

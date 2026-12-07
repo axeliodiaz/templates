@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginAgentObservabilityDoc from '../.vitepress/theme/affectui/MarginAgentObservabilityDoc.vue'
+import MarginAgentObservabilityDoc from '../.vitepress/theme/agent-observability/MarginAgentObservabilityDoc.vue'
 </script>
 
 # Agent observability

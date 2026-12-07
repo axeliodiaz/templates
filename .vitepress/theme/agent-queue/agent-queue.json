@@ -1,0 +1,19 @@
+{
+  "type": "agent-queue",
+  "queue": {
+    "title": "Maestro work queue",
+    "subtitle": "FIFO work with visible slot capacity.",
+    "concurrency": 4,
+    "maxConcurrency": 5,
+    "paused": false,
+    "jobs": [
+      { "id": "review-517", "title": "Lifecycle sync verification", "project": "PR Auto-Pilot", "reference": "PR #517 · relay", "kind": "review", "status": "running", "slot": 1 },
+      { "id": "review-522", "title": "Comments triage", "project": "PR Auto-Pilot", "reference": "PR #522 · relay", "kind": "review", "status": "running", "slot": 2 },
+      { "id": "resolve-submit", "title": "Task pipeline · submit phase", "project": "ClickUp", "reference": "CU-2AB4M1C · synthetic", "kind": "resolve", "status": "running", "slot": 3 },
+      { "id": "general-stats", "title": "General Tasks stats polish", "project": "General Tasks", "reference": "Hoy · stats panel", "kind": "review", "status": "queued", "slot": null },
+      { "id": "worktree-cleanup", "title": "Worktree cleanup follow-up", "project": "Sessions", "reference": "worktrees/resolve-pr-504", "kind": "resolve", "status": "queued", "slot": null },
+      { "id": "hover-card", "title": "PR hover-card adoption", "project": "PR Auto-Pilot", "reference": "PR #526 · templates", "kind": "review", "status": "queued", "slot": null },
+      { "id": "handoff", "title": "ClickUp handoff summary", "project": "ClickUp", "reference": "CU-9V7Q2RB · synthetic", "kind": "resolve", "status": "blocked", "slot": null, "reason": "Waiting for repository access" }
+    ]
+  }
+}

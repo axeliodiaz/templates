@@ -1,0 +1,37 @@
+{
+  "type": "flow-builder",
+  "meta": {
+    "eyebrow": "Relay · Agents / PR Auto-Pilot",
+    "title": "PR merge sync",
+    "subtitle": "Connect a GitHub event to a guarded action. Review the path before it runs."
+  },
+  "flow": {
+    "id": "pr-merge-sync",
+    "name": "Complete linked task after merge",
+    "repo": "relay/console",
+    "blocks": [
+      { "id": "trigger", "kind": "trigger", "label": "PR merged", "value": "pr-merged" },
+      { "id": "condition", "kind": "condition", "label": "Linked ClickUp task exists", "value": "task-linked" },
+      { "id": "action", "kind": "action", "label": "Complete task and notify", "value": "complete-and-notify" }
+    ]
+  },
+  "options": {
+    "trigger": [
+      { "value": "pr-merged", "label": "PR merged", "detail": "GitHub transitions the PR to MERGED." },
+      { "value": "pr-opened", "label": "PR opened", "detail": "GitHub opens a new pull request." }
+    ],
+    "condition": [
+      { "value": "task-linked", "label": "Linked ClickUp task exists", "detail": "Continue only when a linked task is present." },
+      { "value": "checks-passed", "label": "All checks passed", "detail": "Continue only when required CI checks are green." }
+    ],
+    "action": [
+      { "value": "complete-and-notify", "label": "Complete task and notify", "detail": "Mark the linked task complete and post a local toast." },
+      { "value": "notify", "label": "Notify operator", "detail": "Post a local toast for operator review." }
+    ]
+  },
+  "scenarios": [
+    { "id": "linked-merge", "label": "PR #482 · merged, linked task, green CI", "pr": "#482", "event": "pr-merged", "taskLinked": true, "checksPassed": true },
+    { "id": "unlinked-merge", "label": "PR #483 · merged, no task, failing CI", "pr": "#483", "event": "pr-merged", "taskLinked": false, "checksPassed": false },
+    { "id": "opened", "label": "PR #484 · opened, linked task, green CI", "pr": "#484", "event": "pr-opened", "taskLinked": true, "checksPassed": true }
+  ]
+}

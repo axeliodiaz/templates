@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginModelPickerDoc from '../.vitepress/theme/affectui/MarginModelPickerDoc.vue'
+import MarginModelPickerDoc from '../.vitepress/theme/model-picker/MarginModelPickerDoc.vue'
 </script>
 
 # Model picker

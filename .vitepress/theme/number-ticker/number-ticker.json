@@ -1,0 +1,19 @@
+{
+  "type": "number-ticker",
+  "meta": {
+    "eyebrow": "Relay · Hoy",
+    "title": "A small shift, in focus",
+    "subtitle": "Queue pressure and worker capacity at a glance."
+  },
+  "metrics": [
+    { "id": "reviews", "label": "Queued reviews", "detail": "PR Auto-Pilot · FIFO queue" },
+    { "id": "approvals", "label": "Open approvals", "detail": "PRs waiting for an operator" },
+    { "id": "workers", "label": "Auto-worker slots", "capacity": 5, "detail": "Active worktrees · 5 total slots" }
+  ],
+  "snapshots": [
+    { "id": "baseline", "label": "09:00 · Baseline", "values": { "reviews": 14, "approvals": 5, "workers": 3 }, "reason": "Hoy starts with 14 queued reviews, five open approvals and two free worker slots." },
+    { "id": "intake", "label": "09:15 · New intake", "values": { "reviews": 17, "approvals": 4, "workers": 4 }, "reason": "Three new PR reviews entered the FIFO queue. One PR is ready to merge; a worker picked up a General Task." },
+    { "id": "cleared", "label": "09:30 · Queue clearing", "values": { "reviews": 12, "approvals": 4, "workers": 2 }, "reason": "Five reviews completed. Approvals stayed steady and two worktrees released their worker slots." },
+    { "id": "quiet", "label": "10:00 · Queue clear", "values": { "reviews": 0, "approvals": 0, "workers": 0 }, "reason": "All queued reviews and approvals are complete. All five worker slots are available." }
+  ]
+}

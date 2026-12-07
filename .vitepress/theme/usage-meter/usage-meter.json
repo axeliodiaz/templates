@@ -1,0 +1,15 @@
+{
+  "type": "usage-meter",
+  "title": "Room for the next run",
+  "subtitle": "Quota, windows, and rate planning across Relay agents.",
+  "windows": [
+    { "id": "today", "label": "Hoy", "unit": "runs", "used": 18, "limit": 24, "reset": "02:00 local time", "warningAt": 0.8 },
+    { "id": "hour", "label": "Rolling hour", "unit": "requests", "used": 840, "limit": 1000, "reset": "in 18 minutes", "warningAt": 0.8 },
+    { "id": "burst", "label": "Burst limit", "unit": "slots", "used": 6, "limit": 10, "reset": "in 45 seconds", "warningAt": 0.8 }
+  ],
+  "agents": [
+    { "id": "review", "label": "PR Auto-Pilot · Review", "detail": "Review the next worktree diff", "costs": { "today": 1, "hour": 40, "burst": 1 } },
+    { "id": "resolve", "label": "ClickUp · Resolve", "detail": "Implement a task in an isolated worktree", "costs": { "today": 2, "hour": 90, "burst": 3 } },
+    { "id": "maestro", "label": "Maestro · General Tasks", "detail": "Coordinate Sessions and lightweight work", "costs": { "today": 1, "hour": 20, "burst": 1 } }
+  ]
+}

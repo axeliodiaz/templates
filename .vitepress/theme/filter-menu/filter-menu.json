@@ -1,0 +1,34 @@
+{
+  "type": "filter-menu",
+  "meta": { "eyebrow": "Relay · Controls", "title": "Filter menu", "subtitle": "One menu, visible active state." },
+  "groups": [
+    { "key": "status", "label": "Status", "options": [
+      { "value": null, "label": "All" },
+      { "value": "waiting-review", "label": "Waiting review" },
+      { "value": "blocked", "label": "Blocked" },
+      { "value": "ready", "label": "Ready" }
+    ] },
+    { "key": "owner", "label": "Owner", "options": [
+      { "value": null, "label": "Anyone" },
+      { "value": "felix", "label": "Felix" },
+      { "value": "me", "label": "Me" },
+      { "value": "unassigned", "label": "Unassigned" }
+    ] },
+    { "key": "source", "label": "Source", "options": [
+      { "value": null, "label": "All" },
+      { "value": "clickup", "label": "ClickUp" },
+      { "value": "general-tasks", "label": "General Tasks" },
+      { "value": "pr-auto-pilot", "label": "PR Auto-Pilot" }
+    ] }
+  ],
+  "initialFilters": { "status": "waiting-review", "owner": "felix", "source": "clickup" },
+  "items": [
+    { "id": "TASK-284", "title": "Review Maestro session handoff", "context": "Sessions · conversations-api", "status": "waiting-review", "owner": "felix", "source": "clickup" },
+    { "id": "TASK-291", "title": "Check receipt retry contract", "context": "Hoy · payments-api", "status": "waiting-review", "owner": "felix", "source": "clickup" },
+    { "id": "PR-148", "title": "Approve worktree cleanup", "context": "Worktrees · templates", "status": "waiting-review", "owner": "me", "source": "pr-auto-pilot" },
+    { "id": "TASK-302", "title": "Restore staging credentials", "context": "Maestro · messaging-gateway", "status": "blocked", "owner": "felix", "source": "clickup" },
+    { "id": "TASK-310", "title": "Prepare next session brief", "context": "Sessions · platform", "status": "ready", "owner": "me", "source": "general-tasks" },
+    { "id": "TASK-318", "title": "Triage unassigned worktrees", "context": "Worktrees · conversations-api", "status": "ready", "owner": "unassigned", "source": "general-tasks" }
+  ],
+  "footerNote": "Filters stay visible after the menu closes. Preview only; no workspace data is changed."
+}

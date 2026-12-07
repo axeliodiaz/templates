@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginToolCallCardsDoc from '../.vitepress/theme/affectui/MarginToolCallCardsDoc.vue'
+import MarginToolCallCardsDoc from '../.vitepress/theme/tool-call-cards/MarginToolCallCardsDoc.vue'
 </script>
 
 # Tool call cards

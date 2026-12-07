@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginFilterMenuDoc from '../.vitepress/theme/affectui/MarginFilterMenuDoc.vue'
+import MarginFilterMenuDoc from '../.vitepress/theme/filter-menu/MarginFilterMenuDoc.vue'
 </script>
 
 # Filter menu

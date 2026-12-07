@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginSegmentedControlDoc from '../.vitepress/theme/affectui/MarginSegmentedControlDoc.vue'
+import MarginSegmentedControlDoc from '../.vitepress/theme/segmented-control/MarginSegmentedControlDoc.vue'
 </script>
 
 # Segmented control
