@@ -255,3 +255,12 @@ export const AUTONOMY_DIAL_SCHEMA = [
   { field: 'modes[].actions', role: 'Permission rows with label and policy for the selected mode.' },
   { field: 'guardrails', role: 'Non-empty safeguards: id, label, passed boolean, detail. All must pass to apply Live.' },
 ]
+export const AGENT_QUEUE_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-queue`.' },
+  { field: 'queue.title', role: 'Maestro queue heading.' },
+  { field: 'queue.subtitle', role: 'FIFO and capacity description.' },
+  { field: 'queue.concurrency', role: 'Initial slot count; integer from 1 to maxConcurrency.' },
+  { field: 'queue.maxConcurrency', role: 'Maximum selectable Auto-Worker capacity.' },
+  { field: 'queue.paused', role: 'Initial dispatch pause state; does not cancel running work.' },
+  { field: 'queue.jobs', role: 'FIFO ordered records: unique id, title, project, reference, kind, status, slot, optional reason. Running slots are unique integers within capacity; other slots are null.' },
+]
