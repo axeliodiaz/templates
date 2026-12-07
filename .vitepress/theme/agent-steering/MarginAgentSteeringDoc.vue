@@ -43,7 +43,7 @@ const apiRows = [["definition.type", "agent-steering discriminator."], ["definit
     <p>Native buttons expose Observe / Guide selection through aria-pressed. The textarea has a visible label and a 600-character limit; whitespace-only drafts cannot be applied. A polite, atomic status region announces transitions. Running and Paused use text as well as color. Focus stays on the initiating control, with a 2px #6389ea outline and 3px offset.</p>
 
     <h2 id="motion">Motion</h2>
-    <p>State transitions use var(--motion-duration). Under prefers-reduced-motion: reduce, transitions are disabled. There are no timers, autoplay, or animated progress claims.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
 
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>A two-column workspace and context rail collapse below 860px. Below 560px the header and footer stack; controls wrap and the primary actions fill the available width. Long instructions and worktree names wrap without horizontal scrolling.</p>

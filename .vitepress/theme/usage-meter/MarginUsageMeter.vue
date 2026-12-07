@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion, useMgTweenedNumber } from '../margin-example-motion.mjs'
 import usageMeterDef from './usage-meter.json'
 
 const props = defineProps({
@@ -11,6 +12,8 @@ const agentId = ref('')
 const batch = ref(1)
 const usage = ref({})
 const notice = ref('Synthetic snapshot · simulations stay in this preview.')
+const root = ref(null)
+const { replay } = useMarginExampleMotion(root)
 
 function seed() {
   windowId.value = props.definition.windows[0]?.id || ''
@@ -30,6 +33,8 @@ const estimates = computed(() => props.definition.windows.map((item) => {
   return { ...item, used, cost, projected, remaining: Math.max(0, item.limit - used) }
 }))
 const selected = computed(() => estimates.value.find((item) => item.id === windowId.value))
+const usedDisplay = useMgTweenedNumber(computed(() => selected.value?.used ?? 0))
+const projectedDisplay = useMgTweenedNumber(computed(() => selected.value?.projected ?? 0))
 const validBatch = computed(() => Number.isInteger(batch.value) && batch.value >= 1 && batch.value <= 8)
 const canRun = computed(() => Boolean(activeWindow.value && activeAgent.value && validBatch.value && estimates.value.every((item) => Number.isFinite(item.cost) && item.cost > 0 && item.projected <= item.limit)))
 const blockers = computed(() => estimates.value.filter((item) => item.projected > item.limit))
@@ -63,11 +68,12 @@ function reset() {
   seed()
   notice.value = 'Demo restored to the synthetic snapshot. Provider quotas were not reset.'
   emit('reset')
+  replay()
 }
 </script>
 
 <template>
-  <section class="mg-um" aria-label="Relay usage meter">
+  <section ref="root" class="mg-um" aria-label="Relay usage meter">
     <header class="mg-um__header">
       <div>
         <p class="mg-um__eyebrow">Relay · AI / Quotas</p>
@@ -85,7 +91,7 @@ function reset() {
         </div>
         <div class="mg-um__reading">
           <span class="mg-um__badge" :data-state="state(selected)">{{ state(selected) }}</span>
-          <p class="mg-um__number">{{ selected.used }}<span> / {{ selected.limit }} {{ selected.unit }}</span></p>
+          <p class="mg-um__number">{{ usedDisplay }}<span> / {{ selected.limit }} {{ selected.unit }}</span></p>
           <div class="mg-um__track" role="meter" :aria-label="`${selected.label} usage`"
             aria-valuemin="0" :aria-valuemax="selected.limit" :aria-valuenow="Math.min(selected.used, selected.limit)"
             :aria-valuetext="`${selected.used} of ${selected.limit} ${selected.unit} used. ${state(selected)}.`">
@@ -113,7 +119,7 @@ function reset() {
         </label>
         <div class="mg-um__projection">
           <span>Projected {{ selected.label }} usage</span>
-          <strong>{{ selected.projected }} / {{ selected.limit }} {{ selected.unit }}</strong>
+          <strong>{{ projectedDisplay }} / {{ selected.limit }} {{ selected.unit }}</strong>
           <small>{{ capacity }} run(s) fit across all windows now</small>
         </div>
         <p v-if="!validBatch" class="mg-um__guidance">Choose a whole number of runs from 1 to 8.</p>

@@ -60,11 +60,12 @@ for (const name of ['MarginAgentObservability', 'MarginAgentObservabilityDemo', 
   assert.deepEqual(errors, [])
   assert.doesNotThrow(() => compileScript(descriptor, { id: name, inlineTemplate: true }))
 }
-const setup = parse(component).descriptor.scriptSetup.content.replace(/^import .*$/gm, '')
+const motionStub = require('./margin-example-motion-stub.cjs')
+const setup = motionStub.stripMotionSetup(parse(component).descriptor.scriptSetup.content.replace(/^import .*$/gm, ''))
 const props = vue.reactive({ definition: structuredClone(fixture) })
 const events = []
 const context = {
-  ...vue, fixture, defineProps: () => props,
+  ...vue, ...motionStub, fixture, defineProps: () => props,
   defineEmits: () => (...args) => events.push(args),
 }
 vm.createContext(context)

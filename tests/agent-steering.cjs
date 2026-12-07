@@ -63,7 +63,8 @@ async function main() {
 
   // Exercise the actual setup script with Vue reactivity and captured component events.
   const { descriptor } = parse(component)
-  const source = descriptor.scriptSetup.content.replace(/^import .*\n/gm, '')
+  const motionStub = require('./margin-example-motion-stub.cjs')
+  const source = motionStub.stripMotionSetup(descriptor.scriptSetup.content.replace(/^import .*\n/gm, ''))
   const factory = new Function('computed', 'ref', 'watch', 'defineProps', 'defineEmits', 'steeringDef', source + '\nreturn { status, mode, draft, nextAction, history, notice, canSteer, togglePause, applyGuidance, onKeydown, reset }')
   const events = []
   const props = { definition, theme: 'margin', shortcuts: true }

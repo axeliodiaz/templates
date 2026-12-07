@@ -4,6 +4,7 @@ const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const { parse, compileScript, compileTemplate } = require('@vue/compiler-sfc')
 const vue = require('vue')
+const motionStub = require('./margin-example-motion-stub.cjs')
 const root = path.resolve(__dirname, '..')
 const read = file => fs.readFileSync(path.join(root, file), 'utf8')
 const dir = '.vitepress/theme/progress-tracker/'
@@ -53,10 +54,13 @@ async function main() {
     assert.deepEqual(template.errors, [])
     if (file === 'MarginProgressTracker.vue') {
       const js = script.content
+        .replace(/import \{([^}]+)\} from '\.\.\/margin-example-motion\.mjs'\n/, '')
         .replace(/import \{([^}]+)\} from 'vue'/, 'const {$1} = vue')
         .replace("import progressTrackerDef from './progress-tracker.json'", 'const progressTrackerDef = definition')
         .replace('export default', 'return')
-      component = new Function('vue', 'definition', js)(vue, definition)
+        .replace('useMarginExampleMotion(root)', 'motionStub.useMarginExampleMotion(root)')
+        .replace('useMgTweenedNumber(', 'motionStub.useMgTweenedNumber(')
+      component = new Function('vue', 'definition', 'motionStub', js)(vue, definition, motionStub)
       component.render = () => null
     }
   }

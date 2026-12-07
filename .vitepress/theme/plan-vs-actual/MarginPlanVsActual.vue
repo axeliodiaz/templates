@@ -1,11 +1,14 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import defaultDefinition from './plan-vs-actual.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => defaultDefinition },
   theme: { type: String, default: 'margin' },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['select', 'filter-change'])
 const driftOnly = ref(false)
 const selectedId = ref('')
@@ -38,7 +41,7 @@ function reset() {
 </script>
 
 <template>
-  <section class="mg-pva" :data-theme="theme" aria-label="Plan vs actual comparison">
+  <section ref="root" class="mg-pva" :data-theme="theme" aria-label="Plan vs actual comparison">
     <header class="mg-pva__header">
       <div>
         <p class="mg-pva__eyebrow">Relay · Tasks / Plans · Synthetic run</p>

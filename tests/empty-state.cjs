@@ -57,12 +57,13 @@ async function main() {
 
   // Exercise the actual setup logic with Vue reactivity, without a browser or compiled bundle.
   const vue = require('vue')
+  const motionStub = require('./margin-example-motion-stub.cjs')
   const props = vue.reactive({ definition, theme: 'margin' })
   const events = []
   const original = JSON.stringify(definition)
   const script = component.match(/<script setup>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm, '')
   const state = vm.runInNewContext(`(function () { ${script}; return { scenarioId, query, owner, status, outcome, notice, searchInput, items, resultTitle, reset, selectScenario, act } })()`, {
-    ...vue, emptyStateDef: definition, defineProps: () => props, defineEmits: () => (...args) => events.push(args),
+    ...vue, ...motionStub, emptyStateDef: definition, defineProps: () => props, defineEmits: () => (...args) => events.push(args),
   })
   assert.equal(state.items.value.length, 0)
   await state.act('start-session')

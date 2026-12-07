@@ -55,7 +55,7 @@ const apiRows = [
     <h2 id="accessibility">Accessibility</h2>
     <ul><li>The ordered list retains setup sequence; every status is visible text, independent of color.</li><li>A named native progress element exposes completed checks against the total.</li><li>A polite atomic role=status announces recheck, repair and reset results without moving focus.</li><li>Buttons use a 2px #6389ea focus outline with a 3px offset. Blockers stay visible throughout the flow.</li></ul>
     <h2 id="motion">Motion</h2>
-    <p>Controls and progress use var(--motion-duration). Under prefers-reduced-motion: reduce transitions are removed. There are no timers, autoplay or animated status announcements.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The step rail and setup detail sit side by side on desktop, collapse below 860px, and stack header and footer controls below 560px. Long guidance wraps; statuses remain visible.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

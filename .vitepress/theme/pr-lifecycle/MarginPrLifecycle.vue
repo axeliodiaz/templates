@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref, toRef, useId, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, onMounted, onUnmounted, ref, toRef, useId, watch} from 'vue'
 import {
   FOCUS_ORDER,
   LOOPS,
@@ -24,6 +25,8 @@ const props = defineProps({
   open: { type: String, default: '' },
   deepLink: { type: Boolean, default: false },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 
 const titleId = useId()
 const reducedMotion = ref(false)

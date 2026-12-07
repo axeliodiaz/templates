@@ -70,9 +70,14 @@ function loadComponent(file, inlineTemplate = false) {
   const code = transformSync(compiled.content, { format: 'cjs', loader: 'js' }).code
   if (!file.endsWith('/MarginAgentQueue.vue')) return
   const module = { exports: {} }
+  const motionStub = require('./margin-example-motion-stub.cjs')
   vm.runInNewContext(code, {
-    module, exports: module.exports,
-    require: id => id === './agent-queue.json' ? definition : require(id),
+    module, exports: module.exports, ...motionStub,
+    require: (id) => {
+      if (id === './agent-queue.json') return definition
+      if (String(id).includes('margin-example-motion')) return motionStub
+      return require(id)
+    },
   })
   return module.exports.default
 }

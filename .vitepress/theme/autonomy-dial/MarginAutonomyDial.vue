@@ -1,10 +1,13 @@
 <script setup>
-import { computed, ref, useId, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, useId, watch} from 'vue'
 import autonomyDialDef from './autonomy-dial.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => autonomyDialDef },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['apply'])
 const instanceId = useId()
 const selectedId = ref('dry-run')
@@ -54,7 +57,7 @@ function applyMode() {
 </script>
 
 <template>
-  <section class="mg-ad" aria-label="PR Auto-Pilot autonomy dial">
+  <section ref="root" class="mg-ad" aria-label="PR Auto-Pilot autonomy dial">
     <header class="mg-ad__header">
       <div>
         <p class="mg-ad__eyebrow">Relay · Agents / PR Auto-Pilot</p>

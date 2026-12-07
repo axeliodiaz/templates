@@ -1,6 +1,7 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, nextTick, onUnmounted } from 'vue'
 import PrlCopyBlock from './pr-lifecycle/PrlCopyBlock.vue'
+import { mountMarginExampleMotion } from './margin-example-motion.mjs'
 
 const props = defineProps({
   definition: { type: Object, required: true },
@@ -21,6 +22,16 @@ const tabs = computed(() => {
 })
 const jsonText = computed(() => JSON.stringify(props.definition, null, 2))
 const jsonCopied = ref(false)
+
+const previewPanel = ref(null)
+let stopMotion
+
+watch(tab, (name) => {
+  if (name !== 'Preview') return
+  stopMotion?.()
+  void nextTick(() => { stopMotion = mountMarginExampleMotion(previewPanel.value) })
+}, { immediate: true })
+onUnmounted(() => stopMotion?.())
 
 async function copyJson() {
   try {
@@ -52,7 +63,7 @@ async function copyJson() {
       </button>
     </div>
 
-    <div v-show="tab === 'Preview'" class="l-tabpanel" role="tabpanel">
+    <div v-show="tab === 'Preview'" ref="previewPanel" class="l-tabpanel" role="tabpanel">
       <slot />
     </div>
 

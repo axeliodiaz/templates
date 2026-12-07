@@ -1,5 +1,6 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, nextTick, onBeforeUnmount, ref} from 'vue'
 import toasterStackDef from './toaster-stack.json'
 
 const props = defineProps({

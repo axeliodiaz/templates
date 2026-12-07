@@ -1,10 +1,13 @@
 <script setup>
-import { computed, ref, useId, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, useId, watch} from 'vue'
 import messageActionsDef from './message-actions.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => messageActionsDef },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['copy', 'feedback', 'insert'])
 const instanceId = useId()
 const codeId = `${instanceId}-code`
@@ -63,7 +66,7 @@ function insert() {
 </script>
 
 <template>
-  <section class="mg-ma" aria-label="Message actions">
+  <section ref="root" class="mg-ma" aria-label="Message actions">
     <header class="mg-ma__session">
       <div>
         <p class="mg-ma__eyebrow">{{ definition.session.context }}</p>

@@ -63,7 +63,7 @@ const runSync = () => toaster.value.track('sync', () => props.relay.syncPullRequ
     <h2 id="accessibility">Accessibility</h2>
     <p>A persistent role="status", aria-live="polite", aria-atomic="true" region announces state changes without moving focus on arrival. State labels and symbols supplement color. Dismiss buttons name their action. Clear completed stays focusable with aria-disabled when empty. The focus ring is 2px #6389ea with a 3px offset.</p>
     <h2 id="motion">Motion</h2>
-    <p>Stack entry, exit, and movement use var(--motion-duration). Under prefers-reduced-motion: reduce all transitions stop. No progress animation invents completion or obscures state.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below. Toasts stack with enter/exit transitions in the component CSS; preview entrances use the shared layer.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The sandbox uses two columns on desktop and collapses to one below 860px. Below 560px headers and controls stack; toast text wraps and buttons remain at least 44px tall. The stack stays in document flow without covering navigation.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

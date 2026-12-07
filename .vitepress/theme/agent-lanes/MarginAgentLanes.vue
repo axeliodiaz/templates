@@ -1,10 +1,13 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import agentLanesDef from './agent-lanes.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => agentLanesDef },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['select', 'unblock'])
 const filter = ref('all')
 const selectedId = ref('')
@@ -73,7 +76,7 @@ function phaseStyle(phase) {
 </script>
 
 <template>
-  <section class="mg-al" aria-label="Agent lanes mission timeline">
+  <section ref="root" class="mg-al" aria-label="Agent lanes mission timeline">
     <header class="mg-al__header">
       <div>
         <p class="mg-al__eyebrow">Relay · Agents / Mission timeline</p>

@@ -1,11 +1,14 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import fallbackChainDef from './fallback-chain.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => fallbackChainDef },
   theme: { type: String, default: 'margin' },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['change', 'review'])
 const scenarioId = ref(props.definition.run.defaultScenario)
 const cursor = ref(-1)
@@ -63,7 +66,7 @@ watch(() => props.definition, () => {
 </script>
 
 <template>
-  <section class="mg-fc" :data-theme="theme" aria-label="Fallback chain simulation">
+  <section ref="root" class="mg-fc" :data-theme="theme" aria-label="Fallback chain simulation">
     <header class="mg-fc__header">
       <div>
         <p class="mg-fc__eyebrow">{{ definition.meta.eyebrow }}</p>

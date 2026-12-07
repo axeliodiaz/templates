@@ -45,7 +45,7 @@ const api = [
     <h2 id="accessibility">Accessibility</h2>
     <ul><li>The ordered list conveys checkpoint order; selection uses aria-pressed on native buttons.</li><li>Visible text labels identify every state and safety gate without relying on color.</li><li>A persistent role="status" region with aria-live="polite" announces local action results.</li><li>Focus uses a 2px #6389ea outline and 3px offset. Reset stays reachable after actions.</li></ul>
     <h2 id="motion">Motion</h2>
-    <p>Button border and fill transitions use <code>var(--motion-duration)</code>. Under <code>prefers-reduced-motion: reduce</code>, transitions are disabled. No automatic playback, timers, or animated status indicators.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The checkpoint rail and recovery inspector use two columns, collapsing below 860px. Below 560px, headers and metadata stack and recovery actions span the available width. Worktree paths wrap without horizontal scrolling.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

@@ -51,7 +51,7 @@ const usageSnippet = `<MarginSegmentedControl :definition="definition" @change="
     <h2 id="accessibility">Accessibility</h2>
     <p>Named radiogroups expose one aria-checked radio with tabindex 0. Other radios use tabindex -1; disabled options are native disabled buttons. aria-controls links each choice to a labeled region; polite live feedback announces the current panel. Counts remain text, icons are decorative, and labels stay visible. Focus uses a 2px #6389ea outline with a 3px offset. Instance-specific IDs allow multiple demos on one page.</p>
     <h2 id="motion">Motion</h2>
-    <p>Selection uses var(--motion-duration) for fill, border and text color. Under prefers-reduced-motion: reduce, transitions are disabled. Panel content changes immediately without movement.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>Two columns collapse to one below 860px. Below 560px segments wrap and share the available width. Labels remain visible and targets stay at least 44px high, including Compact density.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>
