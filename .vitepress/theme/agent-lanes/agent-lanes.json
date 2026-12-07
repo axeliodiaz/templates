@@ -1,0 +1,41 @@
+{
+  "type": "agent-lanes",
+  "mission": {
+    "id": "mission-pr-482",
+    "title": "PR Auto-Pilot · Retry-safe receipts",
+    "subtitle": "Hoy · Mission 0482 · Who owns what across the mission timeline.",
+    "worktree": "receipts/retry-safe",
+    "slots": 12,
+    "ticks": ["10:14", "10:18", "10:22", "10:26"],
+    "defaultSelectedId": "submit"
+  },
+  "lanes": [
+    {
+      "id": "planner", "name": "Planner", "role": "Maestro · task context",
+      "phases": [
+        { "id": "context", "title": "Open task context", "status": "completed", "start": 0, "end": 3, "time": "10:14–10:17", "detail": "Parsed the request, opened the Obsidian plan, and reserved a worktree for the receipts fix." },
+        { "id": "delegate", "title": "Delegate resolve", "status": "completed", "start": 3, "end": 6, "time": "10:17–10:20", "detail": "Handed the implementation plan and acceptance criteria to Resolver.", "dependsOn": "context" }
+      ]
+    },
+    {
+      "id": "reviewer", "name": "Reviewer", "role": "Sessions · diff review",
+      "phases": [
+        { "id": "review", "title": "Check retry diff", "status": "completed", "start": 4, "end": 8, "time": "10:18–10:22", "detail": "Checked the retry guard and requested coverage for duplicate delivery.", "dependsOn": "delegate" },
+        { "id": "verify", "title": "Verify coverage", "status": "running", "start": 8, "end": 12, "time": "10:22–10:26", "detail": "Reviewing Resolver’s passing tests against the duplicate-delivery scenario.", "dependsOn": "tests" }
+      ]
+    },
+    {
+      "id": "resolver", "name": "Resolver", "role": "Worktree · implementation",
+      "phases": [
+        { "id": "tests", "title": "Patch + test", "status": "completed", "start": 3, "end": 8, "time": "10:17–10:22", "detail": "Patched the idempotency guard and ran the receipts contract tests in the isolated worktree.", "dependsOn": "delegate" },
+        { "id": "submit", "title": "Wait for submit slot", "status": "blocked", "start": 8, "end": 12, "time": "10:22–10:26", "detail": "Implementation is ready. The mission cannot hand off to submit while the final coverage review owns the slot.", "dependsOn": "verify", "blocker": "No free submit lane yet. Reviewer must finish Verify coverage before Resolver can continue." }
+      ]
+    },
+    {
+      "id": "human", "name": "Human", "role": "Operator · final approval",
+      "phases": [
+        { "id": "approval", "title": "Approve final push", "status": "queued", "start": 9, "end": 12, "time": "After submit handoff", "detail": "Operator approval stays queued until the submit handoff is confirmed. No push is performed by this preview.", "dependsOn": "submit" }
+      ]
+    }
+  ]
+}
