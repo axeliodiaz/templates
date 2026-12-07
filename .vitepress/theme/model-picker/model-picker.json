@@ -1,0 +1,64 @@
+{
+  "type": "model-picker",
+  "picker": {
+    "title": "Pick the right model for the next run.",
+    "subtitle": "Compare trade-offs before Maestro starts a Relay session.",
+    "defaultModelId": "sonnet",
+    "defaultProfile": "Balanced",
+    "profiles": [
+      "Fast",
+      "Balanced",
+      "Deep"
+    ],
+    "models": [
+      {
+        "id": "flash",
+        "name": "Gemini 2.5 Flash",
+        "profile": "Fast",
+        "summary": "Low-latency queue triage and first-pass scans for Hoy.",
+        "speed": "Quick response",
+        "quality": "Everyday tasks",
+        "cost": "Low cost",
+        "context": "128k tokens",
+        "useCase": "Hoy \u00b7 queue triage",
+        "available": true
+      },
+      {
+        "id": "sonnet",
+        "name": "Claude Sonnet 5.5",
+        "profile": "Balanced",
+        "summary": "The Relay default for PR reviews, summaries, and deterministic edits.",
+        "speed": "Steady response",
+        "quality": "Strong reasoning",
+        "cost": "Medium cost",
+        "context": "200k tokens",
+        "useCase": "PR Auto-Pilot \u00b7 review",
+        "available": true
+      },
+      {
+        "id": "opus",
+        "name": "Claude Opus 5.5",
+        "profile": "Deep",
+        "summary": "Deeper planning and synthesis across worktrees and ClickUp handoffs.",
+        "speed": "Takes more time",
+        "quality": "Deep reasoning",
+        "cost": "High cost",
+        "context": "200k tokens",
+        "useCase": "General Tasks \u00b7 planning",
+        "available": true
+      },
+      {
+        "id": "local",
+        "name": "Relay Local",
+        "profile": "Fast",
+        "summary": "Private worktree scans on a connected local runtime.",
+        "speed": "Quick response",
+        "quality": "Focused edits",
+        "cost": "Local compute",
+        "context": "32k tokens",
+        "useCase": "Sessions \u00b7 local worktrees",
+        "available": false
+      }
+    ]
+  }
+}
