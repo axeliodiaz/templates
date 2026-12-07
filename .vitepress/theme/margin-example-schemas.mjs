@@ -75,3 +75,10 @@ export const PLAN_VS_ACTUAL_SCHEMA = [
   { field: 'steps[].planned', role: 'Original title and minutes budget, or null for an added step.' },
   { field: 'steps[].actual', role: 'Observed title, minutes effort and at (display time), or null for skipped/pending steps.' },
 ]
+export const FALLBACK_CHAIN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `fallback-chain`.' },
+  { field: 'meta', role: 'Relay reliability header: eyebrow, title, subtitle.' },
+  { field: 'run', role: 'Synthetic run id, task, worktree, context, defaultScenario.' },
+  { field: 'stages', role: 'Ordered primary, secondary, final-safe policies: id, label, target, purpose, capabilities, limitation, budget.' },
+  { field: 'scenarios', role: 'Named simulations: id, label, outcomes and reasons aligned by stage index. Terminal success or stopped ends execution.' },
+]

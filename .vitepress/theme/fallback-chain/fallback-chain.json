@@ -1,0 +1,50 @@
+{
+  "type": "fallback-chain",
+  "meta": {
+    "eyebrow": "Relay · Reliability",
+    "title": "Fallback chain",
+    "subtitle": "Explain what happens when the primary path fails."
+  },
+  "run": {
+    "id": "run-relay-042",
+    "task": "PR Auto-Pilot · Review #284",
+    "worktree": "templates / review-284",
+    "context": "Hoy → Sessions → Maestro",
+    "defaultScenario": "timeout"
+  },
+  "stages": [
+    {
+      "id": "primary",
+      "label": "Primary",
+      "target": "Claude Sonnet 5.5",
+      "purpose": "Default path for structured review and edits.",
+      "capabilities": ["Inspect worktree", "Draft review", "Propose edits"],
+      "limitation": "A timeout or provider failure hands the same review context to the secondary path.",
+      "budget": "12s timeout · one attempt"
+    },
+    {
+      "id": "secondary",
+      "label": "Secondary",
+      "target": "Gemini 2.5 Flash",
+      "purpose": "Lower-cost, lower-latency recovery with a read-only review.",
+      "capabilities": ["Inspect saved diff", "Draft review"],
+      "limitation": "No edits, tool execution, or automatic merge. Findings still need operator approval.",
+      "budget": "8s timeout · one attempt"
+    },
+    {
+      "id": "final-safe",
+      "label": "Final safe path",
+      "target": "Human review required",
+      "purpose": "Escalate when the run would become unsafe or lossy.",
+      "capabilities": ["Preserve evidence", "Request human review"],
+      "limitation": "Stop execution. Never publish, merge, or retry automatically.",
+      "budget": "Hard stop · no retries"
+    }
+  ],
+  "scenarios": [
+    { "id": "healthy", "label": "Primary healthy", "outcomes": ["success", "skipped", "skipped"], "reasons": ["Structured review completed within the primary budget.", "Primary succeeded; recovery is not needed.", "No escalation needed."] },
+    { "id": "timeout", "label": "Primary timeout", "outcomes": ["failed", "success", "skipped"], "reasons": ["Primary exceeded its 12s budget. Context preserved.", "Read-only review recovered. Edit capability was removed.", "Recovery succeeded; no escalation needed."] },
+    { "id": "unavailable", "label": "Both providers unavailable", "outcomes": ["failed", "failed", "stopped"], "reasons": ["Primary returned a provider error.", "Secondary exhausted its 8s budget.", "Both providers failed. Evidence saved for a human reviewer."] },
+    { "id": "unsafe", "label": "Unsafe recovery", "outcomes": ["failed", "blocked", "stopped"], "reasons": ["Primary could not finish the review.", "Recovery requires write access outside the read-only policy.", "Unsafe recovery blocked. Human review is required before any further action."] }
+  ]
+}
