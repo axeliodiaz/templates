@@ -4,61 +4,73 @@
 
 Route: `/margin/agent-ledger`
 
-Render the Margin **Agent ledger** example from `.vitepress/theme/affectui/data/agent-ledger.json` using the shared `MarginAffectUiPattern.vue` surface.
+Render `MarginAgentLedger.vue` from `.vitepress/theme/agent-ledger/agent-ledger.json`. Use `MarginExampleTabs` and `MarginGuidePreview` for documentation previews.
 
 ## When to use
 
-- Audit what agents cost over time.
-- Compare high-cost runs with their outcomes or owners.
+- Audit per-run agent cost, tokens, and ownership across Relay Sessions.
+- Compare expensive runs with their outcomes, including failed runs that still incurred usage.
 
 ## When not to use
 
-- Do not hide unit labels or cost sources.
-- Do not turn a ledger into a chart without preserving exact values.
+Use a billing system for invoices, tax, credits, and reconciliation. Preserve exact values and cost sources when adding charts.
 
 ## Installation
 
 ```vue
-import definition from '../.vitepress/theme/affectui/data/agent-ledger.json'
-import MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'
+import definition from '../.vitepress/theme/agent-ledger/agent-ledger.json'
+import MarginAgentLedger from '../.vitepress/theme/agent-ledger/MarginAgentLedger.vue'
+import '../.vitepress/theme/margin-agent-ledger.css'
 
-<MarginAffectUiPattern :definition="definition" />
+<MarginAgentLedger :definition="definition" />
 ```
 
 ## Usage
 
+Search by title, run ID, project, or model. Combine owner and status filters, sort by newest or highest cost, and select a run for its receipt. Reset restores all filters and newest-first ordering. Totals always describe the visible runs.
+
 ```vue
-<MarginAffectUiPattern :definition="definition" />
+<MarginAgentLedger :definition="definition" @select="({ runId }) => inspectRun(runId)" />
 ```
 
 ## API reference
 
-- `panels`: Ledger rows and cost summary views.
-- `metrics`: Total cost, average per run, and highest outlier.
+`definition`: Object prop, default bundled JSON. Local filters and selection. `select`: emits `{ runId }` on explicit row activation only. Automatic selection after filtering emits nothing.
+
+- `type`: Discriminator `agent-ledger`.
+- `ledger.date`: Snapshot date in YYYY-MM-DD format; timestamps are UTC.
+- `ledger.subtitle`: Visible description of the ledger.
+- `ledger.costSource`: Source, currency, and exclusions for reported costs.
+- `ledger.runs`: Run records with unique id, title, project, owner, workflow, model, inputTokens, outputTokens, costUsd, status, outcome, worktree, and startedAt.
+- `ledger.runs[].status`: Completed, Failed, or Running. Running costs are provisional.
+- `ledger.runs[].costUsd`: Nonnegative reported USD amount; never inferred from tokens.
+- `ledger.runs[].startedAt`: ISO 8601 UTC timestamp, used for newest-first ordering.
+
+Run IDs are unique; token counts are nonnegative integers and costs nonnegative USD numbers. Empty runs arrays are supported.
 
 ## Keyboard interactions
 
-- `Tab / Shift+Tab`: Move through ledger filters and rows.
-- `Enter / Space`: Open the focused run for detail.
+- Tab / Shift+Tab moves through search, native selects, reset, and run buttons.
+- Enter / Space activates a run or reset button. Native selects support arrow keys.
+- Selection stays within the filtered list and falls back to its first row when necessary.
 
 ## Accessibility
 
-- Use visible labels, status text, and focus rings; do not rely on color alone.
-- Keep interactive targets keyboard reachable in DOM order.
-- Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset.
+- Inputs have visible wrapping labels. Run buttons expose selection through aria-pressed; status uses text.
+- A polite live region announces visible count and spend. The receipt is a labeled aside with a description list.
+- Focus uses a 2px #6389ea outline with a 3px offset. Filtering leaves focus in the active control.
+- No matching runs shows a clear-filters action; an empty snapshot uses the same empty state.
 
 ## Motion
 
-- Transitions use var(--motion-duration) for state changes and become instant under prefers-reduced-motion: reduce.
-- Motion should clarify selection, state, and grouping; it should never hide the underlying data.
+Control border and fill transitions use var(--motion-duration). Under prefers-reduced-motion: reduce, transitions are disabled. Numeric totals and receipt changes are immediate.
 
 ## Responsive behavior
 
-- Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.
-- Panels, chips, and controls should wrap cleanly with no horizontal scrolling.
+The run list and receipt share two columns on desktop and collapse below 860px. Below 560px the summary and header stack; rows wrap. Long identifiers wrap and controls remain within their container.
 
 ## Notes for AI
 
-- Keep the JSON definition and the rendered preview semantically aligned.
-- Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
-- Prefer deterministic copy over vague placeholder language.
+- Keep the JSON, schema, API, and agent instructions aligned. Preserve Relay terms: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
+- All records are synthetic; costs are fixture receipts, not current model prices. Keep USD units, input/output tokens, ownership, and cost source visible.
+- Include Failed usage in totals; mark Running usage provisional. Never derive prices from token counts or present a filtered total as an invoice.
