@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginMessageActionsDoc from '../.vitepress/theme/affectui/MarginMessageActionsDoc.vue'
+import MarginMessageActionsDoc from '../.vitepress/theme/message-actions/MarginMessageActionsDoc.vue'
 </script>
 
 # Message actions
