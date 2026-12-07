@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginEmptyStateDoc from '../.vitepress/theme/affectui/MarginEmptyStateDoc.vue'
+import MarginEmptyStateDoc from '../.vitepress/theme/empty-state/MarginEmptyStateDoc.vue'
 </script>
 
 # Empty state

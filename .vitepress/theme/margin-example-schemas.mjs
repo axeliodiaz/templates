@@ -226,3 +226,11 @@ export const MESSAGE_ACTIONS_SCHEMA = [
   { field: 'message.followUp', role: 'Draft text emitted by insert; never executed or sent.' },
   { field: 'footerNote', role: 'Guidance on surfacing relevant actions.' },
 ]
+export const EMPTY_STATE_SCHEMA = [
+  { field: 'type', role: 'Discriminator `empty-state`.' },
+  { field: 'scenarios', role: 'Ordered first-use, no-results, and cleared records: id, number, label, surface, context, title, detail, icon, reason, guidance, resultTitle, initialQuery, initialFilters, primary, secondary, items.' },
+  { field: 'scenarios[].primary / secondary', role: 'Action id and label. IDs: start-session, open-history, clear-filters, edit-menu, open-queue, view-hoy.' },
+  { field: 'scenarios[].items', role: 'Synthetic result rows with id, title, detail, status, owner; search matches title and detail.' },
+  { field: 'newSession', role: 'Synthetic row shown by start-session (id, title, detail, status, owner).' },
+  { field: 'footerNote', role: 'Guidance below the local preview.' },
+]
