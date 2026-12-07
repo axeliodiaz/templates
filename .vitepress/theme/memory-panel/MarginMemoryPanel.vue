@@ -1,10 +1,13 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, nextTick, ref, watch} from 'vue'
 import memoryPanelDef from './memory-panel.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => memoryPanelDef },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['change', 'refresh'])
 const items = ref([])
 const query = ref('')
@@ -128,7 +131,7 @@ function refresh() {
 </script>
 
 <template>
-  <section class="mg-mem" aria-label="Memory panel">
+  <section ref="root" class="mg-mem" aria-label="Memory panel">
     <header class="mg-mem__header">
       <div>
         <p class="mg-mem__eyebrow">Relay · AI / Memory</p>

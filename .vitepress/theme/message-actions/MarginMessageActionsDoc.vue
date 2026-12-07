@@ -51,7 +51,7 @@ const usageSnippet = `<MarginMessageActions
     <h2 id="accessibility">Accessibility</h2>
     <ul><li>Actions have visible labels and remain visible on touch, hover, and keyboard focus.</li><li>Expansion exposes aria-expanded and aria-controls with a unique per-instance code ID. Feedback exposes aria-pressed.</li><li>A polite live status announces copy success or failure, feedback, and insertion. The message exposes aria-busy while streaming.</li><li>Focus uses a 2px #6389ea outline and 3px offset. The code region is keyboard scrollable.</li></ul>
     <h2 id="motion">Motion</h2>
-    <p>Button transitions use <code>var(--motion-duration)</code>. Under <code>prefers-reduced-motion: reduce</code> transitions are disabled. Code expansion is immediate and keeps focus on the toggle.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>A single message column fits the session pane. Headers wrap, and actions stack below 560px. Long code scrolls inside its focusable region; filenames and prose wrap without widening the page. Light and dark previews inherit Margin tokens.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

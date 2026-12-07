@@ -1,11 +1,14 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion, useMgTweenedNumber } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import progressTrackerDef from './progress-tracker.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => progressTrackerDef },
   theme: { type: String, default: 'margin' },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['check', 'complete', 'reset'])
 const checks = ref([])
 const selectedId = ref('')
@@ -21,6 +24,7 @@ const readyCount = computed(() => checks.value.filter(check => check.status === 
 const blockedCount = computed(() => checks.value.filter(check => check.status === 'blocked').length)
 const allReady = computed(() => checks.value.length > 0 && readyCount.value === checks.value.length)
 const percent = computed(() => checks.value.length ? Math.round(readyCount.value / checks.value.length * 100) : 0)
+const percentDisplay = useMgTweenedNumber(percent, (n) => `${Math.round(n)}%`)
 
 function completeIfReady(wasReady) {
   if (!wasReady && allReady.value) emit('complete', { environmentId: props.definition.environment.id, readyCount: readyCount.value })
@@ -49,7 +53,7 @@ function reset() {
 </script>
 
 <template>
-  <section class="mg-pt" :data-theme="theme" aria-label="Environment health setup guide">
+  <section ref="root" class="mg-pt" :data-theme="theme" aria-label="Environment health setup guide">
     <header class="mg-pt__header">
       <div>
         <p class="mg-pt__eyebrow">Relay · Settings / Environment health</p>
@@ -59,7 +63,7 @@ function reset() {
       <span class="mg-pt__badge">{{ allReady ? 'Environment ready' : 'Setup needed' }}</span>
     </header>
     <div class="mg-pt__summary">
-      <div class="mg-pt__summary-line"><strong>{{ readyCount }} / {{ checks.length }} ready</strong><span>{{ percent }}%</span></div>
+      <div class="mg-pt__summary-line"><strong>{{ readyCount }} / {{ checks.length }} ready</strong><span>{{ percentDisplay }}</span></div>
       <progress :value="readyCount" :max="checks.length || 1" aria-label="Environment readiness">{{ percent }}%</progress>
       <p class="mg-pt__muted">{{ blockedCount }} blocked · {{ checks.length - readyCount - blockedCount }} awaiting check</p>
     </div>

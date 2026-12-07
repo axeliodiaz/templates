@@ -1,8 +1,11 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import defaultDefinition from './agent-checkpoints.json'
 
 const props = defineProps({ definition: { type: Object, default: () => defaultDefinition } })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['resume', 'retry', 'handoff'])
 const checkpoints = ref([])
 const selectedId = ref('')
@@ -37,7 +40,7 @@ function act(action) {
 </script>
 
 <template>
-  <section class="mg-ac" aria-label="Agent checkpoints">
+  <section ref="root" class="mg-ac" aria-label="Agent checkpoints">
     <header class="mg-ac__header">
       <div>
         <p class="mg-ac__eyebrow">Relay · Agents / Long-running tasks</p>

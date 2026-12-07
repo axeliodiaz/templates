@@ -58,7 +58,7 @@ const apiRows = [
     <ul><li>The nonmodal disclosure uses <code>aria-expanded</code> and a unique <code>aria-controls</code> target per instance. It does not trap focus.</li><li>Native radio inputs have visible labels and fieldset legends. Text labels convey status alongside decorative dots.</li><li>Chips have explicit Remove labels. A polite live region announces result and active-filter counts, including zero matches.</li><li>Focus uses a 2px <code>#6389ea</code> outline with a 3px offset. Hidden panel controls leave the tab order.</li></ul>
 
     <h2 id="motion">Motion</h2>
-    <p>Button color and border transitions use <code>var(--motion-duration)</code>. Under <code>prefers-reduced-motion: reduce</code>, transitions are disabled. Results, chip removal and panel visibility update immediately.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
 
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>On desktop the compact panel is anchored under Filters with a scrollable height limit. Below 560px it flows inline at full width; task metadata stacks, chips wrap and long task titles break without horizontal scrolling.</p>

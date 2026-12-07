@@ -1,11 +1,14 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import fixture from './flow-builder.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => fixture },
   theme: { type: String, default: 'margin' },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['save', 'simulate'])
 const clone = (value) => JSON.parse(JSON.stringify(value))
 const draft = ref(clone(props.definition.flow))
@@ -80,7 +83,7 @@ function onKeydown(event) {
 </script>
 
 <template>
-  <section class="mg-fb" :data-theme="theme" aria-label="PR Auto-Pilot flow builder" @keydown="onKeydown">
+  <section ref="root" class="mg-fb" :data-theme="theme" aria-label="PR Auto-Pilot flow builder" @keydown="onKeydown">
     <header class="mg-fb__header">
       <div>
         <p class="mg-fb__eyebrow">{{ definition.meta.eyebrow }}</p>

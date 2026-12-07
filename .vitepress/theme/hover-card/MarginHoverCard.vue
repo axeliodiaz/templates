@@ -1,5 +1,6 @@
 <script setup>
-import { onBeforeUnmount, ref, useId, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {onBeforeUnmount, ref, useId, watch} from 'vue'
 import hoverCardDef from './hover-card.json'
 
 const props = defineProps({
@@ -8,6 +9,8 @@ const props = defineProps({
   openDelay: { type: Number, default: 180 },
   closeDelay: { type: Number, default: 220 },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['open'])
 const instanceId = useId()
 const activeId = ref(null)
@@ -55,7 +58,7 @@ onBeforeUnmount(clearTimers)
 </script>
 
 <template>
-  <section class="mg-hc" :data-theme="theme" aria-label="Pull request previews">
+  <section ref="root" class="mg-hc" :data-theme="theme" aria-label="Pull request previews">
     <header class="mg-hc__header">
       <div>
         <p class="mg-hc__eyebrow">Relay · GitHub / PR Auto-Pilot</p>

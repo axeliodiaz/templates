@@ -46,7 +46,7 @@ const usageSnippet = `<MarginAgentLedger :definition="definition" @select="({ ru
     <ul><li>Inputs have visible wrapping labels. Run buttons expose selection through <code>aria-pressed</code>; status uses text.</li><li>A polite live region announces visible count and spend. The receipt is a labeled aside with a description list.</li><li>Focus uses a 2px <code>#6389ea</code> outline with a 3px offset. Filtering leaves focus in the active control.</li><li>No matching runs shows a clear-filters action; an empty snapshot uses the same empty state.</li></ul>
 
     <h2 id="motion">Motion</h2>
-    <p>Control border and fill transitions use <code>var(--motion-duration)</code>. Under <code>prefers-reduced-motion: reduce</code>, transitions are disabled. Numeric totals and receipt changes are immediate.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
 
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The run list and receipt share two columns on desktop and collapse below 860px. Below 560px the summary and header stack; rows wrap. Long identifiers wrap and controls remain within their container.</p>

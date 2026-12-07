@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted, provide, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, provide, ref } from 'vue'
 import MarginAgentPanelBody from './MarginAgentPanelBody.vue'
+import { mountMarginExampleMotion } from './margin-example-motion.mjs'
 import { useMarginAgentInstructions } from './useMarginAgentInstructions'
 
 defineProps<{ label?: string }>()
@@ -20,11 +21,16 @@ const {
   copyRaw,
 } = useMarginAgentInstructions()
 
+const frame = ref<HTMLElement | null>(null)
+let stopMotion: (() => void) | undefined
+
 onMounted(() => {
   requestAnimationFrame(() => {
     motionReady.value = true
+    void nextTick(() => { stopMotion = mountMarginExampleMotion(frame.value ?? undefined) })
   })
 })
+onUnmounted(() => stopMotion?.())
 function toggle() {
   dark.value = !dark.value
 }
@@ -48,7 +54,7 @@ function toggle() {
       </div>
       <span v-if="label" class="mg-guide-label">{{ label }}</span>
     </div>
-    <div class="mg-guide-frame">
+    <div ref="frame" class="mg-guide-frame">
       <slot />
     </div>
     <Transition name="mg-agents-panel">

@@ -66,10 +66,12 @@ async function main() {
 
   // Run the actual compiled setup in a renderer; verify filtering and event payloads.
   const descriptor = parse(source).descriptor
-  const script = compileScript(descriptor, { id: 'filter-menu', genDefaultAs: 'component' }).content
+  const motionStub = require('./margin-example-motion-stub.cjs')
+  const script = motionStub.stripMotionSetup(compileScript(descriptor, { id: 'filter-menu', genDefaultAs: 'component' }).content)
+    .replace(/import \{([^}]+)\} from '\.\.\/margin-example-motion\.mjs'\n/, '')
     .replace(/import \{([^}]+)\} from 'vue'/, 'const {$1} = Vue')
     .replace(/import defaultDefinition from '.\/filter-menu.json'/, '')
-  const component = new Function('Vue', 'defaultDefinition', `${script}\nreturn component`)(Vue, fixture)
+  const component = new Function('Vue', 'defaultDefinition', 'motionStub', `${script}\nreturn component`)(Vue, fixture, motionStub)
   component.render = () => null
   const documentBefore = global.document
   const listeners = new Set()

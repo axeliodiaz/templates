@@ -57,7 +57,9 @@ async function main() {
   const events = []
   let cleanup, definitionChanged
   const script = component.match(/<script setup>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm, '')
+  const motionStub = require('./margin-example-motion-stub.cjs')
   const context = {
+    ...motionStub,
     hoverCardDef: definition,
     defineProps: fields => Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, key === 'definition' ? value.default() : value.default])),
     defineEmits: () => (...args) => events.push(args),

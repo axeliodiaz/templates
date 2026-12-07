@@ -1,8 +1,11 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, nextTick, ref, watch} from 'vue'
 import findingsDef from './agent-findings.json'
 
 const props = defineProps({ definition: { type: Object, default: () => findingsDef } })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['triage', 'inspect'])
 const severity = ref('All')
 const status = ref('All')
@@ -52,7 +55,7 @@ function resetFilters() {
 </script>
 
 <template>
-  <section class="mg-af" aria-label="Agent findings">
+  <section ref="root" class="mg-af" aria-label="Agent findings">
     <header class="mg-af__header">
       <div>
         <p class="mg-af__eyebrow">Relay · GitHub / Pre-review</p>

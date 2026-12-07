@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref, toRef, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, onMounted, onUnmounted, ref, toRef, watch} from 'vue'
 import {
   HUMAN_AGENT,
   QUEUES,
@@ -14,6 +15,8 @@ const props = defineProps({
   state: { type: String, default: '' },
   target: { type: String, default: 'billing' },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 
 const isStatic = computed(() => Boolean(props.state))
 const reducedMotion = ref(false)

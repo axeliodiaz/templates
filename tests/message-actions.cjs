@@ -59,12 +59,14 @@ async function main() {
   // Exercise the actual compiled setup functions with Vue reactivity and a clipboard stub.
   const { descriptor } = parse(component)
   let source = compileScript(descriptor, { id: 'message-actions' }).content
-  source = source.replace(/^import .* from 'vue'\n/m, '')
+  const motionStub = require('./margin-example-motion-stub.cjs')
+  source = motionStub.stripMotionSetup(source)
+    .replace(/^import .* from 'vue'\n/m, '')
     .replace(/^import messageActionsDef from '\.\/message-actions.json'\n/m, '')
     .replace('export default', 'module.exports =')
   const writes = [], events = []
   let rejectCopy = false
-  const context = { ...Vue, useId: () => 'test-message', messageActionsDef: definition, module: { exports: {} }, navigator: { clipboard: { async writeText(text) { if (rejectCopy) throw Error('denied'); writes.push(text) } } } }
+  const context = { ...Vue, ...motionStub, useId: () => 'test-message', messageActionsDef: definition, module: { exports: {} }, navigator: { clipboard: { async writeText(text) { if (rejectCopy) throw Error('denied'); writes.push(text) } } } }
   vm.runInNewContext(source, context)
   const props = Vue.reactive({ definition })
   const state = context.module.exports.setup(props, { expose() {}, emit: (name, payload) => events.push({ name, payload }) })

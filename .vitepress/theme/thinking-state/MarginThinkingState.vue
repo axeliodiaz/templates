@@ -1,10 +1,13 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, nextTick, ref, watch} from 'vue'
 import thinkingStateDef from './thinking-state.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => thinkingStateDef },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['change'])
 const stepIndex = ref(0)
 const paused = ref(false)
@@ -48,7 +51,7 @@ function togglePause() {
 </script>
 
 <template>
-  <section class="mg-ts" aria-label="Thinking state">
+  <section ref="root" class="mg-ts" aria-label="Thinking state">
     <header class="mg-ts__header">
       <div>
         <p class="mg-ts__eyebrow">{{ definition.run.eyebrow }}</p>

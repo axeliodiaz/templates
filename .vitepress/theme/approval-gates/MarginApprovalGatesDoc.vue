@@ -75,9 +75,7 @@ const api = [
       <li>A polite, atomic live region announces decisions. No dialog traps focus.</li>
       <li>Focus rings use a 2px <code>#6389ea</code> outline with a 3px offset.</li></ul>
     <h2 id="motion">Motion</h2>
-    <p>Button fill and border transitions use <code>var(--motion-duration)</code>. Under
-      <code>prefers-reduced-motion: reduce</code> transitions are removed. Counts and decisions update immediately;
-      there is no timeout or automatic approval.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The inbox and brief use two columns on desktop and one below 860px. Below 560px the header and
       scope stack and action buttons fill the width. Long targets and revisions wrap within their panel.</p>

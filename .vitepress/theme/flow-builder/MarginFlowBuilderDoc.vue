@@ -53,7 +53,7 @@ const usageSnippet = `<MarginFlowBuilder
     <h2 id="accessibility">Accessibility</h2>
     <p>Visible labels name every field. Block and mode buttons expose aria-pressed. Ordered blocks convey execution order; text identifies Matched, Blocked, Skipped, and Would run states. Validation uses role=alert and feedback uses a polite live status. Focus uses a 2px #6389ea outline with a 3px offset. Inspect keeps labels readable and disables operation selects.</p>
     <h2 id="motion">Motion</h2>
-    <p>Border and background transitions use <code>var(--motion-duration)</code>. Under <code>prefers-reduced-motion: reduce</code>, transitions are disabled. Simulation results update immediately without moving focus or animating the canvas.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The canvas and property inspector sit side by side on desktop. Below 860px they stack in execution order. Below 560px the header and test controls stack, with flexible fields and wrapped copy to avoid horizontal scrolling.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

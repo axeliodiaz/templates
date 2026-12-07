@@ -14,6 +14,12 @@ const doc = read(folder + 'MarginSegmentedControlDoc.vue')
 const agent = read('margin/agent-instructions/segmented-control.md')
 const css = read('.vitepress/theme/margin-segmented-control.css')
 const source = read(folder + 'MarginSegmentedControl.vue')
+if (!global.MutationObserver) {
+  global.MutationObserver = class { observe() {} disconnect() {} }
+}
+if (!global.matchMedia) {
+  global.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
+}
 const headings = ['Preview / Code', 'When to use', 'When not to use', 'Installation', 'Usage', 'API reference', 'Keyboard interactions', 'Accessibility', 'Motion', 'Responsive behavior', 'Notes for AI']
 for (const text of [doc, agent]) {
   let previous = -1

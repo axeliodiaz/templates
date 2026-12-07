@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import steeringDef from './agent-steering.json'
 
 const props = defineProps({
@@ -7,6 +8,8 @@ const props = defineProps({
   theme: { type: String, default: 'margin' },
   shortcuts: { type: Boolean, default: true },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['pause', 'resume', 'steer'])
 const status = ref('running')
 const mode = ref('Observe')
@@ -75,7 +78,7 @@ function onKeydown(event) {
 </script>
 
 <template>
-  <section class="mg-as" :data-theme="theme" aria-label="Agent steering" @keydown="onKeydown">
+  <section ref="root" class="mg-as" :data-theme="theme" aria-label="Agent steering" @keydown="onKeydown">
     <header class="mg-as__header">
       <div>
         <p class="mg-as__eyebrow">{{ definition.meta.eyebrow }} · LOCAL PREVIEW</p>

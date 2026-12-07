@@ -1,10 +1,13 @@
 <script setup>
-import { computed, nextTick, ref, useId, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, nextTick, ref, useId, watch} from 'vue'
 import defaultDefinition from './segmented-control.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => defaultDefinition },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['change'])
 const instanceId = useId()
 const density = ref('Default')
@@ -53,7 +56,7 @@ async function onKeydown(event, group, option) {
 </script>
 
 <template>
-  <section class="mg-sc" :class="{ 'mg-sc--compact': density === 'Compact' }" aria-label="Segmented control examples">
+  <section ref="root" class="mg-sc" :class="{ 'mg-sc--compact': density === 'Compact' }" aria-label="Segmented control examples">
     <header class="mg-sc__header">
       <p class="mg-sc__eyebrow">{{ definition.meta.eyebrow }}</p>
       <h3>{{ definition.meta.title }}</h3>

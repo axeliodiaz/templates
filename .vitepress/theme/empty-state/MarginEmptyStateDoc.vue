@@ -57,7 +57,7 @@ const usageSnippet = `<MarginEmptyState :definition="definition" @scenario-chang
     <p>Scenario buttons expose aria-pressed inside a labeled group. Search has a visible label; decorative artwork is aria-hidden. A persistent polite role=status announces action feedback without moving focus. Recovery buttons stay mounted when results replace the empty message. Focus uses a 2px #6389ea outline with a 3px offset. Do not use color as the only status signal.</p>
 
     <h2 id="motion">Motion</h2>
-    <p>Button fill and border transitions use var(--motion-duration). Under prefers-reduced-motion: reduce, transitions are disabled. The illustration is static and result replacement has no entrance animation.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
 
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The preview and anatomy panel use two columns on desktop and one below 860px. Below 560px the header and action buttons stack. Search fills the available width; text and result metadata wrap without horizontal scrolling.</p>

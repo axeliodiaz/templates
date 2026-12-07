@@ -1,11 +1,14 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, nextTick, ref, watch} from 'vue'
 import queueDefinition from './agent-queue.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => queueDefinition },
   theme: { type: String, default: 'margin' },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['change'])
 const jobs = ref([])
 const concurrency = ref(1)
@@ -93,7 +96,7 @@ function resetPreview() {
 </script>
 
 <template>
-  <section class="mg-aq" :data-theme="theme" aria-label="Agent queue">
+  <section ref="root" class="mg-aq" :data-theme="theme" aria-label="Agent queue">
     <header class="mg-aq__header">
       <div>
         <p class="mg-aq__eyebrow">Relay / AI / Queue</p>

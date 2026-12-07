@@ -1,11 +1,14 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import definition from './diff-timeline.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => definition },
   theme: { type: String, default: 'margin' },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['select', 'resolution-change'])
 const filters = [ ['all', 'All events'], ['push', 'Pushes'], ['comment', 'Comments'], ['resolution', 'Resolutions'] ]
 const filter = ref('all')
@@ -55,7 +58,7 @@ function toggleResolution() {
 </script>
 
 <template>
-  <section class="mg-dt" :data-theme="theme" aria-label="Diff timeline">
+  <section ref="root" class="mg-dt" :data-theme="theme" aria-label="Diff timeline">
     <header class="mg-dt__header">
       <div>
         <p class="mg-dt__eyebrow">{{ definition.meta.eyebrow }}</p>

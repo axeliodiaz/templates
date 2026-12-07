@@ -1,11 +1,14 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, nextTick, ref, watch} from 'vue'
 import emptyStateDef from './empty-state.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => emptyStateDef },
   theme: { type: String, default: 'margin' },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['scenario-change', 'action'])
 const scenarioId = ref('first-use')
 const outcome = ref('')
@@ -70,7 +73,7 @@ async function act(actionId) {
 </script>
 
 <template>
-  <section class="mg-es" :data-theme="theme" aria-label="Relay empty-state playground">
+  <section ref="root" class="mg-es" :data-theme="theme" aria-label="Relay empty-state playground">
     <header class="mg-es__header">
       <div><p class="mg-es__eyebrow">Relay · Shared patterns</p><h3>Room for what’s next</h3>
         <p>Give every quiet surface a clear next step.</p></div>
