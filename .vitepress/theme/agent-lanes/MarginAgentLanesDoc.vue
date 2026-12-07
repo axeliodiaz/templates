@@ -29,7 +29,7 @@ const apiRows = [
 
 <template>
   <div class="mg-al-doc">
-    <p>Lane-based mission timelines that show which agent owns each phase and where work is blocked. This synthetic Relay mission follows Planner, Reviewer, Resolver, and Human through PR Auto-Pilot.</p>
+    
 
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/agent-lanes/agent-lanes.json"

@@ -27,7 +27,7 @@ const runSync = () => toaster.value.track('sync', () => props.relay.syncPullRequ
 
 <template>
   <div class="mg-ts-doc">
-    <p>Promise-aware notifications for Relay. Follow work from pending to success, recover from failure, and keep the next action within reach.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" :schema-fields="TOASTER_STACK_SCHEMA"
       json-path=".vitepress/theme/toaster-stack/toaster-stack.json"

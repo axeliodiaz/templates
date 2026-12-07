@@ -3,6 +3,7 @@ html[data-tpl='margin'] .mg-pl {
   --mg-pl-page: var(--bg, #f5f5f7);
   --mg-pl-ink: var(--ink, #22252b);
   --mg-pl-muted: var(--muted, #676e7b);
+  --mg-pl-chip-ink: #5d6470;
   --mg-pl-line: var(--line, #e0e3e9);
   --mg-pl-soft: var(--soft, #eceef5);
   --mg-pl-accent: #6389ea;
@@ -162,9 +163,13 @@ html[data-tpl='margin'] .mg-pl__count {
   padding: 0 10px;
   border-radius: 999px;
   background: var(--mg-pl-soft);
-  color: var(--mg-pl-muted);
+  color: var(--mg-pl-chip-ink);
   font-size: 11px;
   font-weight: 700;
+}
+
+html[data-tpl='margin'] .mg-guide-preview.lab-dark .mg-pl {
+  --mg-pl-chip-ink: var(--mg-pl-muted);
 }
 
 html[data-tpl='margin'] .mg-pl__card strong,

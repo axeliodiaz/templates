@@ -12,7 +12,7 @@ import './margin-conflict-radar.css'`
 </script>
 <template>
   <div class="mg-cr-doc">
-    <p>A Relay conflict radar for merge pressure, stale worktrees, and competing changes early.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/conflict-radar/conflict-radar.json" :schema-fields="CONFLICT_RADAR_SCHEMA" :code-snippet="usage" structure-id="mg-cr-structure" tabs-aria-label="Conflict radar">
       <MarginGuidePreview label="Relay · Synthetic merge pressure"><MarginConflictRadarDemo /></MarginGuidePreview>

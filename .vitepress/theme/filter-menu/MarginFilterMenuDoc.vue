@@ -26,7 +26,7 @@ const apiRows = [
 
 <template>
   <div class="mg-fm-doc">
-    <p>A compact filter-menu pattern for status, owner, and source filters with visible active chips. Narrow the Relay work queue without losing track of the current slice.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/filter-menu/filter-menu.json" :schema-fields="FILTER_MENU_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-fm-structure" tabs-aria-label="Filter menu">
       <MarginGuidePreview label="Relay · Shared controls · Synthetic work queue">

@@ -13,7 +13,7 @@ const usageSnippet = `<MarginAgentFindings :definition="definition"
 </script>
 <template>
   <div class="mg-af-doc">
-    <p>A pre-review findings pattern for surfacing likely issues before a human reviewer opens the diff.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" :schema-fields="AGENT_FINDINGS_SCHEMA"
       json-path=".vitepress/theme/agent-findings/agent-findings.json" :code-snippet="usageSnippet"

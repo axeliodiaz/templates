@@ -30,7 +30,7 @@ const apiRows = [
 </script>
 <template>
   <div class="mg-pt-doc">
-    <p>A progress tracker and setup-guide pattern for environment health, tool readiness, and missing prerequisites. The Relay snapshot starts with five ready checks, one blocker and one check awaiting verification.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/progress-tracker/progress-tracker.json" :schema-fields="PROGRESS_TRACKER_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-pt-structure" tabs-aria-label="Progress tracker example">
       <MarginGuidePreview label="Relay · Environment health · Synthetic state">

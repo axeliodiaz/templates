@@ -28,7 +28,7 @@ const api = [
 
 <template>
   <div class="mg-aq-doc">
-    <p>A queue surface for Maestro FIFO work plus visible Auto-Worker slots and concurrency. Inspect synthetic Relay work, release a worker, and see exactly which job can start next.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" :schema-fields="AGENT_QUEUE_SCHEMA"
       json-path=".vitepress/theme/agent-queue/agent-queue.json"

@@ -14,7 +14,7 @@ const usageSnippet = `<MarginSegmentedControl :definition="definition" @change="
 
 <template>
   <div class="mg-sc-doc">
-    <p>Compact view switching for Relay: explore the same workspace without losing context.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/segmented-control/segmented-control.json"
       :schema-fields="SEGMENTED_CONTROL_SCHEMA" :code-snippet="usageSnippet"

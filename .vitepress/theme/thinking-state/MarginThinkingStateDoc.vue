@@ -25,7 +25,7 @@ const apiRows = [
 
 <template>
   <div class="mg-ts-doc">
-    <p>Follow a long-running Relay session through concrete checkpoints, visible hypotheses, and an explicit action boundary. All data is synthetic; controls move between recorded snapshots.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/thinking-state/thinking-state.json" :schema-fields="THINKING_STATE_SCHEMA" code-snippet='<MarginThinkingState :definition="definition" @change="handleCheckpoint" />' structure-id="mg-ts-structure" tabs-aria-label="Thinking state">
       <MarginGuidePreview label="Relay · Sessions investigation"><MarginThinkingStateDemo /></MarginGuidePreview>

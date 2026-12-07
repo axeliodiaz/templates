@@ -28,7 +28,7 @@ const apiRows = [
 
 <template>
   <div class="mg-nt-doc">
-    <p>A number ticker for Relay Hoy KPI cards. Small state changes stay legible, with exact counts, signed deltas, and a reason for every snapshot.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs
       :definition="definition"

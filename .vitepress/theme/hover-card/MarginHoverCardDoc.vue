@@ -29,7 +29,7 @@ const apiRows = [
 
 <template>
   <div class="mg-hc-doc">
-    <p>Inspect Relay pull requests before leaving the current task. Each chip reveals branch, worktree, review notes, and CI checks using synthetic GitHub context.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/hover-card/hover-card.json"
       :schema-fields="HOVER_CARD_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-hc-structure" tabs-aria-label="Hover card">

@@ -29,8 +29,7 @@ const api = [
 
 <template>
   <div class="mg-ag-doc">
-    <p>A human checkpoint for risky Relay actions. The decision inbox keeps the target, exact action,
-      revision, prerequisites, and consequence together before an operator signs off.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" :schema-fields="APPROVAL_GATES_SCHEMA"
       json-path=".vitepress/theme/approval-gates/approval-gates.json"
