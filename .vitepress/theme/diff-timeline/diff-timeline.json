@@ -1,0 +1,171 @@
+{
+  "type": "diff-timeline",
+  "meta": {
+    "eyebrow": "Relay \u00b7 Review studio",
+    "title": "Diff timeline",
+    "subtitle": "Track how a PR changed across review loops.",
+    "repo": "relay/desktop",
+    "pr": 248,
+    "prTitle": "Sync review lifecycle with ClickUp",
+    "base": "develop",
+    "branch": "feature/review-sync",
+    "day": "30 Nov 2026"
+  },
+  "events": [
+    {
+      "id": "draft",
+      "kind": "push",
+      "time": "09:12",
+      "datetime": "2026-11-30T09:12:00Z",
+      "actor": "Maestro",
+      "title": "Initial patch",
+      "detail": "Added ClickUp lifecycle sync scaffolding in the Relay worktree.",
+      "commit": "a31c8f2",
+      "files": [
+        {
+          "path": "src/review/sync.ts",
+          "lines": [
+            {
+              "kind": "context",
+              "text": "export async function syncReview(event) {"
+            },
+            {
+              "kind": "add",
+              "text": "  await updateTask(event.taskId, event.status)"
+            },
+            {
+              "kind": "context",
+              "text": "}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guard-review",
+      "kind": "comment",
+      "time": "09:24",
+      "datetime": "2026-11-30T09:24:00Z",
+      "actor": "Bugbot",
+      "title": "Use a deterministic guard",
+      "detail": "A retried webhook can apply the same lifecycle transition twice. Deduplicate by delivery ID before updating ClickUp.",
+      "commit": "a31c8f2",
+      "path": "src/review/sync.ts:2"
+    },
+    {
+      "id": "tests",
+      "kind": "push",
+      "time": "09:41",
+      "datetime": "2026-11-30T09:41:00Z",
+      "actor": "Maestro",
+      "title": "Reproduce duplicate delivery",
+      "detail": "PR Auto-Pilot added a regression case for webhook retries.",
+      "commit": "b42d9a3",
+      "files": [
+        {
+          "path": "tests/review-sync.test.ts",
+          "lines": [
+            {
+              "kind": "add",
+              "text": "it('applies a delivery once', async () => {"
+            },
+            {
+              "kind": "add",
+              "text": "  await deliverTwice(sameDelivery)"
+            },
+            {
+              "kind": "add",
+              "text": "  expect(updateTask).toHaveBeenCalledTimes(1)"
+            },
+            {
+              "kind": "add",
+              "text": "})"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "kind": "push",
+      "time": "10:03",
+      "datetime": "2026-11-30T10:03:00Z",
+      "actor": "Maestro",
+      "title": "Guard added",
+      "detail": "Claim the delivery atomically before applying the transition. Regression checks passed.",
+      "commit": "c53e0b4",
+      "files": [
+        {
+          "path": "src/review/sync.ts",
+          "lines": [
+            {
+              "kind": "context",
+              "text": "export async function syncReview(event) {"
+            },
+            {
+              "kind": "add",
+              "text": "  if (!await claimDelivery(event.deliveryId)) return"
+            },
+            {
+              "kind": "context",
+              "text": "  await updateTask(event.taskId, event.status)"
+            },
+            {
+              "kind": "context",
+              "text": "}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guard-resolved",
+      "kind": "resolution",
+      "time": "10:08",
+      "datetime": "2026-11-30T10:08:00Z",
+      "actor": "Alex",
+      "title": "Deterministic guard verified",
+      "detail": "Finding resolved after tests passed. The delivery claim prevents duplicate transitions.",
+      "commit": "c53e0b4",
+      "commentId": "guard-review"
+    },
+    {
+      "id": "parity",
+      "kind": "push",
+      "time": "10:36",
+      "datetime": "2026-11-30T10:36:00Z",
+      "actor": "Maestro",
+      "title": "iOS parity patch",
+      "detail": "Aligned the review checkpoint label across desktop and iOS.",
+      "commit": "d64f1c5",
+      "files": [
+        {
+          "path": "src/review/Checkpoint.vue",
+          "lines": [
+            {
+              "kind": "remove",
+              "text": "<span>Latest update</span>"
+            },
+            {
+              "kind": "add",
+              "text": "<span>Latest checkpoint</span>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ios-review",
+      "kind": "comment",
+      "time": "10:44",
+      "datetime": "2026-11-30T10:44:00Z",
+      "actor": "Sam",
+      "title": "Check the compact iOS label",
+      "detail": "The checkpoint label wraps at 320px. Verify the compact review header before merging.",
+      "commit": "d64f1c5",
+      "path": "src/review/Checkpoint.vue:1"
+    }
+  ],
+  "defaultEventId": "parity",
+  "footerNote": "Diff timelines should answer \u201cwhat changed since I last looked?\u201d first."
+}
