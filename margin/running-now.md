@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginRunningNowDoc from '../.vitepress/theme/affectui/MarginRunningNowDoc.vue'
+import MarginRunningNowDoc from '../.vitepress/theme/running-now/MarginRunningNowDoc.vue'
 </script>
 
 # Running now
