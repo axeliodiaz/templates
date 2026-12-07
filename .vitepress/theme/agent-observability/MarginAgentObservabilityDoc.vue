@@ -15,7 +15,7 @@ const usageSnippet = `<MarginAgentObservability :definition="definition" @select
 
 <template>
   <div class="mg-ao-doc">
-    <p>Time split, trace waterfall, and cost waterfall patterns for understanding where agent runs spend time and money.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/agent-observability/agent-observability.json"
       :schema-fields="AGENT_OBSERVABILITY_SCHEMA" :code-snippet="usageSnippet"

@@ -19,7 +19,7 @@ const usageSnippet = `<MarginMessageActions
 
 <template>
   <div>
-    <p>Message-level actions for Relay Sessions: copy an assistant response, inspect the full code block, give feedback, and prepare a follow-up in the composer.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/message-actions/message-actions.json" :schema-fields="MESSAGE_ACTIONS_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-ma-structure" tabs-aria-label="Message actions example">
       <MarginGuidePreview label="Relay · Sessions / Chat · synthetic response">

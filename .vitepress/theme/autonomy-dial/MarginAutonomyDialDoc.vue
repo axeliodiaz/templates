@@ -27,7 +27,7 @@ const apiRows = [
 
 <template>
   <div>
-    <p>A clear autonomy dial for dry-run, assisted, and live execution modes in PR Auto-Pilot. Compare permissions before applying a policy to a synthetic Relay run.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/autonomy-dial/autonomy-dial.json" :schema-fields="AUTONOMY_DIAL_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-ad-structure" tabs-aria-label="Autonomy dial example">
       <MarginGuidePreview label="Relay · PR Auto-Pilot autonomy">

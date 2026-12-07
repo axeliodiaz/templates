@@ -12,7 +12,7 @@ const apiRows = [["definition.type", "agent-steering discriminator."], ["definit
 
 <template>
   <div class="mg-as-doc">
-    <p>Run controls for Relay operators, with a saved checkpoint and working memory that survive every steering action.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/agent-steering/agent-steering.json" :schema-fields="AGENT_STEERING_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-as-structure" tabs-aria-label="Agent steering example">
       <MarginGuidePreview label="Relay · steer a Maestro run"><MarginAgentSteeringDemo /></MarginGuidePreview>

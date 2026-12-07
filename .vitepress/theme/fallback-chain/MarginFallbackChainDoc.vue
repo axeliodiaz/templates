@@ -31,7 +31,7 @@ const apiRows = [
 
 <template>
   <div class="mg-fc-doc">
-    <p>A fallback-chain pattern for Relay PR Auto-Pilot: inspect the primary path, a reduced-capability recovery, and the final safe stop. All run data is synthetic.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/fallback-chain/fallback-chain.json" :schema-fields="FALLBACK_CHAIN_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-fc-structure" tabs-aria-label="Fallback chain example">
       <MarginGuidePreview label="Relay · Reliability · deterministic recovery simulation">

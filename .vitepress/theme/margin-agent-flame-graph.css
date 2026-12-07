@@ -204,6 +204,7 @@ html[data-tpl='margin'] .mg-fg__seg-btn {
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.2;
+  min-height: 32px;
   padding: 6px 15px;
   border-radius: 999px;
   cursor: pointer;
@@ -264,8 +265,7 @@ html[data-tpl='margin'] .mg-fg__crumb.is-current {
 }
 
 html[data-tpl='margin'] .mg-fg__crumb-sep {
-  color: var(--mg-fg-muted);
-  opacity: 0.65;
+  color: color-mix(in srgb, var(--mg-fg-muted) 55%, var(--mg-fg-ink));
   font-size: 13px;
   user-select: none;
 }
@@ -715,7 +715,8 @@ html[data-tpl='margin'] .mg-fg__empty-note {
   }
 
   html[data-tpl='margin'] .mg-fg__seg-btn {
-    padding: 7px 8px;
+    min-height: 44px;
+    padding: 10px 8px;
     text-align: center;
   }
 
@@ -1022,6 +1023,14 @@ html[data-tpl='margin'] .mg-guide-preview .mg-fg__sheet-row dd {
   font-weight: 700;
   color: var(--mg-fg-ink);
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  html[data-tpl='margin'] .mg-fg__seg-btn {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
 }
 
 /* Give mobile preview cards clean breathing room at 375px viewport */

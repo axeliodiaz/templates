@@ -9,7 +9,7 @@ const usage = `<MarginRunningNow :definition="definition" @open-queue="openQueue
 
 <template>
   <div class="mg-rn-doc">
-    <p>A compact running-now header pill for whatever Relay is actively doing in the background.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginRunningNowDemo />
     <h2 id="when-to-use">When to use</h2>

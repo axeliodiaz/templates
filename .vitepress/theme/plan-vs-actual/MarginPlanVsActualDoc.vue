@@ -18,7 +18,7 @@ const usageSnippet = `<MarginPlanVsActual
 </script>
 <template>
   <div class="mg-pva-doc">
-    <p>A plan-vs-actual pattern for comparing the intended path with what the agent really did.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" :schema-fields="PLAN_VS_ACTUAL_SCHEMA"
       json-path=".vitepress/theme/plan-vs-actual/plan-vs-actual.json"
