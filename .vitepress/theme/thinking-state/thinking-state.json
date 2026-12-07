@@ -1,0 +1,44 @@
+{
+  "type": "thinking-state",
+  "run": {
+    "id": "relay-session-42",
+    "eyebrow": "Relay · Sessions / PR Auto-Pilot",
+    "title": "Why is PR #284 still waiting?",
+    "context": "Maestro · templates · worktree pr-284 · synthetic session",
+    "initialStep": 1,
+    "steps": [
+      {
+        "id": "context", "title": "Collect PR context", "elapsed": "0m 38s", "progress": 25, "confidence": 54, "risk": "Low",
+        "summary": "Review summary and linked worktrees are available. No changes made.",
+        "hypotheses": [
+          { "id": "approvals", "title": "The PR is blocked by approvals", "status": "Checking", "evidence": "One review gate is still open; checking whether it is required." },
+          { "id": "checks", "title": "A CI check needs attention", "status": "Checking", "evidence": "Check results have been collected for comparison with branch rules." }
+        ]
+      },
+      {
+        "id": "cross-check", "title": "Cross-check task state", "elapsed": "2m 14s", "progress": 50, "confidence": 82, "risk": "Low",
+        "summary": "Checks are green. Comparing ClickUp task state with PR readiness.",
+        "hypotheses": [
+          { "id": "approvals", "title": "The PR is blocked by approvals", "status": "Supported", "evidence": "Two comments are resolved, but one required approval gate is still open." },
+          { "id": "checks", "title": "A CI check needs attention", "status": "Ruled out", "evidence": "All three required checks passed for the current PR head." }
+        ]
+      },
+      {
+        "id": "risk", "title": "Review the next action", "elapsed": "2m 51s", "progress": 75, "confidence": 91, "risk": "Review required",
+        "summary": "A task sync would write to ClickUp. Keep the recommendation pending operator review.",
+        "hypotheses": [
+          { "id": "approvals", "title": "The PR is blocked by approvals", "status": "Supported", "evidence": "The branch rule requires one more approval before merge." },
+          { "id": "sync", "title": "The task can advance after sync", "status": "Needs review", "evidence": "The task still says In progress. Confirm the approval before changing lifecycle state." }
+        ]
+      },
+      {
+        "id": "recap", "title": "Assemble operator summary", "elapsed": "3m 08s", "progress": 100, "confidence": 94, "risk": "Review required",
+        "summary": "Request the remaining approval, then review the proposed task sync. No merge or task update was performed.",
+        "hypotheses": [
+          { "id": "approvals", "title": "The PR is blocked by approvals", "status": "Supported", "evidence": "Required checks pass; the remaining approval is the only merge gate." },
+          { "id": "sync", "title": "The task can advance after sync", "status": "Needs review", "evidence": "Operator confirmation is required before any ClickUp write." }
+        ]
+      }
+    ]
+  }
+}

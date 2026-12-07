@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginThinkingStateDoc from '../.vitepress/theme/affectui/MarginThinkingStateDoc.vue'
+import MarginThinkingStateDoc from '../.vitepress/theme/thinking-state/MarginThinkingStateDoc.vue'
 </script>
 
 # Thinking state
