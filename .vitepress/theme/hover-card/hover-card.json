@@ -1,0 +1,51 @@
+{
+  "type": "hover-card",
+  "title": "Related pull requests",
+  "subtitle": "Preview a PR from a chip before opening it.",
+  "pullRequests": [
+    {
+      "id": "relay-517",
+      "number": 517,
+      "repository": "relay",
+      "title": "Sync merged PR lifecycle back to ClickUp",
+      "summary": "PR Auto-Pilot reconciles merged pull requests with General Tasks, keeping Hoy and Maestro sessions in sync.",
+      "state": "Open",
+      "author": "Sofía Reyes",
+      "updated": "12 minutes ago",
+      "branch": "feat/clickup-lifecycle-sync",
+      "base": "develop",
+      "worktree": "relay-clickup-sync",
+      "additions": 128,
+      "deletions": 34,
+      "approvals": 2,
+      "unresolvedNotes": 1,
+      "checks": [
+        { "name": "Contract tests", "state": "Passed" },
+        { "name": "Lint", "state": "Passed" },
+        { "name": "Preview build", "state": "Running" }
+      ]
+    },
+    {
+      "id": "relay-522",
+      "number": 522,
+      "repository": "relay",
+      "title": "Queue worker slot counters",
+      "summary": "Show occupied worker slots beside Sessions so operators can see why a worktree is waiting for capacity.",
+      "state": "Draft",
+      "author": "Mateo Silva",
+      "updated": "28 minutes ago",
+      "branch": "feat/worker-slot-counters",
+      "base": "develop",
+      "worktree": "relay-worker-slots",
+      "additions": 76,
+      "deletions": 12,
+      "approvals": 0,
+      "unresolvedNotes": 3,
+      "checks": [
+        { "name": "Contract tests", "state": "Failed" },
+        { "name": "Lint", "state": "Passed" },
+        { "name": "Preview build", "state": "Queued" }
+      ]
+    }
+  ]
+}

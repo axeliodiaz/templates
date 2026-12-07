@@ -198,3 +198,10 @@ export const AGENT_LANES_SCHEMA = [
   { field: 'lanes', role: 'Ordered ownership rows with unique id, name, role, and phases.' },
   { field: 'lanes[].phases', role: 'Unique id, title, status (completed, running, blocked, queued), start/end integer slots, time, detail; optional dependsOn phase id and blocker text. Start is inclusive, end exclusive; 0 ≤ start < end ≤ mission.slots.' },
 ]
+export const HOVER_CARD_SCHEMA = [
+  { field: 'type', role: 'Discriminator `hover-card`.' },
+  { field: 'title', role: 'Related PR section heading.' },
+  { field: 'subtitle', role: 'Guidance for inspecting PR context.' },
+  { field: 'pullRequests', role: 'Synthetic PR records: id, number, repository, title, summary, state, author, updated, branch, base, worktree, additions, deletions, approvals, unresolvedNotes, checks.' },
+  { field: 'pullRequests[].checks', role: 'Unique name and state: Passed, Running, Failed, or Queued.' },
+]

@@ -3,7 +3,7 @@ pageClass: margin-scoped-guide
 ---
 
 <script setup>
-import MarginHoverCardDoc from '../.vitepress/theme/affectui/MarginHoverCardDoc.vue'
+import MarginHoverCardDoc from '../.vitepress/theme/hover-card/MarginHoverCardDoc.vue'
 </script>
 
 # Hover card
