@@ -240,3 +240,11 @@ export const NUMBER_TICKER_SCHEMA = [
   { field: 'metrics', role: 'Unique id, label, detail and optional positive integer capacity.' },
   { field: 'snapshots', role: 'Ordered id, label, reason and values keyed by metric id; nonnegative safe integers within capacity.' },
 ]
+export const TOOL_CALL_CARDS_SCHEMA = [
+  { field: 'type', role: 'Discriminator `tool-call-cards`.' },
+  { field: 'meta', role: 'Activity title and subtitle.' },
+  { field: 'session', role: 'Synthetic session id, label, and worktree context.' },
+  { field: 'groups', role: 'Ordered groups with unique id, title, and calls.' },
+  { field: 'groups[].calls[]', role: 'Unique id, name, description, status (queued/running/success/failed), latencyMs (number or null), source (provider/context), input, output.' },
+  { field: 'footerNote', role: 'Synthetic-data and timing explanation.' },
+]
