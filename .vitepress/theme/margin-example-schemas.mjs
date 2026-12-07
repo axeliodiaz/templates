@@ -168,3 +168,11 @@ export const AGENT_OBSERVABILITY_SCHEMA = [
   { field: 'runs[].spans[].detail', role: 'Explanation shown on selection.' },
   { field: 'runs[].spans[].status', role: 'Text status; never communicated by color alone.' },
 ]
+export const TOASTER_STACK_SCHEMA = [
+  { field: 'type', role: 'Discriminator `toaster-stack`.' },
+  { field: 'stack.title', role: 'Notification stack heading.' },
+  { field: 'stack.subtitle', role: 'Short Relay context.' },
+  { field: 'stack.maxVisible', role: 'Positive integer capacity; full stacks retain existing feedback.' },
+  { field: 'stack.actions', role: 'Unique id, label, context, pending, success, failure, and detail copy.' },
+  { field: 'stack.initial', role: 'Unique id/status snapshots referencing actions, with success or failure status.' },
+]
