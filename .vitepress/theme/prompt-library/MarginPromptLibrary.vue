@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, onBeforeUnmount, onMounted, reactive, ref, watch} from 'vue'
 import promptLibraryDef from './prompt-library.json'
 
 const props = defineProps({
@@ -16,6 +17,8 @@ const props = defineProps({
     default: true,
   },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 
 const emit = defineEmits(['insert', 'copy'])
 
@@ -135,7 +138,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="mg-pl" :data-theme="theme" aria-label="Prompt library">
+  <section ref="root" class="mg-pl" :data-theme="theme" aria-label="Prompt library">
     <header class="mg-pl__top">
       <div>
         <p class="mg-pl__eyebrow">Relay · Maestro</p>

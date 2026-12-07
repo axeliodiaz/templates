@@ -1,10 +1,13 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import defaultDefinition from './number-ticker.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => defaultDefinition },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['change'])
 const index = ref(0)
 const announcement = ref('')
@@ -43,7 +46,7 @@ watch(() => props.definition, () => {
 </script>
 
 <template>
-  <section class="mg-nt" aria-label="Relay Hoy number ticker">
+  <section ref="root" class="mg-nt" aria-label="Relay Hoy number ticker">
     <header class="mg-nt__header">
       <div>
         <p class="mg-nt__eyebrow">{{ definition.meta.eyebrow }}</p>

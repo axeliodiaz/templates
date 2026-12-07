@@ -71,7 +71,8 @@ async function main() {
     if (file === 'MarginUsageMeter.vue') script = compiled.content
   }
   // Exercise the compiled setup with Vue reactivity, without duplicating its calculations.
-  const context = { ...vue, usageMeterDef: definition, module: { exports: {} } }
+  const motionStub = require('./margin-example-motion-stub.cjs')
+  const context = { ...vue, ...motionStub, usageMeterDef: definition, module: { exports: {} } }
   vm.runInNewContext(script.replace(/^import .*$/gm, '').replace('export default', 'module.exports ='), context)
   const component = context.module.exports
   const events = []

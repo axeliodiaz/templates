@@ -54,7 +54,7 @@ const apiRows = [
     <h2 id="accessibility">Accessibility</h2>
     <ul><li>The meter exposes a window label, minimum, maximum, current value, and unit-bearing value text. Status and remaining quota are written out alongside color.</li><li>Controls have visible wrapping labels. Native disabled buttons prevent invalid submissions.</li><li>A polite, atomic status region announces action results. Focus stays on the activated control unless it becomes disabled; normal Tab navigation continues to the next enabled control.</li><li>Focus uses a 2px <code>#6389ea</code> outline with a 3px offset.</li></ul>
     <h2 id="motion">Motion</h2>
-    <p>Meter width and control colors transition with <code>var(--motion-duration)</code>. Under <code>prefers-reduced-motion: reduce</code> transitions are disabled. Numbers change immediately; no autoplay or pulsing is used.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The quota surface and planner sit side by side on desktop and stack below 860px. Below 560px the header, footer, and actions stack; quota rows wrap and controls remain within the viewport.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

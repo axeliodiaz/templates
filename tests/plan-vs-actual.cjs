@@ -54,13 +54,21 @@ async function main() {
   // Compile the real setup function, then exercise Vue's reactive state and event payloads.
   const { parse, compileScript, compileTemplate } = require('@vue/compiler-sfc')
   const vue = require('vue')
+  const motionStub = require('./margin-example-motion-stub.cjs')
   const { transformSync } = require('esbuild')
   const { descriptor, errors } = parse(component)
   assert.deepEqual(errors, [])
   const compiled = compileScript(descriptor, { id: 'pva-contract' })
   const template = compileTemplate({ source: descriptor.template.content, filename: 'MarginPlanVsActual.vue', id: 'pva-contract', compilerOptions: { bindingMetadata: compiled.bindings } })
   assert.deepEqual(template.errors, [])
-  const sandbox = { module: { exports: {} }, exports: {}, require: name => name === './plan-vs-actual.json' ? definition : require(name) }
+  const sandbox = {
+    module: { exports: {} }, exports: {}, ...motionStub,
+    require: (name) => {
+      if (name === './plan-vs-actual.json') return definition
+      if (String(name).includes('margin-example-motion')) return motionStub
+      return require(name)
+    },
+  }
   vm.runInNewContext(transformSync(compiled.content, { format: 'cjs', loader: 'js' }).code, sandbox)
   const props = vue.reactive({ definition: structuredClone(definition), theme: 'margin' })
   const events = []

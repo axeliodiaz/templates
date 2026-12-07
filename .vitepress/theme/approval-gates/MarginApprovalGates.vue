@@ -1,11 +1,14 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, nextTick, ref, watch} from 'vue'
 import approvalGatesDef from './approval-gates.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => approvalGatesDef },
   theme: { type: String, default: 'margin' },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['decision'])
 const surface = ref(null)
 const detail = ref(null)

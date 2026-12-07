@@ -39,7 +39,7 @@ const usageSnippet = `<MarginAgentObservability :definition="definition" @select
     <h2 id="accessibility">Accessibility</h2>
     <p>Controls have visible labels. Buttons expose aria-pressed. A polite role=status announces visible span count and selection. Status, duration, cost, and tokens appear as text; decorative bars are aria-hidden. Focus uses a 2px #6389ea outline with a 3px offset. No information depends on hover or color.</p>
     <h2 id="motion">Motion</h2>
-    <p>Selection and bar transitions use var(--motion-duration). Under prefers-reduced-motion: reduce, transitions are disabled. There is no autoplay, polling, or animated counter.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>Below 860px the waterfall and details collapse into one column. Below 560px controls stack and metrics use two columns. Long labels wrap; bars keep their proportional full-run scale without horizontal scrolling.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

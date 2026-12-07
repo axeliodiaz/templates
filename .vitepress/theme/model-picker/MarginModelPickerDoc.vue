@@ -31,7 +31,7 @@ const usageSnippet = "<MarginModelPicker :definition=\"definition\" :disabled=\"
     <h2 id="accessibility">Accessibility</h2>
     <p>Native fieldset legends label both groups. Visible text explains speed, quality, cost, and Offline state. Applied state and a polite live status announce changes. Each instance has unique radio names. Focus uses a 2px #6389ea outline with a 3px offset.</p>
     <h2 id="motion">Motion</h2>
-    <p>State transitions use var(--motion-duration). Under prefers-reduced-motion: reduce transitions are disabled. No animated scores or automatic selection.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>Below 860px, the comparison and guidance stack in one column. Below 560px, metrics stack and the header wraps. Long model names wrap without horizontal scrolling.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

@@ -3,11 +3,13 @@ import {computed,ref,onBeforeUnmount,nextTick,useId,watch} from 'vue'
 import {aggregate,allowed,scopeIds,statusLabel,simulate,fixture,stamp,validate} from './model'
 import type {Action,Run,Node,Ack} from './model'
 import './orchestration.css'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
 const uid=useId()
 const props=defineProps<{data?:Run;control?:(action:Action,run:Run)=>Promise<Ack>;theme?:string}>()
 const emit=defineEmits<{selection:[id:string|null];control:[action:Action,result:Ack]}>()
 const sample=ref(fixture()),run=computed(()=>props.data??sample.value),selection=ref<string|null>(props.data?.nodes.find(n=>n.kind==='run')?.id??'run'),tab=ref('Trace'),filter=ref('all'),query=ref(''),focusedOnly=ref(false),zoom=ref(1),mode=ref('ready'),pending=ref<Action|null>(null),message=ref(''),controlError=ref(false),failNext=ref(false),listView=ref(false),localDark=ref(false)
 const root=ref<HTMLElement|null>(null),lastSelection=ref<HTMLElement|null>(null),collapsed=ref<string[]>([])
+useMarginExampleMotion(root)
 let timer:ReturnType<typeof setTimeout>|undefined,epoch=0
 onBeforeUnmount(()=>{++epoch;if(timer)clearTimeout(timer)})
 const hierarchy=computed(()=>{const ordered:Node[]=[];const visit=(id:string|null)=>{for(const n of run.value.nodes.filter(x=>x.parent===id)){ordered.push(n);visit(n.id)}};if(!errors.value.length)visit(null);return ordered})

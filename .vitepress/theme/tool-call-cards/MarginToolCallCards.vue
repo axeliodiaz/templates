@@ -1,8 +1,11 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref} from 'vue'
 import definition from './tool-call-cards.json'
 
 const props = defineProps({ definition: { type: Object, default: () => definition } })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['retry'])
 const filter = ref('All')
 const showTimings = ref(true)
@@ -27,7 +30,7 @@ function latency(call) {
 </script>
 
 <template>
-  <section class="mg-tcc" aria-label="Tool call activity">
+  <section ref="root" class="mg-tcc" aria-label="Tool call activity">
     <header class="mg-tcc__header">
       <div>
         <p class="mg-tcc__eyebrow">Relay · AI / Sessions</p>

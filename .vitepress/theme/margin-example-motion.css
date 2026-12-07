@@ -1,0 +1,52 @@
+/* Margin Examples — shared motion utilities (preview + standalone copies) */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-tpl='margin'] .mg-guide-frame [class^='mg-'] button:not(:disabled),
+  html[data-tpl='margin'] .mg-example-tabs [class^='mg-'] button:not(:disabled),
+  html[data-tpl='margin'] .orch button:not(:disabled),
+  html[data-tpl='margin'] .crew button:not(:disabled) {
+    transition:
+      transform 0.16s ease,
+      background-color var(--motion-duration, 0.22s) ease,
+      border-color var(--motion-duration, 0.22s) ease,
+      color var(--motion-duration, 0.22s) ease,
+      box-shadow 0.2s ease;
+  }
+
+  html[data-tpl='margin'] .mg-guide-frame [class^='mg-'] button:not(:disabled):active,
+  html[data-tpl='margin'] .mg-example-tabs [class^='mg-'] button:not(:disabled):active,
+  html[data-tpl='margin'] .orch button:not(:disabled):active,
+  html[data-tpl='margin'] .crew button:not(:disabled):active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  html[data-tpl='margin'] .mg-example-tabs .l-tabpanel {
+    animation: mg-ex-tab-in 0.22s ease both;
+  }
+
+  html[data-tpl='margin'] .mg-guide-frame [class*='__windows'] button[aria-pressed='true'],
+  html[data-tpl='margin'] .mg-guide-frame [class*='__segments'] [aria-checked='true'] {
+    transition:
+      background-color var(--motion-duration, 0.22s) ease,
+      border-color var(--motion-duration, 0.22s) ease,
+      color var(--motion-duration, 0.22s) ease,
+      box-shadow 0.24s ease;
+  }
+}
+
+@keyframes mg-ex-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-tpl='margin'] .mg-example-tabs .l-tabpanel {
+    animation: none;
+  }
+}

@@ -70,12 +70,14 @@ async function main() {
   }
   // Exercise the real Vue setup with native refs/computed/watch, without a DOM shim.
   const { descriptor } = parse(source)
-  let script = compileScript(descriptor, { id: 'checkpoints' }).content
-  script = script.replace(/import \{([^}]+)\} from 'vue'/, 'const {$1} = vue')
+  const motionStub = require('./margin-example-motion-stub.cjs')
+  let script = motionStub.stripMotionSetup(compileScript(descriptor, { id: 'checkpoints' }).content)
+  script = script.replace(/import \{([^}]+)\} from '\.\.\/margin-example-motion\.mjs'\n/, '')
+    .replace(/import \{([^}]+)\} from 'vue'/, 'const {$1} = vue')
     .replace("import defaultDefinition from './agent-checkpoints.json'", 'const defaultDefinition = fixture')
     .replace('export default', 'module.exports =')
   const module = { exports: {} }
-  vm.runInNewContext(script, { module, vue, fixture: definition })
+  vm.runInNewContext(script, { module, vue, ...motionStub, fixture: definition })
   const props = vue.reactive({ definition: JSON.parse(JSON.stringify(definition)) })
   const events = []
   const scope = vue.effectScope()

@@ -83,7 +83,7 @@ const apiRows = [
     </ul>
 
     <h2 id="motion">Motion</h2>
-    <p>Border and fill transitions use <code>var(--motion-duration)</code> with a fallback. Under <code>prefers-reduced-motion: reduce</code> transitions become instant. The timeline has no autoplay, pulsing, or animated progress.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
 
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The desktop timeline shares space with a detail rail. Below 860px, details move below the timeline. Below 560px, each lane becomes a vertical list of full-width phase buttons with visible time labels. Controls wrap and targets grow to 44px; no horizontal scrolling is required.</p>

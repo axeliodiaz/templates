@@ -1,11 +1,14 @@
 <script setup>
-import { computed, ref, useId, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, useId, watch} from 'vue'
 import modelPickerDef from './model-picker.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => modelPickerDef },
   disabled: { type: Boolean, default: false },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['apply'])
 const instanceId = useId()
 const profile = ref('')
@@ -37,7 +40,7 @@ function applyModel() {
 </script>
 
 <template>
-  <section class="mg-mp" aria-label="Maestro model picker">
+  <section ref="root" class="mg-mp" aria-label="Maestro model picker">
     <header class="mg-mp__header">
       <div><p class="mg-mp__eyebrow">Relay · Maestro / Model picker</p>
         <h3>{{ picker.title }}</h3><p>{{ picker.subtitle }}</p></div>

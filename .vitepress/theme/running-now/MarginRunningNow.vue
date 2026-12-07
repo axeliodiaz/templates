@@ -1,10 +1,13 @@
 <script setup>
-import { computed, nextTick, ref, useId, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, nextTick, ref, useId, watch} from 'vue'
 import defaultDefinition from './running-now.json'
 
 const props = defineProps({
   definition: { type: Object, default: () => defaultDefinition },
 })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['status-change', 'open-queue'])
 const expanded = ref(false)
 const trigger = ref(null)
@@ -49,7 +52,7 @@ function openQueue() {
 </script>
 
 <template>
-  <section class="mg-rn" aria-label="Relay background activity" :data-status="status" @keydown.esc="close">
+  <section ref="root" class="mg-rn" aria-label="Relay background activity" :data-status="status" @keydown.esc="close">
     <header class="mg-rn__bar">
       <span class="mg-rn__brand">Relay <span aria-hidden="true">/</span> <span>Workspace</span></span>
       <button ref="trigger" type="button" class="mg-rn__pill" :aria-expanded="expanded" :aria-controls="detailsId" @click="expanded = !expanded">

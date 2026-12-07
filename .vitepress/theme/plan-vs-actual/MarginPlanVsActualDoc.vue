@@ -58,7 +58,7 @@ const usageSnippet = `<MarginPlanVsActual
     <h2 id="accessibility">Accessibility</h2>
     <p>Native buttons expose aria-pressed selection. A visible checkbox label names the filter. Text labels distinguish On plan, Added step, Skipped, and Paused without relying on color. Polite live regions announce the visible count and selected evidence. Native details/summary exposes disclosure state. The Margin focus ring is 2px #6389ea with a 3px offset. Empty runs and filters have explicit messages.</p>
     <h2 id="motion">Motion</h2>
-    <p>Selection and hover transitions use var(--motion-duration). Under prefers-reduced-motion: reduce transitions are disabled. There is no autoplay, animated counter, or timed content replacement.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>Desktop pairs intended and observed execution in two columns. Below 860px each pair stacks with visible lane labels. Below 560px metrics and header stack and reset spans the available width. Long worktree and evidence strings wrap without horizontal scrolling.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

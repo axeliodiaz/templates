@@ -1,8 +1,11 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import fixture from './agent-observability.json'
 
 const props = defineProps({ definition: { type: Object, default: () => fixture } })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['select-span'])
 const runId = ref('')
 const phase = ref('All')
@@ -43,7 +46,7 @@ function selectSpan(span) {
 </script>
 
 <template>
-  <section class="mg-ao" aria-label="Agent observability">
+  <section ref="root" class="mg-ao" aria-label="Agent observability">
     <header class="mg-ao__header">
       <div><p class="mg-ao__eyebrow">Relay · Observability</p><h3>Where did this run spend its time?</h3><p>Trace every step from context to verification.</p></div>
       <span class="mg-ao__badge">Synthetic demo · Hoy</span>

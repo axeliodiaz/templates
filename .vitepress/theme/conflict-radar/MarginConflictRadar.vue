@@ -1,8 +1,11 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import radarDef from './conflict-radar.json'
 
 const props = defineProps({ definition: { type: Object, default: () => radarDef } })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['select', 'action'])
 const risk = ref('all')
 const staleOnly = ref(false)
@@ -37,7 +40,7 @@ function resetFilters() { risk.value = 'all'; staleOnly.value = false; query.val
 </script>
 
 <template>
-  <section class="mg-cr" aria-label="Conflict radar">
+  <section ref="root" class="mg-cr" aria-label="Conflict radar">
     <header class="mg-cr__header">
       <div><p class="mg-cr__eyebrow">Relay · GitHub / Merge conflicts</p><h3>Conflict radar</h3><p>Spot risky drift before a merge fails.</p></div>
       <span class="mg-cr__snapshot">{{ definition.radar.snapshot }}</span>

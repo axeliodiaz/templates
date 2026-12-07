@@ -135,11 +135,13 @@ async function main() {
   })
   const events = []
   const { descriptor } = parse(source)
-  const setup = descriptor.scriptSetup.content.replace(/^import .*$/gm, '')
+  const motionStub = require('./margin-example-motion-stub.cjs')
+  const setup = motionStub.stripMotionSetup(descriptor.scriptSetup.content.replace(/^import .*$/gm, ''))
   const state = vm.runInNewContext(
     `(function() { ${setup}; return { items, query, scope, selectedId, selected, draft, canSave, visibleItems, pinnedCount, removed, notice, save, pin, forget, undo, refresh } })()`,
     {
       ...vue,
+      ...motionStub,
       memoryPanelDef: definition,
       defineProps: () => props,
       defineEmits:

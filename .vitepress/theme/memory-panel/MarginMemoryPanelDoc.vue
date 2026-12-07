@@ -125,12 +125,7 @@ const usageSnippet = `<MarginMemoryPanel :definition="definition"
       have text labels. Preserve the 2px #6389ea focus ring with a 3px offset.
     </p>
     <h2 id="motion">Motion</h2>
-    <p>
-      Transitions use var(--motion-duration) for fill and border changes. Under
-      prefers-reduced-motion: reduce, transitions are disabled. Editing text,
-      filtering, and memory removal are immediate, without animated layout
-      shifts.
-    </p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>
       The desktop list and detail use two columns. Below 860px they stack in

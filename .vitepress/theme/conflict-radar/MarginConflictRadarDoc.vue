@@ -34,7 +34,7 @@ import './margin-conflict-radar.css'`
     <h2 id="accessibility">Accessibility</h2>
     <p>Visible labels name search and filters. Native buttons expose selection with aria-pressed. Text pressure labels and Stale copy supplement color. Result count and action feedback use role="status". Focus uses a 2px #6389ea outline with a 3px offset. The shared-file list remains readable without a chart.</p>
     <h2 id="motion">Motion</h2>
-    <p>Transitions use var(--motion-duration). With prefers-reduced-motion: reduce, transitions are disabled. Evidence and selection update immediately; no radar sweep or autoplay obscures the data.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>Below 860px the branch rail and details stack. Below 560px controls and actions fill the available width. Long branch names and file paths wrap without horizontal scrolling.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

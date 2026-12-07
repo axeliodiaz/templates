@@ -65,7 +65,7 @@ const apiRows = [
       <li>Use a 2px <code>#6389ea</code> focus outline with a 3px offset. Keep essential PR information in the destination page.</li>
     </ul>
     <h2 id="motion">Motion</h2>
-    <p>Button color and border transitions use <code>var(--motion-duration)</code>. Under <code>prefers-reduced-motion: reduce</code>, transitions are disabled. Opening delays prevent accidental mouse previews; keyboard and tap access are immediate. Timers are cleared on dismissal and unmount.</p>
+    <p>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger). Meters and <code>progress</code> fill from zero over <code>380–420ms</code>. Buttons use <code>var(--motion-duration)</code> color transitions and a <code>1px</code> press scale via <code>margin-example-motion.css</code>. Status badges pulse briefly when <code>data-state</code> changes. Under <code>prefers-reduced-motion: reduce</code>, entrances, tweens, and transitions are instant. No autoplay loops unless noted below.</p>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>Desktop cards sit below their chips. Below 860px the layout becomes one column and previews expand inline, avoiding viewport collisions. Below 560px the header stacks and chips fill the row. Branch names wrap; primary targets are at least 44px tall.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>

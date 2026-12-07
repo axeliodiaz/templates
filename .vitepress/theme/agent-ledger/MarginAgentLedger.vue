@@ -1,8 +1,11 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import {computed, ref, watch} from 'vue'
 import ledgerDef from './agent-ledger.json'
 
 const props = defineProps({ definition: { type: Object, default: () => ledgerDef } })
+const root = ref(null)
+useMarginExampleMotion(root)
 const emit = defineEmits(['select'])
 const query = ref('')
 const owner = ref('')
@@ -38,7 +41,7 @@ function resetFilters() {
 </script>
 
 <template>
-  <section class="mg-ledger" aria-label="Agent ledger">
+  <section ref="root" class="mg-ledger" aria-label="Agent ledger">
     <header class="mg-ledger__header">
       <div><p class="mg-ledger__eyebrow">Relay · Costs / Hoy</p><h3>Agent ledger</h3><p>{{ definition.ledger.subtitle }}</p></div>
       <span class="mg-ledger__badge">Synthetic · {{ definition.ledger.date }}</span>
