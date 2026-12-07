@@ -205,3 +205,10 @@ export const HOVER_CARD_SCHEMA = [
   { field: 'pullRequests', role: 'Synthetic PR records: id, number, repository, title, summary, state, author, updated, branch, base, worktree, additions, deletions, approvals, unresolvedNotes, checks.' },
   { field: 'pullRequests[].checks', role: 'Unique name and state: Passed, Running, Failed, or Queued.' },
 ]
+export const SEGMENTED_CONTROL_SCHEMA = [
+  { field: 'type', role: 'Discriminator `segmented-control`.' },
+  { field: 'meta', role: 'Preview eyebrow, title, and subtitle.' },
+  { field: 'groups', role: 'Independent groups with unique id, label, description, selected option id, and options.' },
+  { field: 'groups[].options', role: 'Unique id, label, optional glyph/count/disabled, and local panel title, summary, items.' },
+  { field: 'footerNote', role: 'Synthetic-data notice below the examples.' },
+]
