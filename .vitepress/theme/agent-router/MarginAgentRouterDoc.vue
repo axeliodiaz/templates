@@ -30,5 +30,18 @@ import { ROUTER_SCHEMA } from '../margin-example-schemas.mjs'
     <MarginGuidePreview label="State gallery">
       <MarginAgentRouterStateGallery />
     </MarginGuidePreview>
+
+    <h2 id="motion">Motion</h2>
+    <p>
+      Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise,
+      <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger) through
+      <code>useMarginExampleMotion</code> on the router card. Autoplay scenarios animate intake → routing →
+      routed: confidence steps over <code>12</code> frames, a routing beam (<code>0.9s</code>), and lane pulse
+      highlights on the matched queue (<code>0.8s</code>). Loading skeleton lines shimmer while intake is pending.
+      Static reference frames use <code>state=</code> presets with <code>:motion="false"</code> or
+      <code>mg-ar--motion-off</code>, which sets <code>--mg-ar-motion: 0</code> and disables beam, pulse, and
+      enter keyframes. Under <code>prefers-reduced-motion: reduce</code>, flow timings collapse to
+      <code>60ms</code> steps and CSS motion tokens read as zero.
+    </p>
   </div>
 </template>

@@ -1,5 +1,5 @@
 <script setup>
-import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import { useMarginExampleMotion, useMgTweenedNumber } from '../margin-example-motion.mjs'
 import {computed, nextTick, ref, watch} from 'vue'
 import findingsDef from './agent-findings.json'
 
@@ -23,6 +23,9 @@ const visible = computed(() => findings.value.filter((finding) =>
 ))
 const selected = computed(() => visible.value.find((finding) => finding.id === selectedId.value) || null)
 const openCount = computed(() => findings.value.filter((finding) => stateOf(finding) === 'Open').length)
+const openCountDisplay = useMgTweenedNumber(openCount)
+const matchCount = computed(() => visible.value.length)
+const matchCountDisplay = useMgTweenedNumber(matchCount)
 watch(visible, (items) => {
   if (!items.some((finding) => finding.id === selectedId.value)) selectedId.value = items[0]?.id || ''
 }, { immediate: true })
@@ -63,7 +66,7 @@ function resetFilters() {
         <p>{{ definition.review.title }}</p>
         <p class="mg-af__context">{{ definition.review.repository }} · #{{ definition.review.pullRequest }} · {{ definition.review.headSha }}</p>
       </div>
-      <div class="mg-af__summary"><strong>{{ openCount }}</strong><span>open / {{ findings.length }} findings</span></div>
+      <div class="mg-af__summary"><strong>{{ openCountDisplay }}</strong><span>open / {{ findings.length }} findings</span></div>
     </header>
     <div class="mg-af__provenance"><span>✓ Scan complete</span><span>{{ definition.review.agent }} · {{ definition.review.scope }}</span></div>
     <div class="mg-af__toolbar">
@@ -71,7 +74,7 @@ function resetFilters() {
       <label>Severity<select v-model="severity" aria-label="Severity"><option>All</option><option>High</option><option>Medium</option><option>Low</option></select></label>
       <label>Status<select ref="statusControl" v-model="status" aria-label="Status"><option>All</option><option>Open</option><option>Acknowledged</option><option>Dismissed</option></select></label>
     </div>
-    <p class="mg-af__result" role="status">{{ visible.length }} matching findings · {{ openCount }} open in this review</p>
+    <p class="mg-af__result" role="status">{{ matchCountDisplay }} matching findings · {{ openCountDisplay }} open in this review</p>
     <div v-if="visible.length" class="mg-af__layout">
       <ul class="mg-af__list" aria-label="Findings to inspect">
         <li v-for="finding in visible" :key="finding.id">

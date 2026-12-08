@@ -38,8 +38,8 @@ const accessibility = [
   "Preserve the Margin focus ring: 2px `#6389ea` outline with a 3px offset."
 ]
 const motion = [
-  "Transitions use <code>var(--motion-duration)</code> for state changes and become instant under <code>prefers-reduced-motion: reduce</code>.",
-  "Motion should clarify selection, state, and grouping; it should never hide the underlying data."
+  "Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger) via <code>useMarginExampleMotion</code> on <code>MarginAffectUiPattern</code>. Metric tiles, recap panels, and next-action rows participate; switching scope controls replays the stagger.",
+  "Segmented filters use <code>var(--motion-duration)</code> color and border transitions from <code>margin-example-motion.css</code>. Under <code>prefers-reduced-motion: reduce</code>, entrances and tweens are instant while focus rings stay visible."
 ]
 const responsive = [
   "Desktop surfaces can use a two-column grid when needed, but must collapse to one column below 860px.",

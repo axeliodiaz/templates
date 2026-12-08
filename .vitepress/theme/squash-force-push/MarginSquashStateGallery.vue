@@ -17,7 +17,7 @@ import { GALLERY_STATES } from './squash-state-presets.mjs'
           :state="item.id"
           :push-progress="item.pushProgress ?? 0"
           :checks-expanded="item.checksExpanded ?? null"
-          :motion="false"
+          :motion="true"
           :autoplay="false"
         />
       </div>

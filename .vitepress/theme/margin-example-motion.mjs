@@ -59,7 +59,11 @@ function animateMeters(root, controls) {
 
 function animateEntrance(root, controls) {
   if (reducedNow()) return
-  const sections = [...root.querySelectorAll('section[class^="mg-"], .orch, .crew, .ticket, .toast-rail')]
+  const sections = [
+    ...root.querySelectorAll(
+      'section[class^="mg-"], .orch, .crew, .ticket, .toast-rail, .atoast, .margin-mail, .mg-sq-state-gallery',
+    ),
+  ]
   const rows = [...root.querySelectorAll(ENTRANCE_SEL)].filter(
     (el) => !sections.some((s) => s === el),
   )
