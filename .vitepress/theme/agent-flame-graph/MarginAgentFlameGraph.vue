@@ -1,4 +1,5 @@
 <script setup>
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
 import { computed, onMounted, ref } from 'vue'
 import {
   FLAME_GRAPH_DEF,
@@ -27,6 +28,8 @@ const hoveredId = ref(null)
 const hasUserNavigated = ref(false)
 const sheetOpen = ref(true)
 const reducedMotion = ref(false)
+const root = ref(null)
+useMarginExampleMotion(root)
 
 onMounted(() => {
   if (typeof window !== 'undefined' && window.matchMedia) {
@@ -140,6 +143,7 @@ function isRunningHighlight(span) {
 
 <template>
   <div
+    ref="root"
     class="mg-fg-wrap"
     :class="{
       'mg-fg-wrap--force-desktop': layout === 'desktop',

@@ -1,5 +1,6 @@
 <script setup>
-import { reactive } from 'vue'
+import { useMarginExampleMotion } from '../margin-example-motion.mjs'
+import { reactive, ref, watch } from 'vue'
 
 const props = defineProps({
   definition: {
@@ -7,6 +8,9 @@ const props = defineProps({
     required: true,
   },
 })
+
+const root = ref(null)
+const { replay } = useMarginExampleMotion(root)
 
 const controlState = reactive(
   Object.fromEntries(
@@ -16,6 +20,7 @@ const controlState = reactive(
     ]),
   ),
 )
+watch(controlState, () => replay(), { deep: true })
 
 function isVisible(block) {
   if (!block?.when) return true
@@ -24,7 +29,7 @@ function isVisible(block) {
 </script>
 
 <template>
-  <section class="mg-au" :data-slug="definition.slug" aria-label="AffectUI pattern preview">
+  <section ref="root" class="mg-au" :data-slug="definition.slug" aria-label="AffectUI pattern preview">
     <header class="mg-au__top">
       <div>
         <p class="mg-au__eyebrow">{{ definition.meta.eyebrow }}</p>
