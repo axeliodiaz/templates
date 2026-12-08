@@ -15,7 +15,7 @@ const usageSnippet = `<MarginToolCallCards :definition="definition" @retry="hand
 
 <template>
   <div class="mg-tcc-doc">
-    <p>Grouped tool call cards for thinking loaders, with per-call status, latency, and source context.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/tool-call-cards/tool-call-cards.json"
       :schema-fields="TOOL_CALL_CARDS_SCHEMA" :code-snippet="usageSnippet"

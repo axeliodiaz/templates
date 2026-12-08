@@ -20,7 +20,7 @@ const usageSnippet = `<MarginDiffTimeline
 
 <template>
   <div class="mg-dt-doc">
-    <p>A review history for Relay: inspect each push, read the findings that shaped it, and trace resolutions without reconstructing a whole review loop.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/diff-timeline/diff-timeline.json" :schema-fields="DIFF_TIMELINE_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-dt-structure" tabs-aria-label="Diff timeline example">
       <MarginGuidePreview label="Relay · Review studio · PR #248">

@@ -949,6 +949,7 @@ const dark = inject('marginGuidePreviewDark', ref(false))
 }
 
 function writeDoc(item) {
+  // Page intro copy lives in margin/<slug>.md only; MarginAffectUiDoc must not repeat it.
   const file = path.join(root, '.vitepress/theme/affectui', `${componentName(item.slug)}Doc.vue`)
   const cName = componentName(item.slug)
   const installSnippet = `import definition from '../.vitepress/theme/affectui/data/${item.slug}.json'\nimport MarginAffectUiPattern from '../.vitepress/theme/affectui/MarginAffectUiPattern.vue'\n\n<MarginAffectUiPattern :definition="definition" />`

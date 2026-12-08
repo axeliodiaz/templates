@@ -16,7 +16,7 @@ const usageSnippet = `<MarginAgentLedger :definition="definition" @select="({ ru
 
 <template>
   <div class="mg-ledger-doc">
-    <p>Exact per-run accounting for Relay, with ownership and a receipt behind every amount. This is a synthetic snapshot, with no billing service connected.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/agent-ledger/agent-ledger.json" :schema-fields="AGENT_LEDGER_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-ledger-structure" tabs-aria-label="Agent ledger">
       <MarginGuidePreview label="Relay · Per-run cost receipts">

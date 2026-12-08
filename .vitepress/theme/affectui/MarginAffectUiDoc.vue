@@ -28,8 +28,6 @@ defineProps({
 
 <template>
   <div class="mg-au-doc">
-    <p>{{ intro }}</p>
-
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs
       :definition="definition"

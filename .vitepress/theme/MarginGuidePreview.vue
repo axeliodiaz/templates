@@ -117,6 +117,7 @@ function toggle() {
   background: var(--surface);
   color: var(--ink);
   border-radius: 8px;
+  min-height: 32px;
   padding: 7px 12px;
   font: inherit;
   font-size: 12px;
@@ -141,6 +142,13 @@ function toggle() {
   color: var(--muted);
   margin-left: auto;
 }
+@media (max-width: 640px) {
+  .mg-guide-toggle {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+}
+
 @media (max-width: 420px) {
   .mg-guide-label {
     flex: 1 1 100%;

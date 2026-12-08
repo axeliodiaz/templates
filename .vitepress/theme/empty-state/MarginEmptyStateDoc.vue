@@ -15,7 +15,7 @@ const usageSnippet = `<MarginEmptyState :definition="definition" @scenario-chang
 
 <template>
   <div class="mg-es-doc">
-    <p>A calm starting point for Relay. Explore first use, an over-filtered view, and a fully cleared queue, then try the next step.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/empty-state/empty-state.json"
       :schema-fields="EMPTY_STATE_SCHEMA" :code-snippet="usageSnippet" structure-id="mg-es-structure" tabs-aria-label="Empty state documentation">

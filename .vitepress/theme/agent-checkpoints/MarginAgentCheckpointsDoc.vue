@@ -23,7 +23,7 @@ const api = [
 
 <template>
   <div>
-    <p>Checkpoint cards for long-running tasks that can be resumed, retried, or handed over cleanly. Inspect each saved snapshot to see what is safe, pending, and blocked.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginAgentCheckpointsDemo />
     <h2 id="when-to-use">When to use</h2>

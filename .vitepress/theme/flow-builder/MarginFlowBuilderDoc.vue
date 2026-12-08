@@ -20,7 +20,7 @@ const usageSnippet = `<MarginFlowBuilder
 
 <template>
   <div>
-    <p>A visual flow-builder for PR Auto-Pilot rules with clear trigger, condition, and action blocks. Inspect a rule, edit its properties, and test the exact execution path with synthetic Relay events.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" json-path=".vitepress/theme/flow-builder/flow-builder.json" :schema-fields="FLOW_BUILDER_SCHEMA" code-snippet='<MarginFlowBuilder :definition="definition" @save="handleSave" />' structure-id="mg-fb-structure" tabs-aria-label="Flow builder">
       <MarginGuidePreview label="Relay · PR Auto-Pilot rule editor"><MarginFlowBuilderDemo /></MarginGuidePreview>

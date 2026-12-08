@@ -118,8 +118,8 @@ const keyboardRows = [
 
     <h2 id="motion">Motion</h2>
     <ul>
-      <li>Card, chip, and button transitions use <code>var(--motion-duration)</code> for border, fill, and lift changes.</li>
-      <li>With <code>prefers-reduced-motion: reduce</code>, hover lift and animated transitions are disabled.</li>
+      <li>Rows and panels entrance-stagger on preview mount (<code>320ms</code>, <code>8px</code> rise, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger) via <code>useMarginExampleMotion</code>. Playbook rails, composer fields, and action chips participate.</li>
+      <li>Card, chip, and button transitions use <code>var(--motion-duration)</code> for border, fill, and lift changes. With <code>prefers-reduced-motion: reduce</code>, entrances, hover lift, and animated transitions are disabled.</li>
       <li>The assembled preview does not animate text replacement, which keeps copy and validation stable while typing.</li>
     </ul>
 

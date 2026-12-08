@@ -29,7 +29,7 @@ const apiRows = [
 
 <template>
   <div class="mg-um-doc">
-    <p>Usage meters for quota, run windows, and rate-limit planning across Relay agents. Compare current usage with a proposed batch before scheduling PR Auto-Pilot, ClickUp, or Maestro work.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" :schema-fields="USAGE_METER_SCHEMA"
       json-path=".vitepress/theme/usage-meter/usage-meter.json"

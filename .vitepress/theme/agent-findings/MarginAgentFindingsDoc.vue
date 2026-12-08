@@ -13,7 +13,7 @@ const usageSnippet = `<MarginAgentFindings :definition="definition"
 </script>
 <template>
   <div class="mg-af-doc">
-    <p>A pre-review findings pattern for surfacing likely issues before a human reviewer opens the diff.</p>
+    
     <h2 id="preview-code">Preview / Code</h2>
     <MarginExampleTabs :definition="definition" :schema-fields="AGENT_FINDINGS_SCHEMA"
       json-path=".vitepress/theme/agent-findings/agent-findings.json" :code-snippet="usageSnippet"
@@ -64,8 +64,8 @@ const usageSnippet = `<MarginAgentFindings :definition="definition"
     </ul>
     <h2 id="motion">Motion</h2>
     <ul>
-      <li>Button fill and border transitions use var(--motion-duration). Under prefers-reduced-motion: reduce, transitions are disabled.</li>
-      <li>Evidence and counts update immediately with no animation, timers, or autoplay.</li>
+      <li>Rows and panels entrance-stagger on preview mount (320ms, 8px rise, cubic-bezier(0.16, 1, 0.3, 1), 30ms stagger). Open and matching counts tween over ~320ms when filters or triage change.</li>
+      <li>Button fill and border transitions use var(--motion-duration). Status badges pulse briefly when data-state changes. Under prefers-reduced-motion: reduce, entrances, count tweens, and transitions are instant.</li>
     </ul>
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <ul>
