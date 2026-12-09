@@ -77,7 +77,7 @@
   "dependencies": {
     "@newrelic/browser-agent": "^1.324.1",
     "bootstrap": "6.0.0-alpha.2",
-    "motion": "14.14.0"
+    "motion": "15.0.1"
   },
   "overrides": {
     "fflate": "0.8.3"
