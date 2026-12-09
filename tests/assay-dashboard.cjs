@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, ".."),
   out = path.join(root, ".artifacts/assay");
 fs.mkdirSync(out, { recursive: true });
 const pkg = require("../package.json");
-assert.equal(pkg.dependencies.bootstrap, "6.0.0-alpha.1");
+assert.equal(pkg.dependencies.bootstrap, "6.0.0-alpha.2");
 const css = fs.readFileSync(
   path.join(root, ".vitepress/theme/assay-bs6.bootstrap.css"),
   "utf8",
