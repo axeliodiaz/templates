@@ -65,9 +65,9 @@
   "devDependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "esbuild": "^0.28.2",
-    "mermaid": "12.3.0",
-    "playwright": "1.65.0",
-    "postcss": "^8.5.32",
+    "mermaid": "12.4.1",
+    "playwright": "1.65.2",
+    "postcss": "^8.5.34",
     "postcss-prefix-selector": "^2.2.1",
     "vitepress": "^2.0.0-alpha.21"
   },
@@ -76,8 +76,8 @@
   },
   "dependencies": {
     "@newrelic/browser-agent": "^1.324.1",
-    "bootstrap": "6.0.0-alpha.1",
-    "motion": "14.13.0"
+    "bootstrap": "6.0.0-alpha.2",
+    "motion": "15.0.1"
   },
   "overrides": {
     "fflate": "0.8.3"

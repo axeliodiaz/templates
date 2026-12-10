@@ -11,7 +11,7 @@ fs.mkdirSync(out, { recursive: true })
 fs.mkdirSync(artifacts, { recursive: true })
 
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
-if (pkg.dependencies.bootstrap !== '6.0.0-alpha.1') throw new Error('bootstrap pin ' + pkg.dependencies.bootstrap)
+if (pkg.dependencies.bootstrap !== '6.0.0-alpha.2') throw new Error('bootstrap pin ' + pkg.dependencies.bootstrap)
 
 const css = fs.readFileSync(path.join(root, '.vitepress/theme/relay-bs6.bootstrap.css'), 'utf8')
 if (!css.includes('@scope (.relay-bs6)')) throw new Error('relay scope missing')

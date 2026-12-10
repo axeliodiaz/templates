@@ -6,7 +6,7 @@ const { chromium } = require('playwright')
 
 const root = path.resolve(__dirname, '..')
 const pkg = require(path.join(root, 'package.json'))
-assert.equal(pkg.dependencies.bootstrap, '6.0.0-alpha.1', 'bootstrap pin')
+assert.equal(pkg.dependencies.bootstrap, '6.0.0-alpha.2', 'bootstrap pin')
 assert.ok(pkg.scripts.build.includes('build:bastion-bs6'), 'build generates the scoped sheet')
 assert.ok(!pkg.dependencies.bootstrap.startsWith('^') && !pkg.dependencies.bootstrap.includes('next'), 'exact pin')
 
