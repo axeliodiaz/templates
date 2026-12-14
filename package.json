@@ -53,6 +53,8 @@
     "test:agent-crew-motion": "node tests/agent-crew-motion.cjs",
     "test:payment-ticket-model": "node --test tests/payment-ticket-model.cjs",
     "test:payment-ticket-contrast": "python3 .vitepress/theme/payment-ticket/verificacion/contraste.py",
+    "test:agent-router-contrast": "python3 .vitepress/theme/agent-router/verificacion/contraste.py",
+    "test:squash-force-push-contrast": "python3 .vitepress/theme/squash-force-push/verificacion/contraste.py",
     "test:payment-ticket": "node tests/payment-ticket.cjs",
     "test:payment-ticket-motion": "node tests/payment-ticket-motion.cjs",
     "test:agent-toasts-model": "node --test tests/agent-toasts-model.cjs",
