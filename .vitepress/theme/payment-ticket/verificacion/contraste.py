@@ -23,17 +23,27 @@ def cr(a: str, b: str) -> float:
     l1, l2 = sorted([lum(a), lum(b)], reverse=True)
     return (l1 + 0.05) / (l2 + 0.05)
 
+def mix(a: str, b: str, p: float) -> str:
+    A, B = hx(a), hx(b)
+    return '#%02x%02x%02x' % tuple(round(A[i] * p / 100 + B[i] * (1 - p / 100)) for i in range(3))
+
 def T(stage, paper, field, ink, muted, line, accent, success, danger, _dark=False):
-    return dict(stage=stage, paper=paper, field=field, ink=ink, muted=muted, line=line, accent=accent, success=success, danger=danger, on_success='#fff' if not _dark else paper, _dark=_dark)
+    d = dict(stage=stage, paper=paper, field=field, ink=ink, muted=muted, line=line, accent=accent, success=success, danger=danger, on_success='#fff' if not _dark else paper, _dark=_dark)
+    d['muted_ink'] = mix(ink, paper, 72)
+    d['focus'] = mix(accent, ink, 52)
+    return d
 
 ROWS = [
     ('texto', 'Title (ink / paper)', 'ink', 'paper', 4.5),
-    ('texto', 'Message (muted / paper)', 'muted', 'paper', 4.5),
-    ('texto', 'Label (muted / stage)', 'muted', 'stage', 4.5),
+    ('texto', 'Message (muted derived / paper)', 'muted_ink', 'paper', 4.5),
+    ('texto', 'Pan (muted derived / field)', 'muted_ink', 'field', 4.5),
+    ('texto', 'Adapter muted (token / field)', 'muted', 'field', 4.5),
     ('texto', 'Failed title (danger / paper)', 'danger', 'paper', 4.5),
     ('texto', 'Chip (on_success / success)', 'on_success', 'success', 4.5),
-    ('no-texto', 'Focus (accent / paper)', 'accent', 'paper', 3),
-    ('no-texto', 'Focus (accent / stage)', 'accent', 'stage', 3),
+    ('no-texto', 'Focus ring (focus / paper)', 'focus', 'paper', 3),
+    ('no-texto', 'Focus ring (focus / stage)', 'focus', 'stage', 3),
+    ('no-texto', 'Accent UI (accent / stage)', 'accent', 'stage', 3),
+    ('no-texto', 'Accent UI (accent / paper)', 'accent', 'paper', 3),
     ('no-texto', 'Barcode (ink / paper)', 'ink', 'paper', 3),
     ('no-texto', 'Badge (success / paper)', 'success', 'paper', 3),
     ('info', 'Border (line / stage, decorative)', 'line', 'stage', 3),
@@ -51,8 +61,8 @@ ADAPTERS = [
         ('local-dark', T('#192230','#222e3e','#2e3949','#e5ebf5','#a9b7cb','#4d5f78','#9bb8ff','#3dd68c','#f66f81', True)),
     ]),
     ('Margin', [
-        ('light', T('#eceef5','#f5f5f7','#ecedef','#1f2230','#444a5e','#dde1ec','#3f63cf','#18794e','#b8272c')),
-        ('dark', T('#14161f','#1b1e2a','#282a36','#eceef5','#c6cbdb','#2d3245','#9bb3f3','#3dd68c','#f66f81', True)),
+        ('light', T('#eceef5','#f5f5f7','#eceef5','#22252b','#5a616f','#e0e3e9','#4a6fd6','#146c3a','#8f3052')),
+        ('dark', T('#181b22','#242833','#303747','#f1f3f8','#aab3c3','#404757','#9bb3f3','#7fd6a8','#e07a9a', True)),
     ]),
     ('Evertrue', [('light', T('#f4f3ee','#ffffff','#f6f6f6','#141412','#65645d','#cbc9bf','#33332b','#18794e','#b8272c'))]),
     ('Sentinel', [
