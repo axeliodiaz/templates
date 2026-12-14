@@ -99,7 +99,7 @@ html[data-tpl="crestway"].tpl-dark {
 html[data-tpl="margin"] {
   color-scheme: light;
   --tpl-bg: #f5f5f7; --tpl-bg-alt: #eceef5; --tpl-bg-mute: #e0e3e9;
-  --tpl-text: #22252b; --tpl-text-2: #676e7b; --tpl-text-3: #676e7b; --tpl-line: #e0e3e9;
+  --tpl-text: #22252b; --tpl-text-2: #5a616f; --tpl-text-3: #5a616f; --tpl-line: #e0e3e9;
   --tpl-link: #6389ea; --tpl-accent: #6389ea; --tpl-link-hover: #4a6fd6;
   --tpl-nav-bg: #22252b; --tpl-nav-text: #ffffff; --tpl-nav-muted: #aab3c3; --tpl-side-bg: #eceef5;
   --tpl-code-bg: #e2e6f0; --tpl-code-text: #1a2744; --tpl-rule: #8f3052;

@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),os=require('os'),assert=require('node:assert/strict'),{spawn}=require('child_process'),{chromium}=require('playwright');
-const root=path.resolve(__dirname,'..'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'orch-consumer-'));fs.mkdirSync(path.join(tmp,'.vitepress'));fs.writeFileSync(path.join(tmp,'.vitepress/config.mts'),"export default {appearance:false}");fs.symlinkSync(path.join(root,'node_modules'),path.join(tmp,'node_modules'),'dir');fs.cpSync(path.join(root,'.vitepress/theme/agent-orchestration'),path.join(tmp,'module'),{recursive:true});
+const root=path.resolve(__dirname,'..'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'orch-consumer-'));fs.mkdirSync(path.join(tmp,'.vitepress'));fs.writeFileSync(path.join(tmp,'.vitepress/config.mts'),"export default {appearance:false}");fs.symlinkSync(path.join(root,'node_modules'),path.join(tmp,'node_modules'),'dir');fs.cpSync(path.join(root,'.vitepress/theme/agent-orchestration'),path.join(tmp,'module'),{recursive:true});fs.copyFileSync(path.join(root,'.vitepress/theme/margin-example-motion.mjs'),path.join(tmp,'margin-example-motion.mjs'));
 fs.writeFileSync(path.join(tmp,'index.md'),`<script setup>
 import {ref} from 'vue'
 import View from './module/AgentOrchestration.vue'

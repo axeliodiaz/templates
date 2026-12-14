@@ -1,7 +1,7 @@
 .ticket{
   --ticket-fs-xs:11px;--ticket-fs-sm:12px;--ticket-fs-md:13px;--ticket-fs-lg:15px;--ticket-fs-title:20px;
   --ticket-stage:var(--vp-c-bg-alt);--ticket-paper:var(--vp-c-bg-elv);--ticket-field:color-mix(in srgb,var(--vp-c-text-1) 4%,var(--vp-c-bg-elv));
-  --ticket-ink:var(--vp-c-text-1);--ticket-muted:var(--vp-c-text-2);--ticket-line:var(--vp-c-divider);--ticket-accent:var(--vp-c-brand-1);
+  --ticket-ink:var(--vp-c-text-1);--ticket-muted:color-mix(in srgb,var(--ticket-ink) 72%,var(--ticket-paper));--ticket-line:var(--vp-c-divider);--ticket-accent:var(--vp-c-brand-1);
   --ticket-success:var(--vp-c-green-1,#18794e);--ticket-on-success:#fff;--ticket-danger:var(--vp-c-red-1,#b8272c);
   --ticket-chip-bg:var(--ticket-ink);--ticket-chip-ink:var(--ticket-paper);--ticket-bar:var(--ticket-ink);--ticket-scan:var(--ticket-accent);
   --ticket-radius:16px;--ticket-radius-outer:22px;--ticket-font:var(--vp-font-family-base);--ticket-mono:var(--vp-font-family-mono);
@@ -13,7 +13,7 @@
 .ticket *{box-sizing:border-box}
 .ticket :is(h3,p,dl,dt,dd){margin:0;padding:0}
 .ticket button{font:inherit;color:var(--ticket-ink);cursor:pointer}
-.ticket :focus-visible{outline:3px solid var(--ticket-accent);outline-offset:2px}
+.ticket :focus-visible{outline:3px solid color-mix(in srgb,var(--ticket-accent) 52%,var(--ticket-ink));outline-offset:2px}
 .ticket__theme{position:absolute;top:8px;right:8px;font-size:var(--ticket-fs-xs);padding:4px 8px;border:1px solid var(--ticket-line);border-radius:999px;background:var(--ticket-paper)}
 .ticket__scene{width:min(100%,340px);margin:0 auto;perspective:900px;transition:padding-bottom .38s var(--ticket-ease-out)}
 .ticket__scene.is-torn-gap{padding-bottom:40px}
@@ -40,7 +40,7 @@
 .ticket__amt-col{text-align:right;font-size:var(--ticket-fs-lg);font-weight:600;font-variant-numeric:tabular-nums}
 .ticket__ref-wrap{position:relative}
 .ticket__ref{display:inline-flex;align-items:center;gap:6px;font-family:var(--ticket-mono);font-size:var(--ticket-fs-md);font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
-  background:transparent;border:none;padding:4px 0;min-height:28px;color:var(--ticket-ink)}
+  background:transparent;border:none;padding:10px 6px;margin:-6px;min-height:44px;color:var(--ticket-ink)}
 .ticket__copy-ico{opacity:.55;flex:none}
 .ticket__ref:hover .ticket__copy-ico{opacity:1}
 .ticket__chip{position:absolute;right:0;top:-4px;transform:translateY(-100%);font-size:var(--ticket-fs-xs);font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap}
@@ -67,7 +67,7 @@
 .ticket__scanline{position:absolute;left:0;right:0;height:2px;background:var(--ticket-scan);box-shadow:0 0 8px color-mix(in srgb,var(--ticket-scan) 60%,transparent);opacity:0;z-index:2;pointer-events:none}
 .ticket__digits{text-align:center;font-family:var(--ticket-mono);font-size:var(--ticket-fs-xs);letter-spacing:.18em;color:var(--ticket-muted);margin-top:6px}
 .ticket__bar{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:var(--ticket-paper);border:1px solid var(--ticket-line);box-shadow:var(--ticket-shadow);width:fit-content;margin:0 auto;max-width:100%}
-.ticket__bar button{height:32px;padding:0 12px;font-size:var(--ticket-fs-sm);font-weight:600;border:1px solid transparent;border-radius:999px;background:transparent;display:inline-flex;align-items:center;gap:6px}
+.ticket__bar button{min-height:44px;height:auto;padding:10px 14px;font-size:var(--ticket-fs-sm);font-weight:600;border:1px solid transparent;border-radius:999px;background:transparent;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box}
 .ticket__bar button:hover:not(:disabled){background:var(--ticket-field)}
 .ticket__bar button:disabled{opacity:.5;cursor:default}
 .ticket__bar button[aria-pressed="true"]{background:var(--ticket-ink);color:var(--ticket-paper)}
@@ -99,7 +99,7 @@ html.felix-dark .ticket-felix{--ticket-stage:#082422;--ticket-paper:#234343;--ti
 .ticket-meadow{--ticket-stage:#eef1f7;--ticket-paper:#fff;--ticket-field:#f6f7f8;--ticket-ink:#26364a;--ticket-muted:#536279;--ticket-line:#c6cfdd;--ticket-accent:#385cb7;--ticket-radius:20px;--ticket-radius-outer:24px}
 .ticket-meadow.ticket-local-dark{--ticket-stage:#192230;--ticket-paper:#222e3e;--ticket-field:#2e3949;--ticket-ink:#e5ebf5;--ticket-muted:#a9b7cb;--ticket-line:#4d5f78;--ticket-accent:#9bb8ff;--ticket-success:#3dd68c;--ticket-danger:#f66f81;--ticket-shadow:0 0 0 1px var(--ticket-line),0 18px 40px rgba(0,0,0,.45)}
 .ticket-margin{--ticket-radius:12px;--ticket-radius-outer:18px}
-html[data-tpl="margin"]:not(.tpl-dark) .ticket-margin{--ticket-stage:#eceef5;--ticket-paper:#f5f5f7;--ticket-field:#eceef5;--ticket-ink:#22252b;--ticket-muted:#676e7b;--ticket-line:#e0e3e9;--ticket-accent:#6389ea;--ticket-success:#146c3a;--ticket-danger:#8f3052}
+html[data-tpl="margin"]:not(.tpl-dark) .ticket-margin{--ticket-stage:#eceef5;--ticket-paper:#f5f5f7;--ticket-field:#eceef5;--ticket-ink:#22252b;--ticket-muted:#5a616f;--ticket-line:#e0e3e9;--ticket-accent:#4a6fd6;--ticket-success:#146c3a;--ticket-danger:#8f3052}
 html[data-tpl="margin"].tpl-dark .ticket-margin{--ticket-stage:#181b22;--ticket-paper:#242833;--ticket-field:#303747;--ticket-ink:#f1f3f8;--ticket-muted:#aab3c3;--ticket-line:#404757;--ticket-accent:#9bb3f3;--ticket-success:#7fd6a8;--ticket-danger:#e07a9a;--ticket-shadow:0 0 0 1px var(--ticket-line),0 18px 40px rgba(0,0,0,.45)}
 .ticket-evertrue{--ticket-stage:#f4f3ee;--ticket-paper:#fff;--ticket-field:#f6f6f6;--ticket-ink:#141412;--ticket-muted:#65645d;--ticket-line:#cbc9bf;--ticket-accent:#33332b;--ticket-radius:14px;--ticket-radius-outer:20px;font-family:'DM Sans',Arial,sans-serif}
 .ticket-sentinel,.ticket-brief{--ticket-stage:#f5f5f7;--ticket-paper:#fff;--ticket-field:#f6f7f8;--ticket-ink:#22252b;--ticket-muted:#545b68;--ticket-line:#c6cbd7;--ticket-accent:#4162a3;--ticket-success:#18794e;--ticket-danger:#b8272c}
@@ -185,3 +185,7 @@ html.lu-light .ticket-lustro{--ticket-danger:#b8272c}
 .ticket__facts.is-large>:nth-child(4){grid-area:4/1;text-align:left}
 .ticket__facts.is-large>:nth-child(5){grid-area:5/1}
 .ticket__facts.is-large>:nth-child(6){grid-area:6/1}
+
+/* TEM-409: keep toolbar and copy controls at least 44px at demo widths. */
+.ticket__method{min-height:56px}
+.ticket__empty button,.ticket__retry{min-height:44px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center}
