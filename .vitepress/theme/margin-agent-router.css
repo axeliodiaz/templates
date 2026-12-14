@@ -12,6 +12,12 @@ html[data-tpl='margin'] .mg-ar {
   --mg-ar-danger-bg: #fde8ec;
   --mg-ar-danger-ink: #9a1c32;
   --mg-ar-danger-line: #f0b4bd;
+  --mg-ar-accent-ink: #243a7a;
+  --mg-ar-class-bg: rgba(99, 137, 234, 0.14);
+  --mg-ar-pill-bg: #e8ecf5;
+  --mg-ar-pill-ink: #243a7a;
+  --mg-ar-hot-bg: rgba(229, 161, 0, 0.16);
+  --mg-ar-hot-ink: #7a4200;
   --mg-ar-radius: 16px;
   --mg-ar-shadow: 0 12px 40px rgba(28, 32, 44, 0.08);
   width: min(100%, var(--mg-ar-card-w));
@@ -39,6 +45,12 @@ html[data-tpl='margin'] .mg-ar.lab-dark {
   --mg-ar-danger-bg: rgba(220, 53, 69, 0.14);
   --mg-ar-danger-ink: #ffb4c0;
   --mg-ar-danger-line: rgba(255, 143, 147, 0.35);
+  --mg-ar-accent-ink: #c5d4ff;
+  --mg-ar-class-bg: rgba(99, 137, 234, 0.22);
+  --mg-ar-pill-bg: #2a3040;
+  --mg-ar-pill-ink: #c5d4ff;
+  --mg-ar-hot-bg: rgba(229, 161, 0, 0.18);
+  --mg-ar-hot-ink: #ffe099;
 }
 
 html[data-tpl='margin'] .mg-ar--motion-off {
@@ -371,12 +383,16 @@ html[data-tpl='margin'] .mg-ar__intake-meta {
 
 html[data-tpl='margin'] .mg-ar__pill {
   text-transform: capitalize;
-  padding: 2px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: #eceef5;
-  color: var(--mg-ar-accent);
+  background: var(--mg-ar-pill-bg);
+  color: var(--mg-ar-pill-ink);
   font-weight: 600;
   flex: none;
+  line-height: 1.25;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
 }
 
 html[data-tpl='margin'] .mg-ar__spine {
@@ -459,8 +475,8 @@ html[data-tpl='margin'] .mg-ar__class {
   font-size: 11px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(99, 137, 234, 0.12);
-  color: var(--mg-ar-accent);
+  background: var(--mg-ar-class-bg);
+  color: var(--mg-ar-accent-ink);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -528,8 +544,8 @@ html[data-tpl='margin'] .mg-ar__escalate {
 
 html[data-tpl='margin'] .mg-ar__escalate.is-hot {
   border-color: var(--mg-ar-human);
-  background: rgba(229, 161, 0, 0.12);
-  color: #a05a00;
+  background: var(--mg-ar-hot-bg);
+  color: var(--mg-ar-hot-ink);
 }
 
 html[data-tpl='margin'] .lab-dark .mg-ar__escalate {
@@ -768,11 +784,21 @@ html[data-tpl='margin'] .mg-ar-copy__head {
 
 html[data-tpl='margin'] .mg-ar-copy__btn {
   border: 1px solid var(--mg-ar-line);
-  border-radius: 6px;
-  padding: 2px 8px;
-  font-size: 11px;
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
   background: #fff;
+}
+
+html[data-tpl='margin'] .mg-ar-lab__toolbar .btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 14px;
+  font-size: 13px;
 }
 
 html[data-tpl='margin'] .mg-ar-copy__pre {
