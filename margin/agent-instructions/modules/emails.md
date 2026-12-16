@@ -2,7 +2,7 @@
 
 ## Goal
 
-Replicate the **Emails** section on `templates.axeldiaz.com/margin/modules/emails` using Margin scoped BS6 (`.lab.b2-bs6.b2-margin`) and the live preview on that page.
+Replicate **Transactional emails** on `templates.axeldiaz.com/margin/correos` using Margin scoped BS6 (`.lab.b2-bs6.b2-margin`) and the live preview on that page.
 
 ## Tokens / CSS variables
 

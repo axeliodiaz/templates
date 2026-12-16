@@ -9,8 +9,8 @@ const paths = [
   '/margin/payment-ticket',
   '/margin/agent-toasts',
   '/margin/correos',
-  '/margin/demos/',
-  '/margin/demos/gauges',
+  '/margin/examples/',
+  '/margin/gauges',
 ]
 const banned = [/Inspired by/i, /@pitus_/i, /@componest/i, /@flohoeller/i, /Pixel-close to/i, /Felix catalog/i]
 let fail = 0

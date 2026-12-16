@@ -1147,11 +1147,11 @@ function patchExamplesList() {
   const lines = ordered.map(
     ([title, slug]) => `              { text: '${title.replace(/'/g, "\\'")}', link: '/margin/${slug}' },`,
   )
-  const block = `          { text: 'Examples', items: [\n${lines.join('\n')}\n          ]},`
+  const block = `          { text: 'Components', items: [\n${lines.join('\n')}\n          ]},`
   for (const rel of ['scripts/patch-margin-sidebar.mjs', '.vitepress/config.mts']) {
     const file = path.join(root, rel)
     const text = fs.readFileSync(file, 'utf8')
-    const next = text.replace(/          \{ text: 'Examples', items: \[[\s\S]*?          \]\},/, block)
+    const next = text.replace(/          \{ text: 'Components', items: \[[\s\S]*?          \]\},/, block)
     fs.writeFileSync(file, next)
   }
 }

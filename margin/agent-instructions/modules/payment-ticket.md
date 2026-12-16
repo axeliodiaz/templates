@@ -2,7 +2,7 @@
 
 ## Goal
 
-Replicate the **Payment ticket** section on `templates.axeldiaz.com/margin/modules/payment-ticket` using Margin scoped BS6 (`.lab.b2-bs6.b2-margin`) and the live preview on that page.
+Replicate the **Payment ticket** component on `templates.axeldiaz.com/margin/payment-ticket` using Margin scoped BS6 (`.lab.b2-bs6.b2-margin`) and the live preview on that page.
 
 ## Tokens / CSS variables
 

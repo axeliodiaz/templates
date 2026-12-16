@@ -808,7 +808,7 @@ html[data-tpl='margin'] .mg-ar-copy__pre {
   overflow-x: auto;
 }
 
-/* Margin sidebar: Examples & Demos last group */
+/* Margin sidebar: Components & Examples last group */
 html[data-tpl='margin'] .VPSidebar > .content > .group:last-of-type {
   border-top: 1px solid var(--vp-c-divider);
   margin-top: 10px;
