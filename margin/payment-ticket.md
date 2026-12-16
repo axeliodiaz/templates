@@ -1,6 +1,5 @@
 ---
 aside: false
-sidebar: false
 pageClass: ticket-page
 ---
 <script setup>
