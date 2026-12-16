@@ -7,7 +7,13 @@ html[data-tpl='margin'] .mg-wrtc-demo {
   --wrtc-muted: #525965;
   --wrtc-line: var(--line, #e0e3e9);
   --wrtc-soft: var(--soft, #eceef5);
+  --bs-bg-body: var(--wrtc-bg);
+  --bs-bg-1: var(--wrtc-surface);
+  --bs-bg-2: var(--wrtc-surface);
+  --bs-fg-body: var(--wrtc-ink);
+  color-scheme: light;
   width: 100%;
+  background: transparent;
   color: var(--wrtc-ink);
   text-align: left;
   font-size: 13px;
@@ -22,6 +28,13 @@ html[data-tpl='margin'] .lab-dark .mg-wrtc-demo {
   --wrtc-muted: #b8c1d1;
   --wrtc-line: #404757;
   --wrtc-soft: #303747;
+  --bs-bg-body: var(--wrtc-bg);
+  --bs-bg-1: var(--wrtc-surface);
+  --bs-bg-2: var(--wrtc-surface);
+  --bs-fg-body: var(--wrtc-ink);
+  color-scheme: dark;
+  background: transparent;
+  color: var(--wrtc-ink);
 }
 
 html[data-tpl='margin'] .mg-wrtc-demo *,
@@ -32,6 +45,11 @@ html[data-tpl='margin'] .mg-wrtc-demo *::after {
 
 html[data-tpl='margin'] .mg-wrtc-demo :is(h3, h4, p, ul, ol) {
   margin: 0;
+}
+
+html[data-tpl='margin'] .mg-wrtc-demo :focus-visible {
+  outline: 2px solid #6389ea;
+  outline-offset: 3px;
 }
 
 html[data-tpl='margin'] .mg-wrtc-demo__bar {
@@ -48,7 +66,7 @@ html[data-tpl='margin'] .mg-wrtc-demo__heading {
   flex: 1 1 280px;
 }
 
-html[data-tpl='margin'] .mg-wrtc-demo__eyebrow {
+html[data-tpl='margin'] .mg-wrtc-demo .mg-wrtc-demo__eyebrow {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -57,14 +75,14 @@ html[data-tpl='margin'] .mg-wrtc-demo__eyebrow {
   margin-bottom: 4px;
 }
 
-html[data-tpl='margin'] .mg-wrtc-demo__heading h3 {
+html[data-tpl='margin'] .mg-wrtc-demo .mg-wrtc-demo__heading h3 {
   font-size: 19px;
   line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--wrtc-ink);
 }
 
-html[data-tpl='margin'] .mg-wrtc-demo__subtitle {
+html[data-tpl='margin'] .mg-wrtc-demo .mg-wrtc-demo__subtitle {
   margin-top: 4px;
   font-size: 13px;
   color: var(--wrtc-muted);
@@ -76,7 +94,7 @@ html[data-tpl='margin'] .mg-wrtc-demo__controls {
   gap: 6px;
 }
 
-html[data-tpl='margin'] .mg-wrtc-demo__controls button {
+html[data-tpl='margin'] .mg-wrtc-demo .mg-wrtc-demo__controls button {
   min-height: 36px;
   padding: 6px 11px;
   border-radius: 8px;
@@ -87,18 +105,20 @@ html[data-tpl='margin'] .mg-wrtc-demo__controls button {
   font-weight: 600;
 }
 
-html[data-tpl='margin'] .mg-wrtc-demo__controls button:hover {
+html[data-tpl='margin'] .mg-wrtc-demo .mg-wrtc-demo__controls button:hover {
   border-color: #6389ea;
   background: var(--wrtc-soft);
+  color: var(--wrtc-ink);
 }
 
-html[data-tpl='margin'] .mg-wrtc-demo__controls button[aria-pressed='true'] {
+html[data-tpl='margin'] .mg-wrtc-demo .mg-wrtc-demo__controls button[aria-pressed='true'] {
   border-color: #6389ea;
   background: color-mix(in srgb, #6389ea 15%, var(--wrtc-surface));
+  color: var(--wrtc-ink);
   box-shadow: inset 0 0 0 1px #6389ea;
 }
 
-html[data-tpl='margin'] .mg-wrtc-demo__status {
+html[data-tpl='margin'] .mg-wrtc-demo .mg-wrtc-demo__status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -113,7 +133,7 @@ html[data-tpl='margin'] .mg-wrtc-demo__status {
   font-size: 12px;
 }
 
-html[data-tpl='margin'] .mg-wrtc-demo__opened code {
+html[data-tpl='margin'] .mg-wrtc-demo .mg-wrtc-demo__opened code {
   color: var(--wrtc-ink);
   font-weight: 600;
 }

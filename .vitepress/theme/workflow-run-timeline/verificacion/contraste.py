@@ -30,6 +30,7 @@ PALETTES = {
         surface='#ffffff',
         bg='#f5f5f7',
         soft='#eceef5',
+        ctrl_active='#e8edfc',  # color-mix(in srgb, #6389ea 15%, #ffffff)
         ink='#22252b',
         muted='#525965',
         now_ink='#ffffff',
@@ -51,6 +52,7 @@ PALETTES = {
         surface='#242833',
         bg='#181b22',
         soft='#303747',
+        ctrl_active='#2e374e',  # color-mix(in srgb, #6389ea 15%, #242833)
         ink='#f1f3f8',
         muted='#b8c1d1',
         now_ink='#1a1d24',
@@ -72,10 +74,11 @@ PALETTES = {
 
 PAIRS = [
     ('primary ink on surface', 'ink', 'surface', 4.5),
-    ('primary ink on bg (detail slot)', 'ink', 'bg', 4.5),
+    ('primary ink on bg (demo header & detail slot)', 'ink', 'bg', 4.5),
     ('primary ink on soft (hover)', 'ink', 'soft', 4.5),
-    ('muted ink on surface (11-12px ticks/labels)', 'muted', 'surface', 4.5),
-    ('muted ink on bg (detail slot)', 'muted', 'bg', 4.5),
+    ('primary ink on pressed control button', 'ink', 'ctrl_active', 4.5),
+    ('muted ink on surface (11-12px ticks/labels/status)', 'muted', 'surface', 4.5),
+    ('muted ink on bg (eyebrow/subtitle/detail slot)', 'muted', 'bg', 4.5),
     ('muted ink on soft', 'muted', 'soft', 4.5),
     ('now pill', 'now_ink', 'now_bg', 4.5),
     ('status pill: Completed', 'st_completed_ink', 'st_completed_bg', 4.5),
