@@ -10,6 +10,7 @@ const usage = '<GaugeLab theme="margin" />'
 <template>
   <div class="mg-studio-component-doc">
     <p>{{ doc.intro }}</p>
+    <h2 id="preview-code" class="visually-hidden">Preview / Code</h2>
     <MarginGaugesDemoPage />
 
     <h2 id="when-to-use">When to use</h2>

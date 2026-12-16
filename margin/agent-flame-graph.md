@@ -1,6 +1,5 @@
 ---
 pageClass: margin-scoped-guide
-aside: false
 ---
 
 <script setup>

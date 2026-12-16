@@ -17,7 +17,7 @@ Accounts payable dashboard is a composition example: a full screen built from se
 
 ## Components used
 
-- [Module tables](/margin/modules/tables)
+- First-pass acceptance strip, exception action list, and channel breakdown (`ClearbillDash.vue`)
 - AP dashboard shell (`ClearbillDash.vue`)
 
 [Examples index](/margin/examples/)

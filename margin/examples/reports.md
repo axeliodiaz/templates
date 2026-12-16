@@ -17,7 +17,7 @@ Reports and analytics is a composition example: a full screen built from several
 
 ## Components used
 
-- [Patterns · Heatmap](/margin/patterns/heatmap)
+- KPI row, response-time line chart, and sortable jobs table (`ReportsDashboard.vue`)
 - Reports dashboard shell (`ReportsDashboard.vue`)
 
 [Examples index](/margin/examples/)
