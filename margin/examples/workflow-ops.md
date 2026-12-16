@@ -17,7 +17,7 @@ Workflow operations is a composition example: a full screen built from several M
 
 ## Components used
 
-- [Workflow progress](/margin/workflow-progress)
-- [Flow builder](/margin/flow-builder)
+- KPI tick progress meters (`TickProgress.vue` in `WorkflowOps.vue`)
+- Workflow operations shell (`WorkflowOps.vue`)
 
 [Examples index](/margin/examples/)

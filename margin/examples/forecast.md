@@ -17,7 +17,7 @@ Forecast is a composition example: a full screen built from several Margin-adapt
 
 ## Components used
 
-- [Patterns · Forecast](/margin/patterns/forecast)
+- Tomorrow's covers forecast card, prep checklist, and confidence note (`ForecastDash.vue`)
 - Forecast dashboard shell (`ForecastDash.vue`)
 
 [Examples index](/margin/examples/)

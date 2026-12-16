@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -1145,16 +1146,26 @@ function patchExamplesList() {
     ...available.map((item) => [item.title, item.slug]),
     ...EXISTING_EXAMPLES.slice(1),
   ]
-  const lines = ordered.map(
-    ([title, slug]) => `              { text: '${title.replace(/'/g, "\\'")}', link: '/margin/${slug}' },`,
-  )
-  const block = `          { text: 'Components', items: [\n${lines.join('\n')}\n          ]},`
+  const toLine = ([title, slug]) =>
+    `              { text: '${title.replace(/'/g, "\\'")}', link: '/margin/${slug}' },`
+  const linkOf = (line) => (line.match(/link: '([^']*)'/) || [])[1]
+  const blockRe = /(          \{ text: 'Components', items: \[\n)([\s\S]*?)(\n          \]\},)/
   for (const rel of ['scripts/patch-margin-sidebar.mjs', '.vitepress/config.mts']) {
     const file = path.join(root, rel)
     const text = fs.readFileSync(file, 'utf8')
-    const next = text.replace(/          \{ text: 'Components', items: \[[\s\S]*?          \]\},/, block)
+    // ROB-37: keep sidebar entries this generator does not know about (e.g. the
+    // studio components promoted from Demos) instead of dropping them, then sort A-Z.
+    const next = text.replace(blockRe, (_m, head, body, tail) => {
+      const existing = body.split('\n').filter((l) => l.trim())
+      const known = new Set(ordered.map(([, slug]) => `/margin/${slug}`))
+      const kept = existing.filter((l) => linkOf(l) && !known.has(linkOf(l)))
+      const merged = [...ordered.map(toLine), ...kept]
+      return `${head}${merged.join('\n')}${tail}`
+    })
     fs.writeFileSync(file, next)
   }
+  // Sort the Components and Examples subgroups A-Z (durable alphabetical order).
+  execFileSync(process.execPath, [path.join(root, 'scripts/sort-margin-sidebar-groups.mjs')], { stdio: 'inherit' })
 }
 
 function componentName(slug) {

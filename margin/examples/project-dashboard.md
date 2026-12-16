@@ -17,7 +17,7 @@ Project dashboard is a composition example: a full screen built from several Mar
 
 ## Components used
 
-- [Progress tracker](/margin/progress-tracker)
+- Donut status breakdown and project KPI cards (`ProjectDash.vue`)
 - Project dashboard shell (`ProjectDash.vue`)
 
 [Examples index](/margin/examples/)
