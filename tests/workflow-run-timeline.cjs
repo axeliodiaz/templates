@@ -80,6 +80,18 @@ async function main() {
   assert.match(css, /outline: 2px solid #6389ea/)
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
   assert.match(css, /min-height: 44px/)
+  // Prevent BS6 @scope (.b2-bs6) reboot body bg from darkening light previews under OS dark mode
+  assert.match(css, /html\[data-tpl='margin'\] \.mg-wrtc-demo\s*\{[^}]*color-scheme:\s*light/s)
+  assert.match(css, /html\[data-tpl='margin'\] \.mg-wrtc-demo\s*\{[^}]*background:\s*transparent/s)
+  assert.match(css, /html\[data-tpl='margin'\] \.mg-wrtc-demo\s*\{[^}]*--bs-bg-body:\s*var\(--wrtc-bg\)/s)
+  assert.match(css, /html\[data-tpl='margin'\] \.mg-wrtc-demo\.lab-dark[^}]*color-scheme:\s*dark/s)
+  assert.match(css, /html\[data-tpl='margin'\] \.mg-wrtc-demo :focus-visible/)
+  const marginBs6Css = read('.vitepress/theme/margin-bs6.css')
+  assert.match(
+    marginBs6Css,
+    /html\[data-tpl='margin'\] \.mg-guide-preview \.mg-guide-frame > \.b2-bs6\.b2-margin/,
+    'shared Margin guide preview rule covers any .b2-bs6.b2-margin demo shell',
+  )
 
   // Compile all 3 SFCs
   for (const file of ['MarginWorkflowRunTimeline.vue', 'MarginWorkflowRunTimelineDemo.vue', 'MarginWorkflowRunTimelineDoc.vue']) {

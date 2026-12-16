@@ -20,6 +20,7 @@
   --b2-ink: var(--ink, #22252b);
   --b2-muted: var(--muted, #676e7b);
   --b2-line: var(--line, #e0e3e9);
+  color-scheme: light;
 }
 
 .b2-bs6.b2-margin.lab-dark {
@@ -131,6 +132,7 @@ html[data-tpl='margin'] .margin-bs6-root.kit-margin.lab-dark,
 }
 
 /* All Margin guide previews: no square dark lab shell behind rounded demos */
+html[data-tpl='margin'] .mg-guide-preview .mg-guide-frame > .b2-bs6.b2-margin,
 html[data-tpl='margin'] .mg-guide-preview .mg-guide-frame > .margin-bs6-root.b2-bs6.b2-margin {
   color-scheme: light;
   background: transparent !important;
@@ -140,7 +142,9 @@ html[data-tpl='margin'] .mg-guide-preview .mg-guide-frame > .margin-bs6-root.b2-
   --bs-fg-body: var(--b2-ink);
 }
 
+html[data-tpl='margin'] .mg-guide-preview.lab-dark .mg-guide-frame > .b2-bs6.b2-margin,
 html[data-tpl='margin'] .mg-guide-preview.lab-dark .mg-guide-frame > .margin-bs6-root.b2-bs6.b2-margin,
+html[data-tpl='margin'] .mg-guide-preview.lab-dark .b2-bs6.b2-margin.lab-dark,
 html[data-tpl='margin'] .mg-guide-preview.lab-dark .margin-bs6-root.b2-bs6.b2-margin.lab-dark {
   color-scheme: dark;
   --bg: #181b22;

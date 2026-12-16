@@ -57,6 +57,7 @@
     "test:agent-router-contrast": "python3 .vitepress/theme/agent-router/verificacion/contraste.py",
     "test:squash-force-push-contrast": "python3 .vitepress/theme/squash-force-push/verificacion/contraste.py",
     "test:workflow-run-timeline": "node tests/workflow-run-timeline.cjs",
+    "test:workflow-run-timeline-browser": "node tests/workflow-run-timeline-browser.cjs",
     "test:workflow-run-timeline-contrast": "python3 .vitepress/theme/workflow-run-timeline/verificacion/contraste.py",
     "test:payment-ticket": "node tests/payment-ticket.cjs",
     "test:payment-ticket-motion": "node tests/payment-ticket-motion.cjs",
