@@ -64,8 +64,10 @@ async function main() {
     agentIdx = nextAgent
   }
 
-  // Ensure intro paragraph is NOT duplicated in Doc.vue
+  // Ensure intro paragraph is NOT duplicated in Doc.vue and legacy table/controls are removed
   assert.ok(!doc.includes('The runs of an automation on a time axis'), 'no duplicated intro in Doc.vue')
+  assert.ok(!demo.includes('36h overview'), 'demo removes 36h/6h/Advance/Reset button bar')
+  assert.ok(!source.includes('Run / status'), 'component has no RUN / STATUS table column')
   assert.match(md, /MarginWorkflowRunTimelineDoc/)
   assert.match(read('.vitepress/config.mts'), /\/margin\/workflow-run-timeline/)
   assert.match(read('.vitepress/theme/index.ts'), /import '\.\/margin-workflow-run-timeline\.css'/)
@@ -74,12 +76,12 @@ async function main() {
 
   // CSS contract checks
   assert.match(css, /--ui-wrtc-max-height: 560px/)
-  assert.match(css, /min-width: 620px/)
+  assert.match(css, /--ui-wrtc-min-width, 530px/)
   assert.match(css, /position: sticky/)
   assert.match(css, /direction: ltr/)
   assert.match(css, /outline: 2px solid #6389ea/)
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
-  assert.match(css, /min-height: 44px/)
+  assert.match(css, /height: 44px/)
   // Prevent BS6 @scope (.b2-bs6) reboot body bg from darkening light previews under OS dark mode
   assert.match(css, /html\[data-tpl='margin'\] \.mg-wrtc-demo\s*\{[^}]*color-scheme:\s*light/s)
   assert.match(css, /html\[data-tpl='margin'\] \.mg-wrtc-demo\s*\{[^}]*background:\s*transparent/s)
@@ -170,29 +172,34 @@ async function main() {
   const find = (pred) => all(tree, pred)
   const textOf = (n) => (n.type === '#comment' ? '' : n.text + n.children.map(textOf).join(''))
 
-  // 1. Runs outside [from, to] are filtered out (run-1278 & run-1287 are outside default 36h window)
-  const runButtons = () => find((n) => n.type === 'button' && String(n.props.class || '').includes('ui-wrtc__run'))
-  assert.equal(runButtons().length, 8, '8 runs inside default 36h window (excluding run-1278 and run-1287)')
+  // 1. Runs outside [from, to] are filtered out (run-1280 is before Mon Dec 14)
+  const trackButtons = () => find((n) => n.type === 'button' && String(n.props.class || '').includes('ui-wrtc__track'))
+  assert.equal(trackButtons().length, 5, '5 runs inside default Dec 14–Dec 17 window (excluding run-1280)')
 
   // 2. Accessible name includes label, subject, written status, and time
-  const velaBtn = runButtons().find((b) => b.props['aria-label']?.includes('Vela Freight'))
-  assert.ok(velaBtn, 'Vela Freight run button present')
-  assert.match(velaBtn.props['aria-label'], /Run #1282, Vela Freight.*Needs you, 01:00 to now/)
+  const velaBtn = trackButtons().find((b) => b.props['aria-label']?.includes('Vela Freight'))
+  assert.ok(velaBtn, 'Vela Freight track button present')
+  assert.match(velaBtn.props['aria-label'], /Run #1283, Vela Freight – Needs you, 05:30 to now/)
 
-  // 3. Custom labels override in legend
+  // 3. Custom labels override in legend, plus date range on footer
   assert.match(textOf(tree), /Human check/, 'custom labels prop applied')
+  assert.match(textOf(tree), /Dec 14 – Dec 17/, 'footer date range rendered')
 
-  // 4. Multi-day overview renders day row
-  assert.ok(find((n) => String(n.props.class || '').includes('ui-wrtc__days')).length === 1, 'day row shown for >= 24h range')
+  // 4. Multi-day overview renders day row, now pill 02:34, vertical gridlines, and Upcoming lane
+  assert.equal(find((n) => String(n.props.class || '').includes('ui-wrtc__days')).length, 1, 'day row shown for >= 24h range')
+  const nowChip = find((n) => String(n.props.class || '').includes('ui-wrtc__chip--now'))[0]
+  assert.ok(nowChip && textOf(nowChip).includes('02:34'), 'now pill shows 02:34')
+  assert.ok(find((n) => String(n.props.class || '').includes('ui-wrtc__grid')).length >= 5, 'dashed vertical gridlines rendered')
+  assert.ok(textOf(tree).includes('Upcoming') && textOf(tree).includes('12 leads'), 'Upcoming 12 leads lane rendered')
 
-  // 5. Focus opens tooltip with role="tooltip" and aria-describedby, and shades span
+  // 5. Focus opens tooltip card with role="tooltip" and aria-describedby, and shades span band
   velaBtn.props.onFocus()
   await Vue.nextTick()
   const tip = find((n) => n.props.role === 'tooltip')[0]
-  assert.ok(tip, 'tooltip rendered on run focus')
-  assert.equal(velaBtn.props['aria-describedby'], tip.props.id, 'aria-describedby links button to tooltip')
-  assert.match(textOf(tip), /Approve \$14,180/, 'tooltip lists all phases including approval')
-  assert.ok(find((n) => String(n.props.class || '').includes('ui-wrtc__span-shade')).length === 1, 'span shaded on focus')
+  assert.ok(tip, 'tooltip card rendered on run focus')
+  assert.equal(velaBtn.props['aria-describedby'], tip.props.id, 'aria-describedby links track button to tooltip')
+  assert.match(textOf(tip), /Waiting on account owner sign-off/, 'tooltip lists phase notes')
+  assert.ok(find((n) => String(n.props.class || '').includes('ui-wrtc__band')).length >= 1, 'span band shaded on focus')
 
   // 6. Escape dismisses tooltip
   velaBtn.props.onKeydown({ key: 'Escape' })
@@ -202,28 +209,29 @@ async function main() {
   // 7. Click emits open with run id
   velaBtn.props.onClick()
   await Vue.nextTick()
-  assert.deepEqual(events.open, ['run-1282'])
+  assert.deepEqual(events.open, ['run-1283'])
 
-  // 8. Shift buttons appear when @shift listener is attached and emit -1 / 1
+  // 8. Shift buttons appear in footer when @shift listener is attached and emit -1 / 1
   const earlierBtn = find((n) => n.type === 'button' && n.props['aria-label'] === 'Shift range earlier')[0]
   const laterBtn = find((n) => n.type === 'button' && n.props['aria-label'] === 'Shift range later')[0]
-  assert.ok(earlierBtn && laterBtn, 'shift buttons rendered')
+  assert.ok(earlierBtn && laterBtn, 'footer shift buttons rendered')
   earlierBtn.props.onClick()
   laterBtn.props.onClick()
   assert.deepEqual(events.shift, [-1, 1])
 
-  // 9. Sub-24h range switches to Live view: no day row, dashed gridlines
+  // 9. Sub-24h range switches to Live view: no day row, data-live on axis
   fromRef.value = definition.liveRange.from
   toRef.value = definition.liveRange.to
   await Vue.nextTick()
   assert.equal(find((n) => String(n.props.class || '').includes('ui-wrtc__days')).length, 0, 'no day row in sub-24h live view')
-  assert.ok(find((n) => String(n.props.class || '').includes('is-dashed')).length > 0, 'dashed gridlines in live view')
+  const liveAxis = find((n) => String(n.props.class || '').includes('ui-wrtc__axis'))[0]
+  assert.equal(liveAxis.props['data-live'], '', 'axis has data-live attribute in live view')
 
-  // 10. Shifting earlier reveals run-1278
-  fromRef.value = definition.from - 12 * 3_600_000
-  toRef.value = definition.to - 12 * 3_600_000
+  // 10. Shifting earlier reveals run-1280 (failed run with trigger phase)
+  fromRef.value = definition.from - 24 * 3_600_000
+  toRef.value = definition.to - 24 * 3_600_000
   await Vue.nextTick()
-  assert.ok(runButtons().some((b) => b.props['aria-label']?.includes('Run #1278')), 'shifting earlier reveals Run #1278')
+  assert.ok(trackButtons().some((b) => b.props['aria-label']?.includes('#1280')), 'shifting earlier reveals #1280')
 
   app.unmount()
   console.log('workflow-run-timeline contract + Vue interaction verification: PASS')
