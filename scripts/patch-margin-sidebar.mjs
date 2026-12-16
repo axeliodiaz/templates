@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { MARGIN_BS6_IA } from './margin-bs6-ia.mjs'
 import { MARGIN_STUDIO_EXAMPLES } from './margin-demos-manifest.mjs'
+import { execFileSync } from 'node:child_process'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const configPath = path.join(root, '.vitepress/config.mts')
@@ -26,7 +27,10 @@ function sectionBlock(key, block) {
 
 const bsBlocks = Object.entries(MARGIN_BS6_IA).map(([k, b]) => sectionBlock(k, b))
 
-const exampleItems = MARGIN_STUDIO_EXAMPLES.map(
+// ROB-37: Examples subgroup is listed A-Z by title (locale-aware, case-insensitive).
+const exampleItems = [...MARGIN_STUDIO_EXAMPLES]
+  .sort((a, b) => new Intl.Collator('en', { sensitivity: 'accent', numeric: true }).compare(a.title, b.title))
+  .map(
   (d) => `              { text: '${d.title.replace(/'/g, "\\'")}', link: '/margin/examples/${d.slug}' },`,
 ).join('\n')
 
@@ -56,55 +60,55 @@ ${bsBlocks.join('\n')}
         ]},
         { text: 'Components & Examples', items: [
           { text: 'Components', items: [
-              { text: 'Prompt library', link: '/margin/prompt-library' },
-              { text: 'Tool call cards', link: '/margin/tool-call-cards' },
-              { text: 'Thinking state', link: '/margin/thinking-state' },
-              { text: 'Model picker', link: '/margin/model-picker' },
-              { text: 'Toaster stack', link: '/margin/toaster-stack' },
-              { text: 'Autonomy dial', link: '/margin/autonomy-dial' },
-              { text: 'Agent queue', link: '/margin/agent-queue' },
-              { text: 'Message actions', link: '/margin/message-actions' },
-              { text: 'Segmented control', link: '/margin/segmented-control' },
-              { text: 'Filter menu', link: '/margin/filter-menu' },
-              { text: 'Hover card', link: '/margin/hover-card' },
-              { text: 'Number ticker', link: '/margin/number-ticker' },
-              { text: 'Empty state', link: '/margin/empty-state' },
-              { text: 'Running now', link: '/margin/running-now' },
-              { text: 'Agent recap', link: '/margin/agent-recap' },
-              { text: 'Approval gates', link: '/margin/approval-gates' },
-              { text: 'Agent steering', link: '/margin/agent-steering' },
-              { text: 'Conflict radar', link: '/margin/conflict-radar' },
-              { text: 'Agent lanes', link: '/margin/agent-lanes' },
-              { text: 'Flow builder', link: '/margin/flow-builder' },
-              { text: 'Workflow run timeline', link: '/margin/workflow-run-timeline' },
-              { text: 'Diff timeline', link: '/margin/diff-timeline' },
-              { text: 'Usage meter', link: '/margin/usage-meter' },
-              { text: 'Agent ledger', link: '/margin/agent-ledger' },
-              { text: 'Fallback chain', link: '/margin/fallback-chain' },
-              { text: 'Agent observability', link: '/margin/agent-observability' },
-              { text: 'Memory panel', link: '/margin/memory-panel' },
-              { text: 'Plan vs actual', link: '/margin/plan-vs-actual' },
-              { text: 'Agent findings', link: '/margin/agent-findings' },
               { text: 'Agent checkpoints', link: '/margin/agent-checkpoints' },
-              { text: 'Progress tracker', link: '/margin/progress-tracker' },
-              { text: 'Gauges', link: '/margin/gauges' },
-              { text: 'Log an entry', link: '/margin/log-entry' },
-              { text: 'Messaging', link: '/margin/messaging' },
-              { text: 'Calendar', link: '/margin/calendar' },
-              { text: 'Dependency graph', link: '/margin/dependencies' },
-              { text: 'Node flow builder', link: '/margin/node-flow' },
-              { text: 'Workflow progress', link: '/margin/workflow-progress' },
-              { text: 'Decision tree', link: '/margin/decision-tree' },
-              { text: 'Agent orchestration', link: '/margin/agent-orchestration' },
               { text: 'Agent crew', link: '/margin/agent-crew' },
-              { text: 'Payment ticket', link: '/margin/payment-ticket' },
+              { text: 'Agent findings', link: '/margin/agent-findings' },
+              { text: 'Agent Flame Graph', link: '/margin/agent-flame-graph' },
+              { text: 'Agent lanes', link: '/margin/agent-lanes' },
+              { text: 'Agent ledger', link: '/margin/agent-ledger' },
+              { text: 'Agent observability', link: '/margin/agent-observability' },
+              { text: 'Agent orchestration', link: '/margin/agent-orchestration' },
+              { text: 'Agent queue', link: '/margin/agent-queue' },
+              { text: 'Agent recap', link: '/margin/agent-recap' },
+              { text: 'Agent Router', link: '/margin/agent-router' },
+              { text: 'Agent steering', link: '/margin/agent-steering' },
               { text: 'Agent toasts', link: '/margin/agent-toasts' },
-              { text: 'Transactional emails', link: '/margin/correos' },
+              { text: 'Approval gates', link: '/margin/approval-gates' },
+              { text: 'Autonomy dial', link: '/margin/autonomy-dial' },
+              { text: 'Calendar', link: '/margin/calendar' },
+              { text: 'Conflict radar', link: '/margin/conflict-radar' },
+              { text: 'Decision tree', link: '/margin/decision-tree' },
+              { text: 'Dependency graph', link: '/margin/dependencies' },
+              { text: 'Diff timeline', link: '/margin/diff-timeline' },
+              { text: 'Empty state', link: '/margin/empty-state' },
+              { text: 'Fallback chain', link: '/margin/fallback-chain' },
+              { text: 'Filter menu', link: '/margin/filter-menu' },
+              { text: 'Flow builder', link: '/margin/flow-builder' },
+              { text: 'Gauges', link: '/margin/gauges' },
+              { text: 'Hover card', link: '/margin/hover-card' },
+              { text: 'Log an entry', link: '/margin/log-entry' },
+              { text: 'Memory panel', link: '/margin/memory-panel' },
+              { text: 'Message actions', link: '/margin/message-actions' },
+              { text: 'Messaging', link: '/margin/messaging' },
+              { text: 'Model picker', link: '/margin/model-picker' },
+              { text: 'Node flow builder', link: '/margin/node-flow' },
+              { text: 'Number ticker', link: '/margin/number-ticker' },
+              { text: 'Payment ticket', link: '/margin/payment-ticket' },
+              { text: 'Plan vs actual', link: '/margin/plan-vs-actual' },
+              { text: 'PR lifecycle', link: '/margin/pr-lifecycle' },
+              { text: 'Progress tracker', link: '/margin/progress-tracker' },
+              { text: 'Prompt library', link: '/margin/prompt-library' },
+              { text: 'Running now', link: '/margin/running-now' },
+              { text: 'Segmented control', link: '/margin/segmented-control' },
               { text: 'Squash → force push', link: '/margin/squash-force-push' },
               { text: 'Squash sub-modules', link: '/margin/squash-force-push/submodules' },
-              { text: 'Agent Router', link: '/margin/agent-router' },
-              { text: 'Agent Flame Graph', link: '/margin/agent-flame-graph' },
-              { text: 'PR lifecycle', link: '/margin/pr-lifecycle' },
+              { text: 'Thinking state', link: '/margin/thinking-state' },
+              { text: 'Toaster stack', link: '/margin/toaster-stack' },
+              { text: 'Tool call cards', link: '/margin/tool-call-cards' },
+              { text: 'Transactional emails', link: '/margin/correos' },
+              { text: 'Usage meter', link: '/margin/usage-meter' },
+              { text: 'Workflow progress', link: '/margin/workflow-progress' },
+              { text: 'Workflow run timeline', link: '/margin/workflow-run-timeline' },
           ]},
           { text: 'Examples', collapsed: true, link: '/margin/examples/', items: [
               { text: 'Overview', link: '/margin/examples/' },
@@ -124,3 +128,5 @@ if (start === -1 || end === -1) {
 config = `${config.slice(0, start)}${marginSidebar}\n${config.slice(end)}`
 fs.writeFileSync(configPath, config)
 console.log('Patched margin sidebar in config.mts (Components & Examples at end)')
+// ROB-37: keep the Components subgroup A-Z after regenerating the sidebar.
+execFileSync(process.execPath, [path.join(root, 'scripts/sort-margin-sidebar-groups.mjs')], { stdio: 'inherit' })
