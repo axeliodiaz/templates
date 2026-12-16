@@ -1,0 +1,113 @@
+/* Margin sidebar search (ROB-38) */
+html[data-tpl='margin'] .mg-side-search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: -0.5rem 0 1rem;
+  padding: 0.25rem 0 0.5rem;
+  background: var(--tpl-side-bg, var(--vp-sidebar-bg-color));
+}
+html[data-tpl='margin'] .mg-side-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+html[data-tpl='margin'] .mg-side-search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+html[data-tpl='margin'] .mg-side-search__icon {
+  position: absolute;
+  left: 10px;
+  color: var(--tpl-text-2, var(--vp-c-text-2));
+  pointer-events: none;
+}
+html[data-tpl='margin'] .mg-side-search__input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 34px 6px 32px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--tpl-text, var(--vp-c-text-1));
+  background: var(--tpl-bg, #fff);
+  border: 1px solid var(--tpl-line, var(--vp-c-divider));
+  border-radius: 8px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+html[data-tpl='margin'] .mg-side-search__input::-webkit-search-cancel-button { display: none; }
+html[data-tpl='margin'] .mg-side-search__input::placeholder { color: var(--tpl-text-2, var(--vp-c-text-3)); opacity: 0.85; }
+html[data-tpl='margin'] .mg-side-search__input:focus {
+  border-color: var(--tpl-accent, var(--vp-c-brand-1));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tpl-accent, #6389ea) 25%, transparent);
+}
+html[data-tpl='margin'] .mg-side-search__keys {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  pointer-events: none;
+}
+html[data-tpl='margin'] .mg-side-search__keys kbd {
+  min-width: 20px;
+  padding: 0 5px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--tpl-text-2, var(--vp-c-text-2));
+  background: var(--tpl-bg-alt, var(--vp-c-bg-soft));
+  border: 1px solid var(--tpl-line, var(--vp-c-divider));
+  border-radius: 4px;
+}
+html[data-tpl='margin'] .mg-side-search__clear {
+  position: absolute;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--tpl-text-2, var(--vp-c-text-2));
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+html[data-tpl='margin'] .mg-side-search__clear:hover { color: var(--tpl-text, var(--vp-c-text-1)); }
+html[data-tpl='margin'] .mg-side-search__clear:focus-visible { outline: 2px solid var(--tpl-accent, var(--vp-c-brand-1)); outline-offset: -2px; }
+html[data-tpl='margin'] .mg-side-search__status {
+  margin: 6px 2px 0;
+  min-height: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--tpl-text-2, var(--vp-c-text-2));
+}
+html[data-tpl='margin'] .mg-side-search__status:empty { display: none; }
+html[data-tpl='margin'] .mg-side-search__status.is-empty { padding: 6px 0 2px; font-size: 13px; }
+
+/* Filtering: hide non-matches, force open groups that contain matches */
+html[data-tpl='margin'] .VPSidebar.mg-searching .mg-hide { display: none !important; }
+html[data-tpl='margin'] .VPSidebar.mg-searching .VPSidebarItem.mg-open > .items { display: block !important; }
+html[data-tpl='margin'] .VPSidebar.mg-searching .VPSidebarItem.mg-open > .item .caret { display: none; }
+html[data-tpl='margin'] .VPSidebar.mg-searching .VPSidebarItem.level-0 { padding-bottom: 0.75rem; }
+html[data-tpl='margin'] .VPSidebar.mg-searching .VPSidebarItem.mg-kb-active > .item {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tpl-accent, #6389ea) 14%, transparent);
+}
+html[data-tpl='margin'] .VPSidebar.mg-searching .VPSidebarItem.mg-kb-active > .item .text {
+  color: var(--tpl-accent, var(--vp-c-brand-1));
+}
+
+@media (max-width: 59.99rem) {
+  html[data-tpl='margin'] .mg-side-search__input { min-height: 44px; font-size: 16px; }
+  html[data-tpl='margin'] .mg-side-search__clear { width: 44px; height: 44px; right: 0; }
+  html[data-tpl='margin'] .mg-side-search__keys { display: none; }
+  html[data-tpl='margin'] .VPSidebar.mg-searching .VPSidebarItem .link,
+  html[data-tpl='margin'] .VPSidebar.mg-searching .VPSidebarItem > .item { min-height: 44px; align-items: center; }
+}
