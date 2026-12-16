@@ -17,8 +17,7 @@ Operations dashboard is a composition example: a full screen built from several 
 
 ## Components used
 
-- [Gauges](/margin/gauges)
-- [Module tables](/margin/modules/tables)
+- KPI cards with sparklines, combo chart, workflow table, and activity feed (`OpsDashboard.vue`)
 - Ops dashboard shell (`OpsDashboard.vue`)
 
 [Examples index](/margin/examples/)

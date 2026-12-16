@@ -17,7 +17,7 @@ Pricing is a composition example: a full screen built from several Margin-adapta
 
 ## Components used
 
-- [Segmented control](/margin/segmented-control)
+- Billing period pill toggle and plan comparison tables (`PricingPage.vue`)
 - Pricing page shell (`PricingPage.vue`)
 
 [Examples index](/margin/examples/)

@@ -17,7 +17,7 @@ Dashboard blocks is a composition example: a full screen built from several Marg
 
 ## Components used
 
-- [Patterns · Insight card](/margin/patterns/insight)
+- Shadcn-style analytics blocks (weekly members, channel bars, funnel, MRR donut) (`ShadcnBlocks.vue`)
 - Shadcn block grid (`ShadcnBlocks.vue`)
 
 [Examples index](/margin/examples/)

@@ -1,5 +1,4 @@
 ---
-aside: false
 pageClass: orch-page
 ---
 <script setup>
@@ -9,6 +8,8 @@ import MarginOrchestrationPage from '../.vitepress/theme/margin-examples/MarginO
 # Agent orchestration (Margin)
 
 The shared run-observation module in the Margin language. Light + dark support follows the host template. All data, model names, controls and amounts are synthetic.
+
+<h2 id="preview-code" class="visually-hidden">Preview / Code</h2>
 
 <MarginOrchestrationPage />
 

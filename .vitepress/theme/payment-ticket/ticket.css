@@ -90,7 +90,8 @@
 @media (prefers-reduced-motion:reduce){.ticket *{animation:none!important;transition:none!important}.ticket__spinner{border-top-color:var(--ticket-accent);animation:none}}
 @media (forced-colors:active){.ticket :focus-visible{outline:2px solid Highlight}.ticket__badge,.ticket__barline{forced-color-adjust:auto}}
 .ticket-page .VPDoc .container{max-width:1560px!important}
-.ticket-page .VPDoc .content,.ticket-page .VPDoc .content-container{max-width:none!important;width:100%}
+.ticket-page .VPDoc .content,.ticket-page .VPDoc .content-container{max-width:none!important;width:100%;min-width:0}
+.ticket-page .ticket,.ticket-page .mg-example-tabs{max-width:100%;min-width:0}
 
 /* Adapters */
 .ticket-assay{--ticket-stage:#fcf9f4;--ticket-paper:#fefdf9;--ticket-field:#f4f3ef;--ticket-ink:#000;--ticket-muted:#44403c;--ticket-line:#e8e2da;--ticket-accent:#c2410c;--ticket-success:#166534;--ticket-danger:#9a3412;color-scheme:light}

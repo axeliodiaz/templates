@@ -17,7 +17,7 @@ Order view is a composition example: a full screen built from several Margin-ada
 
 ## Components used
 
-- [Empty state](/margin/empty-state)
+- Order timeline, line items, and fulfillment summary (`OrderView.vue`)
 - Order detail shell (`OrderView.vue`)
 
 [Examples index](/margin/examples/)

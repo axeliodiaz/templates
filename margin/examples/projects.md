@@ -17,7 +17,7 @@ Project workspaces is a composition example: a full screen built from several Ma
 
 ## Components used
 
-- [Dependency graph](/margin/dependencies)
+- Tabbed workspace (Overview / List / Board), completion progress, milestones, and workload list (`ProjectWorkspace.vue`)
 - Project workspace shell (`ProjectWorkspace.vue`)
 
 [Examples index](/margin/examples/)

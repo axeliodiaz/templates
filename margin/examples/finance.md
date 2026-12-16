@@ -17,7 +17,7 @@ Finance overview is a composition example: a full screen built from several Marg
 
 ## Components used
 
-- [Gauges](/margin/gauges)
+- KPI summary cards, weekly income/expense SVG chart, and budget `<progress>` rows (`FinanceDashboard.vue`)
 - Finance dashboard shell (`FinanceDashboard.vue`)
 
 [Examples index](/margin/examples/)

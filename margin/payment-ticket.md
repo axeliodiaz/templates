@@ -1,5 +1,4 @@
 ---
-aside: false
 pageClass: ticket-page
 ---
 <script setup>
@@ -9,6 +8,8 @@ import MarginPaymentTicketPage from '../.vitepress/theme/margin-examples/MarginP
 # Payment ticket (Margin)
 
 A confirmed payment as a perforated ticket in the Margin language: finance-neutral surfaces and crisp indigo accent. Copy the ticket number, preview the card, scan the decorative barcode or tear off the stub.
+
+<h2 id="preview-code" class="visually-hidden">Preview / Code</h2>
 
 <MarginPaymentTicketPage />
 

@@ -17,7 +17,7 @@ Sales dashboard is a composition example: a full screen built from several Margi
 
 ## Components used
 
-- [Number ticker](/margin/number-ticker)
+- KPI cards with inline sparklines, revenue chart, goal donut, and top-products table (`SalesDash.vue`)
 - Sales dashboard shell (`SalesDash.vue`)
 
 [Examples index](/margin/examples/)
