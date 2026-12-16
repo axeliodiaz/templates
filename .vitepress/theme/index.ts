@@ -3,6 +3,8 @@ import './assay.css'
 import { h, nextTick, watchEffect } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import TemplateSideDrawer from './TemplateSideDrawer.vue'
+import MarginSidebarSearch from './MarginSidebarSearch.vue'
+import './margin-sidebar-search.css'
 import { inBrowser, useData, useRoute } from 'vitepress'
 import './batch2-bs6.bootstrap.css'
 import './bastion-bs6.bootstrap.css'
@@ -370,6 +372,11 @@ export default {
       })
     }
     return h(DefaultTheme.Layout, null, {
+      'sidebar-nav-before': () => {
+        const p = route.path.replace(/\.html$/, '')
+        if (p === '/margin' || p === '/margin/' || p.startsWith('/margin/')) return h(MarginSidebarSearch)
+        return null
+      },
       'doc-after': () => {
         const p = route.path
         if (p === '/margin' || p.startsWith('/margin/')) return null
