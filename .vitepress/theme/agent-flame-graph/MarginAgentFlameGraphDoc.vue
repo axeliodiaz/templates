@@ -82,7 +82,7 @@ const usageSnippet = `<MarginAgentFlameGraph
         <tr><td><code>layout</code></td><td><code>string</code></td><td><code>'auto'</code></td><td>Reserved; desktop/mobile split is CSS-driven at <code>auto</code>.</td></tr>
       </tbody>
     </table>
-    <p>No emits — selection is internal. Hosts that need run ids should read selection from DOM events is not supported; re-mount with props or fork for controlled selection.</p>
+    <p>No emits — selection is internal. Reading the selected span from DOM events is not supported; hosts that need controlled selection must fork the component.</p>
 
     <h2 id="keyboard-interactions">Keyboard interactions</h2>
     <ul>

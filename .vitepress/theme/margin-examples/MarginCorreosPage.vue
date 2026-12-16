@@ -141,6 +141,16 @@ onUnmounted(() => {
     <li>Focus rings: <code>2px solid #6389ea</code> with <code>3px</code> offset on interactive controls.</li>
   </ul>
 
+  <h2 id="motion">Motion</h2>
+  <p>
+  Shared preview entrance (<code>320ms</code>, <code>8px</code> rise,
+  <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger) applies to the
+    <code>.margin-mail</code> shell and nav on mount. Switching the sample email runs a
+    <code>250ms</code> opacity and <code>8px</code> rise on <code>.mm-preview</code> via Motion One.
+    Under <code>prefers-reduced-motion: reduce</code>, mail switches update copy instantly with no
+    crossfade.
+  </p>
+
   <h2 id="responsive-behavior">Responsive behavior</h2>
   <p>
     <code>.margin-mail</code> padding tightens below <code>600px</code>; preview header and content padding shrink, and
@@ -154,16 +164,6 @@ onUnmounted(() => {
     <li>Invoice review copy must not imply automatic payment approval.</li>
     <li>Document production checklist in <code>.mm-help</code> for operators wiring ESP templates.</li>
   </ul>
-
-  <h2 id="motion">Motion</h2>
-  <p>
-  Shared preview entrance (<code>320ms</code>, <code>8px</code> rise,
-  <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger) applies to the
-    <code>.margin-mail</code> shell and nav on mount. Switching the sample email runs a
-    <code>250ms</code> opacity and <code>8px</code> rise on <code>.mm-preview</code> via Motion One.
-    Under <code>prefers-reduced-motion: reduce</code>, mail switches update copy instantly with no
-    crossfade.
-  </p>
 </template>
 <style scoped>
 .margin-mail {
