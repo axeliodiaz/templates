@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { MARGIN_BS6_IA } from './margin-bs6-ia.mjs'
-import { MARGIN_DEMOS } from './margin-demos-manifest.mjs'
+import { MARGIN_STUDIO_EXAMPLES } from './margin-demos-manifest.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const configPath = path.join(root, '.vitepress/config.mts')
@@ -26,8 +26,8 @@ function sectionBlock(key, block) {
 
 const bsBlocks = Object.entries(MARGIN_BS6_IA).map(([k, b]) => sectionBlock(k, b))
 
-const demoItems = MARGIN_DEMOS.map(
-  (d) => `              { text: '${d.title.replace(/'/g, "\\'")}', link: '/margin/demos/${d.slug}' },`,
+const exampleItems = MARGIN_STUDIO_EXAMPLES.map(
+  (d) => `              { text: '${d.title.replace(/'/g, "\\'")}', link: '/margin/examples/${d.slug}' },`,
 ).join('\n')
 
 const marginSidebar = `      '/margin': [
@@ -53,14 +53,9 @@ ${bsBlocks.join('\n')}
           { text: 'Empty and loading', link: '/margin/modules/empty-loading' },
           { text: 'FAQ', link: '/margin/modules/faq' },
           { text: 'Avatars', link: '/margin/modules/avatars' },
-          { text: 'Agent orchestration', link: '/margin/modules/agent-orchestration' },
-          { text: 'Agent crew', link: '/margin/modules/agent-crew' },
-          { text: 'Payment ticket', link: '/margin/modules/payment-ticket' },
-          { text: 'Drawer', link: '/margin/modules/drawer' },
-          { text: 'Emails', link: '/margin/modules/emails' },
         ]},
-        { text: 'Examples & Demos', items: [
-          { text: 'Examples', items: [
+        { text: 'Components & Examples', items: [
+          { text: 'Components', items: [
               { text: 'Prompt library', link: '/margin/prompt-library' },
               { text: 'Tool call cards', link: '/margin/tool-call-cards' },
               { text: 'Thinking state', link: '/margin/thinking-state' },
@@ -91,6 +86,14 @@ ${bsBlocks.join('\n')}
               { text: 'Agent findings', link: '/margin/agent-findings' },
               { text: 'Agent checkpoints', link: '/margin/agent-checkpoints' },
               { text: 'Progress tracker', link: '/margin/progress-tracker' },
+              { text: 'Gauges', link: '/margin/gauges' },
+              { text: 'Log an entry', link: '/margin/log-entry' },
+              { text: 'Messaging', link: '/margin/messaging' },
+              { text: 'Calendar', link: '/margin/calendar' },
+              { text: 'Dependency graph', link: '/margin/dependencies' },
+              { text: 'Node flow builder', link: '/margin/node-flow' },
+              { text: 'Workflow progress', link: '/margin/workflow-progress' },
+              { text: 'Decision tree', link: '/margin/decision-tree' },
               { text: 'Agent orchestration', link: '/margin/agent-orchestration' },
               { text: 'Agent crew', link: '/margin/agent-crew' },
               { text: 'Payment ticket', link: '/margin/payment-ticket' },
@@ -102,13 +105,21 @@ ${bsBlocks.join('\n')}
               { text: 'Agent Flame Graph', link: '/margin/agent-flame-graph' },
               { text: 'PR lifecycle', link: '/margin/pr-lifecycle' },
           ]},
-          { text: 'Demos', collapsed: true, link: '/margin/demos/', items: [
-              { text: 'Overview', link: '/margin/demos/' },
-${demoItems}
+          { text: 'Examples', collapsed: true, link: '/margin/examples/', items: [
+              { text: 'Overview', link: '/margin/examples/' },
+${exampleItems}
           ]},
         ]},
       ],`
 
-config = config.replace(/      '\/margin': \[[\s\S]*?      \],\n      '\/evertrue':/, `${marginSidebar}\n      '/evertrue':`)
+const startMark = "      '/margin': ["
+const endMark = "      '/evertrue':"
+const start = config.indexOf(startMark)
+const end = config.indexOf(endMark, start)
+if (start === -1 || end === -1) {
+  console.error('Could not locate /margin sidebar block in config.mts')
+  process.exit(1)
+}
+config = `${config.slice(0, start)}${marginSidebar}\n${config.slice(end)}`
 fs.writeFileSync(configPath, config)
-console.log('Patched margin sidebar in config.mts (Examples & Demos at end)')
+console.log('Patched margin sidebar in config.mts (Components & Examples at end)')

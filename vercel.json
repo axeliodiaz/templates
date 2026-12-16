@@ -301,27 +301,172 @@
     },
     {
       "source": "/margin/guides/agent-orchestration",
-      "destination": "/margin/modules/agent-orchestration",
+      "destination": "/margin/agent-orchestration",
       "permanent": true
     },
     {
       "source": "/margin/guides/agent-crew",
-      "destination": "/margin/modules/agent-crew",
+      "destination": "/margin/agent-crew",
       "permanent": true
     },
     {
       "source": "/margin/guides/payment-ticket",
-      "destination": "/margin/modules/payment-ticket",
+      "destination": "/margin/payment-ticket",
       "permanent": true
     },
     {
       "source": "/margin/guides/drawer",
-      "destination": "/margin/modules/drawer",
+      "destination": "/margin/components/drawer",
       "permanent": true
     },
     {
       "source": "/margin/guides/emails",
-      "destination": "/margin/modules/emails",
+      "destination": "/margin/correos",
+      "permanent": true
+    },
+    {
+      "source": "/margin/modules/agent-orchestration",
+      "destination": "/margin/agent-orchestration",
+      "permanent": true
+    },
+    {
+      "source": "/margin/modules/agent-crew",
+      "destination": "/margin/agent-crew",
+      "permanent": true
+    },
+    {
+      "source": "/margin/modules/payment-ticket",
+      "destination": "/margin/payment-ticket",
+      "permanent": true
+    },
+    {
+      "source": "/margin/modules/drawer",
+      "destination": "/margin/components/drawer",
+      "permanent": true
+    },
+    {
+      "source": "/margin/modules/emails",
+      "destination": "/margin/correos",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos",
+      "destination": "/margin/examples/",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/",
+      "destination": "/margin/examples/",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/gauges",
+      "destination": "/margin/gauges",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/calendar",
+      "destination": "/margin/calendar",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/messaging",
+      "destination": "/margin/messaging",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/node-flow",
+      "destination": "/margin/node-flow",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/workflow-progress",
+      "destination": "/margin/workflow-progress",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/decision-tree",
+      "destination": "/margin/decision-tree",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/dependencies",
+      "destination": "/margin/dependencies",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/log-entry",
+      "destination": "/margin/log-entry",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/ops-dashboard",
+      "destination": "/margin/examples/ops-dashboard",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/waste-dashboard",
+      "destination": "/margin/examples/waste-dashboard",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/project-dashboard",
+      "destination": "/margin/examples/project-dashboard",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/forecast",
+      "destination": "/margin/examples/forecast",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/order-view",
+      "destination": "/margin/examples/order-view",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/blocks",
+      "destination": "/margin/examples/blocks",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/sales-dashboard",
+      "destination": "/margin/examples/sales-dashboard",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/ap-dashboard",
+      "destination": "/margin/examples/ap-dashboard",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/workflow-ops",
+      "destination": "/margin/examples/workflow-ops",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/projects",
+      "destination": "/margin/examples/projects",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/finance",
+      "destination": "/margin/examples/finance",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/reports",
+      "destination": "/margin/examples/reports",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/shipping",
+      "destination": "/margin/examples/shipping",
+      "permanent": true
+    },
+    {
+      "source": "/margin/demos/pricing",
+      "destination": "/margin/examples/pricing",
       "permanent": true
     }
   ],

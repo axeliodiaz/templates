@@ -18,4 +18,4 @@ Primary `#6389ea`, surfaces `#f5f5f7` / `#fff`, ink `#22252b`, human accent `#e5
 
 ## Sidebar
 
-Listed under **Examples & Demos → Examples** at the end of the Margin docs nav.
+Listed under **Components & Examples → Components** at the end of the Margin docs nav.
