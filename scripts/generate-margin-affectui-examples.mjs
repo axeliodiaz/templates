@@ -18,6 +18,7 @@ const EXISTING_EXAMPLES = [
   ['Agent Router', 'agent-router'],
   ['Agent Flame Graph', 'agent-flame-graph'],
   ['PR lifecycle', 'pr-lifecycle'],
+  ['Workflow run timeline', 'workflow-run-timeline'],
 ]
 
 const COMMON_ACCESSIBILITY = [

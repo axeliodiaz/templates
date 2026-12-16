@@ -409,6 +409,7 @@ export default defineConfig({
               { text: 'Conflict radar', link: '/margin/conflict-radar' },
               { text: 'Agent lanes', link: '/margin/agent-lanes' },
               { text: 'Flow builder', link: '/margin/flow-builder' },
+              { text: 'Workflow run timeline', link: '/margin/workflow-run-timeline' },
               { text: 'Diff timeline', link: '/margin/diff-timeline' },
               { text: 'Usage meter', link: '/margin/usage-meter' },
               { text: 'Agent ledger', link: '/margin/agent-ledger' },
