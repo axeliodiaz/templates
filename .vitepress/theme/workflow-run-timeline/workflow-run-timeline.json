@@ -1,0 +1,496 @@
+{
+  "type": "workflow-run-timeline",
+  "meta": {
+    "eyebrow": "Margin · Automations / Run timeline",
+    "title": "Invoice & vendor payout reconciliation",
+    "subtitle": "Hourly EDI, portal, and SFTP invoice runs mixing ERP lookups, AI variance checks, and finance approvals.",
+    "automationId": "wf-invoice-payout-v4"
+  },
+  "from": 1797314400000,
+  "to": 1797444000000,
+  "now": 1797417000000,
+  "liveRange": {
+    "from": 1797402600000,
+    "to": 1797424200000
+  },
+  "labels": {
+    "trigger": "Trigger",
+    "lookup": "Lookup",
+    "agent": "Agent",
+    "approval": "Approval",
+    "action": "Action",
+    "wait": "Wait",
+    "record": "Record"
+  },
+  "runs": [
+    {
+      "id": "run-1278",
+      "label": "Run #1278",
+      "subject": "Boreal Packaging · $7,900",
+      "status": "completed",
+      "phases": [
+        {
+          "id": "r1278-1",
+          "kind": "trigger",
+          "label": "EDI 810 received",
+          "start": 1797282000000,
+          "end": 1797283200000,
+          "status": "completed",
+          "note": "Batch #804 ingested from trading partner"
+        },
+        {
+          "id": "r1278-2",
+          "kind": "lookup",
+          "label": "Match PO #8741",
+          "start": 1797283200000,
+          "end": 1797286500000,
+          "status": "completed",
+          "note": "3-way match passed within 0.4% tolerance"
+        },
+        {
+          "id": "r1278-3",
+          "kind": "agent",
+          "label": "Margin & tariff audit",
+          "start": 1797286500000,
+          "end": 1797291000000,
+          "status": "completed",
+          "note": "Zero surcharge anomalies across 14 SKUs"
+        },
+        {
+          "id": "r1278-4",
+          "kind": "action",
+          "label": "Release ACH payout",
+          "start": 1797291000000,
+          "end": 1797296400000,
+          "status": "completed",
+          "note": "Queued in settlement batch #90"
+        },
+        {
+          "id": "r1278-5",
+          "kind": "record",
+          "label": "Archive receipt",
+          "start": 1797296400000,
+          "end": 1797300900000,
+          "status": "completed",
+          "note": "Stored immutable PDF hash in ledger"
+        }
+      ]
+    },
+    {
+      "id": "run-1279",
+      "label": "Run #1279",
+      "subject": "Cedar Mill Supply · $6,410",
+      "status": "completed",
+      "phases": [
+        {
+          "id": "r1279-1",
+          "kind": "trigger",
+          "label": "Webhook received",
+          "start": 1797318600000,
+          "end": 1797319800000,
+          "status": "completed",
+          "note": "Vendor portal webhook #INV-2091"
+        },
+        {
+          "id": "r1279-2",
+          "kind": "lookup",
+          "label": "PO & ledger match",
+          "start": 1797319800000,
+          "end": 1797322500000,
+          "status": "completed",
+          "note": "Matched PO #8790 and active tax ID"
+        },
+        {
+          "id": "r1279-3",
+          "kind": "agent",
+          "label": "Variance check",
+          "start": 1797322500000,
+          "end": 1797325500000,
+          "status": "completed",
+          "note": "Line totals within contract schedule"
+        },
+        {
+          "id": "r1279-4",
+          "kind": "action",
+          "label": "Post ERP payout",
+          "start": 1797325500000,
+          "end": 1797327900000,
+          "status": "completed",
+          "note": "Scheduled for next clearing cycle"
+        },
+        {
+          "id": "r1279-5",
+          "kind": "record",
+          "label": "Audit log",
+          "start": 1797327900000,
+          "end": 1797329700000,
+          "status": "completed",
+          "note": "Reconciliation record written"
+        }
+      ]
+    },
+    {
+      "id": "run-1280",
+      "label": "Run #1280",
+      "subject": "Solis Cold Chain · $18,250",
+      "status": "completed",
+      "phases": [
+        {
+          "id": "r1280-1",
+          "kind": "trigger",
+          "label": "Portal upload",
+          "start": 1797332400000,
+          "end": 1797333600000,
+          "status": "completed",
+          "note": "Invoice #INV-441 submitted by carrier"
+        },
+        {
+          "id": "r1280-2",
+          "kind": "lookup",
+          "label": "Tax & W-9 check",
+          "start": 1797333600000,
+          "end": 1797336900000,
+          "status": "completed",
+          "note": "Verified active vendor profile"
+        },
+        {
+          "id": "r1280-3",
+          "kind": "agent",
+          "label": "Surcharge audit",
+          "start": 1797336900000,
+          "end": 1797341400000,
+          "status": "completed",
+          "note": "Flagged 4.2% cold-chain fuel surcharge"
+        },
+        {
+          "id": "r1280-4",
+          "kind": "approval",
+          "label": "Finance sign-off",
+          "start": 1797341400000,
+          "end": 1797346800000,
+          "status": "completed",
+          "note": "Approved by Elena M. after index check"
+        },
+        {
+          "id": "r1280-5",
+          "kind": "action",
+          "label": "Schedule ACH #92",
+          "start": 1797346800000,
+          "end": 1797349800000,
+          "status": "completed",
+          "note": "Disbursement confirmed for Dec 17"
+        },
+        {
+          "id": "r1280-6",
+          "kind": "record",
+          "label": "Ledger sync",
+          "start": 1797349800000,
+          "end": 1797352200000,
+          "status": "completed",
+          "note": "Updated job cost ledger & Slack digest"
+        }
+      ]
+    },
+    {
+      "id": "run-1281",
+      "label": "Run #1281",
+      "subject": "Harbor Health Clinic · $9,120",
+      "status": "failed",
+      "phases": [
+        {
+          "id": "r1281-1",
+          "kind": "trigger",
+          "label": "Email intake",
+          "start": 1797363000000,
+          "end": 1797364200000,
+          "status": "completed",
+          "note": "Parsed PDF attachment from AP inbox"
+        },
+        {
+          "id": "r1281-2",
+          "kind": "lookup",
+          "label": "Rate lookup",
+          "start": 1797364200000,
+          "end": 1797367200000,
+          "status": "completed",
+          "note": "Loaded contracted schedule FY26-Q4"
+        },
+        {
+          "id": "r1281-3",
+          "kind": "agent",
+          "label": "Extract 18 lines",
+          "start": 1797367200000,
+          "end": 1797371100000,
+          "status": "completed",
+          "note": "Normalized line items and cost centers"
+        },
+        {
+          "id": "r1281-4",
+          "kind": "action",
+          "label": "Bank routing check",
+          "start": 1797371100000,
+          "end": 1797372900000,
+          "status": "failed",
+          "note": "ABA checksum rejected; payout halted before transfer"
+        }
+      ]
+    },
+    {
+      "id": "run-1282",
+      "label": "Run #1282",
+      "subject": "Vela Freight · $14,820",
+      "status": "needs-you",
+      "until": 1797438600000,
+      "phases": [
+        {
+          "id": "r1282-1",
+          "kind": "trigger",
+          "label": "EDI 810 intake",
+          "start": 1797382800000,
+          "end": 1797384000000,
+          "status": "completed",
+          "note": "Freight bill #VF-99301 ingested"
+        },
+        {
+          "id": "r1282-2",
+          "kind": "lookup",
+          "label": "BOL & weight match",
+          "start": 1797384000000,
+          "end": 1797387600000,
+          "status": "completed",
+          "note": "Matched bill of lading at dock 4B"
+        },
+        {
+          "id": "r1282-3",
+          "kind": "agent",
+          "label": "Detention audit",
+          "start": 1797387600000,
+          "end": 1797393900000,
+          "status": "completed",
+          "note": "Flagged $640 unapproved detention overage"
+        },
+        {
+          "id": "r1282-4",
+          "kind": "wait",
+          "label": "Carrier reply wait",
+          "start": 1797393900000,
+          "end": 1797402600000,
+          "status": "completed",
+          "note": "Carrier sent revised credit memo (-$640)"
+        },
+        {
+          "id": "r1282-5",
+          "kind": "approval",
+          "label": "Approve $14,180",
+          "start": 1797402600000,
+          "status": "waiting",
+          "note": "Waiting on Finance Ops to approve adjusted payout"
+        }
+      ]
+    },
+    {
+      "id": "run-1283",
+      "label": "Run #1283",
+      "subject": "Northstar Logistics · $22,400",
+      "status": "running",
+      "until": 1797433200000,
+      "phases": [
+        {
+          "id": "r1283-1",
+          "kind": "trigger",
+          "label": "SFTP batch #16",
+          "start": 1797398100000,
+          "end": 1797399300000,
+          "status": "completed",
+          "note": "Nightly consolidated carrier feed"
+        },
+        {
+          "id": "r1283-2",
+          "kind": "lookup",
+          "label": "3-way PO check",
+          "start": 1797399300000,
+          "end": 1797404100000,
+          "status": "completed",
+          "note": "Matched 42 pallet manifests against ERP"
+        },
+        {
+          "id": "r1283-3",
+          "kind": "agent",
+          "label": "Reconcile margin delta",
+          "start": 1797404100000,
+          "status": "running",
+          "note": "Evaluating job-level margin impact across 6 sites"
+        }
+      ]
+    },
+    {
+      "id": "run-1284",
+      "label": "Run #1284",
+      "subject": "Kestrel HVAC Parts · $4,890",
+      "status": "running",
+      "phases": [
+        {
+          "id": "r1284-1",
+          "kind": "trigger",
+          "label": "API webhook",
+          "start": 1797406200000,
+          "end": 1797407400000,
+          "status": "completed",
+          "note": "Parts order #KH-4012 closed"
+        },
+        {
+          "id": "r1284-2",
+          "kind": "lookup",
+          "label": "Duplicate check",
+          "start": 1797407400000,
+          "end": 1797410100000,
+          "status": "completed",
+          "note": "No overlapping invoice hash found"
+        },
+        {
+          "id": "r1284-3",
+          "kind": "agent",
+          "label": "Categorize job #2048",
+          "start": 1797410100000,
+          "end": 1797413700000,
+          "status": "completed",
+          "note": "Allocated materials to Work Order #2048"
+        },
+        {
+          "id": "r1284-4",
+          "kind": "action",
+          "label": "Draft SEPA transfer",
+          "start": 1797413700000,
+          "status": "running",
+          "note": "Generating signed payment payload"
+        }
+      ]
+    },
+    {
+      "id": "run-1285",
+      "label": "Run #1285",
+      "subject": "Crestline Retail · $11,300",
+      "status": "scheduled",
+      "scheduled": true,
+      "phases": [
+        {
+          "id": "r1285-1",
+          "kind": "trigger",
+          "label": "Net-30 sweep",
+          "start": 1797422400000,
+          "end": 1797423600000,
+          "status": "scheduled",
+          "note": "Planned UTC noon sweep"
+        },
+        {
+          "id": "r1285-2",
+          "kind": "lookup",
+          "label": "Credit memos",
+          "start": 1797423600000,
+          "end": 1797426600000,
+          "status": "scheduled",
+          "note": "Fetch open store return credits"
+        },
+        {
+          "id": "r1285-3",
+          "kind": "agent",
+          "label": "Draft settlement",
+          "start": 1797426600000,
+          "end": 1797429900000,
+          "status": "scheduled",
+          "note": "Summarize net payable delta"
+        },
+        {
+          "id": "r1285-4",
+          "kind": "record",
+          "label": "Treasury digest",
+          "start": 1797429900000,
+          "end": 1797432900000,
+          "status": "scheduled",
+          "note": "Post forecasted outflow"
+        }
+      ]
+    },
+    {
+      "id": "run-1286",
+      "label": "Run #1286",
+      "subject": "Alder & Pine Studio · $3,750",
+      "status": "scheduled",
+      "scheduled": true,
+      "phases": [
+        {
+          "id": "r1286-1",
+          "kind": "trigger",
+          "label": "Retainer timer",
+          "start": 1797431400000,
+          "end": 1797432600000,
+          "status": "scheduled",
+          "note": "Scheduled monthly retainer run"
+        },
+        {
+          "id": "r1286-2",
+          "kind": "lookup",
+          "label": "Milestone check",
+          "start": 1797432600000,
+          "end": 1797435300000,
+          "status": "scheduled",
+          "note": "Verify Q4 deliverable sign-off"
+        },
+        {
+          "id": "r1286-3",
+          "kind": "approval",
+          "label": "Lead approval",
+          "start": 1797435300000,
+          "end": 1797438900000,
+          "status": "scheduled",
+          "note": "Expected human checkpoint"
+        },
+        {
+          "id": "r1286-4",
+          "kind": "action",
+          "label": "Release payout",
+          "start": 1797438900000,
+          "end": 1797441600000,
+          "status": "scheduled",
+          "note": "Queue vendor wire"
+        }
+      ]
+    },
+    {
+      "id": "run-1287",
+      "label": "Run #1287",
+      "subject": "Meridian Fleet Services · $8,640",
+      "status": "scheduled",
+      "scheduled": true,
+      "phases": [
+        {
+          "id": "r1287-1",
+          "kind": "trigger",
+          "label": "Evening batch",
+          "start": 1797447600000,
+          "end": 1797449100000,
+          "status": "scheduled",
+          "note": "Scheduled after 19:00 UTC cutoff"
+        },
+        {
+          "id": "r1287-2",
+          "kind": "lookup",
+          "label": "Fuel card import",
+          "start": 1797449100000,
+          "end": 1797453000000,
+          "status": "scheduled",
+          "note": "Reconcile fleet fuel receipts"
+        },
+        {
+          "id": "r1287-3",
+          "kind": "record",
+          "label": "Close daily log",
+          "start": 1797453000000,
+          "end": 1797456600000,
+          "status": "scheduled",
+          "note": "Append end-of-day variance summary"
+        }
+      ]
+    }
+  ]
+}

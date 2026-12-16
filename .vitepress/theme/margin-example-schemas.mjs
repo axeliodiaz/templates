@@ -303,3 +303,11 @@ export const APPROVAL_GATES_SCHEMA = [
   { field: 'requests[].status', role: 'pending, approved, rejected, or changes-requested. Decided requests are locked.' },
   { field: 'requests[].note', role: 'Decision reason; mandatory for rejected and changes-requested states.' },
 ]
+export const WORKFLOW_RUN_TIMELINE_SCHEMA = [
+  { field: 'type', role: 'Discriminator `workflow-run-timeline`.' },
+  { field: 'meta', role: 'Automation eyebrow, title, subtitle, and automationId.' },
+  { field: 'from / to / now', role: 'Default UTC epoch-ms range boundaries and controlled clock timestamp; liveRange supplies an under-24h live preset.' },
+  { field: 'labels', role: 'Legend labels for the seven phase kinds: trigger, lookup, agent, approval, action, wait, record.' },
+  { field: 'runs', role: 'Ordered WorkflowRun records with unique id, label, optional subject, status (completed | running | needs-you | failed | scheduled), optional scheduled boolean, optional until timestamp, and phases[].' },
+  { field: 'runs[].phases', role: 'Ordered phase segments with unique id, kind, label, start, optional end, status, and optional note.' },
+]
