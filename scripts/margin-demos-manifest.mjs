@@ -1,119 +1,42 @@
-/** Felix “Examples” sidebar entries → Margin demos (excludes agent modules in Examples). */
-export const MARGIN_DEMOS = [
-  {
+/** Studio previews migrated from legacy Margin “Demos” (ROB-37). */
+
+const component = (entry) => ({ ...entry, kind: 'component' })
+const example = (entry) => ({ ...entry, kind: 'example' })
+
+export const MARGIN_STUDIO_COMPONENTS = [
+  component({
     slug: 'gauges',
     title: 'Gauges',
     component: 'GaugeLab',
     importPath: '../.vitepress/theme/GaugeLab.vue',
     usage: '<GaugeLab theme="margin" />',
     props: { theme: 'margin' },
-  },
-  {
-    slug: 'ops-dashboard',
-    title: 'Operations dashboard',
-    component: 'OpsDashboard',
-    importPath: '../.vitepress/theme/OpsDashboard.vue',
-    usage: '<OpsDashboard theme="margin" />',
-    props: { theme: 'margin' },
-  },
-  {
-    slug: 'waste-dashboard',
-    title: 'Waste dashboard',
-    component: 'WasteDashboard',
-    importPath: '../.vitepress/theme/WasteDashboard.vue',
-    usage: '<WasteDashboard theme="margin" />',
-    props: { theme: 'margin' },
-  },
-  {
-    slug: 'project-dashboard',
-    title: 'Project dashboard',
-    component: 'ProjectDash',
-    importPath: '../.vitepress/theme/ProjectDash.vue',
-    usage: '<ProjectDash theme="margin" />',
-    props: { theme: 'margin' },
-  },
-  {
-    slug: 'forecast',
-    title: 'Forecast',
-    component: 'ForecastDash',
-    importPath: '../.vitepress/theme/ForecastDash.vue',
-    usage: '<ForecastDash theme="margin" />',
-    props: { theme: 'margin' },
-  },
-  {
-    slug: 'order-view',
-    title: 'Order view',
-    component: 'OrderView',
-    importPath: '../.vitepress/theme/OrderView.vue',
-    usage: '<OrderView theme="margin" />',
-    props: { theme: 'margin' },
-  },
-  {
-    slug: 'blocks',
-    title: 'Dashboard blocks',
-    component: 'ShadcnBlocks',
-    importPath: '../.vitepress/theme/ShadcnBlocks.vue',
-    usage: '<ShadcnBlocks theme="margin" />',
-    props: { theme: 'margin' },
-  },
-  {
-    slug: 'sales-dashboard',
-    title: 'Sales dashboard',
-    component: 'SalesDash',
-    importPath: '../.vitepress/theme/SalesDash.vue',
-    usage: '<SalesDash theme="margin" />',
-    props: { theme: 'margin' },
-  },
-  {
-    slug: 'ap-dashboard',
-    title: 'Accounts payable dashboard',
-    component: 'ClearbillDash',
-    importPath: '../.vitepress/theme/ClearbillDash.vue',
-    usage: '<ClearbillDash theme="margin" />',
-    props: { theme: 'margin' },
-  },
-  {
+  }),
+  component({
     slug: 'log-entry',
     title: 'Log an entry',
     component: 'QanunLog',
     importPath: '../.vitepress/theme/QanunLog.vue',
     usage: '<QanunLog theme="margin" />',
     props: { theme: 'margin' },
-  },
-  {
-    slug: 'workflow-ops',
-    title: 'Workflow operations',
-    component: 'WorkflowOps',
-    importPath: '../.vitepress/theme/WorkflowOps.vue',
-    usage: '<WorkflowOps theme="margin" />',
-    props: { theme: 'margin' },
-  },
-  {
+  }),
+  component({
     slug: 'messaging',
     title: 'Messaging',
     component: 'MarginMessagingDemo',
     importPath: '../../.vitepress/theme/margin-demos/MarginMessagingDemo.vue',
     usage: '<MarginMessagingDemo />',
     props: {},
-  },
-  {
+  }),
+  component({
     slug: 'calendar',
     title: 'Calendar',
     component: 'MarginCalendarDemo',
     importPath: '../../.vitepress/theme/margin-demos/MarginCalendarDemo.vue',
     usage: '<MarginCalendarDemo />',
     props: {},
-  },
-  {
-    slug: 'projects',
-    title: 'Project workspaces',
-    component: 'ProjectWorkspace',
-    importPath: '../.vitepress/theme/ProjectWorkspace.vue',
-    usage: '<ProjectWorkspace scenario="launch" />',
-    props: { scenario: 'launch' },
-    propString: ' scenario="launch"',
-  },
-  {
+  }),
+  component({
     slug: 'dependencies',
     title: 'Dependency graph',
     component: 'DependencyGraph',
@@ -121,32 +44,116 @@ export const MARGIN_DEMOS = [
     usage: '<DependencyGraph scenario="launch" />',
     props: { scenario: 'launch' },
     propString: ' scenario="launch"',
-  },
-  {
+  }),
+  component({
     slug: 'node-flow',
     title: 'Node flow builder',
     component: 'NodeFlow',
     importPath: '../.vitepress/theme/NodeFlow.vue',
     usage: '<NodeFlow />',
     props: {},
-  },
-  {
+  }),
+  component({
     slug: 'workflow-progress',
     title: 'Workflow progress',
     component: 'WorkflowProgress',
     importPath: '../.vitepress/theme/WorkflowProgress.vue',
     usage: '<WorkflowProgress theme="margin" />',
     props: { theme: 'margin' },
-  },
-  {
+  }),
+  component({
     slug: 'decision-tree',
     title: 'Decision tree',
     component: 'DecisionTree',
     importPath: '../.vitepress/theme/DecisionTree.vue',
     usage: '<DecisionTree />',
     props: {},
-  },
-  {
+  }),
+]
+
+export const MARGIN_STUDIO_EXAMPLES = [
+  example({
+    slug: 'ops-dashboard',
+    title: 'Operations dashboard',
+    component: 'OpsDashboard',
+    importPath: '../.vitepress/theme/OpsDashboard.vue',
+    usage: '<OpsDashboard theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'waste-dashboard',
+    title: 'Waste dashboard',
+    component: 'WasteDashboard',
+    importPath: '../.vitepress/theme/WasteDashboard.vue',
+    usage: '<WasteDashboard theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'project-dashboard',
+    title: 'Project dashboard',
+    component: 'ProjectDash',
+    importPath: '../.vitepress/theme/ProjectDash.vue',
+    usage: '<ProjectDash theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'forecast',
+    title: 'Forecast',
+    component: 'ForecastDash',
+    importPath: '../.vitepress/theme/ForecastDash.vue',
+    usage: '<ForecastDash theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'order-view',
+    title: 'Order view',
+    component: 'OrderView',
+    importPath: '../.vitepress/theme/OrderView.vue',
+    usage: '<OrderView theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'blocks',
+    title: 'Dashboard blocks',
+    component: 'ShadcnBlocks',
+    importPath: '../.vitepress/theme/ShadcnBlocks.vue',
+    usage: '<ShadcnBlocks theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'sales-dashboard',
+    title: 'Sales dashboard',
+    component: 'SalesDash',
+    importPath: '../.vitepress/theme/SalesDash.vue',
+    usage: '<SalesDash theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'ap-dashboard',
+    title: 'Accounts payable dashboard',
+    component: 'ClearbillDash',
+    importPath: '../.vitepress/theme/ClearbillDash.vue',
+    usage: '<ClearbillDash theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'workflow-ops',
+    title: 'Workflow operations',
+    component: 'WorkflowOps',
+    importPath: '../.vitepress/theme/WorkflowOps.vue',
+    usage: '<WorkflowOps theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'projects',
+    title: 'Project workspaces',
+    component: 'ProjectWorkspace',
+    importPath: '../.vitepress/theme/ProjectWorkspace.vue',
+    usage: '<ProjectWorkspace scenario="launch" />',
+    props: { scenario: 'launch' },
+    propString: ' scenario="launch"',
+  }),
+  example({
     slug: 'finance',
     title: 'Finance overview',
     component: 'FinanceDashboard',
@@ -155,8 +162,8 @@ export const MARGIN_DEMOS = [
     props: { language: 'margin' },
     propName: 'language',
     propValue: 'margin',
-  },
-  {
+  }),
+  example({
     slug: 'reports',
     title: 'Reports and analytics',
     component: 'ReportsDashboard',
@@ -165,8 +172,8 @@ export const MARGIN_DEMOS = [
     props: { language: 'margin' },
     propName: 'language',
     propValue: 'margin',
-  },
-  {
+  }),
+  example({
     slug: 'shipping',
     title: 'Order shipping',
     component: 'ShippingLabel',
@@ -175,8 +182,8 @@ export const MARGIN_DEMOS = [
     props: { language: 'margin' },
     propName: 'language',
     propValue: 'margin',
-  },
-  {
+  }),
+  example({
     slug: 'pricing',
     title: 'Pricing',
     component: 'PricingPage',
@@ -185,5 +192,8 @@ export const MARGIN_DEMOS = [
     props: { language: 'margin' },
     propName: 'language',
     propValue: 'margin',
-  },
+  }),
 ]
+
+/** @deprecated Use MARGIN_STUDIO_COMPONENTS / MARGIN_STUDIO_EXAMPLES */
+export const MARGIN_DEMOS = [...MARGIN_STUDIO_COMPONENTS, ...MARGIN_STUDIO_EXAMPLES]

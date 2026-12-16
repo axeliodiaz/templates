@@ -2,7 +2,7 @@
 
 ## Goal
 
-Replicate the **Agent orchestration** section on `templates.axeldiaz.com/margin/modules/agent-orchestration` using Margin scoped BS6 (`.lab.b2-bs6.b2-margin`) and the live preview on that page.
+Replicate the **Agent orchestration** component on `templates.axeldiaz.com/margin/agent-orchestration` using Margin scoped BS6 (`.lab.b2-bs6.b2-margin`) and the live preview on that page.
 
 ## Tokens / CSS variables
 

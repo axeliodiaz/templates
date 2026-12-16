@@ -20,4 +20,4 @@ Definition source: `.vitepress/theme/agent-flame-graph/flame-graph.json` (`type:
 
 ## Sidebar
 
-Listed under **Examples & Demos → Examples** in the Margin docs nav.
+Listed under **Components & Examples → Components** in the Margin docs nav.

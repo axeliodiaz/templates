@@ -42,7 +42,7 @@ To include it on a Margin guide page, render the component inside `MarginGuidePr
 </MarginGuidePreview>
 ```
 
-This docs page mounts `MarginCrewPage` (`.vitepress/theme/margin-examples/MarginCrewPage.vue`), which wraps `<AgentCrew theme="margin" />` inside `MarginExampleTabs` (**Preview** / **Code** / **Structure** tabs) so the crew follows the Margin page theme toggle directly. Synthetic project trees live in `.vitepress/theme/agent-crew/crew.json`. In the Margin docs nav, the page is listed under **Examples & Demos → Examples**.
+This docs page mounts `MarginCrewPage` (`.vitepress/theme/margin-examples/MarginCrewPage.vue`), which wraps `<AgentCrew theme="margin" />` inside `MarginExampleTabs` (**Preview** / **Code** / **Structure** tabs) so the crew follows the Margin page theme toggle directly. Synthetic project trees live in `.vitepress/theme/agent-crew/crew.json`. In the Margin docs nav, the page is listed under **Components & Examples → Components**.
 
 ## Usage
 
@@ -191,7 +191,7 @@ With custom data:
 
 ### Sidebar
 
-Listed under **Examples & Demos → Examples** in the Margin docs nav.
+Listed under **Components & Examples → Components** in the Margin docs nav.
 
 Canonical URL: `https://templates.axeldiaz.com/margin/agent-crew`
 
