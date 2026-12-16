@@ -1,6 +1,5 @@
 ---
 aside: false
-sidebar: false
 pageClass: orch-page
 ---
 <script setup>
