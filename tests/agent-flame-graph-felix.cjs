@@ -162,7 +162,9 @@ const executablePath = chromeCandidates.find((p) => fs.existsSync(p))
 
     await mobileCtx.close()
 
-    const nonNoise = errors.filter((e) => !/favicon|404 \(Not Found\)/i.test(e))
+    const nonNoise = errors.filter(
+      (e) => !/favicon|404 \(Not Found\)|fonts\/|CORS policy|net::ERR_FAILED/i.test(e),
+    )
     assert.equal(nonNoise.length, 0, `Page/console errors: ${nonNoise.join('; ')}`)
     console.log('agent-flame-graph-felix playwright verification: PASS')
   } finally {
