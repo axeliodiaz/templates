@@ -1,0 +1,1133 @@
+/* Agent Flame Graph — Felix visual language (linen surfaces, slate type, turquoise focus) */
+
+html.felix .mg-fg-lab {
+  --bs-bg-body: #fefcf9;
+  color-scheme: light;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+}
+
+html.felix .mg-fg-lab.lab-dark,
+html.felix.felix-dark .mg-fg-lab:not(.lab-light) {
+  --bs-bg-body: #082422;
+  color-scheme: dark;
+  background: transparent;
+}
+
+/* Give the desktop flame graph generous horizontal room inside the Felix docs shell */
+@media (min-width: 960px) {
+  html.felix .VPDoc:has(.mg-fg-doc) .container,
+  html.felix .VPDoc:has(.mg-fg-doc) .content,
+  html.felix .VPDoc:has(.mg-fg-doc) .content-container {
+    max-width: 960px !important;
+  }
+}
+
+html.felix .mg-fg-wrap {
+  container-type: inline-size;
+  container-name: mg-fg;
+  width: 100%;
+  min-width: 0;
+}
+
+html.felix .mg-fg {
+  --mg-fg-page: #fefcf9;
+  --mg-fg-card: #ffffff;
+  --mg-fg-border: #cfcabf;
+  --mg-fg-grid: #efebe7;
+  --mg-fg-ink: #082422;
+  --mg-fg-muted: #636158;
+  --mg-fg-soft: #efebe7;
+  --mg-fg-input-bg: #fefcf9;
+  --mg-fg-agent-bg: #d4fffe;
+  --mg-fg-agent-ink: #065958;
+  --mg-fg-agent-border: #a8f5f4;
+  --mg-fg-ring: #0f8c8b;
+  --mg-fg-ring-halo: rgba(43, 242, 241, 0.22);
+  --mg-fg-playhead: rgba(15, 140, 139, 0.38);
+  --mg-fg-model-bg: #efebe7;
+  --mg-fg-model-ink: #082422;
+  --mg-fg-model-border: #cfcabf;
+  --mg-fg-tool-bg: #eefbf0;
+  --mg-fg-tool-ink: #1b7a29;
+  --mg-fg-tool-border: #bce5c8;
+  --mg-fg-error-bg: #fff5ef;
+  --mg-fg-error-ink: #a03808;
+  --mg-fg-error-border: #f5c4a8;
+  --mg-fg-shadow: 0 10px 15px #0824220f, 0 4px 6px #08242208;
+  --mg-fg-tooltip-shadow: 0 10px 15px #08242212, 0 4px 8px #0824220a;
+  --mg-fg-sheet-shadow: 0 -6px 24px #08242212;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 22px 24px 20px;
+  background: var(--mg-fg-card);
+  color: var(--mg-fg-ink);
+  border: 1px solid var(--mg-fg-border);
+  border-radius: 16px;
+  box-shadow: var(--mg-fg-shadow);
+  font-family: 'Saans', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+html.felix .lab-dark .mg-fg,
+html.felix .mg-fg.lab-dark,
+html.felix.felix-dark .mg-fg {
+  --mg-fg-page: #082422;
+  --mg-fg-card: #234343;
+  --mg-fg-border: #35605f;
+  --mg-fg-grid: #1a3938;
+  --mg-fg-ink: #fefcf9;
+  --mg-fg-muted: #97cbc9;
+  --mg-fg-soft: #152b2a;
+  --mg-fg-input-bg: #152b2a;
+  --mg-fg-agent-bg: #1a4b47;
+  --mg-fg-agent-ink: #2bf2f1;
+  --mg-fg-agent-border: #35605f;
+  --mg-fg-ring: #2bf2f1;
+  --mg-fg-ring-halo: rgba(43, 242, 241, 0.28);
+  --mg-fg-playhead: rgba(43, 242, 241, 0.42);
+  --mg-fg-model-bg: #1a3938;
+  --mg-fg-model-ink: #fefcf9;
+  --mg-fg-model-border: #35605f;
+  --mg-fg-tool-bg: #1d3d2a;
+  --mg-fg-tool-ink: #8ee79a;
+  --mg-fg-tool-border: #2d5c3d;
+  --mg-fg-error-bg: #3d2518;
+  --mg-fg-error-ink: #ff9f66;
+  --mg-fg-error-border: #8a4a2a;
+  --mg-fg-shadow: 0 10px 15px #00000040, 0 4px 6px #00000030;
+  --mg-fg-tooltip-shadow: 0 12px 28px #00000045;
+  --mg-fg-sheet-shadow: 0 -8px 28px #00000050;
+}
+
+html.felix .mg-fg *,
+html.felix .mg-fg *::before,
+html.felix .mg-fg *::after {
+  box-sizing: border-box;
+}
+
+html.felix .mg-fg h3,
+html.felix .mg-fg h4,
+html.felix .mg-fg p,
+html.felix .mg-fg ul,
+html.felix .mg-fg li,
+html.felix .mg-fg dl,
+html.felix .mg-fg dt,
+html.felix .mg-fg dd {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+html.felix .mg-fg :focus-visible {
+  outline: 2px solid var(--mg-fg-ring);
+  outline-offset: 2px;
+}
+
+/* Header */
+html.felix .mg-fg__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+html.felix .mg-fg__title-block {
+  min-width: 0;
+}
+
+html.felix .mg-fg__title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+html.felix .mg-fg__title {
+  font-family: 'Plain', 'Saans', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--mg-fg-ink);
+}
+
+html.felix .mg-fg__live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  background: var(--mg-fg-agent-bg);
+  color: var(--mg-fg-agent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+html.felix .mg-fg__live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mg-fg-ring);
+  box-shadow: 0 0 0 3px var(--mg-fg-ring-halo);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.felix .mg-fg:not(.mg-fg--motion-off) .mg-fg__live-dot {
+    animation: mg-fg-live-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes mg-fg-live-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px var(--mg-fg-ring-halo);
+  }
+  50% {
+    box-shadow: 0 0 0 4.5px var(--mg-fg-ring-halo);
+  }
+}
+
+html.felix .mg-fg__summary,
+html.felix .mg-guide-preview .mg-fg__summary {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--mg-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Segmented control: Time / Tokens / Cost */
+html.felix .mg-fg__segment {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--mg-fg-soft);
+  border: 1px solid var(--mg-fg-border);
+  flex: none;
+}
+
+html.felix .mg-fg__seg-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mg-fg-muted);
+  font-family: 'Saans', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 32px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+html.felix .mg-fg__seg-btn:hover:not(.is-active) {
+  color: var(--mg-fg-ink);
+}
+
+html.felix .mg-fg__seg-btn.is-active {
+  background: var(--mg-fg-card);
+  color: var(--mg-fg-ink);
+  border-color: var(--mg-fg-border);
+  box-shadow: 0 1px 2px rgba(34, 37, 43, 0.06);
+}
+
+/* Toolbar: Breadcrumb + Search */
+html.felix .mg-fg__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+html.felix .mg-fg__crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12.5px;
+}
+
+html.felix .mg-fg__crumb {
+  border: 0;
+  background: transparent;
+  padding: 2px 3px;
+  border-radius: 5px;
+  color: var(--mg-fg-muted);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+html.felix .mg-fg__crumb:hover {
+  color: var(--mg-fg-ink);
+  background: var(--mg-fg-soft);
+}
+
+html.felix .mg-fg__crumb.is-current {
+  color: var(--mg-fg-ink);
+  font-weight: 700;
+}
+
+html.felix .mg-fg__crumb--root {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+html.felix .mg-fg__crumb-play {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  opacity: 0.85;
+}
+
+html.felix .mg-fg__zoom-hint {
+  margin-left: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--mg-fg-muted) 88%, transparent);
+  white-space: nowrap;
+}
+
+html.felix .mg-fg__crumb-sep {
+  color: color-mix(in srgb, var(--mg-fg-muted) 55%, var(--mg-fg-ink));
+  font-size: 13px;
+  user-select: none;
+}
+
+html.felix .mg-fg__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 168px;
+  max-width: 100%;
+  flex: 0 1 168px;
+}
+
+html.felix .mg-fg__search-icon {
+  position: absolute;
+  left: 11px;
+  width: 14px;
+  height: 14px;
+  color: var(--mg-fg-muted);
+  pointer-events: none;
+}
+
+html.felix .mg-fg__search-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 28px 0 30px;
+  border: 1px solid var(--mg-fg-border);
+  border-radius: 8px;
+  background: var(--mg-fg-input-bg);
+  color: var(--mg-fg-ink);
+  font-family: 'Saans', system-ui, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.3;
+  outline: none;
+  appearance: none;
+}
+
+html.felix .mg-fg__search-input::placeholder {
+  color: var(--mg-fg-muted);
+}
+
+html.felix .mg-fg__search-input:focus {
+  border-color: var(--mg-fg-ring);
+  background: var(--mg-fg-card);
+}
+
+html.felix .mg-fg__search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+html.felix .mg-fg__search-clear {
+  position: absolute;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mg-fg-muted);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+html.felix .mg-fg__search-clear:hover {
+  background: var(--mg-fg-soft);
+  color: var(--mg-fg-ink);
+}
+
+html.felix .mg-fg__search-clear svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* =========================================================
+   DESKTOP FLAME GRAPH
+   ========================================================= */
+html.felix .mg-fg__desktop {
+  display: block;
+}
+
+html.felix .mg-fg__mobile {
+  display: none;
+}
+
+html.felix .mg-fg__ruler {
+  position: relative;
+  height: 20px;
+  margin-bottom: 6px;
+}
+
+html.felix .mg-fg__tick-label {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mg-fg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html.felix .mg-fg__tick-label.is-first {
+  transform: none;
+}
+
+html.felix .mg-fg__tick-label.is-last {
+  transform: translateX(-100%);
+}
+
+html.felix .mg-fg__canvas-wrap {
+  position: relative;
+  max-height: 312px;
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -4px;
+  padding: 0 4px 4px;
+}
+
+html.felix .mg-fg__canvas {
+  position: relative;
+  min-height: 200px;
+  min-width: 100%;
+  padding-top: 2px;
+  padding-bottom: 8px;
+}
+
+html.felix .mg-fg__canvas:focus-visible {
+  outline: 2px solid var(--mg-fg-ring);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+html.felix .mg-fg__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+html.felix .mg-fg__grid-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--mg-fg-grid);
+}
+
+html.felix .mg-fg__grid-line.is-last {
+  transform: translateX(-1px);
+}
+
+/* Playhead */
+html.felix .mg-fg__playhead {
+  position: absolute;
+  top: -12px;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+html.felix .mg-fg__playhead-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mg-fg-ring);
+  box-shadow: 0 0 0 3.5px var(--mg-fg-ring-halo);
+}
+
+html.felix .mg-fg__playhead-line {
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--mg-fg-playhead);
+}
+
+/* Flame Rows */
+html.felix .mg-fg__rows {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+html.felix .mg-fg__row {
+  position: relative;
+  height: 26px;
+  width: 100%;
+  min-width: 520px;
+}
+
+html.felix .mg-fg__block {
+  position: absolute;
+  top: 0;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: 'Saans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    border-color 0.14s ease,
+    opacity 0.14s ease,
+    box-shadow 0.14s ease,
+    left 0.22s ease,
+    width 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.felix .mg-fg__block,
+  html.felix .mg-fg__list-row {
+    transition: none !important;
+  }
+}
+
+/* Span kinds */
+html.felix .mg-fg__block--agent {
+  background: var(--mg-fg-agent-bg);
+  color: var(--mg-fg-agent-ink);
+  border-color: var(--mg-fg-agent-border);
+}
+
+html.felix .mg-fg__block--model {
+  background: var(--mg-fg-model-bg);
+  color: var(--mg-fg-model-ink);
+  border-color: var(--mg-fg-model-border);
+}
+
+html.felix .mg-fg__block--tool {
+  background: var(--mg-fg-tool-bg);
+  color: var(--mg-fg-tool-ink);
+  border-color: var(--mg-fg-tool-border);
+}
+
+html.felix .mg-fg__block--error {
+  background: var(--mg-fg-error-bg);
+  color: var(--mg-fg-error-ink);
+  border-color: var(--mg-fg-error-border);
+}
+
+html.felix .mg-fg__block:hover {
+  border-color: var(--mg-fg-ring);
+  z-index: 4;
+}
+
+html.felix .mg-fg__block.is-running,
+html.felix .mg-fg__block.is-selected {
+  border-color: var(--mg-fg-ring);
+  box-shadow: inset 0 0 0 1px var(--mg-fg-ring);
+  z-index: 3;
+}
+
+html.felix .mg-fg__block--tool.is-selected {
+  border-color: var(--mg-fg-tool-ink);
+  box-shadow: inset 0 0 0 1px var(--mg-fg-tool-ink);
+}
+
+html.felix .mg-fg__block.is-dimmed {
+  opacity: 0.24;
+}
+
+html.felix .mg-fg__block.is-match {
+  border-color: var(--mg-fg-ring);
+  box-shadow: 0 0 0 2px var(--mg-fg-ring-halo);
+  z-index: 4;
+}
+
+/* Density adjustments so narrow blocks show maximum readable text without ever spilling out */
+html.felix .mg-fg__block--medium {
+  padding: 0 5px;
+  gap: 3px;
+  font-size: 11px;
+  letter-spacing: -0.015em;
+}
+
+html.felix .mg-fg__block--narrow {
+  padding: 0 3px;
+  gap: 0;
+  font-size: 10.5px;
+  letter-spacing: -0.02em;
+  justify-content: center;
+}
+
+html.felix .mg-fg__block--chip {
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  min-width: 22px;
+  border-radius: 7px;
+}
+
+html.felix .mg-fg__icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+html.felix .mg-fg__block--medium .mg-fg__icon {
+  width: 10px;
+  height: 10px;
+}
+
+html.felix .mg-fg__icon--agent {
+  color: var(--mg-fg-agent-ink);
+}
+
+html.felix .mg-fg__icon--model {
+  color: var(--mg-fg-muted);
+}
+
+html.felix .mg-fg__icon--tool {
+  color: var(--mg-fg-tool-ink);
+}
+
+html.felix .mg-fg__block-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.felix .mg-fg__block--narrow .mg-fg__block-label {
+  text-align: center;
+}
+
+html.felix .mg-fg__block-metric {
+  flex: none;
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0.82;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right-gutter Tooltip Card */
+html.felix .mg-fg__tooltip {
+  position: sticky;
+  float: right;
+  clear: both;
+  width: min(220px, 42%);
+  margin-top: 8px;
+  margin-left: auto;
+  z-index: 5;
+  padding: 13px 15px 14px;
+  border-radius: 14px;
+  background: var(--mg-fg-card);
+  border: 1px solid var(--mg-fg-border);
+  box-shadow: var(--mg-fg-tooltip-shadow);
+}
+
+html.felix .mg-fg__tooltip-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 11px;
+}
+
+html.felix .mg-fg__tooltip-title {
+  font-family: 'Plain', 'Saans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mg-fg-ink);
+  letter-spacing: -0.01em;
+}
+
+html.felix .mg-fg__tooltip-name {
+  font-family: 'Plain', 'Saans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mg-fg-ink);
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.felix .mg-fg__tooltip-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mg-fg-muted);
+}
+
+html.felix .mg-fg__metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+html.felix .mg-fg__metric-cell dt,
+html.felix .mg-guide-preview .mg-fg__metric-cell dt {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mg-fg-muted);
+  margin-bottom: 2px;
+}
+
+html.felix .mg-fg__metric-cell dd,
+html.felix .mg-guide-preview .mg-fg__metric-cell dd {
+  font-family: 'Plain', 'Saans', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--mg-fg-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html.felix .mg-fg__metric-pct,
+html.felix .mg-guide-preview .mg-fg__metric-pct {
+  font-family: 'Saans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mg-fg-muted);
+  margin-left: 3px;
+}
+
+html.felix .mg-fg__empty-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--mg-fg-muted);
+}
+
+/* Compact desktop container (between 560px and 720px): keep tooltip cleanly positioned below rows if gutter is narrow */
+@container mg-fg (max-width: 700px) and (min-width: 560px) {
+  html.felix .mg-fg__tooltip {
+    position: static;
+    margin-top: 14px;
+    max-width: 240px;
+    margin-left: auto;
+  }
+
+  html.felix .mg-fg__canvas {
+    min-height: 168px;
+  }
+}
+
+/* =========================================================
+   MOBILE LAYOUT (< 560px container OR forced mobile)
+   Indented list + proportional bars + Span details sheet
+   ========================================================= */
+@container mg-fg (max-width: 559px) {
+  html.felix .mg-fg {
+    padding: 16px 14px 0;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  html.felix .mg-fg__header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  html.felix .mg-fg__title {
+    font-size: 18px;
+  }
+
+  html.felix .mg-fg__summary {
+    font-size: 12px;
+  }
+
+  html.felix .mg-fg__segment {
+    display: grid;
+    width: 100%;
+  }
+
+  html.felix .mg-fg__seg-btn {
+    min-height: 44px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  html.felix .mg-fg__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  html.felix .mg-fg__crumbs {
+    font-size: 12px;
+  }
+
+  html.felix .mg-fg__search {
+    width: 100%;
+    flex: none;
+  }
+
+  html.felix .mg-fg__search-input {
+    background: var(--mg-fg-card);
+  }
+
+  html.felix .mg-fg__desktop {
+    display: none;
+  }
+
+  html.felix .mg-fg__mobile {
+    display: block;
+  }
+}
+
+html.felix .mg-fg-wrap--force-mobile .mg-fg {
+  max-width: 375px;
+  padding: 16px 14px 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+html.felix .mg-fg-wrap--force-mobile .mg-fg__header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+html.felix .mg-fg-wrap--force-mobile .mg-fg__segment {
+  display: grid;
+  width: 100%;
+}
+
+html.felix .mg-fg-wrap--force-mobile .mg-fg__toolbar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+html.felix .mg-fg-wrap--force-mobile .mg-fg__search {
+  width: 100%;
+  flex: none;
+}
+
+html.felix .mg-fg-wrap--force-mobile .mg-fg__desktop {
+  display: none;
+}
+
+html.felix .mg-fg-wrap--force-mobile .mg-fg__mobile {
+  display: block;
+}
+
+/* Indented mobile span list */
+html.felix .mg-fg__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 14px;
+}
+
+html.felix .mg-fg__list-row {
+  width: 100%;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px 5px calc(var(--mg-fg-depth, 0) * 14px);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mg-fg-ink);
+  font-family: 'Saans', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+html.felix .mg-fg__list-row:hover {
+  background: var(--mg-fg-page);
+}
+
+html.felix .mg-fg__list-row.is-selected {
+  background: transparent;
+}
+
+html.felix .mg-fg__list-row.is-selected:hover {
+  background: var(--mg-fg-page);
+}
+
+html.felix .mg-fg__list-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+html.felix .mg-fg__list-name {
+  color: var(--mg-fg-ink);
+  white-space: nowrap;
+}
+
+html.felix .mg-fg__list-bar-track {
+  flex: 1 1 0;
+  min-width: 12px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+html.felix .mg-fg__list-bar {
+  display: block;
+  height: 13px;
+  width: clamp(9px, calc(var(--mg-fg-ratio, 0) * 124px), 100%);
+  border-radius: 4px;
+  border: 1px solid transparent;
+  flex: none;
+}
+
+html.felix .mg-fg__list-bar--agent {
+  background: var(--mg-fg-agent-bg);
+  border-color: var(--mg-fg-agent-border);
+}
+
+html.felix .mg-fg__list-bar--agent.is-active-bar {
+  border-color: var(--mg-fg-ring);
+  box-shadow: inset 0 0 0 1px var(--mg-fg-ring);
+}
+
+html.felix .mg-fg__list-bar--model {
+  background: var(--mg-fg-model-bg);
+  border-color: var(--mg-fg-model-border);
+}
+
+html.felix .mg-fg__list-bar--model.is-active-bar {
+  border-color: var(--mg-fg-ring);
+}
+
+html.felix .mg-fg__list-bar--tool {
+  background: var(--mg-fg-tool-bg);
+  border-color: var(--mg-fg-tool-border);
+}
+
+html.felix .mg-fg__list-bar--tool.is-active-bar {
+  border-color: var(--mg-fg-tool-ink);
+}
+
+html.felix .mg-fg__list-bar--error {
+  background: var(--mg-fg-error-bg);
+  border-color: var(--mg-fg-error-border);
+}
+
+html.felix .mg-fg__list-metric {
+  flex: 0 0 auto;
+  min-width: 36px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mg-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+html.felix .mg-fg__empty-mobile {
+  padding: 20px 8px 24px;
+  text-align: center;
+  color: var(--mg-fg-muted);
+  font-size: 12.5px;
+}
+
+html.felix .mg-fg__empty-reset {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--mg-fg-border);
+  border-radius: 8px;
+  background: var(--mg-fg-card);
+  color: var(--mg-fg-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Mobile Span details bottom sheet */
+html.felix .mg-fg__sheet {
+  margin: 4px -14px 0;
+  padding: 10px 16px 18px;
+  background: var(--mg-fg-card);
+  border-top: 1px solid var(--mg-fg-border);
+  border-radius: 16px 16px 0 0;
+  box-shadow: var(--mg-fg-sheet-shadow);
+}
+
+html.felix .mg-fg__sheet-handle {
+  display: block;
+  width: 34px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--mg-fg-border);
+  margin: 0 auto 12px;
+}
+
+html.felix .mg-fg__sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+html.felix .mg-fg__sheet-title {
+  font-family: 'Plain', 'Saans', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--mg-fg-ink);
+}
+
+html.felix .mg-fg__sheet-close {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mg-fg-soft);
+  color: var(--mg-fg-muted);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+}
+
+html.felix .mg-fg__sheet-close:hover {
+  color: var(--mg-fg-ink);
+}
+
+html.felix .mg-fg__sheet-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+html.felix .mg-fg__sheet-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+html.felix .mg-fg__sheet-kind,
+html.felix .mg-fg__sheet-span-name {
+  font-family: 'Plain', 'Saans', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--mg-fg-ink);
+}
+
+html.felix .mg-fg__sheet-kind-muted {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mg-fg-muted);
+}
+
+html.felix .mg-fg__sheet-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.felix .mg-fg__sheet-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+html.felix .mg-fg__sheet-row dt,
+html.felix .mg-guide-preview .mg-fg__sheet-row dt {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mg-fg-muted);
+}
+
+html.felix .mg-fg__sheet-row dd,
+html.felix .mg-guide-preview .mg-fg__sheet-row dd {
+  font-family: 'Plain', 'Saans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mg-fg-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  html.felix .mg-fg__seg-btn {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* Give mobile preview cards clean breathing room at 375px viewport */
+@media (max-width: 480px) {
+  html.felix .mg-guide-frame:has(.mg-fg-lab) {
+    padding: 8px;
+  }
+
+  html.felix .VPDoc:has(.mg-fg-doc) {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "type": "ai-answer",
+  "meta": {
+    "eyebrow": "Margin · Assistant / Grounded response",
+    "title": "Team offsite research answer",
+    "subtitle": "Streamed response with source cards, interactive citation previews, stop/regenerate controls, feedback capture, and follow-up prompts."
+  },
+  "question": "Where should we hold the team offsite in Lisbon?",
+  "sources": [
+    {
+      "id": "src-1",
+      "name": "Wikipedia",
+      "title": "Wikipedia",
+      "subtitle": "The best areas for corporate events.",
+      "snippet": "Alfama – the oldest district of Lisbon, known for historic tiles, hillside viewpoints, and intimate team venues.",
+      "href": "https://en.wikipedia.org/wiki/Alfama",
+      "icon": "W",
+      "domain": "en.wikipedia.org"
+    },
+    {
+      "id": "src-2",
+      "name": "Visit Lisboa",
+      "title": "Visit Lisboa",
+      "subtitle": "Official tourism guide for the city.",
+      "snippet": "Parque das Nações offers modern riverside conference rooms, direct metro links, and spacious business hotels.",
+      "href": "https://www.visitlisboa.com",
+      "icon": "V",
+      "domain": "visitlisboa.com"
+    },
+    {
+      "id": "src-3",
+      "name": "Time Out",
+      "title": "Time Out",
+      "subtitle": "Top recommendations from local experts.",
+      "snippet": "Curated miradouros, private group dining rooms, and guided cultural team activities across central Lisbon.",
+      "href": "https://www.timeout.com/lisbon",
+      "icon": "T",
+      "domain": "timeout.com"
+    },
+    {
+      "id": "src-4",
+      "name": "Lisbon Venues",
+      "title": "Lisbon Venues",
+      "subtitle": "Verified spaces for 20–60 person offsites.",
+      "snippet": "Compared workshop room capacities, AV packages, and breakout lounges across Alfama, Chiado, and Oriente.",
+      "href": "https://example.com/lisbon-venues",
+      "icon": "L",
+      "domain": "lisbonvenues.example"
+    },
+    {
+      "id": "src-5",
+      "name": "Metro Lisboa",
+      "title": "Metro Lisboa",
+      "subtitle": "Airport transit times and rail links.",
+      "snippet": "Red Line trains connect Humberto Delgado Airport to Oriente in 10 minutes and downtown stations in 22 minutes.",
+      "href": "https://example.com/metro-lisboa",
+      "icon": "M",
+      "domain": "metrolisboa.example"
+    },
+    {
+      "id": "src-6",
+      "name": "Travel Desk",
+      "title": "Travel Desk",
+      "subtitle": "Seasonal weather and group logistics.",
+      "snippet": "Spring and early autumn bring mild 21°C afternoons suited for outdoor sessions and coastal excursions.",
+      "href": "https://example.com/travel-desk",
+      "icon": "D",
+      "domain": "traveldesk.example"
+    }
+  ],
+  "answer": "Based on the team's preferences for accessibility and local culture, **Alfama** stands out as a strong candidate. It offers a unique historic atmosphere. [1]\n\nAlternatively, **Parque das Nações** provides modern venues and excellent transport links. [2]\n\n- Close to the airport [5]\n- Scenic views [1,3]\n- Team building activities [3,4]",
+  "feedbackReasons": [
+    "Not accurate",
+    "Wrong source",
+    "Too long",
+    "Out of date"
+  ],
+  "followUps": [
+    "Best neighborhoods for teams",
+    "Budget per person",
+    "Venues near Alfama"
+  ],
+  "followUpAnswers": {
+    "Best neighborhoods for teams": {
+      "question": "Which Lisbon neighborhoods work best for a 30-person team?",
+      "answer": "For a 30-person group balancing workshops and walkable dinners, **Chiado** and **Príncipe Real** pair boutique meeting lofts with easy metro access. [2,4]\n\nIf direct airport arrival matters most, **Parque das Nações** keeps transit under 15 minutes with minimal hills. [5]\n\n- Walkable dinner options in Baixa and Chiado [3]\n- Flat riverfront hotels near Oriente station [2,5]\n- Quiet courtyard studios for full-day planning [4]",
+      "followUps": [
+        "Budget per person",
+        "Venues near Alfama",
+        "Airport transfer timing"
+      ]
+    },
+    "Budget per person": {
+      "question": "What is a realistic offsite budget per person in Lisbon?",
+      "answer": "Expect roughly **€1,150–€1,450 per person** for a three-night mid-season offsite excluding long-haul flights. [4,6]\n\nBooking venue day-delegate packages ahead of peak summer keeps catering and AV predictable. [4]\n\n- Boutique hotel (3 nights): €540–€720 [6]\n- Meeting space, coffee & lunch: €270–€360 [4]\n- Team dinners & local activities: €220–€300 [3]",
+      "followUps": [
+        "Best neighborhoods for teams",
+        "Venues near Alfama",
+        "Off-peak date savings"
+      ]
+    },
+    "Venues near Alfama": {
+      "question": "Which venues near Alfama fit workshops and breakout sessions?",
+      "answer": "Two heritage spaces on the edge of **Alfama** combine plenary rooms with Tagus river terraces while staying within a five-minute walk of Santa Apolónia rail links. [1,4]\n\nReserve dedicated breakout rooms early if your agenda splits into parallel tracks. [4]\n\n- Riverfront cloister hall for up to 50 people [4]\n- Rooftop terrace suited for evening showcases [1,3]\n- Direct tram and regional train access nearby [5]",
+      "followUps": [
+        "Best neighborhoods for teams",
+        "Budget per person",
+        "Where should we hold the team offsite in Lisbon?"
+      ]
+    }
+  }
+}

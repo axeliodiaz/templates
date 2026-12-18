@@ -311,3 +311,13 @@ export const WORKFLOW_RUN_TIMELINE_SCHEMA = [
   { field: 'runs', role: 'Ordered WorkflowRun records with unique id, label, optional subject, status (completed | running | needs-you | failed | scheduled), optional scheduled boolean, optional until timestamp, and phases[].' },
   { field: 'runs[].phases', role: 'Ordered phase segments with unique id, kind, label, start, optional end, status, and optional note.' },
 ]
+export const AI_ANSWER_SCHEMA = [
+  { field: 'type', role: 'Discriminator `ai-answer`.' },
+  { field: 'meta', role: 'Preview metadata: eyebrow, title, and subtitle.' },
+  { field: 'question', role: 'Primary user prompt rendered above the source cards.' },
+  { field: 'sources', role: 'Consulted sources with unique id, name, title, subtitle, snippet, optional href, icon, and domain.' },
+  { field: 'answer', role: 'Structured prose with blank-line paragraphs, "- " bullets, **bold**, and 1-based [n] / [n,m] citations.' },
+  { field: 'feedbackReasons', role: 'Selectable reason options shown when thumbs down opens the negative feedback panel.' },
+  { field: 'followUps', role: 'Clickable related questions rendered below the finished answer.' },
+  { field: 'followUpAnswers', role: 'Deterministic synthetic follow-up responses keyed by follow-up prompt text.' },
+]

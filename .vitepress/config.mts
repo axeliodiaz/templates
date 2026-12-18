@@ -402,6 +402,7 @@ export default defineConfig({
               { text: 'Agent Router', link: '/margin/agent-router' },
               { text: 'Agent steering', link: '/margin/agent-steering' },
               { text: 'Agent toasts', link: '/margin/agent-toasts' },
+              { text: 'AI answer', link: '/margin/ai-answer' },
               { text: 'Approval gates', link: '/margin/approval-gates' },
               { text: 'Autonomy dial', link: '/margin/autonomy-dial' },
               { text: 'Calendar', link: '/margin/calendar' },
@@ -641,6 +642,7 @@ export default defineConfig({
         { text: 'Charts', link: '/felix/components/charts', items: [{ text: 'All charts', link: '/felix/components/charts', collapsed: false, items: [{ text: 'Trends over time', link: '/felix/components/charts#trends-over-time' }, { text: 'Comparison', link: '/felix/components/charts#comparison' }, { text: 'Parts of a whole', link: '/felix/components/charts#parts-of-a-whole' }, { text: 'Distribution and relationships', link: '/felix/components/charts#distribution-and-relationships' }, { text: 'Activity and time grids', link: '/felix/components/charts#activity-and-time-grids' }, { text: 'KPIs and progress', link: '/felix/components/charts#kpis-and-progress' }, { text: 'Flows and funnels', link: '/felix/components/charts#flows-and-funnels' }, { text: 'Graphs and flows', link: '/felix/components/charts#graphs-and-flows' }] }] },
         { text: 'Examples', collapsed: false, items: [
             { text: 'Agent crew', link: '/felix/agent-crew' },
+            { text: 'Agent Flame Graph', link: '/felix/agent-flame-graph' },
             { text: 'Agent orchestration', link: '/felix/agent-orchestration' },
             { text: 'Agent toasts', link: '/felix/agent-toasts' },
             { text: 'AP dashboard', link: '/felix/ap-dashboard' },
