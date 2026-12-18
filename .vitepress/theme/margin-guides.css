@@ -191,3 +191,40 @@ html[data-tpl='margin'] .vp-doc div[class*='language-'] {
 html[data-tpl='margin'].tpl-dark .vp-doc div[class*='language-'] {
   --vp-code-block-bg: var(--tpl-bg-alt, #242833);
 }
+
+/* Margin dashboard module snippets embedded inside MarginGuidePreview */
+.mg-guide-preview .margin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.mg-guide-preview .margin .mg-profile .mg-ghost {
+  margin-left: auto;
+}
+.mg-guide-preview .margin small {
+  font-size: var(--mg-fs-sm);
+}
+.mg-guide-preview .margin table {
+  display: table;
+}
+html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin table tr,
+html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin table tr:nth-child(2n),
+html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin table th,
+html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin table td {
+  background: transparent;
+}
+html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin table tr {
+  border-top: 0;
+}
+html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin table th {
+  color: var(--mg-muted);
+}
+html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin table td {
+  vertical-align: middle;
+}
