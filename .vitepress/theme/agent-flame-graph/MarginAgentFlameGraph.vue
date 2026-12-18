@@ -12,6 +12,7 @@ import {
   fmtTokens,
   getSpanAncestors,
   matchesSpanQuery,
+  spanHasChildren,
 } from './flame-graph-data.mjs'
 
 const props = defineProps({
@@ -24,6 +25,7 @@ const props = defineProps({
 const activeMode = ref(FLAME_MODES.some((m) => m.id === props.initialMode) ? props.initialMode : 'time')
 const searchQuery = ref('')
 const selectedId = ref(props.definition?.run?.defaultSelectedId ?? 'orchestrator')
+const zoomId = ref(null)
 const hoveredId = ref(null)
 const hasUserNavigated = ref(false)
 const sheetOpen = ref(true)
@@ -38,7 +40,9 @@ onMounted(() => {
 })
 
 const run = computed(() => props.definition?.run ?? FLAME_GRAPH_DEF.run)
-const layoutData = computed(() => computeFlameLayout(props.definition, activeMode.value))
+const layoutData = computed(() =>
+  computeFlameLayout(props.definition, activeMode.value, zoomId.value),
+)
 
 const activeSpan = computed(() => {
   const id = hoveredId.value ?? selectedId.value
@@ -70,20 +74,17 @@ const mobileRows = computed(() => {
 
 const breadcrumbs = computed(() => {
   const items = [{ id: '__root__', label: 'Run', spanId: run.value.defaultSelectedId }]
-  if (!hasUserNavigated.value && Array.isArray(run.value.defaultBreadcrumbIds)) {
-    for (const id of run.value.defaultBreadcrumbIds) {
-      const span = layoutData.value.byId.get(id)
-      if (span) items.push({ id: span.id, label: span.name, spanId: span.id })
-    }
-    return items
-  }
-  const chain = getSpanAncestors(props.definition, selectedId.value)
+  const trailId =
+    zoomId.value ??
+    (hasUserNavigated.value ? selectedId.value : run.value.defaultSelectedId)
+  const chain = getSpanAncestors(props.definition, trailId)
   for (const span of chain) {
-    if (span.parentId === null && chain.length > 1) continue
     items.push({ id: span.id, label: span.name, spanId: span.id })
   }
   return items
 })
+
+const showZoomHint = computed(() => !zoomId.value && !hasQuery.value)
 
 const activeIsRootDefault = computed(() => activeSpan.value?.id === run.value.defaultSelectedId)
 
@@ -93,7 +94,24 @@ const detailHeading = computed(() => {
   return `${fmtKindLabel(s.kind)} · ${fmtStatusLabel(s.status)}`
 })
 
+function zoomOutOne() {
+  if (!zoomId.value) return
+  const current = props.definition?.spans?.find((s) => s.id === zoomId.value)
+  const parentId = current?.parentId ?? null
+  zoomId.value = parentId
+  if (parentId) selectedId.value = parentId
+  else {
+    selectedId.value = run.value.defaultSelectedId
+    hasUserNavigated.value = false
+  }
+}
+
 function selectSpan(spanId, openSheet = true) {
+  if (zoomId.value === spanId) {
+    zoomOutOne()
+  } else if (spanHasChildren(props.definition, spanId)) {
+    zoomId.value = spanId
+  }
   selectedId.value = spanId
   hasUserNavigated.value = true
   if (openSheet) sheetOpen.value = true
@@ -101,12 +119,23 @@ function selectSpan(spanId, openSheet = true) {
 
 function selectBreadcrumb(crumb) {
   if (crumb.id === '__root__') {
+    zoomId.value = null
     selectedId.value = run.value.defaultSelectedId
     hasUserNavigated.value = false
     sheetOpen.value = true
     return
   }
-  selectSpan(crumb.spanId, true)
+  zoomId.value = crumb.spanId
+  selectedId.value = crumb.spanId
+  hasUserNavigated.value = true
+  sheetOpen.value = true
+}
+
+function onFlameKeydown(event) {
+  if (event.key === 'Escape' && zoomId.value) {
+    event.preventDefault()
+    zoomOutOne()
+  }
 }
 
 function setMode(modeId) {
@@ -139,6 +168,10 @@ function isRunningHighlight(span) {
   if (!hasUserNavigated.value && span.id === run.value.defaultSelectedId) return true
   return false
 }
+
+function isErrorSpan(span) {
+  return span.status === 'error' || span.status === 'failed'
+}
 </script>
 
 <template>
@@ -154,6 +187,7 @@ function isRunningHighlight(span) {
       class="mg-fg"
       :class="{ 'mg-fg--motion-off': !motion || reducedMotion }"
       aria-label="Agent flame graph"
+      @keydown="onFlameKeydown"
     >
       <!-- Header -->
       <header class="mg-fg__header">
@@ -193,13 +227,23 @@ function isRunningHighlight(span) {
             <button
               type="button"
               class="mg-fg__crumb"
-              :class="{ 'is-current': idx === breadcrumbs.length - 1 }"
+              :class="{ 'is-current': idx === breadcrumbs.length - 1, 'mg-fg__crumb--root': idx === 0 }"
               :aria-current="idx === breadcrumbs.length - 1 ? 'location' : undefined"
               @click="selectBreadcrumb(crumb)"
             >
+              <svg
+                v-if="idx === 0"
+                class="mg-fg__crumb-play"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M5.5 4.2v7.6L12 8 5.5 4.2z" />
+              </svg>
               {{ crumb.label }}
             </button>
           </template>
+          <span v-if="showZoomHint" class="mg-fg__zoom-hint">Click a block to zoom in</span>
         </nav>
 
         <div class="mg-fg__search">
@@ -219,7 +263,7 @@ function isRunningHighlight(span) {
             v-model="searchQuery"
             type="search"
             class="mg-fg__search-input"
-            placeholder="Search spans..."
+            placeholder="Search"
             aria-label="Search spans"
           />
           <button
@@ -262,7 +306,8 @@ function isRunningHighlight(span) {
         </div>
 
         <!-- Flame Canvas -->
-        <div class="mg-fg__canvas">
+        <div class="mg-fg__canvas-wrap">
+        <div class="mg-fg__canvas" tabindex="0" aria-label="Flame graph spans. Click a block to zoom in.">
           <!-- Subtle vertical gridlines -->
           <div class="mg-fg__grid" aria-hidden="true">
             <span
@@ -300,10 +345,11 @@ function isRunningHighlight(span) {
                   `mg-fg__block--${span.kind}`,
                   `mg-fg__block--${span.density}`,
                   {
-                    'is-running': span.status === 'running' && span.depth === 0,
+                    'is-running': span.status === 'running' && span.relDepth === 0,
                     'is-selected': isRunningHighlight(span),
                     'is-dimmed': hasQuery && !matchedIds.has(span.id),
                     'is-match': hasQuery && matchedIds.has(span.id),
+                    'mg-fg__block--error': isErrorSpan(span),
                   },
                 ]"
                 :style="blockStyle(span)"
@@ -420,6 +466,7 @@ function isRunningHighlight(span) {
             No spans match “{{ queryTrimmed }}”.
           </p>
         </div>
+        </div>
       </section>
 
       <!-- MOBILE INDENTED LIST + BOTTOM SHEET -->
@@ -430,7 +477,7 @@ function isRunningHighlight(span) {
               type="button"
               class="mg-fg__list-row"
               :class="{ 'is-selected': selectedId === span.id }"
-              :style="{ '--mg-fg-depth': span.depth }"
+              :style="{ '--mg-fg-depth': span.relDepth ?? span.depth }"
               :aria-label="spanAriaLabel(span)"
               :aria-pressed="selectedId === span.id"
               @click="selectSpan(span.id, true)"
@@ -488,7 +535,10 @@ function isRunningHighlight(span) {
                   class="mg-fg__list-bar"
                   :class="[
                     `mg-fg__list-bar--${span.kind}`,
-                    { 'is-active-bar': isRunningHighlight(span) },
+                    {
+                      'is-active-bar': isRunningHighlight(span),
+                      'mg-fg__list-bar--error': isErrorSpan(span),
+                    },
                   ]"
                   :style="mobileBarStyle(span)"
                 />

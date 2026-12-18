@@ -12,6 +12,7 @@ import {
   fmtTokens,
   getSpanAncestors,
   matchesSpanQuery,
+  spanHasChildren,
 } from './flame-graph-layout.mjs'
 
 export const FLAME_GRAPH_DEF = def
@@ -27,4 +28,5 @@ export {
   fmtTokens,
   getSpanAncestors,
   matchesSpanQuery,
+  spanHasChildren,
 }
