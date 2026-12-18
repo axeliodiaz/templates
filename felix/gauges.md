@@ -29,6 +29,6 @@ Composable SVG gauges based on Gauge UI (https://gauge-ui.dev, shown at https://
 
 ## Trading panel
 
-Big balance, an open position with entry, take-profit and liquidation levels, a leverage multiplier and an equity curve. Switch market, side and range, pause the live ticks, close or reopen the position. It reads this template's theme tokens, and motion stops with reduced motion. Fictitious paper account.
+pageClass: margin-scoped-guide
 
 <TradingPanel />

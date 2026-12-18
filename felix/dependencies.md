@@ -2,7 +2,7 @@
 import DependencyGraph from '../.vitepress/theme/DependencyGraph.vue'
 </script>
 
-# Dependency graph (Felix)
+# Dependency graph
 
 A task dependency graph in the Felix design language: linen surfaces, turquoise for the active chain, and the existing light and dark toggle. Inspired by the module graph in [this post](https://x.com/_overment/status/2106102411051888770): a top-down layout, many colored links grouped by type, hover to trace a chain, and a side panel with details. Reinterpreted for task dependencies, not a copy. All names and data are fictitious.
 
@@ -10,7 +10,7 @@ It complements the dependency flowchart in [Graphs](/felix/components/charts#gra
 
 ## Product launch
 
-Eleven tasks across design, engineering and marketing. Hover or select a card to light up its chain. Press **Start task** and **Mark done** in the inspector to watch blocked cards unlock. Turn on **Critical path** to see the longest chain of blocking work. These are local UI demonstrations, not connected project data.
+pageClass: margin-scoped-guide const usage = '<DependencyGraph scenario="launch" />'
 
 <DependencyGraph scenario="launch" />
 

@@ -69,7 +69,9 @@
     "test:agent-toasts-contrast": "node tests/agent-toasts-contrast.cjs",
     "test:agent-toasts": "node tests/agent-toasts.cjs",
     "test:agent-toasts-interaction": "node tests/agent-toasts-interaction.cjs",
-    "test:agent-toasts-motion": "node tests/agent-toasts-motion.cjs"
+    "test:agent-toasts-motion": "node tests/agent-toasts-motion.cjs",
+    "test:felix-margin-modules-parity": "node tests/felix-margin-modules-parity.cjs",
+    "test:felix-margin-modules": "node tests/felix-margin-modules.cjs"
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
