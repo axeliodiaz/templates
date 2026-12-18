@@ -13,7 +13,7 @@ A horizontal decision graph for a queue of agent choices, in the Felix design la
 
 ## Live queue
 
-Three decisions are waiting. The agent's pick is already open so its next column is visible. Hover or focus an option to dim its siblings and reveal its branch. Click, press Enter, or press its number to commit. A leaf shows **Approved · running**, then the queue steps forward. **Other…** asks for a free-text instruction.
+pageClass: margin-scoped-guide const usage = '<DecisionTree :decisions="sampleDecisions" />'
 
 <DecisionTree :decisions="sampleDecisions" show-log />
 

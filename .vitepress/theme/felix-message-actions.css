@@ -1,0 +1,70 @@
+/* Felix skin — message-actions (from Margin; edit via scripts/generate-felix-margin-modules.mjs) */
+html.felix .mg-ma {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  color: var(--ink, #082422);
+  text-align: left;
+}
+html.felix .mg-ma *,
+html.felix .mg-ma-demo__composer { box-sizing: border-box; min-width: 0; }
+html.felix .mg-ma__session,
+html.felix .mg-ma__author,
+html.felix .mg-ma__code-head,
+html.felix .mg-ma__actions,
+html.felix .mg-ma__feedback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+html.felix .mg-ma__session { justify-content: space-between; margin-bottom: 20px; }
+html.felix .mg-ma__session h3 { margin: 4px 0; font-size: 22px; letter-spacing: -0.02em; }
+html.felix .mg-ma__eyebrow { margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+html.felix .mg-ma__muted,
+html.felix .mg-ma__footnote { color: var(--muted); font-size: 12px; margin: 4px 0; }
+html.felix .mg-ma__badge { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; }
+html.felix .mg-ma__message { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+html.felix .mg-ma__author { font-size: 13px; }
+html.felix .mg-ma__author > :last-child { margin-left: auto; }
+html.felix .mg-ma__avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--soft); font-weight: 700; }
+html.felix .mg-ma__body { margin: 20px 0; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+html.felix .mg-ma__code { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; }
+html.felix .mg-ma__code-head { justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12px; }
+html.felix .mg-ma__code-head strong { overflow-wrap: anywhere; }
+html.felix .mg-ma__language { display: block; color: var(--muted); font-size: 11px; }
+html.felix .mg-ma pre { margin: 0; padding: 18px; overflow: auto; max-height: 420px; background: transparent; color: var(--ink); line-height: 1.65; font-size: 12px; white-space: pre; }
+html.felix .mg-ma pre code { padding: 0; background: transparent; color: inherit; font: inherit; font-family: var(--vp-font-family-mono, monospace); }
+html.felix .mg-ma button {
+  min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer;
+  transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease;
+}
+html.felix .mg-ma button:hover,
+html.felix .mg-ma button[aria-pressed='true'] { border-color: #0f8c8b; background: var(--soft); }
+html.felix .mg-ma .mg-ma__primary { margin-left: auto; background: var(--ink); color: var(--surface); }
+html.felix .mg-ma .mg-ma__expand { width: 100%; border-radius: 0; border-width: 1px 0 0; background: transparent; }
+html.felix .mg-ma__actions { margin-top: 18px; gap: 8px; }
+html.felix .mg-ma__feedback { gap: 4px; }
+html.felix .mg-ma button:disabled { opacity: 0.5; cursor: not-allowed; }
+html.felix .mg-ma button:focus-visible,
+html.felix .mg-ma pre:focus-visible,
+html.felix .mg-ma-demo__composer textarea:focus-visible { outline: 2px solid #0f8c8b; outline-offset: 3px; }
+html.felix .mg-ma__notice { margin: 16px 0 8px; font-size: 13px; }
+html.felix .mg-ma-demo__composer { display: grid; gap: 8px; width: min(100%, 900px); margin: 20px auto 0; color: var(--muted); font-size: 12px; }
+html.felix .mg-ma-demo__composer textarea { width: 100%; resize: vertical; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--surface); color: var(--ink); font: inherit; }
+@media (max-width: 560px) {
+  html.felix .mg-ma__message { padding: 14px; }
+  html.felix .mg-ma__actions { align-items: stretch; flex-direction: column; }
+  html.felix .mg-ma .mg-ma__primary { margin-left: 0; }
+  html.felix .mg-ma__feedback > button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.felix .mg-ma button { transition: none; }
+}
+/* Keep preview text independent of the surrounding VitePress prose palette. */
+html.felix section.mg-ma :is(h3, p, strong) { color: var(--ink); }
+html.felix .mg-ma .mg-ma__eyebrow,
+html.felix .mg-ma .mg-ma__muted,
+html.felix .mg-ma .mg-ma__footnote { color: var(--muted); }
+html.felix .mg-ma button.mg-ma__primary,
+html.felix .mg-ma button.mg-ma__primary:hover { background: var(--ink); color: var(--surface); -webkit-text-fill-color: currentColor; }

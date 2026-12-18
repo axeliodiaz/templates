@@ -1,0 +1,359 @@
+/* Felix skin — prompt-library (from Margin; edit via scripts/generate-felix-margin-modules.mjs) */
+html.felix .mg-pl {
+  --mg-pl-bg: var(--surface, #fff);
+  --mg-pl-page: var(--bg, #fefcf9);
+  --mg-pl-ink: var(--ink, #082422);
+  --mg-pl-muted: var(--muted, #636158);
+  --mg-pl-chip-ink: #5d6470;
+  --mg-pl-line: var(--line, #cfcabf);
+  --mg-pl-soft: var(--soft, #efebe7);
+  --mg-pl-accent: #0f8c8b;
+  --mg-pl-accent-soft: color-mix(in srgb, #0f8c8b 14%, var(--surface, #fff));
+  width: min(100%, 980px);
+  margin: 0 auto;
+  color: var(--mg-pl-ink);
+  text-align: left;
+}
+
+html.felix .mg-pl *,
+html.felix .mg-pl *::before,
+html.felix .mg-pl *::after {
+  box-sizing: border-box;
+}
+
+html.felix .mg-pl__top,
+html.felix .mg-pl__panel,
+html.felix .mg-pl__card {
+  background: var(--mg-pl-bg);
+  border: 1px solid var(--mg-pl-line);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(28, 32, 44, 0.06);
+}
+
+html.felix .mg-pl__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+html.felix .mg-pl__eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mg-pl-muted);
+}
+
+html.felix .mg-pl__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+html.felix .mg-pl__subtitle {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  color: var(--mg-pl-muted);
+  line-height: 1.5;
+}
+
+html.felix .mg-pl__summary {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 108px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--mg-pl-soft);
+  color: var(--mg-pl-ink);
+}
+
+html.felix .mg-pl__summary strong {
+  font-size: 28px;
+  line-height: 1;
+}
+
+html.felix .mg-pl__summary span {
+  font-size: 12px;
+  color: var(--mg-pl-muted);
+}
+
+html.felix .mg-pl__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+html.felix .mg-pl__filter,
+html.felix .mg-pl__btn,
+html.felix .mg-pl__card {
+  transition:
+    transform var(--motion-duration) ease,
+    background-color var(--motion-duration) ease,
+    border-color var(--motion-duration) ease,
+    box-shadow var(--motion-duration) ease,
+    color var(--motion-duration) ease;
+}
+
+html.felix .mg-pl__filter,
+html.felix .mg-pl__btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--mg-pl-line);
+  background: var(--mg-pl-bg);
+  color: var(--mg-pl-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html.felix .mg-pl__filter.is-active,
+html.felix .mg-pl__filter:hover,
+html.felix .mg-pl__card.is-active {
+  border-color: var(--mg-pl-accent);
+  background: var(--mg-pl-accent-soft);
+}
+
+html.felix .mg-pl__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+html.felix .mg-pl__rail {
+  display: grid;
+  gap: 12px;
+}
+
+html.felix .mg-pl__card {
+  width: 100%;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+html.felix .mg-pl__card:hover {
+  transform: translateY(-2px);
+}
+
+html.felix .mg-pl__card-top,
+html.felix .mg-pl__panel-head,
+html.felix .mg-pl__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+html.felix .mg-pl__card-top {
+  margin-bottom: 10px;
+}
+
+html.felix .mg-pl__card-category,
+html.felix .mg-pl__card-model,
+html.felix .mg-pl__kbd,
+html.felix .mg-pl__count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--mg-pl-soft);
+  color: var(--mg-pl-chip-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html.felix .mg-guide-preview.lab-dark .mg-pl {
+  --mg-pl-chip-ink: var(--mg-pl-muted);
+}
+
+html.felix .mg-pl__card strong,
+html.felix .mg-pl__panel h4 {
+  display: block;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+html.felix .mg-pl__card p {
+  margin: 8px 0 0;
+  color: var(--mg-pl-muted);
+  line-height: 1.45;
+}
+
+html.felix .mg-pl__card small,
+html.felix .mg-pl__field small,
+html.felix .mg-pl__footnote,
+html.felix .mg-pl__notice {
+  color: var(--mg-pl-muted);
+}
+
+html.felix .mg-pl__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 10px;
+}
+
+html.felix .mg-pl__chips span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--mg-pl-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html.felix .mg-pl__composer {
+  display: grid;
+  gap: 16px;
+}
+
+html.felix .mg-pl__panel {
+  padding: 16px;
+}
+
+html.felix .mg-pl__fields {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+html.felix .mg-pl__field {
+  display: grid;
+  gap: 6px;
+}
+
+html.felix .mg-pl__field span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html.felix .mg-pl__field strong {
+  color: #b84d6f;
+}
+
+html.felix .mg-pl__field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--mg-pl-line);
+  border-radius: 12px;
+  background: var(--mg-pl-bg);
+  color: var(--mg-pl-ink);
+  font: inherit;
+}
+
+html.felix .mg-pl__field input:focus-visible,
+html.felix .mg-pl__filter:focus-visible,
+html.felix .mg-pl__btn:focus-visible,
+html.felix .mg-pl__card:focus-visible {
+  outline: 2px solid #0f8c8b;
+  outline-offset: 3px;
+}
+
+html.felix .mg-pl__validation {
+  margin: 14px 0 0;
+  color: #9a1c32;
+  font-size: 13px;
+}
+
+html.felix .mg-pl__validation--ok {
+  color: #146c3a;
+}
+
+html.felix .mg-pl__preview {
+  margin: 14px 0 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--mg-pl-soft);
+  color: var(--mg-pl-ink);
+  overflow: auto;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+html.felix .mg-pl__actions {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+html.felix .mg-pl__btn {
+  justify-content: center;
+}
+
+html.felix .mg-pl__btn--primary {
+  background: var(--mg-pl-accent);
+  border-color: var(--mg-pl-accent);
+  color: #0f1528;
+}
+
+html.felix .mg-pl__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+html.felix .mg-pl__footnote {
+  margin: 12px 0 0;
+  line-height: 1.45;
+}
+
+html.felix .mg-pl__footnote kbd {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 7px;
+  border-radius: 8px;
+  border: 1px solid var(--mg-pl-line);
+  background: var(--mg-pl-bg);
+  font: inherit;
+  font-size: 11px;
+}
+
+html.felix .mg-pl__notice {
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  html.felix .mg-pl__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  html.felix .mg-pl__top {
+    flex-direction: column;
+  }
+
+  html.felix .mg-pl__summary {
+    place-items: start;
+    min-width: 0;
+  }
+
+  html.felix .mg-pl__actions {
+    flex-direction: column;
+  }
+
+  html.felix .mg-pl__btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.felix .mg-pl__filter,
+  html.felix .mg-pl__btn,
+  html.felix .mg-pl__card {
+    transition: none;
+  }
+
+  html.felix .mg-pl__card:hover {
+    transform: none;
+  }
+}

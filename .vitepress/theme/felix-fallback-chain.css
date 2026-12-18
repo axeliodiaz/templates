@@ -1,0 +1,88 @@
+/* Felix skin — fallback-chain (from Margin; edit via scripts/generate-felix-margin-modules.mjs) */
+html.felix .mg-fc {
+  --fc-surface: var(--surface, #fff);
+  --fc-ink: var(--ink, #082422);
+  --fc-muted: var(--muted, #636158);
+  --fc-line: var(--line, #cfcabf);
+  --fc-soft: var(--soft, #efebe7);
+  --fc-accent: #0f8c8b;
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--fc-line);
+  border-radius: 20px;
+  background: var(--fc-surface);
+  color: var(--fc-ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+html.felix .mg-fc *,
+html.felix .mg-fc *::before,
+html.felix .mg-fc *::after { box-sizing: border-box; }
+html.felix .mg-fc__header,
+html.felix .mg-fc__controls,
+html.felix .mg-fc__outcome { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+html.felix .mg-fc h3 { margin: 0; font-size: 26px; letter-spacing: -.03em; }
+html.felix .mg-fc h4 { margin: 6px 0 12px; font-size: 19px; }
+html.felix .mg-fc p { margin: 8px 0 0; line-height: 1.6; }
+html.felix .mg-fc .mg-fc__eyebrow { margin: 0 0 6px; color: var(--fc-muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+html.felix .mg-fc__badge { padding: 7px 10px; border-radius: 8px; background: var(--fc-soft); font-size: 11px; }
+html.felix .mg-fc__run { display: grid; gap: 4px; margin: 22px 0; padding-left: 14px; border-left: 3px solid var(--fc-accent); }
+html.felix .mg-fc__run span,
+html.felix .mg-fc__run small { color: var(--fc-muted); }
+html.felix .mg-fc__controls { flex-wrap: wrap; justify-content: flex-start; align-items: end; }
+html.felix .mg-fc label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; }
+html.felix .mg-fc button,
+html.felix .mg-fc select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--fc-line);
+  border-radius: 10px;
+  background: var(--fc-surface);
+  color: var(--fc-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease;
+}
+html.felix .mg-fc button:hover { border-color: var(--fc-accent); }
+html.felix .mg-fc button:focus-visible,
+html.felix .mg-fc select:focus-visible { outline: 2px solid #0f8c8b; outline-offset: 3px; }
+html.felix .mg-fc button:disabled { opacity: .6; cursor: not-allowed; }
+html.felix .mg-fc .mg-fc__primary { background: var(--fc-accent); border-color: var(--fc-accent); color: #0f1528; font-weight: 600; }
+html.felix .mg-fc__layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; margin: 24px 0; }
+html.felix .mg-fc .mg-fc__chain { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+html.felix .mg-fc__chain li { margin: 0; min-width: 0; }
+html.felix .mg-fc .mg-fc__stage { display: flex; align-items: center; gap: 12px; width: 100%; height: 100%; padding: 16px 12px; text-align: left; }
+html.felix .mg-fc__stage[aria-pressed='true'] { border-color: var(--fc-accent); background: color-mix(in srgb, var(--fc-accent) 10%, var(--fc-surface)); }
+html.felix .mg-fc__number { align-self: flex-start; color: var(--fc-muted); font: 12px monospace; padding-top: 4px; }
+html.felix .mg-fc__stage-copy { flex: 1; min-width: 0; display: grid; gap: 5px; }
+html.felix .mg-fc__stage-copy small,
+html.felix .mg-fc__stage-copy > span { color: var(--fc-muted); font-size: 11px; }
+html.felix .mg-fc__status { border: 1px solid var(--fc-line); border-radius: 6px; padding: 3px 7px; font: 11px monospace; }
+html.felix .mg-fc__chain [data-status='success'] .mg-fc__status { border-color: #549d7b; }
+html.felix .mg-fc__chain [data-status='failed'] .mg-fc__status,
+html.felix .mg-fc__chain [data-status='blocked'] .mg-fc__status,
+html.felix .mg-fc__chain [data-status='stopped'] .mg-fc__status { border-color: #cf8674; }
+html.felix .mg-fc__detail { min-width: 0; padding: 20px; border-radius: 14px; background: var(--fc-soft); }
+html.felix .mg-fc__detail ul { padding-left: 20px; margin: 14px 0; font-size: 13px; }
+html.felix .mg-fc__boundary { padding-top: 14px; border-top: 1px solid var(--fc-line); font-size: 12px; }
+html.felix .mg-fc__outcome { padding: 16px; border: 1px solid var(--fc-line); border-radius: 12px; }
+html.felix .mg-fc__outcome[data-stopped='true'] { border-color: #cf8674; }
+html.felix .mg-fc__outcome p,
+html.felix .mg-fc__footnote { color: var(--fc-muted); font-size: 12px; }
+@media (max-width: 860px) {
+  html.felix .mg-fc__layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  html.felix .mg-fc { padding: 16px; }
+  html.felix .mg-fc__header,
+  html.felix .mg-fc__controls,
+  html.felix .mg-fc__outcome { flex-direction: column; align-items: stretch; }
+  html.felix .mg-fc .mg-fc__stage { flex-wrap: wrap; }
+  html.felix .mg-fc__badge { align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.felix .mg-fc button,
+  html.felix .mg-fc select { transition: none; }
+}

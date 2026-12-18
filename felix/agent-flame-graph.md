@@ -8,7 +8,7 @@ import FelixAgentFlameGraphDoc from '../.vitepress/theme/agent-flame-graph/Felix
 
 # Agent Flame Graph
 
-Examples module for multi-agent execution tracing in the Felix design language. An orchestrator span sits on the top row, subagents run across the time axis underneath, and nested model and tool calls show duration, tokens, and cost.
+Examples module for multi-agent execution tracing. An orchestrator span sits on the top row, subagents run across the time axis underneath, and nested model and tool calls show duration, tokens, and cost.
 
 <FelixAgentFlameGraphDoc />
 

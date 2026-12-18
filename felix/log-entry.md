@@ -8,7 +8,7 @@ import QanunLog from '../.vitepress/theme/QanunLog.vue'
 
 # Log an entry
 
-A quick health log based on the Qanun concept (https://x.com/imimran04/status/2106997312346329287): tabs for water, mood, weight and meal photo, a weight ruler you drag or move with the arrow keys, a Kg and lb switch with the goal, a Save button and a list of today's logs you can delete. Themed for Felix. Save adds a row to the list; the trash button removes it. The new row animates in with Motion and stays still with reduced motion. Fictitious data.
+pageClass: margin-scoped-guide const usage = '<QanunLog theme="margin" />'
 
 <QanunLog theme="felix" />
 

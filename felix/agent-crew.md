@@ -9,7 +9,7 @@ import AgentCrew from '../.vitepress/theme/agent-crew/AgentCrew.vue'
 
 # Agent crew
 
-Watch a persistent agent crew in the Felix language: linen surfaces, quiet rounded cards, and tree connectors with handoff pulses. Switch the Felix theme to compare light and dark shells.
+pageClass: margin-scoped-guide
 
 <AgentCrew theme="felix" title="Felix synthetic crew" />
 

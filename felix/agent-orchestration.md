@@ -7,9 +7,9 @@ pageClass: orch-page
 import AgentOrchestration from '../.vitepress/theme/agent-orchestration/AgentOrchestration.vue'
 </script>
 
-# Agent orchestration
+# Agent orchestration (Margin)
 
-Observe a multi-agent run without leaving the Felix language: linen surfaces, slate text, turquoise focus, quiet rounded cards. Switch the Felix theme to inspect both variants.
+pageClass: orch-page
 
 <AgentOrchestration theme="felix" />
 
