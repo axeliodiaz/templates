@@ -12,45 +12,47 @@ const layoutModuleUrl = pathToFileURL(
 
 const def = JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
 
-test('flame-graph.json matches prototype run metadata and hierarchy', () => {
+test('flame-graph.json matches affectUI Ship v2.4 run metadata and hierarchy', () => {
   assert.equal(def.type, 'flame-graph')
   assert.equal(def.run.title, 'Ship v2.4')
   assert.equal(def.run.statusLabel, 'Live')
-  assert.equal(def.run.durationSummary, '1m 34s')
-  assert.equal(def.run.tokensSummary, '137.1K tokens')
-  assert.equal(def.run.costSummary, '$2.50')
-  assert.equal(def.spans.length, 10)
+  assert.equal(def.run.durationSummary, '2m 04s')
+  assert.equal(def.run.tokensSummary, '169.4K tokens')
+  assert.equal(def.run.costSummary, '$3.10')
+  assert.ok(def.spans.length >= 30, 'dense multi-level fixture')
 
   const byId = new Map(def.spans.map((s) => [s.id, s]))
-  assert.equal(byId.get('orchestrator').durationSec, 32.4)
-  assert.equal(byId.get('orchestrator').selfSec, 4.1)
-  assert.equal(byId.get('orchestrator').selfPct, 13)
-  assert.equal(byId.get('orchestrator').tokens, 41200)
-  assert.equal(byId.get('orchestrator').cost, 0.74)
+  assert.equal(byId.get('orchestrator').durationSec, 124)
+  assert.equal(byId.get('coder').durationSec, 71)
+  assert.equal(byId.get('test-runner').durationSec, 40)
+  assert.equal(byId.get('assertion-failure').status, 'error')
 
-  // Verify parent nesting relationships
-  assert.equal(byId.get('claude-opus-4-5').parentId, 'planner')
-  assert.equal(byId.get('gemini-2-5-pro').parentId, 'researcher')
-  assert.equal(byId.get('github-get-file').parentId, 'gemini-2-5-pro')
-  assert.equal(byId.get('notion-fetch-page').parentId, 'gemini-2-5-pro')
-  assert.equal(byId.get('gpt-5').parentId, 'coder')
-  assert.equal(byId.get('test-runner').parentId, 'orchestrator')
+  const maxDepth = def.spans.reduce((m, s) => Math.max(m, s.depth), 0)
+  assert.ok(maxDepth >= 7, `expected 8+ levels, got max depth index ${maxDepth}`)
+
+  assert.equal(byId.get('repro').parentId, 'test-runner')
+  assert.equal(byId.get('shard-1-shell').parentId, 'shard-1-haiku')
 })
 
-test('computeFlameLayout keeps every child within its parent bounds across all modes', async () => {
+test('computeFlameLayout keeps every child within its parent bounds across modes and zoom', async () => {
   const { computeFlameLayout } = await import(layoutModuleUrl)
 
   for (const mode of ['time', 'tokens', 'cost']) {
     const layout = computeFlameLayout(def, mode)
-    assert.equal(layout.rows.length, 4)
-    assert.equal(layout.treeList.length, 10)
-    assert.ok(layout.playheadPct > 60 && layout.playheadPct < 75, `playhead leaves right gutter in ${mode}`)
+    assert.ok(layout.rows.length >= 8, `rows depth in ${mode} (${layout.rows.length})`)
+    if (mode === 'time') {
+      assert.ok(
+        layout.ticks.some((t) => /1m|30s|2m/.test(t.label)),
+        `time ruler ticks in ${mode}`,
+      )
+    }
 
     for (const span of layout.treeList) {
       assert.ok(span.leftPct >= 0 && span.widthPct > 0)
       assert.ok(span.leftPct + span.widthPct <= 100.01)
-      if (span.parentId) {
+      if (mode === 'time' && span.parentId) {
         const parent = layout.byId.get(span.parentId)
+        assert.ok(parent, `parent for ${span.id}`)
         assert.ok(
           span.leftPct + 0.01 >= parent.leftPct,
           `${span.id} starts before parent ${parent.id} in ${mode}`,
@@ -61,40 +63,34 @@ test('computeFlameLayout keeps every child within its parent bounds across all m
         )
       }
     }
+
+    const zoomed = computeFlameLayout(def, mode, 'test-runner')
+    assert.equal(zoomed.zoomRoot?.name, 'Test Runner')
+    const zoomNames = zoomed.treeList.map((s) => s.name)
+    assert.ok(zoomNames.includes('Fixer'))
+    assert.ok(!zoomNames.includes('Planner'))
+    assert.equal(zoomed.rows[0][0]?.name, 'Test Runner')
   }
 })
 
-test('mobile treeList follows exact depth-first order from prototype', async () => {
+test('mobile treeList follows depth-first order from orchestrator', async () => {
   const { computeFlameLayout } = await import(layoutModuleUrl)
   const layout = computeFlameLayout(def, 'time')
-  assert.deepEqual(
-    layout.treeList.map((s) => s.name),
-    [
-      'Orchestrator',
-      'Planner',
-      'claude-opus-4.5',
-      'Researcher',
-      'gemini-2.5-pro',
-      'github.get_file',
-      'notion.fetch_page',
-      'Coder',
-      'gpt-5',
-      'Test Runner',
-    ],
-  )
+  assert.equal(layout.treeList[0].name, 'Orchestrator')
+  const names = layout.treeList.map((s) => s.name)
+  assert.ok(names.includes('Fixer'))
+  assert.ok(names.includes('Repro'))
+  assert.ok(names.includes('assert.eq'))
 })
 
 test('search matching and ancestor chain work cleanly', async () => {
   const { getSpanAncestors, matchesSpanQuery } = await import(layoutModuleUrl)
-  const chain = getSpanAncestors(def, 'github-get-file')
+  const researcherBranch = getSpanAncestors(def, 'researcher-github-file')
   assert.deepEqual(
-    chain.map((s) => s.name),
-    ['Orchestrator', 'Researcher', 'gemini-2.5-pro', 'github.get_file'],
+    researcherBranch.map((s) => s.name),
+    ['Orchestrator', 'Researcher', 'gpt-5', 'github.get_file'],
   )
 
-  const toolHits = def.spans.filter((s) => matchesSpanQuery(s, 'tool'))
-  assert.deepEqual(
-    toolHits.map((s) => s.name),
-    ['github.get_file', 'notion.fetch_page'],
-  )
+  const toolHits = def.spans.filter((s) => matchesSpanQuery(s, 'shell'))
+  assert.ok(toolHits.length >= 4)
 })

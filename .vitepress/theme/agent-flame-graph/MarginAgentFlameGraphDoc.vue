@@ -46,7 +46,7 @@ const usageSnippet = `<MarginAgentFlameGraph
     <h2 id="when-to-use">When to use</h2>
     <ul>
       <li>Explaining how wall-clock time, token volume, or USD cost are distributed across orchestrator, subagent, model, and tool spans in one run.</li>
-      <li>Letting operators drill into nested spans with breadcrumbs, search, and a metric mode toggle without leaving the Margin docs shell.</li>
+      <li>Letting operators zoom into nested spans (click to reframe the axis), climb back with breadcrumbs or <kbd>Esc</kbd>, filter with search, and switch metric modes without leaving the Margin docs shell.</li>
       <li>Showing a mobile-friendly indented list with the same selection model as the desktop flame rows.</li>
     </ul>
 
@@ -64,9 +64,10 @@ const usageSnippet = `<MarginAgentFlameGraph
     <h2 id="usage">Usage</h2>
     <p>
       Pass <code>definition</code> (defaults to bundled JSON). Toggle metric modes (<code>time</code>, <code>tokens</code>,
-      <code>cost</code>) to rescale bar widths. Search filters desktop bars and mobile rows. Click or keyboard-activate a span to
-      update breadcrumbs, the metrics strip, and the mobile details sheet. Set <code>:motion="false"</code> or rely on
-      <code>prefers-reduced-motion</code> to disable the live pill pulse.
+      <code>cost</code>) to rescale bar widths. Search filters desktop bars and mobile rows. Click a span with children to zoom
+      the flame graph to that subtree; click again or press <kbd>Esc</kbd> to zoom out one level. Breadcrumbs and the metrics
+      tooltip follow the focused span. Set <code>:motion="false"</code> or rely on <code>prefers-reduced-motion</code> to disable
+      the live pill pulse.
     </p>
     <PrlCopyBlock label="Usage" :code="usageSnippet" />
 
@@ -88,6 +89,7 @@ const usageSnippet = `<MarginAgentFlameGraph
     <ul>
       <li><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd>: metric toggle group, breadcrumb buttons, search field, clear control, desktop span bars, mobile rows, sheet close.</li>
       <li><kbd>Enter</kbd> / <kbd>Space</kbd>: selects/activates the focused span button (<code>aria-pressed</code> reflects selection).</li>
+      <li><kbd>Esc</kbd>: zooms out one level when the flame graph is zoomed into a subtree.</li>
     </ul>
     <p>No arrow-key grid navigation between spans. Search is a standard text input without shortcuts.</p>
 
@@ -104,7 +106,7 @@ const usageSnippet = `<MarginAgentFlameGraph
     <p>
       Shared entrance stagger (<code>320ms</code>, <code>8px</code> rise,
       <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, <code>30ms</code> stagger) runs on
-      <code>.mg-fg__bar</code> and mobile rows when the preview mounts. The live run pill exposes a
+      <code>.mg-fg__block</code> and mobile rows when the preview mounts. The live run pill exposes a
       <code>mg-fg__live-dot</code> pulse (<code>2.2s</code> ease-in-out) while <code>motion</code> is
       <code>true</code> and the root is not <code>mg-fg--motion-off</code>. Pass <code>:motion="false"</code> or
       honor <code>prefers-reduced-motion: reduce</code> to disable the pulse and rely on instant span
@@ -114,7 +116,7 @@ const usageSnippet = `<MarginAgentFlameGraph
 
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <ul>
-      <li>Desktop flame canvas scrolls horizontally inside the card; mobile breakpoint switches to <code>.mg-fg__mobile</code> list layout with proportional bar tracks.</li>
+      <li>Desktop flame canvas scrolls inside the card when rows exceed the viewport height or the timeline is wider than the frame; mobile breakpoint switches to <code>.mg-fg__mobile</code> list layout with proportional bar tracks.</li>
       <li>Span details sheet overlays the list on small viewports; breadcrumbs truncate with ellipsis.</li>
       <li>Search and mode controls wrap without forcing page-level horizontal scroll at <code>375px</code>.</li>
     </ul>

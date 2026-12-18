@@ -1,5 +1,19 @@
 /* Agent Flame Graph — Margin visual language (light surfaces, thin borders, no gradients or glass) */
 
+html[data-tpl='margin'] .mg-fg-lab {
+  --bs-bg-body: #f5f5f7;
+  color-scheme: light;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+}
+
+html[data-tpl='margin'] .mg-fg-lab.lab-dark {
+  --bs-bg-body: #181b22;
+  color-scheme: dark;
+  background: transparent;
+}
+
 /* Give the desktop flame graph generous horizontal room inside VitePress while keeping the Margin sidebar */
 @media (min-width: 960px) {
   html[data-tpl='margin'] .VPDoc:has(.mg-fg-doc) .container,
@@ -37,6 +51,9 @@ html[data-tpl='margin'] .mg-fg {
   --mg-fg-tool-bg: #e2f4ec;
   --mg-fg-tool-ink: #146c3a;
   --mg-fg-tool-border: #bce5d2;
+  --mg-fg-error-bg: #fde8ea;
+  --mg-fg-error-ink: #9b1c2e;
+  --mg-fg-error-border: #f5b8c0;
   --mg-fg-shadow: 0 10px 30px rgba(34, 37, 43, 0.06);
   --mg-fg-tooltip-shadow: 0 8px 24px rgba(34, 37, 43, 0.08);
   --mg-fg-sheet-shadow: 0 -6px 24px rgba(34, 37, 43, 0.08);
@@ -79,6 +96,9 @@ html[data-tpl='margin'] .mg-fg.lab-dark {
   --mg-fg-tool-bg: #23372e;
   --mg-fg-tool-ink: #84dbb0;
   --mg-fg-tool-border: #345646;
+  --mg-fg-error-bg: #3d2228;
+  --mg-fg-error-ink: #ffb4be;
+  --mg-fg-error-border: #8a3a47;
   --mg-fg-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
   --mg-fg-tooltip-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
   --mg-fg-sheet-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
@@ -264,6 +284,27 @@ html[data-tpl='margin'] .mg-fg__crumb.is-current {
   font-weight: 700;
 }
 
+html[data-tpl='margin'] .mg-fg__crumb--root {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+html[data-tpl='margin'] .mg-fg__crumb-play {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  opacity: 0.85;
+}
+
+html[data-tpl='margin'] .mg-fg__zoom-hint {
+  margin-left: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--mg-fg-muted) 88%, transparent);
+  white-space: nowrap;
+}
+
 html[data-tpl='margin'] .mg-fg__crumb-sep {
   color: color-mix(in srgb, var(--mg-fg-muted) 55%, var(--mg-fg-ink));
   font-size: 13px;
@@ -274,9 +315,9 @@ html[data-tpl='margin'] .mg-fg__search {
   position: relative;
   display: flex;
   align-items: center;
-  width: 224px;
+  width: 168px;
   max-width: 100%;
-  flex: 0 1 224px;
+  flex: 0 1 168px;
 }
 
 html[data-tpl='margin'] .mg-fg__search-icon {
@@ -290,10 +331,10 @@ html[data-tpl='margin'] .mg-fg__search-icon {
 
 html[data-tpl='margin'] .mg-fg__search-input {
   width: 100%;
-  height: 36px;
-  padding: 0 30px 0 32px;
+  height: 32px;
+  padding: 0 28px 0 30px;
   border: 1px solid var(--mg-fg-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--mg-fg-input-bg);
   color: var(--mg-fg-ink);
   font-family: 'DM Sans', Arial, sans-serif;
@@ -377,11 +418,29 @@ html[data-tpl='margin'] .mg-fg__tick-label.is-last {
   transform: translateX(-100%);
 }
 
+html[data-tpl='margin'] .mg-fg__canvas-wrap {
+  position: relative;
+  max-height: 312px;
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -4px;
+  padding: 0 4px 4px;
+}
+
 html[data-tpl='margin'] .mg-fg__canvas {
   position: relative;
-  min-height: 214px;
+  min-height: 200px;
+  min-width: 100%;
   padding-top: 2px;
-  padding-bottom: 12px;
+  padding-bottom: 8px;
+}
+
+html[data-tpl='margin'] .mg-fg__canvas:focus-visible {
+  outline: 2px solid var(--mg-fg-ring);
+  outline-offset: 2px;
+  border-radius: 10px;
 }
 
 html[data-tpl='margin'] .mg-fg__grid {
@@ -439,19 +498,20 @@ html[data-tpl='margin'] .mg-fg__rows {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
 }
 
 html[data-tpl='margin'] .mg-fg__row {
   position: relative;
-  height: 31px;
+  height: 26px;
   width: 100%;
+  min-width: 520px;
 }
 
 html[data-tpl='margin'] .mg-fg__block {
   position: absolute;
   top: 0;
-  height: 31px;
+  height: 26px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -466,7 +526,19 @@ html[data-tpl='margin'] .mg-fg__block {
   cursor: pointer;
   overflow: hidden;
   white-space: nowrap;
-  transition: border-color 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+  transition:
+    border-color 0.14s ease,
+    opacity 0.14s ease,
+    box-shadow 0.14s ease,
+    left 0.22s ease,
+    width 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-tpl='margin'] .mg-fg__block,
+  html[data-tpl='margin'] .mg-fg__list-row {
+    transition: none !important;
+  }
 }
 
 /* Span kinds */
@@ -486,6 +558,12 @@ html[data-tpl='margin'] .mg-fg__block--tool {
   background: var(--mg-fg-tool-bg);
   color: var(--mg-fg-tool-ink);
   border-color: var(--mg-fg-tool-border);
+}
+
+html[data-tpl='margin'] .mg-fg__block--error {
+  background: var(--mg-fg-error-bg);
+  color: var(--mg-fg-error-ink);
+  border-color: var(--mg-fg-error-border);
 }
 
 html[data-tpl='margin'] .mg-fg__block:hover {
@@ -585,10 +663,12 @@ html[data-tpl='margin'] .mg-fg__block-metric {
 
 /* Right-gutter Tooltip Card */
 html[data-tpl='margin'] .mg-fg__tooltip {
-  position: absolute;
-  left: 74.5%;
-  right: 0;
-  bottom: 6px;
+  position: sticky;
+  float: right;
+  clear: both;
+  width: min(220px, 42%);
+  margin-top: 8px;
+  margin-left: auto;
   z-index: 5;
   padding: 13px 15px 14px;
   border-radius: 14px;
@@ -884,6 +964,11 @@ html[data-tpl='margin'] .mg-fg__list-bar--tool {
 
 html[data-tpl='margin'] .mg-fg__list-bar--tool.is-active-bar {
   border-color: var(--mg-fg-tool-ink);
+}
+
+html[data-tpl='margin'] .mg-fg__list-bar--error {
+  background: var(--mg-fg-error-bg);
+  border-color: var(--mg-fg-error-border);
 }
 
 html[data-tpl='margin'] .mg-fg__list-metric {
