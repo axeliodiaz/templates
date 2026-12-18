@@ -7,9 +7,9 @@ pageClass: atoast-page
 import AgentToasts from '../.vitepress/theme/agent-toasts/AgentToasts.vue'
 </script>
 
-# Agent toasts (Felix)
+# Agent toasts (Margin)
 
-Agent results as compact toasts with a data graphic in the Felix language: teal-forward product surfaces. Play the sequence, retry a failed deploy or compact the context in place.
+pageClass: atoast-page
 
 <AgentToasts theme="felix" />
 

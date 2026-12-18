@@ -7,9 +7,9 @@ pageClass: ticket-page
 import PaymentTicket from '../.vitepress/theme/payment-ticket/PaymentTicket.vue'
 </script>
 
-# Payment ticket (Felix)
+# Payment ticket (Margin)
 
-A confirmed payment as a perforated ticket in the Felix language: linen surfaces, quiet rounded cards, and teal success. Copy the ticket number, preview the card, scan the decorative barcode or tear off the stub.
+pageClass: ticket-page
 
 <PaymentTicket theme="felix" />
 

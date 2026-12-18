@@ -1,0 +1,50 @@
+/* Felix skin — conflict-radar (from Margin; edit via scripts/generate-felix-margin-modules.mjs) */
+html.felix .mg-cr { width: 100%; max-width: 1100px; margin: auto; color: var(--ink, #082422); text-align: left; font-size: 14px; }
+html.felix .mg-cr, html.felix .mg-cr * { box-sizing: border-box; }
+html.felix .mg-cr h3, html.felix .mg-cr h4, html.felix .mg-cr p { margin: 0; }
+html.felix .mg-cr h3 { font-size: 25px; letter-spacing: -.035em; }
+html.felix .mg-cr h4 { font-size: 15px; }
+html.felix .mg-cr p { line-height: 1.6; }
+html.felix .mg-cr__header { display: flex; justify-content: space-between; gap: 20px; align-items: start; padding-bottom: 20px; }
+html.felix .mg-cr__eyebrow, html.felix .mg-cr__snapshot, html.felix .mg-cr__count, html.felix .mg-cr__footnote { color: var(--muted, #636158); font-size: 12px; }
+html.felix .mg-cr__eyebrow { text-transform: uppercase; letter-spacing: .09em; margin-bottom: 8px !important; }
+html.felix .mg-cr__snapshot { border: 1px solid var(--line, #cfcabf); border-radius: 20px; padding: 6px 12px; }
+html.felix .mg-cr__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line, #cfcabf); border-radius: 14px; background: var(--surface, #fff); }
+html.felix .mg-cr__metrics > div { padding: 16px; display: grid; gap: 4px; }
+html.felix .mg-cr__metrics strong { font-size: 30px; font-weight: 600; }
+html.felix .mg-cr__metrics span { font-size: 12px; color: var(--muted, #636158); }
+html.felix .mg-cr__toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin: 20px 0 12px; }
+html.felix .mg-cr__toolbar label { display: grid; gap: 6px; font-size: 12px; }
+html.felix .mg-cr__toolbar label:first-child { flex: 1; min-width: 0; }
+html.felix .mg-cr input[type=search], html.felix .mg-cr select { min-height: 42px; width: 100%; padding: 8px 12px; border: 1px solid var(--line, #cfcabf); border-radius: 8px; background: var(--surface, #fff); color: inherit; font: inherit; }
+html.felix .mg-cr__check { display: flex !important; align-items: center; min-height: 42px; }
+html.felix .mg-cr__layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: 18px; margin-top: 14px; }
+html.felix .mg-cr__rail { display: grid; gap: 10px; }
+html.felix .mg-cr button { cursor: pointer; font: inherit; color: inherit; background: var(--surface, #fff); border: 1px solid var(--line, #cfcabf); border-radius: 10px; min-height: 42px; padding: 10px 14px; transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease; }
+html.felix .mg-cr button:hover { border-color: #0f8c8b; }
+html.felix .mg-cr__pair { display: grid; gap: 12px; width: 100%; text-align: left; }
+html.felix .mg-cr__pair[aria-pressed=true] { border-color: #0f8c8b; background: color-mix(in srgb, #0f8c8b 10%, var(--surface, #fff)); }
+html.felix .mg-cr__pair-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 11px; }
+html.felix .mg-cr__badge { padding: 3px 8px; border-radius: 6px; background: var(--soft, #efebe7); }
+html.felix .mg-cr__badge[data-risk=high] { border-left: 3px solid #ce624f; }
+html.felix .mg-cr__badge[data-risk=watch] { border-left: 3px solid #b08630; }
+html.felix .mg-cr__badge[data-risk=low] { border-left: 3px solid #428e72; }
+html.felix .mg-cr__versus, html.felix .mg-cr__pair > span:last-child { color: var(--muted, #636158); font-size: 12px; }
+html.felix .mg-cr__detail, html.felix .mg-cr__empty { padding: 20px; border-radius: 14px; border: 1px solid var(--line, #cfcabf); background: var(--surface, #fff); }
+html.felix .mg-cr__detail { display: grid; gap: 14px; }
+html.felix .mg-cr dl { margin: 0; display: grid; gap: 10px; font-size: 12px; }
+html.felix .mg-cr dt { color: var(--muted, #636158); }
+html.felix .mg-cr dd { margin: 2px 0 0; }
+html.felix .mg-cr__files { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+html.felix .mg-cr__files code { font-size: 12px; color: inherit; background: var(--soft, #efebe7); }
+html.felix .mg-cr__files p { font-size: 12px; margin-top: 5px; color: var(--muted, #636158); }
+html.felix .mg-cr__recovery { border-left: 2px solid #0f8c8b; padding-left: 12px; }
+html.felix .mg-cr__recovery p { margin-top: 6px; }
+html.felix .mg-cr__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+html.felix .mg-cr__notice { margin-top: 18px !important; font-size: 12px; }
+html.felix .mg-cr__footnote { margin-top: 8px !important; }
+html.felix .mg-cr :is(button, input, select):focus-visible { outline: 2px solid #0f8c8b; outline-offset: 3px; }
+html.felix .mg-cr :is(strong, span, code, p, h4, dd) { overflow-wrap: anywhere; }
+@media (max-width: 860px) { html.felix .mg-cr__layout { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { html.felix .mg-cr__header, html.felix .mg-cr__toolbar { flex-direction: column; align-items: stretch; } html.felix .mg-cr__actions button { width: 100%; } html.felix .mg-cr__metrics > div { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { html.felix .mg-cr button { transition: none; } }

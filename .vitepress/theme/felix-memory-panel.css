@@ -1,0 +1,254 @@
+/* Felix skin — memory-panel (from Margin; edit via scripts/generate-felix-margin-modules.mjs) */
+html.felix .mg-mem {
+  --mem-surface: var(--surface, #fff);
+  --mem-ink: var(--ink, #082422);
+  --mem-muted: var(--muted, #636158);
+  --mem-line: var(--line, #cfcabf);
+  --mem-soft: var(--soft, #efebe7);
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  color: var(--mem-ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+html.felix .mg-mem * {
+  box-sizing: border-box;
+}
+html.felix .mg-mem :is(h3, h4, p) {
+  margin: 0;
+}
+html.felix .mg-mem__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+}
+html.felix .mg-mem__header h3 {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 6px 0 10px;
+}
+html.felix .mg-mem__header p:not(.mg-mem__eyebrow) {
+  color: var(--mem-muted);
+}
+html.felix .mg-mem__eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--mem-muted);
+}
+html.felix .mg-mem__badge {
+  border: 1px solid var(--mem-line);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 11px;
+  color: var(--mem-muted);
+}
+html.felix .mg-mem__summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  margin: 22px 0;
+  border: 1px solid var(--mem-line);
+  border-radius: 14px;
+  background: var(--mem-surface);
+}
+html.felix .mg-mem__summary > div {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  min-width: 0;
+}
+html.felix .mg-mem__summary > div + div {
+  border-left: 1px solid var(--mem-line);
+}
+html.felix .mg-mem__summary strong {
+  font-size: 20px;
+  line-height: 1.3;
+}
+html.felix .mg-mem__summary span {
+  font-size: 12px;
+  color: var(--mem-muted);
+}
+html.felix .mg-mem__toolbar {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+html.felix .mg-mem__search,
+html.felix .mg-mem__editor {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+html.felix .mg-mem :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--mem-line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--mem-surface);
+  color: var(--mem-ink);
+  font: inherit;
+}
+html.felix .mg-mem textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+html.felix .mg-mem :is(button, input, textarea) {
+  transition:
+    background-color var(--motion-duration) ease,
+    border-color var(--motion-duration) ease;
+}
+html.felix .mg-mem button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--mem-line);
+  border-radius: 8px;
+  background: var(--mem-surface);
+  color: var(--mem-ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+html.felix .mg-mem button:hover {
+  border-color: #0f8c8b;
+}
+html.felix .mg-mem button[aria-pressed="true"] {
+  background: color-mix(in srgb, #0f8c8b 12%, var(--mem-surface));
+  border-color: #0f8c8b;
+}
+html.felix .mg-mem :is(button, input, textarea):focus-visible {
+  outline: 2px solid #0f8c8b;
+  outline-offset: 3px;
+}
+html.felix .mg-mem button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+html.felix .mg-mem__filters,
+html.felix .mg-mem__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html.felix .mg-mem__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 16px;
+  align-items: start;
+}
+html.felix .mg-mem__rail {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+html.felix .mg-mem button.mg-mem__item {
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border-radius: 12px;
+}
+html.felix .mg-mem__item strong {
+  font-size: 14px;
+}
+html.felix .mg-mem__item > span:not(.mg-mem__item-meta) {
+  line-height: 1.5;
+}
+html.felix .mg-mem__item-meta,
+html.felix .mg-mem__item small {
+  font-size: 11px;
+  color: var(--mem-muted);
+}
+html.felix .mg-mem__detail {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--mem-line);
+  border-radius: 12px;
+  background: var(--mem-surface);
+}
+html.felix .mg-mem__detail h4 {
+  font-size: 20px;
+  margin: 8px 0 20px;
+}
+html.felix .mg-mem dl {
+  margin: 0 0 22px;
+  display: grid;
+  gap: 14px;
+}
+html.felix .mg-mem dt {
+  font-size: 11px;
+  color: var(--mem-muted);
+}
+html.felix .mg-mem dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+html.felix .mg-mem p.mg-mem__hint {
+  color: var(--mem-muted);
+  font-size: 11px;
+  margin: 8px 0 12px;
+}
+html.felix .mg-mem__detail > .mg-mem__actions {
+  border-top: 1px solid var(--mem-line);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+html.felix .mg-mem button.mg-mem__primary {
+  background: #0f8c8b;
+  color: #10182c;
+  border-color: #0f8c8b;
+  font-weight: 600;
+}
+html.felix .mg-mem__empty {
+  padding: 24px;
+  color: var(--mem-muted);
+  line-height: 1.6;
+}
+html.felix .mg-mem__empty p {
+  margin: 8px 0 12px;
+}
+html.felix .mg-mem__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--mem-line);
+  margin-top: 20px;
+  padding-top: 14px;
+  font-size: 12px;
+  color: var(--mem-muted);
+}
+html.felix .mg-mem__footer button {
+  flex-shrink: 0;
+}
+@media (max-width: 860px) {
+  html.felix .mg-mem__layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  html.felix .mg-mem__header,
+  html.felix .mg-mem__footer {
+    flex-direction: column;
+  }
+  html.felix .mg-mem__summary {
+    grid-template-columns: 1fr;
+  }
+  html.felix .mg-mem__summary > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--mem-line);
+  }
+  html.felix .mg-mem__actions button {
+    flex: 1 1 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.felix .mg-mem :is(button, input, textarea) {
+    transition: none;
+  }
+}

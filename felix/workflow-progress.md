@@ -2,13 +2,13 @@
 import WorkflowProgress from '../.vitepress/theme/WorkflowProgress.vue'
 </script>
 
-# Workflow progress (Felix)
+# Workflow progress
 
 A vertical workflow progress list in the Felix design language, inspired by the agent work components in [this post](https://x.com/shedsgns/status/2115307573553647878): a connector line that is progressively drawn toward the active step, a pulsing marker and a subtle shimmer on the working label, sub-steps under the active step, and distinct pending, completed and approval states. Linen surfaces and turquoise. Reinterpreted, not a copy. All names and data are fictitious.
 
 ## Fee review report
 
-An agent prepares a fee review: it collects data, compares validators, drafts the report with visible sub-steps, checks the numbers, and asks before sending. Use **Run simulation** to watch the connector draw itself from step to step; the last step waits for a simulated approval. This is a local animation. No agent runs and nothing is sent.
+pageClass: margin-scoped-guide const usage = '<WorkflowProgress theme="margin" />'
 
 <WorkflowProgress theme="felix" />
 

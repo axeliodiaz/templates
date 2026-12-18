@@ -2,13 +2,13 @@
 import NodeFlow from '../.vitepress/theme/NodeFlow.vue'
 </script>
 
-# Node flow builder (Felix)
+# Node flow builder
 
 A node-based workflow canvas in the Felix design language, inspired by the automation builder in [this post](https://x.com/nazmijavierl/status/2105911435528397124): dotted-grid canvas, rounded cards with a type label and output pill, thin curved links, a branch with condition rows, a floating toolbar, a minimap and an Add node panel. Linen surfaces and turquoise; the theme toggle also changes it. Reinterpreted, not a copy. All names and data are fictitious.
 
 ## Big deal routing
 
-A trigger starts the flow, an AI agent scores the deal, and a branch routes it by amount to one of four actions. Select a card to see its toolbar and highlight its links. Drag cards or move them with the arrow keys. Use **+ Node** to add a step after the selected card, then undo or redo. These are local UI demonstrations. Nothing runs and nothing is saved.
+pageClass: margin-scoped-guide const usage = '<NodeFlow />'
 
 <NodeFlow />
 

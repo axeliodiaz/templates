@@ -1,0 +1,399 @@
+/* Felix skin — agent-recap (from Margin; edit via scripts/generate-felix-margin-modules.mjs) */
+html.felix .mg-au {
+  --mg-au-bg: var(--surface, #fff);
+  --mg-au-page: var(--bg, #fefcf9);
+  --mg-au-ink: var(--ink, #082422);
+  --mg-au-muted: var(--muted, #636158);
+  --mg-au-chip-ink: #5d6470;
+  --mg-au-line: var(--line, #cfcabf);
+  --mg-au-soft: var(--soft, #efebe7);
+  --mg-au-accent: #0f8c8b;
+  width: min(100%, 980px);
+  margin: 0 auto;
+  color: var(--mg-au-ink);
+  text-align: left;
+}
+
+html.felix .mg-au *,
+html.felix .mg-au *::before,
+html.felix .mg-au *::after {
+  box-sizing: border-box;
+}
+
+html.felix .mg-au__top,
+html.felix .mg-au__panel,
+html.felix .mg-au__metric {
+  background: var(--mg-au-bg);
+  border: 1px solid var(--mg-au-line);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(28, 32, 44, 0.06);
+}
+
+html.felix .mg-au__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+html.felix .mg-au__eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mg-au-muted);
+}
+
+html.felix .mg-au__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+html.felix .mg-au__subtitle {
+  margin: 8px 0 0;
+  color: var(--mg-au-muted);
+  line-height: 1.5;
+}
+
+html.felix .mg-au__badges,
+html.felix .mg-au__chips,
+html.felix .mg-au__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html.felix .mg-au__badges span,
+html.felix .mg-au__chips span,
+html.felix .mg-au__panel-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--mg-au-soft);
+  color: var(--mg-au-chip-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html.felix .mg-guide-preview.lab-dark .mg-au {
+  --mg-au-chip-ink: var(--mg-au-muted);
+}
+
+html.felix .mg-au__controls {
+  margin-top: 16px;
+}
+
+html.felix .mg-au__seg {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--mg-au-line);
+  background: var(--mg-au-bg);
+}
+
+html.felix .mg-au__seg button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mg-au-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration) ease,
+    color var(--motion-duration) ease,
+    transform var(--motion-duration) ease;
+}
+
+html.felix .mg-au__seg button.is-active {
+  background: color-mix(in srgb, #0f8c8b 14%, var(--surface, #fff));
+  color: var(--mg-au-ink);
+}
+
+html.felix .mg-au__seg button:focus-visible {
+  outline: 2px solid #0f8c8b;
+  outline-offset: 3px;
+}
+
+html.felix .mg-au__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+html.felix .mg-au__metric {
+  padding: 14px;
+}
+
+html.felix .mg-au__metric small,
+html.felix .mg-au__metric span,
+html.felix .mg-au__row p,
+html.felix .mg-au__row-meta,
+html.felix .mg-au__timeline p,
+html.felix .mg-au__footer,
+html.felix .mg-au__empty p,
+html.felix .mg-au__callout p,
+html.felix .mg-au__steps p,
+html.felix .mg-au__kv dt {
+  color: var(--mg-au-muted);
+}
+
+html.felix .mg-au__metric strong,
+html.felix .mg-au__stat strong,
+html.felix .mg-au__row strong,
+html.felix .mg-au__timeline strong,
+html.felix .mg-au__steps strong,
+html.felix .mg-au__kv dd,
+html.felix .mg-au__empty strong,
+html.felix .mg-au__callout strong {
+  display: block;
+  color: var(--mg-au-ink);
+}
+
+html.felix .mg-au__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+html.felix .mg-au__panel {
+  padding: 16px;
+}
+
+html.felix .mg-au__panel--wide {
+  grid-column: span 2;
+}
+
+html.felix .mg-au__panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+html.felix .mg-au__panel-head h4,
+html.felix .mg-au__column h5 {
+  margin: 0;
+  font-size: 15px;
+}
+
+html.felix .mg-au__rows,
+html.felix .mg-au__meters,
+html.felix .mg-au__steps,
+html.felix .mg-au__timeline {
+  display: grid;
+  gap: 10px;
+}
+
+html.felix .mg-au__row,
+html.felix .mg-au__timeline li,
+html.felix .mg-au__steps li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--mg-au-line);
+  background: color-mix(in srgb, var(--mg-au-soft) 42%, var(--mg-au-bg));
+}
+
+html.felix .mg-au__row[data-status='success'],
+html.felix .mg-au__timeline li[data-status='success'],
+html.felix .mg-au__steps li[data-status='success'] {
+  border-color: color-mix(in srgb, #146c3a 28%, var(--mg-au-line));
+}
+
+html.felix .mg-au__row[data-status='warning'],
+html.felix .mg-au__timeline li[data-status='warning'],
+html.felix .mg-au__steps li[data-status='warning'] {
+  border-color: color-mix(in srgb, #b4690a 28%, var(--mg-au-line));
+}
+
+html.felix .mg-au__row[data-status='danger'],
+html.felix .mg-au__timeline li[data-status='danger'],
+html.felix .mg-au__steps li[data-status='danger'] {
+  border-color: color-mix(in srgb, #b84d6f 28%, var(--mg-au-line));
+}
+
+html.felix .mg-au__row p,
+html.felix .mg-au__timeline p,
+html.felix .mg-au__steps p,
+html.felix .mg-au__callout p,
+html.felix .mg-au__empty p {
+  margin: 4px 0 0;
+  line-height: 1.45;
+}
+
+html.felix .mg-au__row-meta {
+  min-width: 120px;
+  text-align: right;
+  font-size: 12px;
+}
+
+html.felix .mg-au__timeline,
+html.felix .mg-au__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html.felix .mg-au__timeline-time {
+  min-width: 72px;
+  font-size: 11px;
+  color: var(--mg-au-muted);
+}
+
+html.felix .mg-au__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+html.felix .mg-au__stat {
+  padding: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--mg-au-soft) 42%, var(--mg-au-bg));
+}
+
+html.felix .mg-au__stat strong {
+  font-size: 20px;
+  margin-top: 4px;
+}
+
+html.felix .mg-au__meter-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+html.felix .mg-au__meter-bar {
+  height: 8px;
+  margin: 8px 0 6px;
+  border-radius: 999px;
+  background: var(--mg-au-soft);
+  overflow: hidden;
+}
+
+html.felix .mg-au__meter-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #0f8c8b;
+}
+
+html.felix .mg-au__steps li {
+  align-items: flex-start;
+}
+
+html.felix .mg-au__step-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: #0f8c8b;
+}
+
+html.felix .mg-au__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+html.felix .mg-au__column {
+  padding: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--mg-au-soft) 42%, var(--mg-au-bg));
+}
+
+html.felix .mg-au__column ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+html.felix .mg-au__kv {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+html.felix .mg-au__kv div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--mg-au-soft) 42%, var(--mg-au-bg));
+}
+
+html.felix .mg-au__kv dt,
+html.felix .mg-au__kv dd {
+  margin: 0;
+}
+
+html.felix .mg-au__empty,
+html.felix .mg-au__callout {
+  display: grid;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+html.felix .mg-au__empty-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--mg-au-soft);
+  color: var(--mg-au-chip-ink);
+  font-size: 20px;
+}
+
+html.felix .mg-au__footer {
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  html.felix .mg-au__grid {
+    grid-template-columns: 1fr;
+  }
+
+  html.felix .mg-au__panel--wide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  html.felix .mg-au__top,
+  html.felix .mg-au__row,
+  html.felix .mg-au__timeline li {
+    flex-direction: column;
+  }
+
+  html.felix .mg-au__row-meta {
+    min-width: 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  html.felix .mg-au__seg button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.felix .mg-au__seg button {
+    transition: none;
+  }
+}

@@ -1,0 +1,85 @@
+/* Felix skin — toaster-stack (from Margin; edit via scripts/generate-felix-margin-modules.mjs) */
+html.felix .mg-ts,
+html.felix .mg-ts-demo {
+  box-sizing: border-box;
+  color: var(--ink, #082422);
+  text-align: left;
+  min-width: 0;
+  width: 100%;
+}
+html.felix .mg-ts-demo *,
+html.felix .mg-ts * { box-sizing: border-box; }
+html.felix .mg-ts-demo {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 24px;
+  max-width: 1040px;
+  margin: auto;
+  padding: 24px;
+  background: var(--bg, #fefcf9);
+  border: 1px solid var(--line, #cfcabf);
+  border-radius: 22px;
+}
+html.felix .mg-ts-demo__intro { grid-column: 1; }
+html.felix .mg-ts-demo__intro h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.03em; margin: 8px 0 16px; }
+html.felix .mg-ts-demo__intro p,
+html.felix .mg-ts-demo__controls p { color: var(--muted, #636158); line-height: 1.6; }
+html.felix .mg-ts-demo__controls { display: grid; align-content: start; gap: 10px; grid-column: 1; }
+html.felix .mg-ts-demo__controls label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; }
+html.felix .mg-ts-demo__controls input { accent-color: #0f8c8b; width: 18px; height: 18px; }
+html.felix .mg-ts-demo > .mg-ts { grid-column: 2; grid-row: 1 / span 2; }
+html.felix .mg-ts { padding: 20px; background: var(--surface, #fff); border: 1px solid var(--line, #cfcabf); border-radius: 18px; box-shadow: 0 16px 40px #18223b0a; }
+html.felix .mg-ts__header { display: flex; align-items: start; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+html.felix .mg-ts__header h3 { margin: 4px 0 8px; font-size: 20px; letter-spacing: -.02em; }
+html.felix .mg-ts__header p { margin: 0; color: var(--muted, #636158); font-size: 13px; }
+html.felix .mg-ts__eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .09em; font-size: 10px; font-weight: 700; color: var(--muted, #636158); }
+html.felix .mg-ts__badge { background: var(--soft, #efebe7); border-radius: 30px; padding: 6px 10px; font-size: 11px; }
+html.felix .mg-ts__toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 22px 0 12px; font-size: 12px; color: var(--muted, #636158); }
+html.felix .mg-ts__list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
+html.felix .mg-ts__toast { display: flex; align-items: start; gap: 12px; margin: 0; padding: 16px; border: 1px solid var(--line, #cfcabf); border-radius: 14px; background: var(--bg, #fefcf9); }
+html.felix .mg-ts__icon { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--surface, #fff); color: var(--ink, #082422); font-weight: 700; border: 1px solid currentColor; }
+html.felix .mg-ts__toast[data-status='pending'] { border-left: 3px solid #0f8c8b; }
+html.felix .mg-ts__toast[data-status='success'] { border-left: 3px solid #39996a; }
+html.felix .mg-ts__toast[data-status='failure'] { border-left: 3px solid #cf6374; }
+html.felix .mg-ts__body { min-width: 0; overflow-wrap: anywhere; flex: 1; }
+html.felix .mg-ts__body strong { display: block; margin: 4px 0; font-size: 14px; }
+html.felix .mg-ts__body small,
+html.felix .mg-ts__body p,
+html.felix .mg-ts__hint { color: var(--muted, #636158); font-size: 12px; line-height: 1.5; }
+html.felix .mg-ts__body p { margin: 6px 0 12px; }
+html.felix .mg-ts__state { font-size: 11px; font-weight: 650; }
+html.felix .mg-ts__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+html.felix .mg-ts button,
+html.felix .mg-ts-demo__controls button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line, #cfcabf); border-radius: 10px; background: var(--surface, #fff); color: var(--ink, #082422); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color var(--motion-duration) ease, border-color var(--motion-duration) ease; }
+html.felix .mg-ts button:hover,
+html.felix .mg-ts-demo__controls button:hover { border-color: #0f8c8b; background: var(--soft, #efebe7); }
+html.felix .mg-ts button[aria-disabled='true'] { opacity: .55; cursor: default; }
+html.felix .mg-ts button:focus-visible,
+html.felix .mg-ts-demo__controls :focus-visible { outline: 2px solid #0f8c8b; outline-offset: 3px; }
+html.felix .mg-ts__notice { font-size: 12px; line-height: 1.5; margin-top: 16px; }
+html.felix .mg-ts__empty { padding: 24px 12px; border: 1px dashed var(--line, #cfcabf); border-radius: 12px; font-size: 14px; }
+html.felix .mg-ts-toast-enter-active,
+html.felix .mg-ts-toast-leave-active,
+html.felix .mg-ts-toast-move { transition: opacity var(--motion-duration) ease, transform var(--motion-duration) ease; }
+html.felix .mg-ts-toast-enter-from,
+html.felix .mg-ts-toast-leave-to { opacity: 0; transform: translateY(8px); }
+@media (max-width: 860px) {
+  html.felix .mg-ts-demo { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  html.felix .mg-ts-demo > .mg-ts { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 560px) {
+  html.felix .mg-ts__header,
+  html.felix .mg-ts__toolbar { flex-direction: column; align-items: stretch; }
+  html.felix .mg-ts { padding: 12px; }
+  html.felix .mg-ts__toast { padding: 12px; gap: 8px; }
+  html.felix .mg-ts__actions button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.felix .mg-ts button,
+  html.felix .mg-ts-demo__controls button,
+  html.felix .mg-ts-toast-enter-active,
+  html.felix .mg-ts-toast-leave-active,
+  html.felix .mg-ts-toast-move { transition: none; }
+  html.felix .mg-ts-toast-enter-from,
+  html.felix .mg-ts-toast-leave-to { transform: none; }
+}
