@@ -402,6 +402,7 @@ export default defineConfig({
               { text: 'Agent Router', link: '/margin/agent-router' },
               { text: 'Agent steering', link: '/margin/agent-steering' },
               { text: 'Agent toasts', link: '/margin/agent-toasts' },
+              { text: 'AI answer', link: '/margin/ai-answer' },
               { text: 'Approval gates', link: '/margin/approval-gates' },
               { text: 'Autonomy dial', link: '/margin/autonomy-dial' },
               { text: 'Calendar', link: '/margin/calendar' },
