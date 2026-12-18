@@ -37,3 +37,7 @@ Felix motion is short and warm. Surfaces rise 6px over 280ms with a linen shadow
 ## Agent toasts
 
 [Open the Felix agent toasts demo](/felix/agent-toasts) for synthetic agent results as toasts with a data graphic, in-place retry and a collapsible stack in this template language.
+
+## Agent Flame Graph
+
+[Open the Felix Agent Flame Graph module](/felix/agent-flame-graph) for a single-run span trace with Time, Tokens, and Cost modes, zoom breadcrumbs, and a mobile hierarchy in linen, slate, and turquoise.
