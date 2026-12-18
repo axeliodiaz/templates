@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Margin",
+    "source": "/margin",
+    "route": "/margin/agent-flame-graph",
+    "variants": "Light + dark preview",
+    "adapter": "Margin tokens + mg-fg CSS",
+    "theme": "margin"
+  },
+  {
+    "name": "Felix",
+    "source": "/felix",
+    "route": "/felix/agent-flame-graph",
+    "variants": "Light + dark (preview + site theme)",
+    "adapter": "felix-tokens.css + felix-agent-flame-graph.css",
+    "theme": "felix"
+  }
+]

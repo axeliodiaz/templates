@@ -1,0 +1,147 @@
+/* Felix affectUI guide chrome: preview card, example tabs, schema tables */
+
+html.felix .vp-doc .mg-guide-preview .mg-guide-label {
+  color: var(--muted-foreground, #636158) !important;
+  -webkit-text-fill-color: var(--muted-foreground, #636158) !important;
+}
+
+html.felix.felix-dark .vp-doc .mg-guide-preview .mg-guide-label {
+  color: var(--muted-foreground, #97cbc9) !important;
+  -webkit-text-fill-color: var(--muted-foreground, #97cbc9) !important;
+}
+
+html.felix .mg-example-tabs,
+html.felix .mg-fg-doc {
+  margin: 1.25rem 0 2rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+html.felix .mg-example-tabs .l-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+html.felix .mg-example-tabs .l-tabs button {
+  border: 1px solid var(--vp-c-divider, #cfcabf);
+  background: var(--vp-c-bg, #fefcf9);
+  color: var(--vp-c-text-1, #082422);
+  border-radius: calc(1rem + 999px);
+  min-height: 32px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html.felix .mg-example-tabs .l-tabs button.is-active,
+html.felix .mg-example-tabs .l-tabs button[aria-selected='true'] {
+  border-color: #0f8c8b;
+  background: color-mix(in srgb, #2bf2f1 14%, var(--vp-c-bg, #fefcf9));
+  color: #065958;
+}
+
+html.felix.felix-dark .mg-example-tabs .l-tabs button.is-active,
+html.felix.felix-dark .mg-example-tabs .l-tabs button[aria-selected='true'] {
+  color: #2bf2f1;
+}
+
+html.felix .mg-prl-schema-table {
+  width: 100%;
+  margin: 12px 0 16px;
+  font-size: 13px;
+}
+
+html.felix .mg-prl-structure-pre {
+  max-height: min(70vh, 640px);
+  overflow: auto;
+  margin: 0;
+}
+
+html.felix .mg-prl-copy {
+  border: 1px solid var(--vp-c-divider, #cfcabf);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+html.felix .mg-prl-copy__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--vp-c-bg-soft, #efebe7);
+  border-bottom: 1px solid var(--vp-c-divider, #cfcabf);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html.felix .mg-prl-copy__btn {
+  border: 1px solid var(--vp-c-divider, #cfcabf);
+  border-radius: 8px;
+  min-height: 32px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--vp-c-bg, #fff);
+  cursor: pointer;
+}
+
+html.felix .mg-prl-copy__pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow: auto;
+}
+
+html.felix .vp-doc :not(pre) > code {
+  color: #065958;
+  background: #d4fffe;
+  border: 1px solid color-mix(in srgb, #0f8c8b 18%, #d4fffe);
+}
+
+html.felix.felix-dark .vp-doc :not(pre) > code {
+  color: #2bf2f1;
+  background: #1a4b47;
+  border-color: #35605f;
+}
+
+html.felix .vp-doc .mg-guide-preview :is(h1, h2, h3, h4, h5, h6) {
+  border: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+html.felix .vp-doc.felix-scoped-guide > :is(h1, h2, h3, h4),
+html.felix.felix-scoped-guide .vp-doc > :is(h1, h2, h3, h4) {
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 24px);
+}
+
+@media (max-width: 640px) {
+  html.felix .mg-example-tabs .l-tabs button,
+  html.felix .mg-prl-copy__btn {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.felix .mg-guide-preview .l-tabpanel {
+    animation: fx-tab-fade 0.2s ease;
+  }
+}
+
+@keyframes fx-tab-fade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
