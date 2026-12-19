@@ -673,7 +673,6 @@ export default defineConfig({
             { text: 'Gauges', link: '/felix/gauges' },
             { text: 'Hover card', link: '/felix/hover-card' },
             { text: 'Log entry', link: '/felix/log-entry' },
-            { text: 'Margin profitability analytics', link: '/felix/analytics' },
             { text: 'Memory panel', link: '/felix/memory-panel' },
             { text: 'Message actions', link: '/felix/message-actions' },
             { text: 'Messaging', link: '/felix/messaging' },
@@ -686,6 +685,7 @@ export default defineConfig({
             { text: 'Plan vs actual', link: '/felix/plan-vs-actual' },
             { text: 'PR lifecycle', link: '/felix/pr-lifecycle' },
             { text: 'Pricing', link: '/felix/pricing' },
+            { text: 'Profitability analytics', link: '/felix/analytics' },
             { text: 'Progress tracker', link: '/felix/progress-tracker' },
             { text: 'Project dashboard', link: '/felix/project-dashboard' },
             { text: 'Projects', link: '/felix/projects' },
@@ -696,6 +696,7 @@ export default defineConfig({
             { text: 'Segmented control', link: '/felix/segmented-control' },
             { text: 'Shipping', link: '/felix/shipping' },
             { text: 'Squash → force push', link: '/felix/squash-force-push' },
+            { text: 'Squash sub-modules', link: '/felix/squash-force-push/submodules' },
             { text: 'Thinking state', link: '/felix/thinking-state' },
             { text: 'Toaster stack', link: '/felix/toaster-stack' },
             { text: 'Tool call cards', link: '/felix/tool-call-cards' },
@@ -704,8 +705,7 @@ export default defineConfig({
             { text: 'Waste dashboard', link: '/felix/waste-dashboard' },
             { text: 'Workflow operations', link: '/felix/workflow-ops' },
             { text: 'Workflow progress', link: '/felix/workflow-progress' },
-            { text: 'Workflow run timeline', link: '/felix/workflow-run-timeline' },
-            { text: 'Transactional emails', link: '/felix/correos' },]
+            { text: 'Workflow run timeline', link: '/felix/workflow-run-timeline' },]
         }
       ],
       '/lumen': [{ text: 'Run observation', items: [{ text: 'Agent orchestration', link: '/lumen/agent-orchestration' }, { text: 'Agent crew', link: '/lumen/agent-crew' }, { text: 'Payment ticket', link: '/lumen/payment-ticket' }, { text: 'Agent toasts', link: '/lumen/agent-toasts' }] },

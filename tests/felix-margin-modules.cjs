@@ -49,6 +49,14 @@ const ROUTES = [
   'workflow-run-timeline',
 ]
 
+/** Nested Felix routes verified outside the flat slug list. */
+const NESTED_ROUTES = [
+  {
+    path: 'squash-force-push/submodules',
+    anchor: 'fx-felix-squash-force-push-submodules',
+  },
+]
+
 const chromeCandidates = [
   process.env.CHROME_PATH,
   '/usr/local/bin/google-chrome',
@@ -82,9 +90,9 @@ const executablePath = chromeCandidates.find((p) => fs.existsSync(p))
       args: ['--no-sandbox'],
     })
 
-    for (const slug of ROUTES) {
+    const visitFelixRoute = async (routePath, anchorId, labelPrefix) => {
       for (const colorScheme of ['light', 'dark']) {
-        const label = `${slug}-${colorScheme}`
+        const label = `${labelPrefix}-${colorScheme}`
         const ctx = await browser.newContext({
           viewport: { width: 1280, height: 900 },
           colorScheme,
@@ -96,7 +104,7 @@ const executablePath = chromeCandidates.find((p) => fs.existsSync(p))
           if (msg.type() === 'error') errors.push(`${label}: ${msg.text()}`)
         })
 
-        await page.goto(`http://127.0.0.1:${port}/felix/${slug}`, { waitUntil: 'networkidle' })
+        await page.goto(`http://127.0.0.1:${port}/felix/${routePath}`, { waitUntil: 'networkidle' })
         await page.evaluate((scheme) => {
           if (scheme === 'dark') {
             localStorage.setItem('felix-theme', 'dark')
@@ -109,7 +117,7 @@ const executablePath = chromeCandidates.find((p) => fs.existsSync(p))
           await page.evaluate(() => document.documentElement.classList.contains('felix')),
           `${label}: html.felix missing`,
         )
-        assert.equal(await page.locator(`#fx-felix-${slug}`).count(), 1, `${label}: anchor`)
+        assert.equal(await page.locator(`#${anchorId}`).count(), 1, `${label}: anchor`)
 
         const previewBtn = page.getByRole('button', { name: /(Light|Dark) preview/i }).first()
         if ((await previewBtn.count()) > 0) {
@@ -131,11 +139,19 @@ const executablePath = chromeCandidates.find((p) => fs.existsSync(p))
       }
     }
 
+    for (const slug of ROUTES) {
+      await visitFelixRoute(slug, `fx-felix-${slug}`, slug)
+    }
+    for (const nested of NESTED_ROUTES) {
+      await visitFelixRoute(nested.path, nested.anchor, nested.path.replace(/\//g, '-'))
+    }
+
     const nonNoise = errors.filter(
       (e) => !/favicon|404 \(Not Found\)|fonts\/|CORS policy|net::ERR_FAILED/i.test(e),
     )
     assert.equal(nonNoise.length, 0, `Errors: ${nonNoise.slice(0, 8).join('; ')}`)
-    console.log(`felix-margin-modules playwright verification: PASS (${ROUTES.length} routes × light/dark)`)
+    const routeCount = ROUTES.length + NESTED_ROUTES.length
+    console.log(`felix-margin-modules playwright verification: PASS (${routeCount} routes × light/dark)`)
   } finally {
     if (browser) await browser.close()
     server.kill('SIGTERM')

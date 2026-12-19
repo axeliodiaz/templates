@@ -7,7 +7,7 @@ pageClass: orch-page
 import AgentOrchestration from '../.vitepress/theme/agent-orchestration/AgentOrchestration.vue'
 </script>
 
-# Agent orchestration (Margin)
+# Agent orchestration
 
 pageClass: orch-page
 

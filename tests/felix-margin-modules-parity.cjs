@@ -69,5 +69,15 @@ for (const slug of MARGIN_COMPONENTS) {
   assert.match(config, new RegExp(`link: '/felix/${slug.replace(/-/g, '\\-')}'`), `config sidebar /felix/${slug}`)
 }
 
+assert.ok(
+  fs.existsSync(path.join(root, 'felix/squash-force-push/submodules.md')),
+  'missing felix/squash-force-push/submodules.md',
+)
+assert.match(
+  config,
+  /link: '\/felix\/squash-force-push\/submodules'/,
+  'config sidebar /felix/squash-force-push/submodules',
+)
+
 assert.match(fs.readFileSync(path.join(root, '.vitepress/theme/index.ts'), 'utf8'), /felix-margin-modules\.css/)
 console.log(`felix-margin-modules-parity: OK (${MARGIN_COMPONENTS.length} Margin components mirrored in Felix)`)
