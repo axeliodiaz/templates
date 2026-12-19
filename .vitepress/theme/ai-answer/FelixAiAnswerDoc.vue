@@ -5,6 +5,10 @@ import PrlCopyBlock from '../pr-lifecycle/PrlCopyBlock.vue'
 import FelixAiAnswerDemo from './FelixAiAnswerDemo.vue'
 import definition from './ai-answer.json'
 import { AI_ANSWER_SCHEMA } from '../margin-example-schemas.mjs'
+import IntelligentUiNotesBlock from '../intelligent-ui-notes/IntelligentUiNotesBlock.vue'
+import { aiAnswerIntelligentUiSpec } from '../intelligent-ui-notes/ai-answer.mjs'
+
+const intelligentUiSpec = aiAnswerIntelligentUiSpec('felix')
 
 const installSnippet = `import FelixAiAnswer from './ai-answer/FelixAiAnswer.vue'
 import definition from './ai-answer/ai-answer.json'
@@ -146,6 +150,7 @@ const apiRows = [
     </ul>
 
     <h2 id="notes-for-ai">Notes for AI</h2>
+    <IntelligentUiNotesBlock :spec="intelligentUiSpec" />
     <ul>
       <li>Preserve the canonical <code>/felix/ai-answer</code> route, the <code>.ui-aia</code> / <code>.mg-aia-demo</code> scoped CSS surface on Bootstrap 6 (<code>.lab.b2-bs6.b2-margin</code> + <code>.lab-dark</code>), and the <code>AI_ANSWER_SCHEMA</code> contract in <code>margin-example-schemas.mjs</code>.</li>
       <li>Keep citation parsing deterministic (escaped text nodes, never raw <code>v-html</code>) and maintain 1-based indexing between <code>[n]</code> markers and <code>sources</code>.</li>

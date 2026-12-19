@@ -8,7 +8,7 @@ import FelixAiAnswerDoc from '../.vitepress/theme/ai-answer/FelixAiAnswerDoc.vue
 
 # AI answer
 
-Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback, and follow-up questions.
+pageClass: margin-scoped-guide
 
 <FelixAiAnswerDoc />
 
