@@ -7,7 +7,7 @@ pageClass: atoast-page
 import AgentToasts from '../.vitepress/theme/agent-toasts/AgentToasts.vue'
 </script>
 
-# Agent toasts (Margin)
+# Agent toasts
 
 pageClass: atoast-page
 

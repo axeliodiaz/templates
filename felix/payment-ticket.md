@@ -7,7 +7,7 @@ pageClass: ticket-page
 import PaymentTicket from '../.vitepress/theme/payment-ticket/PaymentTicket.vue'
 </script>
 
-# Payment ticket (Margin)
+# Payment ticket
 
 pageClass: ticket-page
 

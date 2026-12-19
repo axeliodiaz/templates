@@ -2,8 +2,8 @@
 import MarginExampleTabs from './MarginExampleTabs.vue'
 import FelixGuidePreview from './agent-flame-graph/FelixGuidePreview.vue'
 import FelixSquashForcePushDemo from './squash-force-push/FelixSquashForcePushDemo.vue'
-import MarginSquashChecksSubmodule from './squash-force-push/MarginSquashChecksSubmodule.vue'
-import MarginSquashStateGallery from './squash-force-push/MarginSquashStateGallery.vue'
+import FelixSquashChecksSubmodule from './squash-force-push/FelixSquashChecksSubmodule.vue'
+import FelixSquashStateGallery from './squash-force-push/FelixSquashStateGallery.vue'
 import PrlCopyBlock from './pr-lifecycle/PrlCopyBlock.vue'
 import { SQUASH_DEF } from './squash-force-push/squash-definition.mjs'
 import { GIT_GRAPH_SCHEMA } from './margin-example-schemas.mjs'
@@ -91,11 +91,11 @@ import './felix-squash-force-push.css'
       1240px (then two columns), full width with ellipsized messages at 390px.
     </p>
     <FelixGuidePreview label="State gallery">
-      <MarginSquashStateGallery />
+      <FelixSquashStateGallery />
     </FelixGuidePreview>
 
     <h2 id="sub-modules">Sub-modules</h2>
-    <MarginSquashChecksSubmodule />
+    <FelixSquashChecksSubmodule />
 
     <h2 id="motion-timing">Motion &amp; timing</h2>
     <ul>
@@ -116,7 +116,7 @@ import './felix-squash-force-push.css'
     <h2 id="notes-for-ai">Notes for AI</h2>
     <ul>
       <li>Keep <code>GIT_GRAPH_SCHEMA</code> and <code>squash-force-push.json</code> aligned with commit rows and PR metadata.</li>
-      <li>Preserve submodule copy in <code>MarginSquashChecksSubmodule.vue</code> for check panel anatomy.</li>
+      <li>Preserve submodule copy in <code>FelixSquashChecksSubmodule.vue</code> for check panel anatomy.</li>
       <li>Never perform real force-push or CI calls from docs previews.</li>
     </ul>
   </div>
