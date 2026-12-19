@@ -1,6 +1,10 @@
 <script setup>
 import FelixAgentCheckpointsDemo from './FelixAgentCheckpointsDemo.vue'
 import PrlCopyBlock from '../pr-lifecycle/PrlCopyBlock.vue'
+import IntelligentUiNotesBlock from '../intelligent-ui-notes/IntelligentUiNotesBlock.vue'
+import { agentCheckpointsIntelligentUiSpec } from '../intelligent-ui-notes/agent-checkpoints.mjs'
+
+const intelligentUiSpec = agentCheckpointsIntelligentUiSpec('felix')
 const installSnippet = `import FelixAgentCheckpoints from './agent-checkpoints/FelixAgentCheckpoints.vue'
 import definition from './agent-checkpoints/agent-checkpoints.json'
 import './felix-agent-checkpoints.css'
@@ -49,6 +53,7 @@ const api = [
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <p>The checkpoint rail and recovery inspector use two columns, collapsing below 860px. Below 560px, headers and metadata stack and recovery actions span the available width. Worktree paths wrap without horizontal scrolling.</p>
     <h2 id="notes-for-ai">Notes for AI</h2>
+    <IntelligentUiNotesBlock :spec="intelligentUiSpec" />
     <ul><li>Keep the definition, AGENT_CHECKPOINTS_SCHEMA, agent instructions, and UI aligned.</li><li>Preserve Relay vocabulary and synthetic session metadata. Never embed credentials or private worktree contents in a fixture.</li><li>Do not treat a retry event as a passing verification result or a prepared handoff as publish authorization.</li><li>Persist snapshots and enforce recovery gates in the host; this component only emits intent.</li></ul>
   </div>
 </template>
