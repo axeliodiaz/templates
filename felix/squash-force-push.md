@@ -8,7 +8,7 @@ import FelixSquashForcePushDoc from '../.vitepress/theme/FelixSquashForcePushDoc
 
 # Squash → force push
 
-Examples module for cleaning up agent-driven branch history before updating origin. Reference frames: [state gallery](/margin/squash-force-push/submodules) (also below).
+Examples module for cleaning up agent-driven branch history before updating origin. Reference frames: [state gallery](/felix/squash-force-push/submodules) (also below).
 
 <FelixSquashForcePushDoc />
 

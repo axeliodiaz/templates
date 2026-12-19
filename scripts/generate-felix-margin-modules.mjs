@@ -128,6 +128,15 @@ function collectRelatedVueFiles(docVuePath, base) {
   return files
 }
 
+function felixIntroForSlug(slug, intro) {
+  let text = intro || `Felix-language module ported from the Margin reference.`
+  if (slug === 'squash-force-push') {
+    text = text.replaceAll('/margin/squash-force-push/submodules', '/felix/squash-force-push/submodules')
+  }
+  if (slug === 'correos') return felixCorreosIntro(text)
+  return text
+}
+
 function writeFelixMarkdown(slug, title, intro, felixDocImport, felixDocName) {
   const anchor = `fx-felix-${slug}`
   const body = `---
@@ -140,7 +149,7 @@ import ${felixDocName} from '${felixDocImport}'
 
 # ${title}
 
-${intro || `Felix-language module ported from the Margin reference.`}
+${felixIntroForSlug(slug, intro)}
 
 <${felixDocName} />
 
@@ -316,6 +325,47 @@ function writeFelixMarginModulesIndex() {
   fs.writeFileSync(path.join(theme, 'felix-margin-modules.css'), body)
 }
 
+function writeSquashSubmodulesFelixPage() {
+  const subDocSrc = path.join(theme, 'margin-examples/MarginSquashSubmodulesDoc.vue')
+  const subDocOut = path.join(theme, 'margin-examples/FelixSquashSubmodulesDoc.vue')
+  if (fs.existsSync(subDocSrc)) {
+    const src = fs.readFileSync(subDocSrc, 'utf8')
+    fs.writeFileSync(
+      subDocOut,
+      transformVueContent(src, 'SquashSubmodules', path.join(theme, 'margin-examples')),
+    )
+  }
+  const dir = path.join(root, 'felix', 'squash-force-push')
+  fs.mkdirSync(dir, { recursive: true })
+  const body = `---
+pageClass: felix-scoped-guide
+---
+
+<script setup>
+import FelixSquashSubmodulesDoc from '../../.vitepress/theme/margin-examples/FelixSquashSubmodulesDoc.vue'
+</script>
+
+# Squash → force push · reference frames
+
+Each card is a static <code>FelixSquashForcePush</code> with a <code>state</code> prop matching one frame of the squash workflow. PR frames include an expandable **Checks running** / **6 checks passed** control (frames \`5a′\` and \`5b′\` show the list open).
+
+[Composed autoplay card](/felix/squash-force-push)
+
+<FelixSquashSubmodulesDoc />
+
+Canonical URL: \`https://templates.axeldiaz.com/felix/squash-force-push/submodules\`
+
+<span id="fx-felix-squash-force-push-submodules" hidden aria-hidden="true"></span>
+
+[Return to Felix](/felix/) · [Margin reference module](/margin/squash-force-push/submodules)
+`
+  fs.writeFileSync(path.join(dir, 'submodules.md'), body)
+}
+
+function felixCorreosIntro(intro) {
+  return intro.replace(/Margin's job-economics/g, "Felix's job-economics")
+}
+
 function writeAnalyticsAndCorreos() {
   // analytics — Felix dashboard page (MarginDashboard; no separate CSS file)
   const analyticsMd = `---
@@ -327,7 +377,7 @@ aside: false
 import MarginDashboard from '../.vitepress/theme/MarginDashboard.vue'
 </script>
 
-# Margin profitability analytics
+# Profitability analytics
 
 Field-service profitability workspace in the Felix shell: linen surfaces, slate type, and turquoise focus. Five screens with fictitious data only.
 
@@ -339,10 +389,10 @@ Field-service profitability workspace in the Felix shell: linen surfaces, slate 
     fs.writeFileSync(path.join(root, 'felix', 'analytics.md'), analyticsMd)
   }
 
-  const { title, intro } = parseMarginMd('correos')
+  const { intro } = parseMarginMd('correos')
   writeFelixMarkdown(
     'correos',
-    title.replace(/^Margin\s+/, ''),
+    'Transactional emails',
     intro,
     '../.vitepress/theme/margin-examples/FelixCorreosPage.vue',
     'FelixCorreosPage',
@@ -364,6 +414,7 @@ for (const slug of slugs) {
   }
 }
 
+writeSquashSubmodulesFelixPage()
 writeAnalyticsAndCorreos()
 writeFelixMarginModulesIndex()
 patchConfigSidebar([...slugs, 'analytics', 'correos'])

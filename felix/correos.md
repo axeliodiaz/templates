@@ -6,9 +6,9 @@ pageClass: felix-scoped-guide
 import FelixCorreosPage from '../.vitepress/theme/margin-examples/FelixCorreosPage.vue'
 </script>
 
-# Margin transactional emails
+# Transactional emails
 
-Original email examples in Margin's job-economics design language. Fictitious names, jobs and amounts. These previews do not send mail, save data, open accounts or take payments.
+Original email examples in Felix's job-economics design language. Fictitious names, jobs and amounts. These previews do not send mail, save data, open accounts or take payments.
 
 <FelixCorreosPage />
 
