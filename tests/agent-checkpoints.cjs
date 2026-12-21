@@ -37,6 +37,8 @@ async function main() {
     docIndex = nextDoc
     agentIndex = nextAgent
   }
+  assert.match(doc, /IntelligentUiNotesBlock/)
+  assert.match(agent, /### Intelligent UI composition/)
   assert.match(read('margin/agent-checkpoints.md'), /theme\/agent-checkpoints\/MarginAgentCheckpointsDoc.vue/)
   assert.match(read('.vitepress/config.mts'), /\/margin\/agent-checkpoints/)
   assert.match(demo, /MarginExampleTabs/)

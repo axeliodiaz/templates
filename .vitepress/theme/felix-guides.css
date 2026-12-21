@@ -145,3 +145,52 @@ html.felix.felix-scoped-guide .vp-doc > :is(h1, h2, h3, h4) {
     opacity: 1;
   }
 }
+
+/* Intelligent UI notes block (Notes for AI pilot) */
+html.felix .vp-doc .mg-iui-notes {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--vp-c-divider, #cfcabf);
+  border-left: 3px solid #0f8c8b;
+  border-radius: 10px;
+  background: color-mix(in srgb, #0f8c8b 8%, var(--vp-c-bg, #fefcf9));
+  font-size: 13px;
+  line-height: 1.55;
+}
+html.felix.felix-dark .vp-doc .mg-iui-notes {
+  border-color: var(--vp-c-divider, #3d5c5b);
+  background: color-mix(in srgb, #0f8c8b 12%, var(--vp-c-bg-alt, #152b2a));
+}
+html.felix .vp-doc .mg-iui-notes__lead {
+  margin: 0 0 12px;
+  color: var(--vp-c-text-1, #082422);
+  font-weight: 600;
+}
+html.felix.felix-dark .vp-doc .mg-iui-notes__lead {
+  color: var(--vp-c-text-1, #fefcf9);
+}
+html.felix .vp-doc .mg-iui-notes__section + .mg-iui-notes__section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--vp-c-divider, #cfcabf);
+}
+html.felix .vp-doc .mg-iui-notes h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-2, #636158);
+  border: 0 !important;
+  padding: 0 !important;
+}
+html.felix.felix-dark .vp-doc .mg-iui-notes h3 {
+  color: var(--vp-c-text-2, #97cbc9);
+}
+html.felix .vp-doc .mg-iui-notes__list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+html.felix .vp-doc .mg-iui-notes__list li {
+  margin: 0.35rem 0;
+}

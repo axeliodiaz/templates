@@ -8,7 +8,7 @@ import FelixAgentCheckpointsDoc from '../.vitepress/theme/agent-checkpoints/Feli
 
 # Agent checkpoints
 
-Checkpoint cards for long-running tasks that can be resumed, retried, or handed over cleanly.
+pageClass: margin-scoped-guide
 
 <FelixAgentCheckpointsDoc />
 
