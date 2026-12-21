@@ -56,6 +56,10 @@ async function main() {
     agentIdx = nextAgent
   }
 
+  assert.match(doc, /IntelligentUiNotesBlock/)
+  assert.match(doc, /aiAnswerIntelligentUiSpec/)
+  assert.match(agent, /### Intelligent UI composition/)
+
   // Registration & Margin Bootstrap 6 scoping checks
   assert.match(md, /MarginAiAnswerDoc/)
   assert.match(read('.vitepress/config.mts'), /\/margin\/ai-answer/)

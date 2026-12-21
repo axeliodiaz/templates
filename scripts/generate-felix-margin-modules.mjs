@@ -2,6 +2,12 @@
 /**
  * Port Margin component modules to Felix (interactive guides + felix CSS skins).
  * Skips agent-flame-graph (reference implementation from PR #558).
+ *
+ * Re-sync an existing Felix module after editing Margin docs:
+ *   node scripts/generate-felix-margin-modules.mjs --force ai-answer agent-checkpoints
+ *
+ * Intelligent UI notes (`intelligent-ui-notes/*.mjs`) are shared; Doc SFCs import
+ * `IntelligentUiNotesBlock.vue` and surface-specific specs (`margin` vs `felix`).
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -43,10 +49,11 @@ function moduleBase(importName) {
 function transformVueContent(src, base, fromDir) {
   let out = src
   const previewPath = felixPreviewImportFrom(fromDir).replace(/\\/g, '/')
-  out = out.replaceAll('MarginGuidePreview', 'FelixGuidePreview')
   out = out.replace(/from ['"]\.\.\/MarginGuidePreview\.vue['"]/g, `from '${previewPath}'`)
   out = out.replace(/from ['"]\.\/MarginGuidePreview\.vue['"]/g, `from '${previewPath}'`)
   out = out.replace(/from ['"]\.\.\/\.\.\/MarginGuidePreview\.vue['"]/g, `from '${previewPath}'`)
+  out = out.replaceAll('MarginGuidePreview', 'FelixGuidePreview')
+  out = out.replace(/from ['"]\.\.\/FelixGuidePreview\.vue['"]/g, `from '${previewPath}'`)
 
   if (base) {
     const marginPrefix = `Margin${base}`
@@ -68,6 +75,9 @@ function transformVueContent(src, base, fromDir) {
   // Keep explicit cross-references to Margin modules
   out = out.replaceAll('/felix/reference/', '/margin/reference/')
   out = out.replace(/\[Margin reference module\]\(\/felix\//g, '[Margin reference module](/margin/')
+
+  out = out.replaceAll("aiAnswerIntelligentUiSpec('margin')", "aiAnswerIntelligentUiSpec('felix')")
+  out = out.replaceAll("agentCheckpointsIntelligentUiSpec('margin')", "agentCheckpointsIntelligentUiSpec('felix')")
 
   return out
 }
@@ -402,7 +412,13 @@ Field-service profitability workspace in the Felix shell: linen surfaces, slate 
   fs.writeFileSync(path.join(theme, 'margin-examples/FelixCorreosPage.vue'), out.replace('MarginCorreosPage', 'FelixCorreosPage').replaceAll('MarginCorreos', 'FelixCorreos'))
 }
 
-const slugs = listMissingSlugs().filter((s) => !SKIP.has(s))
+const forceFlagIdx = process.argv.indexOf('--force')
+const forcedSlugs =
+  forceFlagIdx === -1
+    ? []
+    : process.argv.slice(forceFlagIdx + 1).filter((arg) => !arg.startsWith('-'))
+
+const slugs = [...new Set([...listMissingSlugs().filter((s) => !SKIP.has(s)), ...forcedSlugs])]
 writeFelixAffectUiPatterns()
 
 for (const slug of slugs) {

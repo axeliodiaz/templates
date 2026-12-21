@@ -67,6 +67,70 @@ import '../.vitepress/theme/margin-agent-checkpoints.css'
 
 ## Notes for AI
 
+
+### Intelligent UI composition
+
+Recovery controls expose saved snapshots and emit intent only — the host owns validation, persistence, and side effects.
+
+#### Minimal composition & defaults
+
+- Token-efficient default: `<MarginAgentCheckpoints :definition="definition" />` with bundled `agent-checkpoints.json` on the Margin token surface.
+- Do not rebuild checkpoint cards, safety gates, or recovery buttons in raw HTML; extend via props/events on the library component.
+- Keep `/margin/agent-checkpoints`, `AGENT_CHECKPOINTS_SCHEMA`, fixture shape, and doc copy aligned.
+- Use Relay vocabulary and synthetic session metadata in fixtures; never embed credentials or private worktree contents.
+
+#### Streaming & local state preservation
+
+- Hosts may stream or patch `definition` as checkpoints arrive; partial lists render immediately — empty `checkpoints[]` shows the empty state with no recovery actions.
+- Replacing the entire `definition` object resets selection to the first checkpoint and clears local action simulation (same as remounting).
+- While `definition` reference/content is stable between host updates, preserve: `selectedId` / inspector focus, per-checkpoint local states (`running`, `handed-over`), and `actionTaken` lock until **Reset preview**.
+- Reset preview restores the fixture locally and emits **no** event; do not use it as a host-level rollback API.
+
+#### Sandboxed, host-gated actions
+
+- Recovery buttons emit only `@resume`, `@retry`, and `@handoff` with detached `{ runId, checkpointId, checkpoint }` snapshots — no tools, tests, messages, or approvals run inside the component.
+- Resume is enabled only for `resume-safe`, retry for `needs-verification`, handoff for `handoff-required`; after one action, all recovery controls lock until Reset preview.
+- The host must verify snapshot freshness, operator permissions, and verification results before executing any emitted intent.
+- Do not treat `retry` as a passing verification result or `handoff` as publish authorization; persist snapshots and enforce gates server-side.
+
+- Token-efficient default: `<MarginAgentCheckpoints :definition="definition" />` with bundled `agent-checkpoints.json` on the Margin token surface.
+- Do not rebuild checkpoint cards, safety gates, or recovery buttons in raw HTML; extend via props/events on the library component.
+- Keep `/margin/agent-checkpoints`, `AGENT_CHECKPOINTS_SCHEMA`, fixture shape, and doc copy aligned.
+- Use Relay vocabulary and synthetic session metadata in fixtures; never embed credentials or private worktree contents.
+
+#### Streaming & local state preservation
+
+- Hosts may stream or patch `definition` as checkpoints arrive; partial lists render immediately — empty `checkpoints[]` shows the empty state with no recovery actions.
+- Replacing the entire `definition` object resets selection to the first checkpoint and clears local action simulation (same as remounting).
+- While `definition` reference/content is stable between host updates, preserve: `selectedId` / inspector focus, per-checkpoint local states (`running`, `handed-over`), and `actionTaken` lock until **Reset preview**.
+- Reset preview restores the fixture locally and emits **no** event; do not use it as a host-level rollback API.
+
+#### Sandboxed, host-gated actions
+
+- Recovery buttons emit only `@resume`, `@retry`, and `@handoff` with detached `{ runId, checkpointId, checkpoint }` snapshots — no tools, tests, messages, or approvals run inside the component.
+- Resume is enabled only for `resume-safe`, retry for `needs-verification`, handoff for `handoff-required`; after one action, all recovery controls lock until Reset preview.
+- The host must verify snapshot freshness, operator permissions, and verification results before executing any emitted intent.
+- Do not treat `retry` as a passing verification result or `handoff` as publish authorization; persist snapshots and enforce gates server-side.
+
+- Token-efficient default: `<MarginAgentCheckpoints :definition="definition" />` with bundled `agent-checkpoints.json` on the Margin token surface.
+- Do not rebuild checkpoint cards, safety gates, or recovery buttons in raw HTML; extend via props/events on the library component.
+- Keep `/margin/agent-checkpoints`, `AGENT_CHECKPOINTS_SCHEMA`, fixture shape, and doc copy aligned.
+- Use Relay vocabulary and synthetic session metadata in fixtures; never embed credentials or private worktree contents.
+
+#### Streaming & local state preservation
+
+- Hosts may stream or patch `definition` as checkpoints arrive; partial lists render immediately — empty `checkpoints[]` shows the empty state with no recovery actions.
+- Replacing the entire `definition` object resets selection to the first checkpoint and clears local action simulation (same as remounting).
+- While `definition` reference/content is stable between host updates, preserve: `selectedId` / inspector focus, per-checkpoint local states (`running`, `handed-over`), and `actionTaken` lock until **Reset preview**.
+- Reset preview restores the fixture locally and emits **no** event; do not use it as a host-level rollback API.
+
+#### Sandboxed, host-gated actions
+
+- Recovery buttons emit only `@resume`, `@retry`, and `@handoff` with detached `{ runId, checkpointId, checkpoint }` snapshots — no tools, tests, messages, or approvals run inside the component.
+- Resume is enabled only for `resume-safe`, retry for `needs-verification`, handoff for `handoff-required`; after one action, all recovery controls lock until Reset preview.
+- The host must verify snapshot freshness, operator permissions, and verification results before executing any emitted intent.
+- Do not treat `retry` as a passing verification result or `handoff` as publish authorization; persist snapshots and enforce gates server-side.
+
 - Keep the JSON definition and the rendered preview semantically aligned.
 - Use Relay labels and realistic synthetic data: Hoy, Maestro, Sessions, ClickUp, PR Auto-Pilot, General Tasks, and worktrees.
 - Prefer deterministic copy over vague placeholder language. Retry intent is not a test result; handoff is not publish approval. Persist snapshots and enforce gates in the host.

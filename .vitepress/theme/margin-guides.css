@@ -191,3 +191,47 @@ html[data-tpl='margin'] .vp-doc div[class*='language-'] {
 html[data-tpl='margin'].tpl-dark .vp-doc div[class*='language-'] {
   --vp-code-block-bg: var(--tpl-bg-alt, #242833);
 }
+
+/* Intelligent UI notes block (Notes for AI pilot) */
+html[data-tpl='margin'] .vp-doc .mg-iui-notes {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line, #e0e3e9);
+  border-left: 3px solid #6389ea;
+  border-radius: 10px;
+  background: color-mix(in srgb, #6389ea 6%, var(--surface, #fff));
+  font-size: 13px;
+  line-height: 1.55;
+}
+html[data-tpl='margin'].tpl-dark .vp-doc .mg-iui-notes,
+html.dark[data-tpl='margin'] .vp-doc .mg-iui-notes {
+  border-color: var(--line, #404757);
+  background: color-mix(in srgb, #6389ea 10%, var(--surface, #242833));
+}
+html[data-tpl='margin'] .vp-doc .mg-iui-notes__lead {
+  margin: 0 0 12px;
+  color: var(--ink, #22252b);
+  font-weight: 600;
+}
+html[data-tpl='margin'] .vp-doc .mg-iui-notes__section + .mg-iui-notes__section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line, #e0e3e9);
+}
+html[data-tpl='margin'] .vp-doc .mg-iui-notes h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #676e7b);
+  border: 0 !important;
+  padding: 0 !important;
+}
+html[data-tpl='margin'] .vp-doc .mg-iui-notes__list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+html[data-tpl='margin'] .vp-doc .mg-iui-notes__list li {
+  margin: 0.35rem 0;
+}
