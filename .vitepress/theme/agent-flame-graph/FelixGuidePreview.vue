@@ -1,16 +1,37 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, provide, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, provide, ref } from 'vue'
 import { mountMarginExampleMotion } from '../margin-example-motion.mjs'
 
 defineProps<{ label?: string }>()
-const dark = ref(false)
+
+/** Site mode (`html.felix.felix-dark`); the preview follows it until toggled. */
+const siteDark = ref(false)
+/** Explicit preview choice, cleared back to the site mode by the toolbar reset. */
+const override = ref<'dark' | 'light' | null>(null)
 const motionReady = ref(false)
+
+const mode = computed(() => override.value ?? (siteDark.value ? 'dark' : 'light'))
+const dark = computed(() => mode.value === 'dark')
+const explicitLight = computed(() => !dark.value && siteDark.value)
 provide('marginGuidePreviewDark', dark)
 
 const frame = ref<HTMLElement | null>(null)
 let stopMotion: (() => void) | undefined
+let observer: MutationObserver | undefined
+
+function readSiteMode() {
+  // Felix pages carry `felix` and toggle `felix-dark` (see .vitepress/theme/index.ts).
+  // The shell is force-dark, so `dark` alone says nothing about the Felix mode.
+  const root = document.documentElement
+  siteDark.value = root.classList.contains('felix')
+    ? root.classList.contains('felix-dark')
+    : root.classList.contains('dark')
+}
 
 onMounted(() => {
+  readSiteMode()
+  observer = new MutationObserver(readSiteMode)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
   requestAnimationFrame(() => {
     motionReady.value = true
     void nextTick(() => {
@@ -18,17 +39,20 @@ onMounted(() => {
     })
   })
 })
-onUnmounted(() => stopMotion?.())
+onUnmounted(() => {
+  stopMotion?.()
+  observer?.disconnect()
+})
 
 function toggle() {
-  dark.value = !dark.value
+  override.value = dark.value ? 'light' : 'dark'
 }
 </script>
 
 <template>
   <div
     class="mg-guide-preview fx-guide-preview"
-    :class="{ 'lab-dark': dark, 'mg-guide-motion': motionReady }"
+    :class="{ 'lab-dark': dark, 'lab-light': explicitLight, 'mg-guide-motion': motionReady }"
   >
     <div class="mg-guide-toolbar" aria-label="Preview appearance">
       <div class="mg-guide-toolbar__actions">
@@ -60,6 +84,16 @@ function toggle() {
   color: var(--ink);
 }
 .mg-guide-preview.lab-dark {
+  --bg: #082422;
+  --surface: #234343;
+  --ink: #fefcf9;
+  --muted: #97cbc9;
+  --line: #35605f;
+  --soft: #152b2a;
+}
+/* Site dark mode reaches the preview before the component mounts, and stays
+   out of the way when the reader asks for a light preview (`.lab-light`). */
+:global(html.felix.felix-dark) .mg-guide-preview:not(.lab-light) {
   --bg: #082422;
   --surface: #234343;
   --ink: #fefcf9;

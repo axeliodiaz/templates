@@ -57,8 +57,8 @@ html.felix .mg-prl *::after {
 
 html.felix .lab-dark .mg-prl,
 html.felix .mg-prl.lab-dark {
-  --mg-bg: #181b22;
-  --mg-card: #242833;
+  --mg-bg: #082422;
+  --mg-card: #234343;
   --mg-border: #404757;
   --mg-text: #f1f3f8;
   --mg-muted: #aab3c3;
@@ -77,7 +77,7 @@ html.felix .mg-prl.lab-dark {
   --mg-prl-merged: #c4a5f5;
   --mg-prl-merged-ink: #d9c6fa;
   --mg-prl-merged-soft: #3a2f55;
-  --mg-prl-on-solid: #242833;
+  --mg-prl-on-solid: #234343;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
 }
 

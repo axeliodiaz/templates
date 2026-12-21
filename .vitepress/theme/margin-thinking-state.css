@@ -20,7 +20,7 @@ html[data-tpl='margin'] .mg-ts *::before,
 html[data-tpl='margin'] .mg-ts *::after { box-sizing: border-box; }
 html[data-tpl='margin'] .mg-ts__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px; }
 html[data-tpl='margin'] .mg-ts h3 { margin: 8px 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; letter-spacing: -.035em; }
-html[data-tpl='margin'] .mg-ts__eyebrow { margin: 0; color: var(--ts-muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+html[data-tpl='margin'] .mg-ts__eyebrow { margin: 0; color: var(--ts-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
 html[data-tpl='margin'] .mg-ts__context { color: var(--ts-muted); font-size: 12px; line-height: 1.6; margin: 6px 0 14px; }
 html[data-tpl='margin'] .mg-ts__badge { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--ts-line); border-radius: 30px; background: var(--ts-soft); font-size: 11px; }
 html[data-tpl='margin'] .mg-ts__badge[data-state='Investigating'] { border-color: var(--ts-accent); }
@@ -37,7 +37,7 @@ html[data-tpl='margin'] .mg-ts h4 { display: flex; justify-content: space-betwee
 html[data-tpl='margin'] .mg-ts__checks { list-style: none; padding: 0; margin: 16px 0 0; }
 html[data-tpl='margin'] .mg-ts__checks li { display: flex; gap: 12px; margin: 0; padding: 13px 8px; border-radius: 10px; }
 html[data-tpl='margin'] .mg-ts__checks li.is-current { background: var(--ts-soft); }
-html[data-tpl='margin'] .mg-ts__marker { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border: 1px solid var(--ts-line); border-radius: 50%; font-size: 10px; color: var(--ts-muted); }
+html[data-tpl='margin'] .mg-ts__marker { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border: 1px solid var(--ts-line); border-radius: 50%; font-size: 11px; color: var(--ts-muted); }
 html[data-tpl='margin'] .mg-ts__checks .is-current .mg-ts__marker,
 html[data-tpl='margin'] .mg-ts__checks .is-done .mg-ts__marker { border-color: var(--ts-accent); color: var(--ts-ink); }
 html[data-tpl='margin'] .mg-ts__checks strong { font-size: 12px; display: block; }

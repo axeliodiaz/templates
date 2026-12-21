@@ -51,7 +51,7 @@ const apiRows = [
       structure-id="mg-wrtc-structure"
       tabs-aria-label="Workflow run timeline"
     >
-      <FelixGuidePreview label="Margin · Outbound lead enrichment timeline">
+      <FelixGuidePreview label="Felix · Outbound lead enrichment timeline">
         <FelixWorkflowRunTimelineDemo />
       </FelixGuidePreview>
     </MarginExampleTabs>

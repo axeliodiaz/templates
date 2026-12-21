@@ -34,6 +34,35 @@ const FELIX_COLOR_REPLACEMENTS = [
   [/#f5f5f7/g, '#fefcf9'],
   [/#1a1d24/g, '#152b2a'],
   [/#252a33/g, '#234343'],
+  // Margin blue and slate leftovers (TEM-410). The exact-hex list above missed
+  // these, so regenerated modules kept Margin's palette instead of Felix's
+  // linen/turquoise one.
+  [/rgba\(99,\s*137,\s*234,/g, 'rgba(15, 140, 139,'],
+  [/#e8edfc/gi, '#d4fffe'],
+  [/#3a5ec4/gi, '#065958'],
+  [/#233c8a/gi, '#065958'],
+  [/#2e3b61/gi, '#065958'],
+  [/#88a8f5/gi, '#2bf2f1'],
+  [/#c5d4ff/gi, '#a9f7f5'],
+  [/#28334e/gi, '#152b2a'],
+  [/#181b22/gi, '#082422'],
+  [/#1d2029/gi, '#152b2a'],
+  [/#262b38/gi, '#234343'],
+  [/#2a3040/gi, '#1a4b47'],
+  [/#242833/gi, '#234343'],
+  [/#7da0f5/gi, '#2bf2f1'],
+  [/#eaedf5/gi, '#fefcf9'],
+  [/#b3bccd/gi, '#97cbc9'],
+  [/#363d4e/gi, '#35605f'],
+  [/#dce4f8/gi, '#d4fffe'],
+  [/#edf2ff/gi, '#fefcf9'],
+  [/#48536d/gi, '#35605f'],
+  [/#0f1528/gi, '#082422'],
+  [/#f4f6fb/gi, '#fefcf9'],
+  [/#1b1f28/gi, '#082422'],
+  [/#f7f8fc/gi, '#fefcf9'],
+  [/#222735/gi, '#152b2a'],
+  [/#d4dae8/gi, '#cfcabf'],
 ]
 
 function toFelixCss(src, label) {
