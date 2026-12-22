@@ -97,16 +97,17 @@ html.dark[data-tpl]:not(.tpl-dark) .vp-code span {
   color: var(--shiki-light, inherit);
 }
 
-/* TEM-415: below 561px the theme toggle lives in the navbar instead of floating over
-   page content. Above that width it keeps its fixed bottom-right position. */
+/* TEM-415: below 561px the floating toggle covered page content, so it moves into the
+   navbar slot at the top right. It stays in the body: inserting it into the navbar's
+   Vue-managed DOM let Vue patch the hamburger's props onto it and drop the menu button. */
 @media (max-width: 560px) {
-  html .VPNavBar .content-body > button[class*='theme-toggle'] {
-    position: static; inset: auto; flex: 0 0 auto;
-    width: 44px; height: 44px; margin-right: 8px;
+  html body > button[class*='theme-toggle'][class*='theme-toggle'] {
+    position: fixed; top: 10px; right: 68px; bottom: auto; left: auto; z-index: 60;
+    width: 44px; height: 44px;
     /* a mid-grey edge reads against both the light and the dark template navbars */
     border: 1px solid #8a8a8a; box-shadow: 0 1px 4px rgb(0 0 0 / .18);
   }
-  html .VPNavBar .content-body > button[class*='theme-toggle']:focus-visible {
+  html body > button[class*='theme-toggle'][class*='theme-toggle']:focus-visible {
     outline: 2px solid currentColor; outline-offset: 2px; box-shadow: none;
   }
 }
