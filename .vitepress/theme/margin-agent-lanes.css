@@ -37,7 +37,7 @@ html[data-tpl='margin'] .mg-al__toolbar {
 html[data-tpl='margin'] .mg-al__filters { display: flex; gap: 5px; flex-wrap: wrap; }
 html[data-tpl='margin'] .mg-al button {
   font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--mg-al-line);
-  background: var(--mg-al-bg); border-radius: 7px; padding: 7px 10px; min-height: 36px;
+  background: var(--mg-al-bg); border-radius: 7px; padding: 7px 10px; min-height: 44px;
   transition: background var(--motion-duration, 160ms), border-color var(--motion-duration, 160ms);
 }
 html[data-tpl='margin'] .mg-al button:hover { border-color: #6389ea; }
@@ -112,7 +112,6 @@ html[data-tpl='margin'] .mg-al .mg-al__notice { padding: 12px 22px; border-top: 
   html[data-tpl='margin'] .mg-al__lane { grid-template-columns: minmax(0, 1fr); }
   html[data-tpl='margin'] .mg-al__track { display: flex; flex-direction: column; background: none; gap: 8px; }
   html[data-tpl='margin'] .mg-al__toolbar { padding: 12px 16px; }
-  html[data-tpl='margin'] .mg-al button { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-tpl='margin'] .mg-al button { transition: none; }
