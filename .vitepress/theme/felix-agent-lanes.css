@@ -97,6 +97,17 @@ html.felix .mg-al .mg-al__notice { padding: 12px 22px; border-top: 1px solid var
   html.felix .mg-al__workspace { grid-template-columns: minmax(0, 1fr); }
   html.felix .mg-al__detail { border-left: 0; border-top: 1px solid var(--mg-al-line); border-radius: 0; }
 }
+/* TEM-414: with 12 slots in a narrow track, chips were ~44px wide and words broke
+   mid-letter ("CO MPL ETE D"). Below 561px the track already stacks into a column,
+   so this only applies where the grid layout is in use: keep a readable minimum slot
+   and let the timeline scroll horizontally instead of squeezing the chips. */
+@media (min-width: 561px) {
+  html.felix .mg-al { --mg-al-slot-min: 31px; }
+  html.felix .mg-al__timeline { overflow-x: auto; overscroll-behavior-x: contain; }
+  html.felix .mg-al__ruler,
+  html.felix .mg-al__lane { min-width: calc(136px + var(--mg-al-slots) * var(--mg-al-slot-min)); }
+  html.felix .mg-al__track { grid-template-columns: repeat(var(--mg-al-slots), minmax(var(--mg-al-slot-min), 1fr)); }
+}
 @media (max-width: 560px) {
   html.felix .mg-al__header { flex-direction: column; padding: 16px; }
   html.felix .mg-al__ruler { display: none; }
