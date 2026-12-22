@@ -32,7 +32,7 @@ html.felix .mg-ts { padding: 20px; background: var(--surface, #fff); border: 1px
 html.felix .mg-ts__header { display: flex; align-items: start; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
 html.felix .mg-ts__header h3 { margin: 4px 0 8px; font-size: 20px; letter-spacing: -.02em; }
 html.felix .mg-ts__header p { margin: 0; color: var(--muted, #636158); font-size: 13px; }
-html.felix .mg-ts__eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .09em; font-size: 10px; font-weight: 700; color: var(--muted, #636158); }
+html.felix .mg-ts__eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .09em; font-size: 11px; font-weight: 700; color: var(--muted, #636158); }
 html.felix .mg-ts__badge { background: var(--soft, #efebe7); border-radius: 30px; padding: 6px 10px; font-size: 11px; }
 html.felix .mg-ts__toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 22px 0 12px; font-size: 12px; color: var(--muted, #636158); }
 html.felix .mg-ts__list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
