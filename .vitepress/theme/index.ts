@@ -119,6 +119,45 @@ function paintThemeBtn(btn: HTMLButtonElement, dark: boolean) {
   btn.setAttribute('aria-pressed', String(dark))
 }
 
+// TEM-415: below 561px the floating theme toggle sat over page content in the
+// bottom-right corner, so at that width the control moves into the navbar instead.
+const NARROW_TOGGLE = '(max-width: 560px)'
+const TOGGLE_CLASSES = '.fx-theme-toggle,.lmn-theme-toggle,.sc-theme-toggle,.pf-theme-toggle,.pp-theme-toggle,.lu-theme-toggle,.tpl-theme-toggle'
+
+const pendingHost = new WeakSet<HTMLButtonElement>()
+
+function hostToggle(btn: HTMLButtonElement) {
+  const narrow = window.matchMedia(NARROW_TOGGLE).matches
+  const bar = narrow ? document.querySelector<HTMLElement>('.VPNavBar .content-body') : null
+  if (narrow && !bar) {
+    // The navbar is not in the DOM yet on the first render; retry once it is.
+    if (!pendingHost.has(btn)) {
+      pendingHost.add(btn)
+      setTimeout(() => { pendingHost.delete(btn); hostToggle(btn) }, 150)
+    }
+    return
+  }
+  if (!bar) {
+    if (btn.parentElement !== document.body) document.body.append(btn)
+    return
+  }
+  if (btn.parentElement === bar) return
+  const hamburger = bar.querySelector<HTMLElement>('.VPNavBarHamburger')
+  if (hamburger) bar.insertBefore(btn, hamburger)
+  else bar.appendChild(btn)
+}
+
+function rehostToggles() {
+  document.querySelectorAll<HTMLButtonElement>(TOGGLE_CLASSES).forEach(hostToggle)
+}
+
+if (inBrowser) {
+  const mq = window.matchMedia(NARROW_TOGGLE)
+  const onChange = () => requestAnimationFrame(rehostToggles)
+  if (mq.addEventListener) mq.addEventListener('change', onChange)
+  else mq.addListener(onChange)
+}
+
 const THEME_KEY = 'felix-theme'
 
 function applyFelixTheme(dark: boolean) {
@@ -140,7 +179,7 @@ function syncFelixTheme() {
       localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light')
       revealTheme(btn, () => applyFelixTheme(dark))
     })
-    document.body.appendChild(btn)
+    hostToggle(btn)
   }
   applyFelixTheme(localStorage.getItem(THEME_KEY) === 'dark')
 }
@@ -169,7 +208,7 @@ function syncLumenTheme() {
       localStorage.setItem(LMN_KEY, dark ? 'dark' : 'light')
       revealTheme(btn, () => applyLumenTheme(dark))
     })
-    document.body.appendChild(btn)
+    hostToggle(btn)
   }
   applyLumenTheme(localStorage.getItem(LMN_KEY) === 'dark')
 }
@@ -195,7 +234,7 @@ function syncScopecraftTheme() {
       localStorage.setItem(SC_KEY, dark ? 'dark' : 'light')
       revealTheme(btn, () => applyScopecraftTheme(dark))
     })
-    document.body.appendChild(btn)
+    hostToggle(btn)
   }
   applyScopecraftTheme(localStorage.getItem(SC_KEY) === 'dark')
 }
@@ -221,7 +260,7 @@ function syncPulsefitTheme() {
       localStorage.setItem(PF_KEY, dark ? 'dark' : 'light')
       revealTheme(btn, () => applyPulsefitTheme(dark))
     })
-    document.body.appendChild(btn)
+    hostToggle(btn)
   }
   applyPulsefitTheme(localStorage.getItem(PF_KEY) === 'dark')
 }
@@ -247,7 +286,7 @@ function syncPawprintTheme() {
       localStorage.setItem(PW_KEY, dark ? 'dark' : 'light')
       revealTheme(btn, () => applyPawprintTheme(dark))
     })
-    document.body.appendChild(btn)
+    hostToggle(btn)
   }
   applyPawprintTheme(localStorage.getItem(PW_KEY) === 'dark')
 }
@@ -273,7 +312,7 @@ function syncLustroTheme() {
       localStorage.setItem(LU_KEY, light ? 'light' : 'dark')
       revealTheme(btn, () => applyLustroTheme(light))
     })
-    document.body.appendChild(btn)
+    hostToggle(btn)
   }
   applyLustroTheme(localStorage.getItem(LU_KEY) === 'light')
 }
@@ -315,7 +354,7 @@ function syncPageTheme(id: string | undefined, defaultDark = false) {
       localStorage.setItem('tpl-theme-' + (root.getAttribute('data-tpl') || ''), dark ? 'dark' : 'light')
       revealTheme(btn, () => apply(dark))
     })
-    document.body.appendChild(btn)
+    hostToggle(btn)
   }
   const saved = localStorage.getItem(key)
   apply(saved ? saved === 'dark' : defaultDark)
@@ -370,6 +409,7 @@ export default {
           void import('./scopecraft-bs6.css')
         } else document.documentElement.classList.remove('sc-dark')
         if (onFelix) syncFelixTheme()
+        nextTick(() => rehostToggles())
         if (onFelix) nextTick(() => mountFelixDemos())
         if (!onMargin) nextTick(() => setTimeout(mountTemplateMotion, 120))
         nextTick(() => setTimeout(mountFxCharts, 150))
