@@ -199,10 +199,17 @@ html.felix .mg-mem__detail > .mg-mem__actions {
   padding-top: 16px;
 }
 html.felix .mg-mem button.mg-mem__primary {
-  background: #0f8c8b;
-  color: #10182c;
-  border-color: #0f8c8b;
+  background: #065958;
+  color: #ffffff;
+  border-color: #065958;
   font-weight: 600;
+}
+html.felix.felix-dark .mg-mem button.mg-mem__primary,
+html.felix .lab-dark .mg-mem button.mg-mem__primary,
+html.felix .mg-mem.lab-dark button.mg-mem__primary {
+  background: #2bf2f1;
+  color: #082422;
+  border-color: #2bf2f1;
 }
 html.felix .mg-mem__empty {
   padding: 24px;

@@ -1,13 +1,26 @@
 /* Felix affectUI guide chrome: preview card, example tabs, schema tables */
 
+/* The label follows the preview's own mode (FelixGuidePreview sets --muted for
+   light and dark), so it stays legible in all four page/preview combinations. */
 html.felix .vp-doc .mg-guide-preview .mg-guide-label {
-  color: var(--muted-foreground, #636158) !important;
-  -webkit-text-fill-color: var(--muted-foreground, #636158) !important;
+  color: var(--muted, #636158) !important;
+  -webkit-text-fill-color: var(--muted, #636158) !important;
 }
 
-html.felix.felix-dark .vp-doc .mg-guide-preview .mg-guide-label {
-  color: var(--muted-foreground, #97cbc9) !important;
-  -webkit-text-fill-color: var(--muted-foreground, #97cbc9) !important;
+html.felix.felix-dark .vp-doc .mg-guide-preview.lab-light .mg-guide-label {
+  color: var(--muted, #636158) !important;
+  -webkit-text-fill-color: var(--muted, #636158) !important;
+}
+
+html.felix .mg-example-tabs .l-tabs button:focus-visible,
+html.felix .mg-prl-copy__btn:focus-visible {
+  outline: 2px solid #0f8c8b;
+  outline-offset: 2px;
+}
+
+html.felix.felix-dark .mg-example-tabs .l-tabs button:focus-visible,
+html.felix.felix-dark .mg-prl-copy__btn:focus-visible {
+  outline-color: #2bf2f1;
 }
 
 html.felix .mg-example-tabs,

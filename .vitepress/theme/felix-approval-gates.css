@@ -31,7 +31,12 @@ html.felix .mg-ag__card:hover { border-color: #0f8c8b; }
 html.felix .mg-ag__card.is-selected { border-color: #0f8c8b; background: color-mix(in srgb, #0f8c8b 8%, var(--ag-surface)); box-shadow: inset 3px 0 #0f8c8b; }
 html.felix .mg-ag__card strong { font-size: 15px; line-height: 1.35; }
 html.felix .mg-ag__card > span:not(.mg-ag__card-meta) { color: var(--ag-muted); font-size: 13px; line-height: 1.5; }
-html.felix .mg-ag__card-meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; color: var(--ag-muted); font-size: 10px; }
+/* Inline code keeps the 11px floor inside the module */
+html.felix .mg-ag code {
+  font-size: 11px;
+}
+
+html.felix .mg-ag__card-meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; color: var(--ag-muted); font-size: 12px; }
 html.felix .mg-ag__status { display: inline-block; padding: 4px 8px; border-radius: 6px; background: var(--ag-soft); color: var(--ink, #082422); font-size: 11px; font-weight: 600; }
 html.felix .mg-ag__status[data-status='pending'] { background: color-mix(in srgb, #ce9b30 18%, var(--ag-surface)); }
 html.felix .mg-ag__status[data-status='approved'] { background: color-mix(in srgb, #318666 18%, var(--ag-surface)); }
@@ -46,7 +51,7 @@ html.felix .mg-ag__evidence { padding: 12px; border-radius: 10px; background: va
 html.felix .mg-ag__evidence summary { cursor: pointer; }
 html.felix .mg-ag__checks { display: grid; gap: 10px; padding: 16px 0; list-style: none; font-size: 12px; }
 html.felix .mg-ag__checks li { display: flex; gap: 10px; align-items: baseline; }
-html.felix .mg-ag__checks span { font-size: 10px; font-weight: 700; border: 1px solid var(--ag-line); border-radius: 5px; padding: 2px 6px; }
+html.felix .mg-ag__checks span { font-size: 11px; font-weight: 700; border: 1px solid var(--ag-line); border-radius: 5px; padding: 2px 6px; }
 html.felix .mg-ag__checks .is-passed { background: var(--ag-soft); }
 html.felix .mg-ag__form { display: grid; gap: 14px; }
 html.felix .mg-ag__note { display: grid; gap: 6px; font-size: 12px; font-weight: 600; }

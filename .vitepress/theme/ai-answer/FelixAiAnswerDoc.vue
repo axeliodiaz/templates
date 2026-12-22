@@ -69,7 +69,7 @@ const apiRows = [
       structure-id="mg-aia-structure"
       tabs-aria-label="AI answer"
     >
-      <FelixGuidePreview label="Margin · Grounded AI answer with sources & citations">
+      <FelixGuidePreview label="Felix · Grounded AI answer with sources & citations">
         <FelixAiAnswerDemo />
       </FelixGuidePreview>
     </MarginExampleTabs>

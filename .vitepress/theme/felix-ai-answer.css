@@ -9,7 +9,7 @@ html.felix .mg-aia-demo {
   --aia-line: var(--line, #cfcabf);
   --aia-soft: var(--soft, #efebe7);
   --aia-accent: #0f8c8b;
-  --aia-accent-soft: #e8edfc;
+  --aia-accent-soft: #d4fffe;
   --bs-bg-body: var(--aia-bg);
   --bs-bg-1: var(--aia-surface);
   --bs-bg-2: var(--aia-surface);
@@ -25,14 +25,14 @@ html.felix .mg-aia-demo {
 
 html.felix .mg-aia-demo.lab-dark,
 html.felix .lab-dark .mg-aia-demo {
-  --aia-surface: #1d2029;
-  --aia-bg: #181b22;
-  --aia-ink: #eaedf5;
-  --aia-muted: #b3bccd;
-  --aia-line: #363d4e;
-  --aia-soft: #2a3040;
-  --aia-accent: #7da0f5;
-  --aia-accent-soft: #28334e;
+  --aia-surface: #152b2a;
+  --aia-bg: #082422;
+  --aia-ink: #fefcf9;
+  --aia-muted: #97cbc9;
+  --aia-line: #35605f;
+  --aia-soft: #1a4b47;
+  --aia-accent: #2bf2f1;
+  --aia-accent-soft: #152b2a;
   --bs-bg-body: var(--aia-bg);
   --bs-bg-1: var(--aia-surface);
   --bs-bg-2: var(--aia-surface);
@@ -110,18 +110,18 @@ html.felix .mg-aia-demo .mg-aia-demo__status {
 html.felix .ui-aia {
   --ui-aia-card: #ffffff;
   --ui-aia-popover: #ffffff;
-  --ui-aia-panel: #f7f8fc;
+  --ui-aia-panel: #fefcf9;
   --ui-aia-soft: #efebe7;
   --ui-aia-accent: #0f8c8b;
-  --ui-aia-accent-soft: #e8edfc;
-  --ui-aia-strong: #1b1f28;
+  --ui-aia-accent-soft: #d4fffe;
+  --ui-aia-strong: #082422;
   --ui-aia-ink: #082422;
   --ui-aia-muted: #525965;
   --ui-aia-line: #cfcabf;
-  --ui-aia-cite-ink: #2e3b61;
-  --ui-aia-cite-border: #d4dae8;
-  --ui-aia-cite-active-ink: #233c8a;
-  --ui-aia-btn-primary-bg: #3a5ec4;
+  --ui-aia-cite-ink: #065958;
+  --ui-aia-cite-border: #cfcabf;
+  --ui-aia-cite-active-ink: #065958;
+  --ui-aia-btn-primary-bg: #065958;
   --ui-aia-btn-primary-fg: #ffffff;
   --ui-aia-live-dot: #1f9d55;
   --ui-aia-ok-ink: #136c3e;
@@ -148,21 +148,21 @@ html.felix .ui-aia {
 
 html.felix .lab-dark .ui-aia,
 html.felix .ui-aia.lab-dark {
-  --ui-aia-card: #1d2029;
-  --ui-aia-popover: #262b38;
-  --ui-aia-panel: #222735;
-  --ui-aia-soft: #2a3040;
-  --ui-aia-accent: #7da0f5;
-  --ui-aia-accent-soft: #28334e;
-  --ui-aia-strong: #f4f6fb;
-  --ui-aia-ink: #eaedf5;
-  --ui-aia-muted: #b3bccd;
-  --ui-aia-line: #363d4e;
-  --ui-aia-cite-ink: #dce4f8;
-  --ui-aia-cite-border: #48536d;
-  --ui-aia-cite-active-ink: #edf2ff;
-  --ui-aia-btn-primary-bg: #88a8f5;
-  --ui-aia-btn-primary-fg: #0f1528;
+  --ui-aia-card: #152b2a;
+  --ui-aia-popover: #234343;
+  --ui-aia-panel: #152b2a;
+  --ui-aia-soft: #1a4b47;
+  --ui-aia-accent: #2bf2f1;
+  --ui-aia-accent-soft: #152b2a;
+  --ui-aia-strong: #fefcf9;
+  --ui-aia-ink: #fefcf9;
+  --ui-aia-muted: #97cbc9;
+  --ui-aia-line: #35605f;
+  --ui-aia-cite-ink: #d4fffe;
+  --ui-aia-cite-border: #35605f;
+  --ui-aia-cite-active-ink: #fefcf9;
+  --ui-aia-btn-primary-bg: #2bf2f1;
+  --ui-aia-btn-primary-fg: #082422;
   --ui-aia-live-dot: #4ad389;
   --ui-aia-ok-ink: #7de0a8;
   --ui-aia-ok-bg: #1d352a;
@@ -284,7 +284,7 @@ html.felix .ui-aia .ui-aia__source-icon--sm {
   flex-basis: 18px;
   width: 18px;
   height: 18px;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 html.felix .ui-aia .ui-aia__source-title {

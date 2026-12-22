@@ -23,8 +23,8 @@ html.felix .mg-wrtc-demo {
 
 html.felix .mg-wrtc-demo.lab-dark,
 html.felix .lab-dark .mg-wrtc-demo {
-  --wrtc-surface: #1d2029;
-  --wrtc-bg: #181b22;
+  --wrtc-surface: #152b2a;
+  --wrtc-bg: #082422;
   --wrtc-ink: #f1f3f8;
   --wrtc-muted: #9aa4b8;
   --wrtc-line: #323848;
@@ -54,7 +54,7 @@ html.felix .ui-wrtc {
   --ui-wrtc-card: var(--surface, #ffffff);
   --ui-wrtc-track-bg: #ffffff;
   --ui-wrtc-popover: #ffffff;
-  --ui-wrtc-strong: #1b1f28;
+  --ui-wrtc-strong: #082422;
   --ui-wrtc-ink: var(--ink, #082422);
   --ui-wrtc-name: #2c313c;
   --ui-wrtc-text: #4b5260;
@@ -66,10 +66,10 @@ html.felix .ui-wrtc {
   --ui-wrtc-fill: rgba(34, 37, 43, 0.06);
 
   --ui-wrtc-navy: #55608a;
-  --ui-wrtc-tint: rgba(99, 137, 234, 0.09);
-  --ui-wrtc-stripe: rgba(99, 137, 234, 0.22);
-  --ui-wrtc-band: rgba(99, 137, 234, 0.07);
-  --ui-wrtc-now: rgba(99, 137, 234, 0.42);
+  --ui-wrtc-tint: rgba(15, 140, 139, 0.09);
+  --ui-wrtc-stripe: rgba(15, 140, 139, 0.22);
+  --ui-wrtc-band: rgba(15, 140, 139, 0.07);
+  --ui-wrtc-now: rgba(15, 140, 139, 0.42);
   --ui-wrtc-now-mark: #242a4a;
   --ui-wrtc-now-fg: #ffffff;
 
@@ -101,7 +101,7 @@ html.felix .ui-wrtc {
     0 1px 2px rgba(34, 37, 43, 0.06),
     0 2px 6px -2px rgba(34, 37, 43, 0.06);
   --ui-wrtc-pill-hover:
-    0 0 0 1px rgba(99, 137, 234, 0.42),
+    0 0 0 1px rgba(15, 140, 139, 0.42),
     0 1px 2px rgba(34, 37, 43, 0.08),
     0 4px 12px -3px rgba(34, 37, 43, 0.14);
   --ui-wrtc-pop-shadow:
@@ -127,11 +127,11 @@ html.felix .ui-wrtc {
 
 html.felix .lab-dark .ui-wrtc,
 html.felix .ui-wrtc.lab-dark {
-  --ui-wrtc-card: #1d2029;
+  --ui-wrtc-card: #152b2a;
   --ui-wrtc-track-bg: #262a36;
-  --ui-wrtc-popover: #262b38;
-  --ui-wrtc-strong: #f4f6fb;
-  --ui-wrtc-ink: #eaedf5;
+  --ui-wrtc-popover: #234343;
+  --ui-wrtc-strong: #fefcf9;
+  --ui-wrtc-ink: #fefcf9;
   --ui-wrtc-name: #dce1ee;
   --ui-wrtc-text: #b5bece;
   --ui-wrtc-muted: #9aa4b8;
