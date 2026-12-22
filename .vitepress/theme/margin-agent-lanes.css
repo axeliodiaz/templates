@@ -72,7 +72,7 @@ html[data-tpl='margin'] .mg-al .mg-al__phase {
 html[data-tpl='margin'] .mg-al__phase :is(strong, small, span) { display: block; }
 html[data-tpl='margin'] .mg-al__phase strong { font-size: 11px; font-weight: 600; margin-block: 4px; }
 html[data-tpl='margin'] .mg-al__phase small { font-size: 9px; color: var(--mg-al-muted); }
-html[data-tpl='margin'] .mg-al__phase-state { font-size: 9px; text-transform: uppercase; letter-spacing: .04em; }
+html[data-tpl='margin'] .mg-al__phase-state { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
 html[data-tpl='margin'] .mg-al__phase[data-status='completed'] { border-left-color: #58977b; }
 html[data-tpl='margin'] .mg-al__phase[data-status='running'] { border-left-color: #6389ea; }
 html[data-tpl='margin'] .mg-al__phase[data-status='blocked'] {

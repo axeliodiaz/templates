@@ -73,7 +73,7 @@ html.felix .mg-al .mg-al__phase {
 html.felix .mg-al__phase :is(strong, small, span) { display: block; }
 html.felix .mg-al__phase strong { font-size: 11px; font-weight: 600; margin-block: 4px; }
 html.felix .mg-al__phase small { font-size: 9px; color: var(--mg-al-muted); }
-html.felix .mg-al__phase-state { font-size: 9px; text-transform: uppercase; letter-spacing: .04em; }
+html.felix .mg-al__phase-state { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
 html.felix .mg-al__phase[data-status='completed'] { border-left-color: #58977b; }
 html.felix .mg-al__phase[data-status='running'] { border-left-color: #0f8c8b; }
 html.felix .mg-al__phase[data-status='blocked'] {
