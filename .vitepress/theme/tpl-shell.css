@@ -101,13 +101,13 @@ html.dark[data-tpl]:not(.tpl-dark) .vp-code span {
    navbar slot at the top right. It stays in the body: inserting it into the navbar's
    Vue-managed DOM let Vue patch the hamburger's props onto it and drop the menu button. */
 @media (max-width: 560px) {
-  html body > button[class*='theme-toggle'] {
-    position: fixed; top: 10px; right: 64px; bottom: auto; left: auto; z-index: 60;
+  html body > button[class*='theme-toggle'][class*='theme-toggle'] {
+    position: fixed; top: 10px; right: 68px; bottom: auto; left: auto; z-index: 60;
     width: 44px; height: 44px;
     /* a mid-grey edge reads against both the light and the dark template navbars */
     border: 1px solid #8a8a8a; box-shadow: 0 1px 4px rgb(0 0 0 / .18);
   }
-  html body > button[class*='theme-toggle']:focus-visible {
+  html body > button[class*='theme-toggle'][class*='theme-toggle']:focus-visible {
     outline: 2px solid currentColor; outline-offset: 2px; box-shadow: none;
   }
 }
