@@ -55,7 +55,9 @@
 .mg-rn-demo > p { font-size: 12px; margin-top: 24px; }
 @media (max-width: 560px) {
   .mg-rn-demo { padding: 12px; }
-  .mg-rn__bar { flex-direction: column; align-items: stretch; gap: 12px; }
+  /* TEM-413: without nowrap the wrapped column lays its items out wider than the
+     bar and the header row pushes 43px past the frame at 375px. */
+  .mg-rn__bar { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; }
   .mg-rn__elapsed { display: none; }
   .mg-rn__details { padding: 16px; }
   .mg-rn__heading { flex-direction: column; }
