@@ -130,7 +130,9 @@ function hostToggle(btn: HTMLButtonElement) {
   const narrow = window.matchMedia(NARROW_TOGGLE).matches
   const bar = narrow ? document.querySelector<HTMLElement>('.VPNavBar .content-body') : null
   if (narrow && !bar) {
-    // The navbar is not in the DOM yet on the first render; retry once it is.
+    // The navbar is not in the DOM yet on the first render. Park the control in the
+    // body first so the caller can still paint it, then move it once the navbar exists.
+    if (btn.parentElement !== document.body) document.body.append(btn)
     if (!pendingHost.has(btn)) {
       pendingHost.add(btn)
       setTimeout(() => { pendingHost.delete(btn); hostToggle(btn) }, 150)
