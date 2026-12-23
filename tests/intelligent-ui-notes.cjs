@@ -2,6 +2,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
+const { spawnSync } = require('node:child_process')
 
 const root = path.resolve(__dirname, '..')
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8')
@@ -11,6 +12,20 @@ const SECTION_TITLES = [
   'Streaming & local state preservation',
   'Sandboxed, host-gated actions',
 ]
+
+const PILOT_AGENT_MD = [
+  'margin/agent-instructions/ai-answer.md',
+  'margin/agent-instructions/agent-checkpoints.md',
+]
+
+function assertIntelligentUiSectionsOnce(rel, text) {
+  const h3 = [...text.matchAll(/### Intelligent UI composition/g)]
+  assert.equal(h3.length, 1, `${rel} has exactly one ### Intelligent UI composition`)
+  for (const title of SECTION_TITLES) {
+    const re = new RegExp(`#### ${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'g')
+    assert.equal([...text.matchAll(re)].length, 1, `${rel} has exactly one #### ${title}`)
+  }
+}
 
 async function main() {
   const { aiAnswerIntelligentUiMarkdown } = await import(
@@ -58,10 +73,24 @@ async function main() {
     }
     assert.match(mDoc, /intelligent-ui-notes/)
     assert.match(fDoc, /intelligent-ui-notes/)
+    assertIntelligentUiSectionsOnce(agent, agentText)
   }
 
   assert.match(read('.vitepress/theme/margin-guides.css'), /\.mg-iui-notes/)
   assert.match(read('.vitepress/theme/felix-guides.css'), /\.mg-iui-notes/)
+
+  const syncScript = path.join(root, 'scripts/sync-intelligent-ui-agent-notes.mjs')
+  const first = spawnSync('node', [syncScript], { cwd: root, encoding: 'utf8' })
+  assert.equal(first.status, 0, `sync pass 1: ${first.stderr || first.stdout}`)
+  const afterFirst = Object.fromEntries(PILOT_AGENT_MD.map((rel) => [rel, fs.readFileSync(path.join(root, rel))]))
+
+  const second = spawnSync('node', [syncScript], { cwd: root, encoding: 'utf8' })
+  assert.equal(second.status, 0, `sync pass 2: ${second.stderr || second.stdout}`)
+  for (const rel of PILOT_AGENT_MD) {
+    const afterSecond = fs.readFileSync(path.join(root, rel))
+    assert.deepEqual(afterSecond, afterFirst[rel], `${rel} byte-identical after second sync`)
+    assertIntelligentUiSectionsOnce(rel, afterSecond.toString('utf8'))
+  }
 
   console.log('intelligent-ui-notes pilot structure: PASS')
 }
