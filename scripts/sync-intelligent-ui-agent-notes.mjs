@@ -19,6 +19,16 @@ const PILOT = {
 
 const BLOCK_START = '### Intelligent UI composition'
 
+/** Next `## ` or `### ` heading (not `####`) after blockStart, or -1. */
+function findIntelligentUiBlockEnd(textFromBlockHeading) {
+  if (!textFromBlockHeading.startsWith(BLOCK_START)) {
+    throw new Error('findIntelligentUiBlockEnd: expected block heading')
+  }
+  const afterTitle = textFromBlockHeading.slice(BLOCK_START.length)
+  const rel = afterTitle.search(/\n(?:## |### (?!#))/)
+  return rel === -1 ? textFromBlockHeading.length : BLOCK_START.length + rel
+}
+
 function patchNotesSection(relPath, blockMarkdown) {
   const file = path.join(agentRoot, relPath)
   let text = fs.readFileSync(file, 'utf8')
@@ -27,23 +37,21 @@ function patchNotesSection(relPath, blockMarkdown) {
   if (hIdx === -1) throw new Error(`missing ${heading} in ${relPath}`)
 
   const afterHeading = text.slice(hIdx + heading.length)
-  const block = `\n\n${blockMarkdown}\n`
+  const normalizedBlock = `\n\n${blockMarkdown.trim()}\n`
   const startIdx = afterHeading.indexOf(BLOCK_START)
   if (startIdx !== -1) {
-    const rest = afterHeading.slice(startIdx + BLOCK_START.length)
-    const nextSection = rest.search(/\n## /)
-    const legacyStart = rest.search(/\n- /)
-    const cutAt =
-      legacyStart === -1
-        ? nextSection === -1
-          ? rest.length
-          : nextSection
-        : legacyStart
-    text = text.slice(0, hIdx + heading.length) + block + afterHeading.slice(startIdx + BLOCK_START.length + cutAt)
+    const fromBlock = afterHeading.slice(startIdx)
+    const removeLen = findIntelligentUiBlockEnd(fromBlock)
+    const suffix = afterHeading.slice(startIdx + removeLen).replace(/^\n+/, '')
+    text =
+      text.slice(0, hIdx + heading.length) +
+      normalizedBlock +
+      (suffix.length ? suffix.replace(/^\n*/, '') : '')
   } else {
     const legacy = afterHeading.indexOf('\n- ')
-    if (legacy === -1) text = text.slice(0, hIdx + heading.length) + block + afterHeading
-    else text = text.slice(0, hIdx + heading.length) + block + afterHeading.slice(legacy)
+    const trailing =
+      legacy === -1 ? afterHeading.replace(/^\n+/, '') : afterHeading.slice(legacy).replace(/^\n+/, '')
+    text = text.slice(0, hIdx + heading.length) + normalizedBlock + trailing
   }
   fs.writeFileSync(file, text)
   console.log('sync-intelligent-ui-agent-notes:', relPath)
