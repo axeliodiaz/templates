@@ -406,6 +406,7 @@ export default defineConfig({
               { text: 'Approval gates', link: '/margin/approval-gates' },
               { text: 'Autonomy dial', link: '/margin/autonomy-dial' },
               { text: 'Calendar', link: '/margin/calendar' },
+              { text: 'Chat composer', link: '/margin/chat-composer' },
               { text: 'Conflict radar', link: '/margin/conflict-radar' },
               { text: 'Decision tree', link: '/margin/decision-tree' },
               { text: 'Dependency graph', link: '/margin/dependencies' },

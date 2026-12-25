@@ -1,0 +1,130 @@
+{
+  "type": "chat-composer",
+  "meta": {
+    "eyebrow": "Margin · Assistant / Prompt input",
+    "title": "Agent prompt composer",
+    "subtitle": "Auto-expanding prompt input with attachment menu, approval mode, model picker, voice dictation, folder scope, and app connections."
+  },
+  "placeholder": "Start by typing...",
+  "approval": "ask",
+  "approvalModes": [
+    {
+      "id": "ask",
+      "label": "Request approval",
+      "description": "Ask before running tools or writing files."
+    },
+    {
+      "id": "auto",
+      "label": "Approve for me",
+      "description": "Auto-approve safe read and draft actions."
+    },
+    {
+      "id": "full",
+      "label": "Full access",
+      "description": "Run commands and connected tools without pausing.",
+      "danger": true
+    }
+  ],
+  "models": [
+    {
+      "id": "auto",
+      "name": "Auto",
+      "logo": "auto",
+      "description": "Selects the best model for each prompt"
+    },
+    {
+      "id": "claude-5-sonnet",
+      "name": "Claude 5 Sonnet",
+      "logo": "claude",
+      "description": "Fast reasoning and everyday code edits"
+    },
+    {
+      "id": "claude-5-opus",
+      "name": "Claude 5 Opus",
+      "logo": "claude",
+      "description": "Deep analysis and multi-file planning"
+    },
+    {
+      "id": "gpt-5",
+      "name": "GPT-5",
+      "logo": "gpt",
+      "description": "Broad synthesis, docs, and structured drafts"
+    }
+  ],
+  "attachItems": [
+    {
+      "id": "files",
+      "label": "Attach files",
+      "description": "Add specs, spreadsheets, or logs",
+      "icon": "file"
+    },
+    {
+      "id": "image",
+      "label": "Attach image",
+      "description": "Reference a UI mockup or diagram",
+      "icon": "image"
+    },
+    {
+      "id": "screenshot",
+      "label": "Capture screenshot",
+      "description": "Grab the active viewport",
+      "icon": "camera"
+    },
+    {
+      "id": "code",
+      "label": "Code context",
+      "description": "Pin a file or symbol from the repo",
+      "icon": "code"
+    },
+    {
+      "id": "folder",
+      "label": "Work in a folder",
+      "description": "Choose a workspace directory",
+      "icon": "folder"
+    },
+    {
+      "id": "plan",
+      "label": "Plan mode",
+      "description": "Propose steps before taking action",
+      "icon": "plan",
+      "checkbox": true
+    }
+  ],
+  "dictation": "Draft a short update on the release checklist and flag any open migration risks.",
+  "folders": [
+    "design-system-v6",
+    "margin-examples/components",
+    "q3-release-notes-and-migration-handbook",
+    "docs/accessibility-audits"
+  ],
+  "apps": [
+    {
+      "id": "mail",
+      "name": "Mail",
+      "logo": "mail",
+      "description": "Search threads and draft replies"
+    },
+    {
+      "id": "chat",
+      "name": "Team Chat",
+      "logo": "chat",
+      "description": "Pull context from channels and DMs"
+    },
+    {
+      "id": "tasks",
+      "name": "Tasks",
+      "logo": "tasks",
+      "description": "Reference issues and update status"
+    },
+    {
+      "id": "docs",
+      "name": "Docs",
+      "logo": "docs",
+      "description": "Read specs and meeting notes"
+    }
+  ],
+  "connectedApps": [
+    "mail"
+  ],
+  "tray": true
+}
