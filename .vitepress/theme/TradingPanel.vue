@@ -222,7 +222,7 @@ onUnmounted(() => { dispose = true; clearInterval(timer); ctl?.stop(); media?.re
 </template>
 
 <style scoped>
-.tp{--g:var(--vp-c-green-1,#18794e);--r:var(--vp-c-red-1,#cb2431);border:1px solid var(--vp-c-divider);border-radius:14px;background:var(--vp-c-bg-soft);padding:18px;margin:16px 0;color:var(--vp-c-text-1);font-variant-numeric:tabular-nums}
+.tp{--g:#0f6b3f;--r:#b3261e;--vp-c-text-2:#3f3f52;--vp-c-text-3:#4a4a68;border:1px solid var(--vp-c-divider);border-radius:14px;background:var(--vp-c-bg-soft);padding:18px;margin:16px 0;color:var(--vp-c-text-1);font-variant-numeric:tabular-nums}
 .tp *{box-sizing:border-box}
 .tp-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
 .tp-title{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -276,7 +276,7 @@ onUnmounted(() => { dispose = true; clearInterval(timer); ctl?.stop(); media?.re
 .tp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0}
 .tp-stats>div{background:var(--vp-c-bg);border:1px solid var(--vp-c-divider);border-radius:10px;padding:10px 12px}
 .tp-stats dd{margin:2px 0 0;font-size:20px;font-weight:700}
-.tp-note{margin:12px 0 0;font-size:12px;color:var(--vp-c-text-3)}
-@media(max-width:700px){.tp{padding:12px}.tp-top{grid-template-columns:1fr}.tp-stats{grid-template-columns:repeat(2,1fr)}.tp-pnl{margin-left:0}.tp-ladder{margin-inline:36px}}
+.tp .tp-note{margin:12px 0 0;font-size:12px;color:var(--vp-c-text-3)}
+@media(max-width:700px){.tp-chart text{font-size:21px}.tp{padding:12px}.tp-top{grid-template-columns:1fr}.tp-stats{grid-template-columns:repeat(2,1fr)}.tp-pnl{margin-left:0}.tp-ladder{margin-inline:36px}}
 @media(prefers-reduced-motion:reduce){.tp-live i{animation:none}.tp-mark,.tp-pairs button,.tp-seg button,.tp-btn{transition:none}}
 </style>
