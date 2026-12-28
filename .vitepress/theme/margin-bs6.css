@@ -7,7 +7,8 @@
   --k-muted: var(--muted, #676e7b);
   --k-border: var(--line, #e0e3e9);
   --k-brand: #6389ea;
-  --k-radius: 10px;
+  --k-radius: 12px;
+  --bs-chip-border-radius: 6px;
   font: 13px/1.5 'DM Sans', system-ui, sans-serif;
   color: var(--k-text);
 }
@@ -41,12 +42,12 @@
 .margin-bs6-root .l-toast {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
   border: 1px solid var(--k-border);
   background: var(--b2-surface);
-  box-shadow: 0 10px 30px #22252b18;
+  box-shadow: 0 0 0 0.5px rgba(15, 21, 40, 0.07), 0 1px 2px rgba(15, 21, 40, 0.08), 0 2px 6px -1px rgba(15, 21, 40, 0.05);
   color: var(--k-text);
 }
 
@@ -479,7 +480,7 @@ html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin-bs6-root.b2-bs6 a.btn-
   line-height: 1.25;
   white-space: nowrap;
   cursor: pointer;
-  border-radius: 0.625rem;
+  border-radius: 8px;
   text-decoration: none;
 }
 html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin-bs6-root.b2-bs6 button.btn-solid.theme-primary {
@@ -734,7 +735,7 @@ html[data-tpl='margin'] .vp-doc .mg-guide-preview .margin-bs6-root.b2-bs6 .chip 
   min-height: 1.75rem;
   height: auto;
   padding: 0.25rem 0.75rem !important;
-  border-radius: var(--bs-chip-border-radius, 50rem) !important;
+  border-radius: var(--bs-chip-border-radius, 6px) !important;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;

@@ -40,73 +40,75 @@ A standalone original job economics template. Responsive, local interactive stat
 - Original code and fictitious data. Pattern credit: [Nizam](https://x.com/nizamdesign/status/2108076926825009563). No source images, brands or code copied.
 
 <style scoped>
-.lab{--bg:#f5f5f7;--surface:#fff;--ink:#22252b;--muted:#676e7b;--line:#e0e3e9;--soft:#eceef5;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;overflow:hidden;font:13px/1.5 system-ui,sans-serif;margin:25px 0}
-.lab-dark{--bg:#181b22;--surface:#242833;--ink:#f1f3f8;--muted:#aab3c3;--line:#404757;--soft:#303747}
+.lab{--bg:#f5f5f7;--surface:#fff;--ink:#22252b;--muted:#676e7b;--line:#e0e3e9;--soft:#eceef5;--mg-radius-shell:16px;--mg-radius-card:12px;--mg-radius-inner:8px;--mg-radius-control:8px;--mg-radius-badge:6px;--mg-shadow-micro:0 0 0 0.5px rgba(15,21,40,.07),0 1px 2px rgba(15,21,40,.08),0 2px 6px -1px rgba(15,21,40,.05);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--mg-radius-shell);box-shadow:var(--mg-shadow-micro);overflow:hidden;font:13px/1.5 system-ui,sans-serif;margin:24px 0}
+.lab-dark{--bg:#181b22;--surface:#242833;--ink:#f1f3f8;--muted:#aab3c3;--line:#404757;--soft:#303747;--mg-shadow-micro:0 0 0 0.5px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.32),0 2px 6px -1px rgba(0,0,0,.24)}
 .lab *{box-sizing:border-box}
 .lab :is(h2,h3,p){color:inherit;border:0;padding:0;margin:0 0 12px}
-.lab h2{font-size:25px;letter-spacing:-.5px;line-height:1.3}
+.lab h2{font-size:24px;letter-spacing:-.5px;line-height:1.3}
 .lab h3{font-size:15px}
 .lab small{display:block;font-size:11px;color:var(--muted)}
-.lab button,.lab input,.lab select,.lab textarea{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit}
+.lab button,.lab input,.lab select,.lab textarea{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--mg-radius-control);padding:8px 12px;font:inherit}
 .lab button{cursor:pointer;transition:background .16s,border-color .16s}
 .lab button:hover:not(:disabled),.lab button.active{border-color:#6389ea;background:var(--soft)}
 .lab button:disabled{opacity:.4;cursor:default}
 .lab :is(button,input,select,textarea):focus-visible{outline:2px solid #6389ea;outline-offset:3px}
-.lab>header,.lab nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.lab>header,.lab nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 24px;border-bottom:1px solid var(--line)}
 .lab>header>strong{margin-right:auto}
 .lab header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .lab nav{overflow:auto;flex-wrap:nowrap}
 .lab nav button{white-space:nowrap}
-.lab main{padding:22px 20px}
-.lab-title{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px}
+.lab main{padding:24px}
+.lab-title{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
 .lab-title p{color:var(--muted)}
-.lab-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:18px;align-items:start}
-.lab-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;min-width:0}
-.lab-card footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:20px;padding-top:15px;font-size:11px}
-.lab-legend{font-size:11px;color:var(--muted);margin:15px 0!important}
-.lab-legend span{color:#1e4eaa;margin-left:10px}
-.lab-legend b{color:#c44186;margin-left:10px}
-.lab-cost{display:grid;grid-template-columns:1fr 1.1fr;gap:8px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-.lab-cost>small{grid-column:2}
-.lab-bars{height:25px;position:relative}
-.lab-bars i{position:absolute;height:7px;border-radius:3px;transition:width .25s}
-.lab-bars .estimate{top:1px;background:repeating-linear-gradient(130deg,#b6cced 0 2px,#e1ecfb 2px 4px)}
-.lab-bars .actual{top:13px;background:#2674e1}
-.lab-bars .over{top:13px;background:repeating-linear-gradient(130deg,#d94491 0 2px,#ffd7ec 2px 4px)}
-.lab-big{display:block;font-size:38px;line-height:1.2;letter-spacing:-1px;font-weight:500;margin:20px 0}
-.lab dl{margin:20px 0}
-.lab dl>div{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:12px 0}
-.lab dd{font-weight:600;margin:0}
-.lab-loss{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;margin:15px 0}
-.lab-loss i{height:7px;border-radius:4px;max-width:30%;background:repeating-linear-gradient(130deg,#d94491 0 2px,#ffd7ec 2px 4px)}
-.lab-loss b{color:#c44186}
-.lab aside{background:var(--soft);padding:15px;border-radius:9px;margin:20px 0}
-.lab aside p{font-size:12px;margin:8px 0 15px}
-.lab-timeline{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:0!important;margin-top:20px}
-.lab-timeline li{border-top:2px solid #6389ea;padding:10px 0 0!important;font-size:11px;min-width:0}
-.lab-timeline li strong{display:block;margin:5px 0}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:16px;align-items:start}
+.lab-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--mg-radius-card);box-shadow:var(--mg-shadow-micro);padding:16px;margin-bottom:16px;min-width:0}
+.lab-card footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:11px}
+.lab-card footer strong{font-variant-numeric:tabular-nums}
+.lab-legend{font-size:11px;color:var(--muted);margin:12px 0!important}
+.lab-legend span{color:#1e4eaa;margin-left:12px}
+.lab-legend b{color:#c44186;margin-left:12px}
+.lab-cost{display:grid;grid-template-columns:1fr 1.1fr;gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.lab-cost>small{grid-column:2;font-variant-numeric:tabular-nums}
+.lab-bars{height:24px;position:relative}
+.lab-bars i{position:absolute;height:8px;border-radius:3px;transition:width .25s}
+.lab-bars .estimate{top:0;background:repeating-linear-gradient(130deg,#b6cced 0 2px,#e1ecfb 2px 4px)}
+.lab-bars .actual{top:12px;background:#2674e1}
+.lab-bars .over{top:12px;background:repeating-linear-gradient(130deg,#d94491 0 2px,#ffd7ec 2px 4px)}
+.lab-big{display:block;font-size:38px;line-height:1.2;letter-spacing:-1px;font-weight:500;font-variant-numeric:tabular-nums;margin:16px 0}
+.lab dl{margin:16px 0}
+.lab dl>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.lab dd{font-weight:600;font-variant-numeric:tabular-nums;margin:0}
+.lab-loss{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;margin:12px 0}
+.lab-loss i{height:8px;border-radius:4px;max-width:30%;background:repeating-linear-gradient(130deg,#d94491 0 2px,#ffd7ec 2px 4px)}
+.lab-loss b{color:#c44186;font-variant-numeric:tabular-nums}
+.lab aside{background:var(--soft);padding:16px;border-radius:var(--mg-radius-inner);margin:16px 0}
+.lab aside p{font-size:12px;margin:8px 0 12px}
+.lab-timeline{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:0!important;margin-top:16px}
+.lab-timeline li{border-top:2px solid #6389ea;padding:8px 0 0!important;font-size:11px;min-width:0}
+.lab-timeline li strong{display:block;margin:4px 0}
 .lab-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.lab progress{display:block;width:100%;height:12px;accent-color:#6389ea;margin:15px 0}
-.lab-ticks{display:flex;gap:3px;height:15px;margin:15px 0}
+.lab progress{display:block;width:100%;height:12px;accent-color:#6389ea;margin:12px 0}
+.lab-ticks{display:flex;gap:4px;height:16px;margin:12px 0}
 .lab-ticks i{width:4px;border-radius:2px;background:#6389ea}
 .lab-ticks .faint{opacity:.2}
-.lab-chart{display:flex;gap:10px;align-items:end;height:230px}
-.lab-chart>div{flex:1;display:flex;flex-direction:column;gap:3px;text-align:center}
-.lab-chart b{font-size:11px}
-.lab-chart i{display:block;border-radius:5px;min-height:4px}
+.lab-chart{display:flex;gap:8px;align-items:end;height:232px}
+.lab-chart>div{flex:1;display:flex;flex-direction:column;gap:4px;text-align:center}
+.lab-chart b{font-size:11px;font-variant-numeric:tabular-nums}
+.lab-chart i{display:block;border-radius:4px;min-height:4px}
 .lab-chart .allowed{background:linear-gradient(#9acbff,#277ee7)}
 .lab-chart .blocked{background:linear-gradient(#ffa6a6,#e74d5e)}
 .lab-table{overflow:auto}
 .lab table{width:100%;display:table;border-collapse:collapse;font-size:11px;white-space:nowrap}
 .lab :is(tr,th,td),.lab tr:nth-child(2n){background:transparent;color:inherit;border:0;border-bottom:1px solid var(--line);padding:12px 8px;text-align:left}
+.lab td{font-variant-numeric:tabular-nums}
 .lab th{color:var(--muted)}
-.lab-wizard{max-width:660px;margin:20px auto;box-shadow:0 15px 40px #0001}
+.lab-wizard{max-width:660px;margin:24px auto;box-shadow:var(--mg-shadow-micro)}
 .lab label{display:grid;gap:8px;margin:12px 0}
 .lab input:not([type=checkbox]),.lab textarea{width:100%;min-width:0}
-.lab-steps{display:flex;list-style:none;gap:15px;padding:0!important;border-bottom:1px solid var(--line);padding-bottom:15px!important}
+.lab-steps{display:flex;list-style:none;gap:12px;padding:0!important;border-bottom:1px solid var(--line);padding-bottom:12px!important}
 .lab-steps li{font-size:11px;flex:1}
 .lab-steps [aria-current=step]{color:#6389ea;font-weight:700}
-.lab .lab-check{display:flex;align-items:center;gap:10px}
+.lab .lab-check{display:flex;align-items:center;gap:8px}
 .lab-topology{overflow:auto}
 .lab-topology svg{width:100%;min-width:500px;height:350px}
 .lab-topology g{cursor:pointer}
@@ -115,8 +117,8 @@ A standalone original job economics template. Responsive, local interactive stat
 .lab-topology g:focus{outline:none}
 .lab-topology text{fill:var(--ink);font:600 12px system-ui,sans-serif}
 .lab-topology .node-small{font-size:11px;font-weight:400;fill:var(--muted)}
-.lab-note{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 20px;margin:0 20px 20px;border:1px solid #6389ea;border-radius:9px;background:var(--surface)}
-.lab-placeholder{text-align:center;padding:50px 25px}
+.lab-note{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 24px 24px;border:1px solid #6389ea;border-radius:var(--mg-radius-inner);background:var(--surface)}
+.lab-placeholder{text-align:center;padding:48px 24px}
 @media(max-width:900px){.lab-grid{grid-template-columns:1fr}
 .lab-kpis{grid-template-columns:1fr}
 .lab-timeline{grid-template-columns:1fr}
@@ -124,8 +126,8 @@ A standalone original job economics template. Responsive, local interactive stat
 .lab-kpis .lab-card{margin-bottom:0}
 .lab-kpis{margin-bottom:16px}
 }
-@media(max-width:500px){.lab main{padding:18px 12px}
-.lab-card{padding:15px}
+@media(max-width:500px){.lab main{padding:16px 12px}
+.lab-card{padding:16px}
 .lab-title{flex-direction:column}
 .lab-cost{grid-template-columns:1fr}
 .lab-cost>small{grid-column:1}
@@ -140,7 +142,7 @@ A standalone original job economics template. Responsive, local interactive stat
 .lab :is(p,label,dt,dd,li,th,td,strong,small){color:var(--ink)}
 .lab small,.lab-title p{color:var(--muted)}
 .lab>header{position:relative}.lab button:focus-visible{outline:2px solid #6389ea;outline-offset:3px}
-.lab>header>div{margin-right:auto}.lab-brand{font-size:22px;letter-spacing:-1px}.lab main{padding:28px}
+.lab>header>div{margin-right:auto}.lab-brand{font-size:22px;letter-spacing:-1px}.lab main{padding:24px}
 @media(max-width:600px){.lab main{padding:16px}.lab-brand{font-size:20px}.lab button,.lab input,.lab select,.lab textarea{min-height:44px}}
 </style>
 
