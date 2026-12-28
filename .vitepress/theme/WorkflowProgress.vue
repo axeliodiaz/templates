@@ -23,10 +23,28 @@ const T: Record<string, Tokens> = {
   bastion:    { bg: '#061108', surf: '#0a1c0f', ink: '#c8f7c2', mut: '#8fbf8a', line: '#1c5a32', acc: '#62f56a', onAcc: '#061108', warn: '#ffb000', font: "'JetBrains Mono',ui-monospace,monospace", r: '0' },
 }
 const v = computed(() => T[props.theme || 'lustro'] || T.lustro)
+// Text-safe variants: each palette keeps its hues, but muted/warning text and the primary
+// button are pushed toward black or white until they clear 4.5:1 on that palette's surface.
+const hexRgb = (h: string) => { const s = h.replace('#', ''); const n = s.length === 3 ? s.split('').map(c => c + c).join('') : s; return [parseInt(n.slice(0, 2), 16), parseInt(n.slice(2, 4), 16), parseInt(n.slice(4, 6), 16)] }
+const ch = (x: number) => { const v = x / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }
+const lumOf = (c: number[]) => 0.2126 * ch(c[0]) + 0.7152 * ch(c[1]) + 0.0722 * ch(c[2])
+const contrast = (a: number[], b: number[]) => { const la = lumOf(a), lb = lumOf(b); const hi = Math.max(la, lb), lo = Math.min(la, lb); return (hi + 0.05) / (lo + 0.05) }
+const toHex = (c: number[]) => '#' + c.map(x => Math.round(x).toString(16).padStart(2, '0')).join('')
+const mix = (a: number[], b: number[], t: number) => a.map((x, i) => x + (b[i] - x) * t)
+const push = (fg: string, bg: string, target: number) => {
+  const f = hexRgb(fg), b = hexRgb(bg)
+  if (contrast(f, b) >= target) return fg
+  const toward = lumOf(b) > 0.35 ? [0, 0, 0] : [255, 255, 255]
+  for (let t = 0.05; t <= 1; t += 0.05) { const c = mix(f, toward, t); if (contrast(c, b) >= target) return toHex(c) }
+  return toHex(toward)
+}
 const cssVars = computed(() => ({
   '--wp-bg': v.value.bg, '--wp-surf': v.value.surf, '--wp-ink': v.value.ink, '--wp-mut': v.value.mut,
   '--wp-line': v.value.line, '--wp-acc': v.value.acc, '--wp-on': v.value.onAcc, '--wp-warn': v.value.warn,
   '--wp-font': v.value.font, '--wp-r': v.value.r,
+  '--wp-mut-t': push(v.value.mut, v.value.bg, 4.6),
+  '--wp-warn-t': push(v.value.warn, v.value.bg, 4.6),
+  '--wp-btn-bg': push(v.value.acc, v.value.onAcc, 4.6),
 }))
 
 type Sub = { t: string; ms: number }
