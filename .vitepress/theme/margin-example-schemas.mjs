@@ -123,6 +123,14 @@ export const AGENT_CHECKPOINTS_SCHEMA = [
   { field: 'checkpoints[].state', role: 'Initial: resume-safe, needs-verification, handoff-required. Local: running, handed-over.' },
   { field: 'checkpoints[].context', role: 'Captured context as a string array; nextStep and gate explain pending work and recovery restrictions.' },
 ]
+export const AGENT_ACTIVITY_LOG_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-activity-log`.' },
+  { field: 'title', role: 'Header label; default Activity.' },
+  { field: 'task', role: 'Run label beside the title.' },
+  { field: 'empty', role: 'Empty state copy; default Nothing happened yet.' },
+  { field: 'agents[]', role: 'id, name, optional color and person flag for pixel marks.' },
+  { field: 'entries[]', role: 'Append-only rows: id, kind, agent?, action, chip?, after?, quote?, badge?, status?, answer?, at?, group?, thread? (lane id), merges? (thread ids joining on a main row).' },
+]
 export const FLOW_BUILDER_SCHEMA = [
   { field: 'type', role: 'Discriminator `flow-builder`.' },
   { field: 'meta', role: 'Header eyebrow, title, and subtitle.' },
@@ -320,4 +328,14 @@ export const AI_ANSWER_SCHEMA = [
   { field: 'feedbackReasons', role: 'Selectable reason options shown when thumbs down opens the negative feedback panel.' },
   { field: 'followUps', role: 'Clickable related questions rendered below the finished answer.' },
   { field: 'followUpAnswers', role: 'Deterministic synthetic follow-up responses keyed by follow-up prompt text.' },
+]
+export const LIVE_SESSION_SCHEMA = [
+  { field: 'type', role: 'Discriminator `live-session`.' },
+  { field: 'task', role: 'Session title and accessible region label.' },
+  { field: 'agents', role: 'StreamAgent records: unique id, name, optional model and avatar; reserved id `you` for the operator.' },
+  { field: 'messages', role: 'StreamMessage records: id, from, to, kind (message | handoff | question), text, optional at, replyTo, attachments, details.' },
+  { field: 'steps', role: 'SessionStep plan: id, title, agent id or `you`, status (pending | active | done), optional duration and startedAt.' },
+  { field: 'status / startedAt / live / maxHeight', role: 'Plan status, session start, live-follow flag, and narrow-layout stream height.' },
+  { field: 'context', role: 'Optional shared context: parts[] with id, label, tokens; limit; optional model name.' },
+  { field: 'demoScript', role: 'Synthetic autoplay timeline for documentation previews only.' },
 ]

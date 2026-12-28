@@ -248,13 +248,15 @@ const pageTitle: Record<Page, string> = { Overview: 'Overview', Jobs: 'Jobs', Le
     </div>
     <nav aria-label="Margin sections">
       <button v-for="item in (['Overview','Jobs','Leakage','Forecast'] as Page[])" :key="item" class="mg-nav" :class="{active:page===item||(item==='Jobs'&&page==='JobDetail')}" :aria-current="page===item?'page':undefined" @click="go(item)">
-        <span class="mg-ic" aria-hidden="true">{{ {Overview:'▦',Jobs:'▤',Leakage:'◨',Forecast:'◔'}[item] }}</span>{{ item }}
+        <span class="mg-ic" aria-hidden="true">{{ {Overview:'▦',Jobs:'▤',Leakage:'◨',Forecast:'◔'}[item] }}</span>{{ item }}<span v-if="item==='Jobs'" class="mg-nav-count" aria-hidden="true">{{ jobs.length }}</span>
       </button>
       <small class="mg-group">Analyze</small>
-      <button v-for="item in (['Customers','JobTypes','Technicians','Branches','Trends'] as Page[])" :key="item" class="mg-nav" :class="{active:page===item}" :aria-current="page===item?'page':undefined" @click="go(item)">
-        <span class="mg-ic" aria-hidden="true">{{ {Customers:'♦',JobTypes:'▥',Technicians:'⚒',Branches:'◎',Trends:'↗'}[item] }}</span>{{ pageTitle[item] }}
-      </button>
-      <button class="mg-nav mg-low" :class="{active:page==='Notifications'}" @click="go('Notifications')"><span class="mg-ic" aria-hidden="true">◌</span>Notifications <span class="mg-badge">3</span></button>
+      <div class="mg-tree">
+        <button v-for="item in (['Customers','JobTypes','Technicians','Branches','Trends'] as Page[])" :key="item" class="mg-nav" :class="{active:page===item}" :aria-current="page===item?'page':undefined" @click="go(item)">
+          <span class="mg-ic" aria-hidden="true">{{ {Customers:'♦',JobTypes:'▥',Technicians:'⚒',Branches:'◎',Trends:'↗'}[item] }}</span>{{ pageTitle[item] }}
+        </button>
+      </div>
+      <button class="mg-nav mg-low" :class="{active:page==='Notifications'}" @click="go('Notifications')"><span class="mg-ic" aria-hidden="true">◌</span>Notifications<span class="mg-badge" aria-hidden="true">3</span><span class="mg-alert-dot" aria-hidden="true"></span></button>
       <button class="mg-nav mg-low" :class="{active:page==='Settings'}" @click="go('Settings')"><span class="mg-ic" aria-hidden="true">⚙</span>Settings</button>
       <button class="mg-nav mg-low" :class="{active:page==='Help'}" @click="go('Help')"><span class="mg-ic" aria-hidden="true">?</span>Help</button>
     </nav>
@@ -384,7 +386,7 @@ const pageTitle: Record<Page, string> = { Overview: 'Overview', Jobs: 'Jobs', Le
               <td class="number">${{ j.profit.toLocaleString('en-US') }}</td>
               <td><span class="mg-marginbar"><i :style="{width:Math.min(100,j.margin/40*100)+'%'}"></i></span>{{ j.margin.toFixed(1) }}%</td>
               <td>{{ j.issue }}</td>
-              <td><span class="mg-status" :class="j.status.replace(' ','-').toLowerCase()">● {{ j.status }}</span></td>
+              <td><span class="mg-status" :class="j.status.replace(' ','-').toLowerCase()"><span aria-hidden="true">{{ {Critical:'▲','At risk':'◆','Below target':'▼','On target':'✓'}[j.status] }}</span> {{ j.status }}</span></td>
             </tr>
           </tbody>
         </table></div>
@@ -555,7 +557,7 @@ const pageTitle: Record<Page, string> = { Overview: 'Overview', Jobs: 'Jobs', Le
     <template v-else-if="page==='Branches'">
       <div class="mg-branches">
         <article v-for="b in branchesData" :key="b.name" class="mg-card mg-branch" :class="{warn:b.delta<-3}">
-          <div class="mg-card-head"><h3>{{ b.name }}</h3><span class="mg-status" :class="b.delta<-3?'critical':'on-target'">● {{ b.delta<-3?'Under target':'On target' }}</span></div>
+          <div class="mg-card-head"><h3>{{ b.name }}</h3><span class="mg-status" :class="b.delta<-3?'critical':'on-target'"><span aria-hidden="true">{{ b.delta<-3?'▲':'✓' }}</span> {{ b.delta<-3?'Under target':'On target' }}</span></div>
           <p class="mg-big mid">{{ b.margin }}%</p>
           <p class="mg-delta" :class="b.delta<-3?'down':''">{{ b.delta }} pts vs target</p>
           <dl class="mg-rows">

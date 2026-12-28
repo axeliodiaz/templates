@@ -20,6 +20,7 @@ const EXISTING_EXAMPLES = [
   ['Agent Flame Graph', 'agent-flame-graph'],
   ['PR lifecycle', 'pr-lifecycle'],
   ['Workflow run timeline', 'workflow-run-timeline'],
+  ['Live session', 'live-session'],
 ]
 
 const COMMON_ACCESSIBILITY = [

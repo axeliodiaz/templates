@@ -1,0 +1,34 @@
+{
+  "type": "agent-activity-log",
+  "title": "Activity",
+  "task": "Weekly recap import",
+  "agents": [{ "id": "scout", "name": "Scout" }],
+  "entries": [
+    {
+      "id": "g1",
+      "kind": "tool",
+      "agent": "scout",
+      "action": "listed open PRs from",
+      "chip": { "label": "relay-hub" },
+      "group": "Yesterday",
+      "at": "2026-03-10T16:40:00.000Z"
+    },
+    {
+      "id": "g2",
+      "kind": "done",
+      "agent": "scout",
+      "action": "finished recap draft",
+      "group": "Yesterday",
+      "at": "2026-03-10T17:05:00.000Z"
+    },
+    {
+      "id": "g3",
+      "kind": "edit",
+      "agent": "scout",
+      "action": "polished summary in",
+      "chip": { "label": "recap.md" },
+      "group": "Today",
+      "at": "2026-03-11T09:15:00.000Z"
+    }
+  ]
+}

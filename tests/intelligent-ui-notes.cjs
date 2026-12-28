@@ -15,7 +15,9 @@ const SECTION_TITLES = [
 
 const PILOT_AGENT_MD = [
   'margin/agent-instructions/ai-answer.md',
+  'margin/agent-instructions/agent-activity-log.md',
   'margin/agent-instructions/agent-checkpoints.md',
+  'margin/agent-instructions/live-session.md',
 ]
 
 function assertIntelligentUiSectionsOnce(rel, text) {
@@ -31,8 +33,14 @@ async function main() {
   const { aiAnswerIntelligentUiMarkdown } = await import(
     pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/ai-answer.mjs')).href
   )
+  const { agentActivityLogIntelligentUiMarkdown } = await import(
+    pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/agent-activity-log.mjs')).href
+  )
   const { agentCheckpointsIntelligentUiMarkdown } = await import(
     pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/agent-checkpoints.mjs')).href
+  )
+  const { liveSessionIntelligentUiMarkdown } = await import(
+    pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/live-session.mjs')).href
   )
 
   const pairs = [
@@ -45,11 +53,27 @@ async function main() {
       felixSurface: 'felix',
     },
     {
+      slug: 'agent-activity-log',
+      marginDoc: '.vitepress/theme/agent-activity-log/MarginAgentActivityLogDoc.vue',
+      felixDoc: '.vitepress/theme/agent-activity-log/FelixAgentActivityLogDoc.vue',
+      agent: 'margin/agent-instructions/agent-activity-log.md',
+      marginMd: agentActivityLogIntelligentUiMarkdown('margin'),
+      felixSurface: 'felix',
+    },
+    {
       slug: 'agent-checkpoints',
       marginDoc: '.vitepress/theme/agent-checkpoints/MarginAgentCheckpointsDoc.vue',
       felixDoc: '.vitepress/theme/agent-checkpoints/FelixAgentCheckpointsDoc.vue',
       agent: 'margin/agent-instructions/agent-checkpoints.md',
       marginMd: agentCheckpointsIntelligentUiMarkdown('margin'),
+      felixSurface: 'felix',
+    },
+    {
+      slug: 'live-session',
+      marginDoc: '.vitepress/theme/live-session/MarginLiveSessionDoc.vue',
+      felixDoc: '.vitepress/theme/live-session/FelixLiveSessionDoc.vue',
+      agent: 'margin/agent-instructions/live-session.md',
+      marginMd: liveSessionIntelligentUiMarkdown('margin'),
       felixSurface: 'felix',
     },
   ]
