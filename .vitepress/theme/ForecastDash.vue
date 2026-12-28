@@ -81,4 +81,5 @@ button.fc-d{grid-template-columns:20px 1fr auto;cursor:pointer}button.fc-d i{wid
 .fc-dh{display:flex;align-items:center;gap:8px}.fc-dh i{width:22px;height:22px;border-radius:6px;background:var(--f-soft)}.fc-dh .fc-chip{margin-left:auto}
 .fc-dv{display:flex;justify-content:space-between;align-items:center}.fc-dv span{font:500 26px var(--f-font)}.fc-dv svg{width:80px}
 @media(max-width:900px){.fc-g{grid-template-columns:1fr}.fc-4{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-k3{grid-template-columns:1fr}}
+@media(max-width:768px){.fc-seg button{min-height:44px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
