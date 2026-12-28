@@ -1,0 +1,131 @@
+{
+  "type": "live-session",
+  "task": "Launch the new pricing page",
+  "startedAt": 1735321200000,
+  "status": "running",
+  "live": true,
+  "maxHeight": 560,
+  "agents": [
+    { "id": "research", "name": "Researcher", "model": "Sonnet 5.6" },
+    { "id": "writer", "name": "Writer", "model": "Opus 5.6" },
+    { "id": "designer", "name": "Designer", "model": "Sonnet 5.6" },
+    { "id": "you", "name": "You" }
+  ],
+  "steps": [
+    {
+      "id": "benchmark",
+      "title": "Benchmark competitor pricing pages",
+      "agent": "research",
+      "status": "done",
+      "duration": 84000
+    },
+    {
+      "id": "copy",
+      "title": "Draft copy for Starter, Team, and Enterprise",
+      "agent": "writer",
+      "status": "active",
+      "startedAt": 1735321260000
+    },
+    {
+      "id": "layout",
+      "title": "Lay out the comparison table and CTAs",
+      "agent": "designer",
+      "status": "pending"
+    },
+    {
+      "id": "price",
+      "title": "Confirm Team plan price with you",
+      "agent": "you",
+      "status": "pending"
+    },
+    {
+      "id": "publish",
+      "title": "Ship to production",
+      "agent": "writer",
+      "status": "pending"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "research",
+      "to": "all",
+      "kind": "message",
+      "text": "I pulled per-seat pricing from six B2B SaaS peers. Team tiers cluster around $29–$39 when billed annually.",
+      "at": 1735321208000,
+      "attachments": [{ "id": "a1", "name": "competitor-pricing.csv", "size": "24 KB" }]
+    },
+    {
+      "id": "m2",
+      "from": "research",
+      "to": "writer",
+      "kind": "handoff",
+      "text": "Handing off the benchmark sheet — use the median band for the Team row and keep Enterprise as “Contact sales”.",
+      "at": 1735321224000
+    },
+    {
+      "id": "m3",
+      "from": "writer",
+      "to": "all",
+      "kind": "message",
+      "text": "Drafting three plans now. I will keep feature bullets parallel so the comparison table scans cleanly on mobile.",
+      "at": 1735321252000
+    }
+  ],
+  "context": {
+    "limit": 200000,
+    "model": "Opus 5.6",
+    "parts": [
+      { "id": "talk", "label": "Conversation", "tokens": 42000 },
+      { "id": "files", "label": "Files", "tokens": 18000 },
+      { "id": "tools", "label": "Tool results", "tokens": 9000 }
+    ]
+  },
+  "demoScript": [
+    { "at": 1200, "typing": { "from": "writer", "to": "designer" } },
+    {
+      "at": 2400,
+      "message": {
+        "id": "m4",
+        "from": "writer",
+        "to": "designer",
+        "kind": "message",
+        "text": "First draft is in Figma comments — can you tighten spacing on the comparison grid before we pick final numbers?",
+        "at": 1735321284000,
+        "attachments": [{ "id": "a2", "name": "pricing-copy.md", "size": "6 KB" }]
+      },
+      "contextTokens": { "talk": 48000, "files": 22000, "tools": 9000 }
+    },
+    { "at": 3600, "typing": { "from": "designer", "to": "all" } },
+    {
+      "at": 4800,
+      "message": {
+        "id": "m5",
+        "from": "designer",
+        "to": "all",
+        "kind": "message",
+        "text": "Grid is updated — mobile stacks with 44px tap targets on CTAs. Waiting on the Team price before I export assets.",
+        "at": 1735321312000
+      }
+    },
+    {
+      "at": 6000,
+      "completeStep": "copy",
+      "activateStep": "layout",
+      "contextTokens": { "talk": 52000, "files": 24000, "tools": 12000 }
+    },
+    {
+      "at": 7200,
+      "message": {
+        "id": "m6",
+        "from": "writer",
+        "to": "you",
+        "kind": "question",
+        "text": "Should Team land at $32 or $35 per seat/month when billed annually? Research median is $34.",
+        "at": 1735321336000,
+        "details": "Reply in the composer — your answer routes to Writer and Designer."
+      },
+      "activateStep": "price"
+    }
+  ]
+}

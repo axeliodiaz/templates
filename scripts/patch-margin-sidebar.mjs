@@ -88,6 +88,7 @@ ${bsBlocks.join('\n')}
               { text: 'Flow builder', link: '/margin/flow-builder' },
               { text: 'Gauges', link: '/margin/gauges' },
               { text: 'Hover card', link: '/margin/hover-card' },
+              { text: 'Live session', link: '/margin/live-session' },
               { text: 'Log an entry', link: '/margin/log-entry' },
               { text: 'Memory panel', link: '/margin/memory-panel' },
               { text: 'Message actions', link: '/margin/message-actions' },

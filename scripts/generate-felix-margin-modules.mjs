@@ -253,6 +253,7 @@ function slugDisplayName(slug) {
   if (slug === 'correos') return 'Transactional emails'
   if (slug === 'plan-vs-actual') return 'Plan vs actual'
   if (slug === 'workflow-run-timeline') return 'Workflow run timeline'
+  if (slug === 'live-session') return 'Live session'
   return title.charAt(0).toUpperCase() + title.slice(1)
 }
 

@@ -57,6 +57,7 @@ const MARGIN_COMPONENTS = [
   'usage-meter',
   'workflow-progress',
   'workflow-run-timeline',
+  'live-session',
 ]
 
 for (const slug of MARGIN_COMPONENTS) {

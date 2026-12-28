@@ -17,6 +17,7 @@ const PILOT_AGENT_MD = [
   'margin/agent-instructions/ai-answer.md',
   'margin/agent-instructions/agent-activity-log.md',
   'margin/agent-instructions/agent-checkpoints.md',
+  'margin/agent-instructions/live-session.md',
 ]
 
 function assertIntelligentUiSectionsOnce(rel, text) {
@@ -37,6 +38,9 @@ async function main() {
   )
   const { agentCheckpointsIntelligentUiMarkdown } = await import(
     pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/agent-checkpoints.mjs')).href
+  )
+  const { liveSessionIntelligentUiMarkdown } = await import(
+    pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/live-session.mjs')).href
   )
 
   const pairs = [
@@ -62,6 +66,14 @@ async function main() {
       felixDoc: '.vitepress/theme/agent-checkpoints/FelixAgentCheckpointsDoc.vue',
       agent: 'margin/agent-instructions/agent-checkpoints.md',
       marginMd: agentCheckpointsIntelligentUiMarkdown('margin'),
+      felixSurface: 'felix',
+    },
+    {
+      slug: 'live-session',
+      marginDoc: '.vitepress/theme/live-session/MarginLiveSessionDoc.vue',
+      felixDoc: '.vitepress/theme/live-session/FelixLiveSessionDoc.vue',
+      agent: 'margin/agent-instructions/live-session.md',
+      marginMd: liveSessionIntelligentUiMarkdown('margin'),
       felixSurface: 'felix',
     },
   ]
