@@ -77,4 +77,5 @@ onMounted(() => {
 .qn-meals{display:flex;gap:8px;flex-wrap:wrap}.qn-meals button{border:1px solid var(--q-bd);background:var(--q-bg);color:var(--q-ink);border-radius:999px;padding:7px 16px;font:600 12.5px var(--q-font);cursor:pointer}.qn-meals button.on{background:var(--q-ink);color:var(--q-bg);border-color:var(--q-ink)}
 .qn-h{font-size:15px}.qn-lg{display:grid;grid-template-columns:36px 1fr auto 28px;gap:12px;align-items:center;border:1px solid var(--q-bd);border-radius:var(--q-r);padding:10px 12px}.qn-lg span{display:flex;flex-direction:column}.qn-lg button{border:0;background:transparent;color:var(--q-mut);cursor:pointer;font-size:13px;border-radius:6px;height:26px}.qn-lg button:hover{color:var(--q-bad)}
 @media(max-width:700px){.qn-val{font-size:30px}}
+@media(max-width:768px){.qn-tabs button,.qn-seg button,.qn-btn,.qn-save{min-height:44px;display:inline-flex;align-items:center;justify-content:center}.qn-tabs button{padding:10px 14px}.qn-seg button{padding:10px 12px;min-width:44px}}
 </style>

@@ -87,4 +87,5 @@ onMounted(() => {
 .pj-leg,.pj-tip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;font-size:12px}.pj-leg i,.pj-tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .pj-ir{margin-top:10px}.pj-il{display:flex;justify-content:space-between;margin-bottom:4px}.pj-bar{height:12px;border-radius:99px;background:var(--p-soft);overflow:hidden}.pj-bar i{display:block;height:100%;border-radius:99px;transform-origin:left}
 @media(max-width:900px){.pj-grid{grid-template-columns:1fr}.pj-tasks{grid-row:auto}.pj-inv{grid-column:auto}.pj-rail{display:none}}
+@media(max-width:768px){.pj-chk{position:relative;width:44px;height:44px;border:0;background:transparent}.pj-chk::before{content:'';position:absolute;left:11px;top:11px;width:22px;height:22px;border:1px solid var(--p-mut);border-radius:50%}.pj-chk[aria-pressed=true]{background:transparent}.pj-chk[aria-pressed=true]::before{background:var(--p-ink);border-color:var(--p-ink)}}
 </style>

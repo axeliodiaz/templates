@@ -332,3 +332,13 @@ export const KPI_BOARD_SCHEMA = [
   { field: 'data[rangeId].overview', role: 'Period-comparison overview chart with segments[segmentId] providing series[], previousSeries[], and previous.' },
   { field: 'data[rangeId].focus', role: 'Focus product card: { name, subtitle, label, unit, unitOne?, previous, series[] }.' },
 ]
+export const LIVE_SESSION_SCHEMA = [
+  { field: 'type', role: 'Discriminator `live-session`.' },
+  { field: 'task', role: 'Session title and accessible region label.' },
+  { field: 'agents', role: 'StreamAgent records: unique id, name, optional model and avatar; reserved id `you` for the operator.' },
+  { field: 'messages', role: 'StreamMessage records: id, from, to, kind (message | handoff | question), text, optional at, replyTo, attachments, details.' },
+  { field: 'steps', role: 'SessionStep plan: id, title, agent id or `you`, status (pending | active | done), optional duration and startedAt.' },
+  { field: 'status / startedAt / live / maxHeight', role: 'Plan status, session start, live-follow flag, and narrow-layout stream height.' },
+  { field: 'context', role: 'Optional shared context: parts[] with id, label, tokens; limit; optional model name.' },
+  { field: 'demoScript', role: 'Synthetic autoplay timeline for documentation previews only.' },
+]
