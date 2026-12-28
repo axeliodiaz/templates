@@ -87,4 +87,5 @@ const open = ref(false), dir = ref('over'), stake = ref(120), placed = ref(false
 .ptl-modal select,.ptl-modal input{font:12px var(--p-font);background:var(--p-bg);color:var(--p-ink);border:1px solid var(--p-bd);border-radius:6px;padding:4px 8px;width:120px}
 .ptl-modal .ptl-go{margin-top:2px}.ptl-x{border:0;background:transparent;color:var(--p-mut);font:12px var(--p-font);cursor:pointer}.ptl-modal p{margin:0}
 @media (prefers-reduced-motion:no-preference){.ptl-chart path{transition:d .3s}}
+@media(max-width:768px){.ptl-tabs button{min-height:44px;min-width:44px;padding:10px 12px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
