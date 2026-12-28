@@ -31,6 +31,7 @@ const ROUTES = [
   'filter-menu',
   'flow-builder',
   'hover-card',
+  'live-session',
   'memory-panel',
   'message-actions',
   'model-picker',
