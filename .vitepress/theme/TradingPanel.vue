@@ -45,22 +45,25 @@ const slice = computed(() => {
   const from = equity.length - 1 - n
   return equity.slice(Math.max(0, from)).map((v, i) => ({ v, t: trades[Math.max(0, from) + i - 1] }))
 })
-const W = 640, H = 220, pad = { l: 46, r: 14, t: 14, b: 22 }
+const W = 640, H = 220
+// Wider left gutter on narrow screens so the axis labels stay legible instead of shrinking with the viewBox.
+const narrow = ref(false)
+const pad = computed(() => ({ l: narrow.value ? 84 : 46, r: 14, t: 14, b: 22 }))
 const scale = computed(() => {
   const vs = slice.value.map(p => p.v), lo = Math.min(...vs), hi = Math.max(...vs)
   const span = hi - lo || 1
   return { lo: Math.max(0, lo - span * 0.05), hi: hi + span * 0.05 }
 })
 const pts = computed(() => slice.value.map((p, i) => ({
-  x: pad.l + (i / (slice.value.length - 1)) * (W - pad.l - pad.r),
-  y: pad.t + (1 - (p.v - scale.value.lo) / (scale.value.hi - scale.value.lo)) * (H - pad.t - pad.b),
+  x: pad.value.l + (i / (slice.value.length - 1)) * (W - pad.value.l - pad.value.r),
+  y: pad.value.t + (1 - (p.v - scale.value.lo) / (scale.value.hi - scale.value.lo)) * (H - pad.value.t - pad.value.b),
   v: p.v, t: p.t
 })))
 const line = computed(() => pts.value.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' '))
-const area = computed(() => line.value + ` L${pts.value.at(-1).x.toFixed(1)},${H - pad.b} L${pad.l},${H - pad.b}Z`)
+const area = computed(() => line.value + ` L${pts.value.at(-1).x.toFixed(1)},${H - pad.value.b} L${pad.value.l},${H - pad.value.b}Z`)
 const grid = computed(() => [0, 1, 2, 3].map(i => {
   const v = scale.value.lo + (scale.value.hi - scale.value.lo) * (i / 3)
-  return { y: pad.t + (1 - i / 3) * (H - pad.t - pad.b), label: v >= 1000 ? '$' + (v / 1000).toFixed(1) + 'k' : '$' + Math.round(v) }
+  return { y: pad.value.t + (1 - i / 3) * (H - pad.value.t - pad.value.b), label: v >= 1000 ? '$' + (v / 1000).toFixed(1) + 'k' : '$' + Math.round(v) }
 }))
 const dots = computed(() => slice.value.length > 70 ? [] : pts.value.slice(1))
 const stats = computed(() => {
@@ -95,7 +98,7 @@ const clock = computed(() => { const s = seconds.value % 60, m = Math.floor(seco
 const gain = computed(() => (balance.value / props.start - 1) * 100)
 const hoverPoint = computed(() => (hover.value >= 0 ? pts.value[hover.value] : null))
 
-let timer = 0, tick = rng(7), media, mh, shown = props.start, ctl, dispose = false
+let timer = 0, tick = rng(7), media, mh, mq, mqh, shown = props.start, ctl, dispose = false
 function setBalance(to, quick) {
   ctl?.stop()
   if (reduced.value || quick || !balEl.value) { shown = to; if (balEl.value) balEl.value.textContent = money(to); return }
@@ -120,7 +123,7 @@ function closeTrade() { open.value = false }
 function openTrade() { reset(); open.value = true }
 function onMove(e) {
   const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W
-  const i = Math.round((x - pad.l) / (W - pad.l - pad.r) * (pts.value.length - 1))
+  const i = Math.round((x - pad.value.l) / (W - pad.value.l - pad.value.r) * (pts.value.length - 1))
   hover.value = Math.max(0, Math.min(pts.value.length - 1, i))
 }
 watch([playing, open], schedule)
@@ -132,11 +135,15 @@ onMounted(() => {
   reduced.value = media.matches
   mh = e => { reduced.value = e.matches }
   media.addEventListener('change', mh)
+  mq = window.matchMedia('(max-width: 700px)')
+  narrow.value = mq.matches
+  mqh = e => { narrow.value = e.matches }
+  mq.addEventListener('change', mqh)
   setBalance(balance.value, false)
   drawCurve()
   schedule()
 })
-onUnmounted(() => { dispose = true; clearInterval(timer); ctl?.stop(); media?.removeEventListener('change', mh) })
+onUnmounted(() => { dispose = true; clearInterval(timer); ctl?.stop(); media?.removeEventListener('change', mh); mq?.removeEventListener('change', mqh) })
 </script>
 
 <template>
