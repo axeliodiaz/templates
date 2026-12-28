@@ -7,6 +7,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { aiAnswerIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/ai-answer.mjs'
+import { agentActivityLogIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/agent-activity-log.mjs'
 import { agentCheckpointsIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/agent-checkpoints.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -14,6 +15,7 @@ const agentRoot = path.join(root, 'margin/agent-instructions')
 
 const PILOT = {
   'ai-answer.md': aiAnswerIntelligentUiMarkdown('margin'),
+  'agent-activity-log.md': agentActivityLogIntelligentUiMarkdown('margin'),
   'agent-checkpoints.md': agentCheckpointsIntelligentUiMarkdown('margin'),
 }
 

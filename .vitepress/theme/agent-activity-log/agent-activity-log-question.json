@@ -1,0 +1,24 @@
+{
+  "type": "agent-activity-log",
+  "title": "Activity",
+  "task": "Ship checkout copy",
+  "agents": [{ "id": "relay", "name": "Relay" }],
+  "entries": [
+    {
+      "id": "q1",
+      "kind": "read",
+      "agent": "relay",
+      "action": "reviewed the diff for",
+      "chip": { "label": "PR #412" },
+      "at": "2026-03-11T14:02:00.000Z"
+    },
+    {
+      "id": "q2",
+      "kind": "ask",
+      "agent": "relay",
+      "action": "asked whether to publish copy without legal review",
+      "quote": "Legal has not signed off on the annual billing paragraph. Publish anyway?",
+      "at": "2026-03-11T14:05:00.000Z"
+    }
+  ]
+}

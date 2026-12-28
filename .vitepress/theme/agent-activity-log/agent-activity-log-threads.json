@@ -1,0 +1,65 @@
+{
+  "type": "agent-activity-log",
+  "title": "Activity",
+  "task": "Parallel research lanes",
+  "agents": [
+    { "id": "lead", "name": "Lead" },
+    { "id": "research-a", "name": "Research A" },
+    { "id": "research-b", "name": "Research B" }
+  ],
+  "entries": [
+    {
+      "id": "t1",
+      "kind": "tool",
+      "agent": "lead",
+      "action": "split competitive scan across two sub-agents",
+      "at": "2026-03-09T10:00:00.000Z"
+    },
+    {
+      "id": "t2",
+      "kind": "read",
+      "agent": "research-a",
+      "action": "read pricing pages for",
+      "chip": { "label": "Acme" },
+      "thread": "lane-a",
+      "at": "2026-03-09T10:02:00.000Z"
+    },
+    {
+      "id": "t3",
+      "kind": "read",
+      "agent": "research-b",
+      "action": "read pricing pages for",
+      "chip": { "label": "Northwind" },
+      "thread": "lane-b",
+      "at": "2026-03-09T10:03:00.000Z"
+    },
+    {
+      "id": "t4",
+      "kind": "message",
+      "agent": "research-a",
+      "action": "noted a missing enterprise tier",
+      "quote": "Acme hides enterprise pricing behind a contact form.",
+      "thread": "lane-a",
+      "at": "2026-03-09T10:08:00.000Z"
+    },
+    {
+      "id": "t5",
+      "kind": "tool",
+      "agent": "lead",
+      "action": "merged lane A only; lane B still open",
+      "merges": ["lane-a"],
+      "at": "2026-03-09T10:12:00.000Z"
+    },
+    {
+      "id": "t6",
+      "kind": "error",
+      "agent": "research-b",
+      "action": "hit a blocked source while reading",
+      "chip": { "label": "northwind.com" },
+      "badge": "403 blocked",
+      "thread": "lane-b",
+      "status": "failed",
+      "at": "2026-03-09T10:14:00.000Z"
+    }
+  ]
+}
