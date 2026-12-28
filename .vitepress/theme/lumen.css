@@ -49,6 +49,7 @@
 .lmn-page b.ok,.lmn-page .up,.lmn-page .od-ok,.lmn-page .ptl-delta.up{color:var(--ok-t)}
 .lmn-page b.bad,.lmn-page .down,.lmn-page .od-bad{color:var(--bad-t)}
 .lmn-page .od .up{color:var(--ok-t)}
+.lmn-page .td-open,.lmn .td-open{background:#5446c9;color:#fff}
 
 /* Chip and segmented-control variants used by apps that consume this file (Finances). */
 .lmn-chip.info{background:color-mix(in srgb,var(--cyan) 16%,var(--surf));color:var(--cyan)}
