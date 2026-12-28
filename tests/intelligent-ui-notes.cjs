@@ -15,6 +15,7 @@ const SECTION_TITLES = [
 
 const PILOT_AGENT_MD = [
   'margin/agent-instructions/ai-answer.md',
+  'margin/agent-instructions/agent-activity-log.md',
   'margin/agent-instructions/agent-checkpoints.md',
   'margin/agent-instructions/live-session.md',
 ]
@@ -32,6 +33,9 @@ async function main() {
   const { aiAnswerIntelligentUiMarkdown } = await import(
     pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/ai-answer.mjs')).href
   )
+  const { agentActivityLogIntelligentUiMarkdown } = await import(
+    pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/agent-activity-log.mjs')).href
+  )
   const { agentCheckpointsIntelligentUiMarkdown } = await import(
     pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/agent-checkpoints.mjs')).href
   )
@@ -46,6 +50,14 @@ async function main() {
       felixDoc: '.vitepress/theme/ai-answer/FelixAiAnswerDoc.vue',
       agent: 'margin/agent-instructions/ai-answer.md',
       marginMd: aiAnswerIntelligentUiMarkdown('margin'),
+      felixSurface: 'felix',
+    },
+    {
+      slug: 'agent-activity-log',
+      marginDoc: '.vitepress/theme/agent-activity-log/MarginAgentActivityLogDoc.vue',
+      felixDoc: '.vitepress/theme/agent-activity-log/FelixAgentActivityLogDoc.vue',
+      agent: 'margin/agent-instructions/agent-activity-log.md',
+      marginMd: agentActivityLogIntelligentUiMarkdown('margin'),
       felixSurface: 'felix',
     },
     {

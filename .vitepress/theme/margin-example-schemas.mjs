@@ -123,6 +123,14 @@ export const AGENT_CHECKPOINTS_SCHEMA = [
   { field: 'checkpoints[].state', role: 'Initial: resume-safe, needs-verification, handoff-required. Local: running, handed-over.' },
   { field: 'checkpoints[].context', role: 'Captured context as a string array; nextStep and gate explain pending work and recovery restrictions.' },
 ]
+export const AGENT_ACTIVITY_LOG_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-activity-log`.' },
+  { field: 'title', role: 'Header label; default Activity.' },
+  { field: 'task', role: 'Run label beside the title.' },
+  { field: 'empty', role: 'Empty state copy; default Nothing happened yet.' },
+  { field: 'agents[]', role: 'id, name, optional color and person flag for pixel marks.' },
+  { field: 'entries[]', role: 'Append-only rows: id, kind, agent?, action, chip?, after?, quote?, badge?, status?, answer?, at?, group?, thread? (lane id), merges? (thread ids joining on a main row).' },
+]
 export const FLOW_BUILDER_SCHEMA = [
   { field: 'type', role: 'Discriminator `flow-builder`.' },
   { field: 'meta', role: 'Header eyebrow, title, and subtitle.' },

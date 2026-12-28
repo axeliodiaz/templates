@@ -10,6 +10,7 @@ fs.mkdirSync(artifactDir, { recursive: true })
 
 /** Margin component routes ported to Felix (agent-flame-graph has its own test). */
 const ROUTES = [
+  'agent-activity-log',
   'agent-checkpoints',
   'agent-findings',
   'agent-lanes',

@@ -60,6 +60,7 @@ ${bsBlocks.join('\n')}
         ]},
         { text: 'Components & Examples', items: [
           { text: 'Components', items: [
+              { text: 'Agent Activity Log', link: '/margin/agent-activity-log' },
               { text: 'Agent checkpoints', link: '/margin/agent-checkpoints' },
               { text: 'Agent crew', link: '/margin/agent-crew' },
               { text: 'Agent findings', link: '/margin/agent-findings' },
