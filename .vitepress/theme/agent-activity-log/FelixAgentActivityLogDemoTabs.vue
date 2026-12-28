@@ -38,11 +38,21 @@ const usageSnippet = `<FelixAgentActivityLog
 
   <h3 id="example-grouped">Grouped by day</h3>
   <FelixGuidePreview label="Group headings">
-    <FelixAgentActivityLog v-bind="groupedDef" />
+    <FelixAgentActivityLog
+      :title="groupedDef.title"
+      :task="groupedDef.task"
+      :agents="groupedDef.agents"
+      :entries="groupedDef.entries"
+    />
   </FelixGuidePreview>
 
   <h3 id="example-threads">Sub-agent lanes</h3>
   <FelixGuidePreview label="Fork, partial merge, open lane">
-    <FelixAgentActivityLog v-bind="threadsDef" />
+    <FelixAgentActivityLog
+      :title="threadsDef.title"
+      :task="threadsDef.task"
+      :agents="threadsDef.agents"
+      :entries="threadsDef.entries"
+    />
   </FelixGuidePreview>
 </template>

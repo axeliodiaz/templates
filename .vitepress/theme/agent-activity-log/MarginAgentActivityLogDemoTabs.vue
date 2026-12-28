@@ -41,14 +41,24 @@ const usageSnippet = `<MarginAgentActivityLog
   <h3 id="example-grouped">Grouped by day</h3>
   <MarginGuidePreview label="Group headings">
     <div class="lab b2-bs6 b2-margin" data-tpl="margin">
-      <MarginAgentActivityLog v-bind="groupedDef" />
+      <MarginAgentActivityLog
+        :title="groupedDef.title"
+        :task="groupedDef.task"
+        :agents="groupedDef.agents"
+        :entries="groupedDef.entries"
+      />
     </div>
   </MarginGuidePreview>
 
   <h3 id="example-threads">Sub-agent lanes</h3>
   <MarginGuidePreview label="Fork, partial merge, open lane">
     <div class="lab b2-bs6 b2-margin" data-tpl="margin">
-      <MarginAgentActivityLog v-bind="threadsDef" />
+      <MarginAgentActivityLog
+        :title="threadsDef.title"
+        :task="threadsDef.task"
+        :agents="threadsDef.agents"
+        :entries="threadsDef.entries"
+      />
     </div>
   </MarginGuidePreview>
 </template>
