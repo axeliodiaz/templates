@@ -254,6 +254,7 @@ function slugDisplayName(slug) {
   if (slug === 'plan-vs-actual') return 'Plan vs actual'
   if (slug === 'workflow-run-timeline') return 'Workflow run timeline'
   if (slug === 'live-session') return 'Live session'
+  if (slug === 'chat-composer') return 'Chat composer'
   return title.charAt(0).toUpperCase() + title.slice(1)
 }
 
