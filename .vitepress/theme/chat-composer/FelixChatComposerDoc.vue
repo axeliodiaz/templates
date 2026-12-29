@@ -68,7 +68,7 @@ const apiRows = [
       structure-id="mg-cc-structure"
       tabs-aria-label="Chat composer"
     >
-      <FelixGuidePreview label="Margin · Agent prompt composer with approvals, voice & tray">
+      <FelixGuidePreview label="Felix · Agent prompt composer with approvals, voice & tray">
         <FelixChatComposerDemo />
       </FelixGuidePreview>
     </MarginExampleTabs>

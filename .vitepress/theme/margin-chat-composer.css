@@ -302,10 +302,16 @@ html[data-tpl='margin'] .ui-cc .ui-cc__input.is-recording {
   caret-color: transparent;
 }
 
+html[data-tpl='margin'] .ui-cc .ui-cc__input.is-recording::placeholder {
+  color: transparent;
+  opacity: 0;
+}
+
 html[data-tpl='margin'] .ui-cc .ui-cc__dictation {
   position: absolute;
-  inset: 0 0 8px;
+  inset: 0;
   margin: 0;
+  padding: 2px 2px 8px;
   pointer-events: none;
   font-size: 14px;
   line-height: 1.5;
@@ -506,6 +512,8 @@ html[data-tpl='margin'] .ui-cc .ui-cc__menu-link {
   text-decoration: underline;
   cursor: pointer;
   padding: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 html[data-tpl='margin'] .ui-cc .ui-cc__menu--plus {
@@ -677,6 +685,10 @@ html[data-tpl='margin'] .ui-cc .ui-cc__tray-icon {
   flex-shrink: 0;
 }
 
+html[data-tpl='margin'] .ui-cc .ui-cc__folder-icon {
+  color: #3b82f6;
+}
+
 html[data-tpl='margin'] .ui-cc .ui-cc__folder-label {
   min-width: 0;
   overflow: hidden;
@@ -767,6 +779,8 @@ html[data-tpl='margin'] .ui-cc .ui-cc__menu--plus[data-place='below'] {
 
 html[data-tpl='margin'] .ui-cc .ui-cc__menu--approval {
   left: 0;
+  min-width: 328px;
+  max-width: min(360px, calc(100vw - 40px));
 }
 
 html[data-tpl='margin'] .ui-cc .ui-cc__menu--model {
@@ -970,7 +984,8 @@ html[data-tpl='margin'] .ui-cc.ui-cc--narrow .ui-cc__approval-btn {
   }
 
   /* Prevent iOS Safari zoom on textarea focus */
-  html[data-tpl='margin'] .ui-cc .ui-cc__input {
+  html[data-tpl='margin'] .ui-cc .ui-cc__input,
+  html[data-tpl='margin'] .ui-cc .ui-cc__dictation {
     font-size: 16px;
   }
 
@@ -996,6 +1011,21 @@ html[data-tpl='margin'] .ui-cc.ui-cc--narrow .ui-cc__approval-btn {
 }
 
 @media (max-width: 400px) {
+  html[data-tpl='margin'] .ui-cc .ui-cc__card {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  html[data-tpl='margin'] .ui-cc .ui-cc__toolbar {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  html[data-tpl='margin'] .ui-cc .ui-cc__toolbar-left,
+  html[data-tpl='margin'] .ui-cc .ui-cc__toolbar-right {
+    gap: 4px;
+  }
+
   html[data-tpl='margin'] .ui-cc .ui-cc__approval-label {
     position: absolute;
     width: 1px;

@@ -752,6 +752,7 @@ onUnmounted(() => {
             @keydown="onTextareaKeydown"
           ></textarea>
           <p v-if="isRecording" class="ui-cc__dictation" aria-live="off">
+            <span v-if="draftText" class="ui-cc__dictation-word is-confirmed">{{ draftText }}{{ heardWordCount ? ' ' : '' }}</span>
             <span
               v-for="(word, idx) in dictationWords.slice(0, heardWordCount)"
               :key="`w-${idx}`"
@@ -1177,8 +1178,8 @@ onUnmounted(() => {
               @click.stop="openMenuNamed('folder', true)"
               @keydown="onTriggerKeydown('folder', $event)"
             >
-              <svg class="ui-cc__tray-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              <svg class="ui-cc__tray-icon ui-cc__folder-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path fill="currentColor" d="M3.5 6.2A2.2 2.2 0 0 1 5.7 4h3.1c.5 0 1 .2 1.3.6L11.4 6H18a2.2 2.2 0 0 1 2.2 2.2v9.1A2.2 2.2 0 0 1 18 19.5H5.7A2.2 2.2 0 0 1 3.5 17.3V6.2z" />
               </svg>
               <span class="ui-cc__folder-label">{{ selectedFolder || 'Work in a folder' }}</span>
             </button>

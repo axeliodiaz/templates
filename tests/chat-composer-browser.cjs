@@ -224,6 +224,12 @@ async function main() {
               state.inputFs >= 16,
               `[${width}] mobile textarea font-size >= 16px to avoid iOS zoom, got ${state.inputFs}px`,
             )
+            const toolbarRow = await page.evaluate(() => {
+              const left = document.querySelector('.ui-cc__toolbar-left').getBoundingClientRect()
+              const right = document.querySelector('.ui-cc__toolbar-right').getBoundingClientRect()
+              return Math.abs(left.top - right.top) <= 2
+            })
+            assert.equal(toolbarRow, true, `[${width}] toolbar controls stay on one row`)
           }
 
           const results = await inspectSelectors(page, checkSelectors)
@@ -391,6 +397,12 @@ async function main() {
       assert.equal(await page.locator('.ui-cc__wave-bar').count() > 20, true, 'waveform trace rendered')
       assert.equal(await page.locator('[aria-label="Use recording"]').isVisible(), true, 'Use recording visible')
       assert.equal(await page.locator('.ui-cc__input').isVisible(), true, 'writing field stays visible while recording')
+      const placeholderHidden = await page.evaluate(() => {
+        const input = document.querySelector('.ui-cc__input')
+        const ph = getComputedStyle(input, '::placeholder')
+        return ph.opacity === '0' || ph.color === 'rgba(0, 0, 0, 0)' || ph.color === 'transparent'
+      })
+      assert.equal(placeholderHidden, true, 'recording hides the idle placeholder under the transcript')
       const dictCheck = await inspectSelectors(page, ['.ui-cc__dictation-word', '.ui-cc__approval-btn'])
       for (const r of dictCheck) {
         assert.ok(r.ratio >= 4.5, `Recording ${r.sel} contrast ${r.ratio}:1 < 4.5:1`)
