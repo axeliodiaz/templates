@@ -1,5 +1,11 @@
 /* Margin · Files / Folder examples (.ui-fb) */
 
+html[data-tpl='margin'] .ui-fb-shell {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
 html[data-tpl='margin'] .ui-fb,
 html[data-tpl='margin'] .mg-fb-demo .ui-fb {
   --fb-bg: var(--bg, #f5f5f7);
@@ -11,7 +17,6 @@ html[data-tpl='margin'] .mg-fb-demo .ui-fb {
   --fb-accent: #3a5ec4;
   --fb-focus: #6389ea;
   --fb-radius: 14px;
-  container-type: inline-size;
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr) auto;
   min-height: 640px;
@@ -258,14 +263,14 @@ html[data-tpl='margin'] .ui-fb .visually-hidden {
 }
 
 @container (max-width: 860px) {
-  html[data-tpl='margin'] .ui-fb {
+  html[data-tpl='margin'] .ui-fb-shell .ui-fb {
     grid-template-columns: 1fr;
   }
-  html[data-tpl='margin'] .ui-fb__sidebar {
+  html[data-tpl='margin'] .ui-fb-shell .ui-fb__sidebar {
     border-right: 0;
     border-bottom: 1px solid var(--fb-line);
   }
-  html[data-tpl='margin'] .ui-fb__work {
+  html[data-tpl='margin'] .ui-fb-shell .ui-fb__work {
     width: 100%;
     border-left: 0;
     border-top: 1px solid var(--fb-line);

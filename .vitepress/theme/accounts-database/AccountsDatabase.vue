@@ -269,6 +269,7 @@ const initials = computed(() =>
 </script>
 
 <template>
+  <div class="ui-adb-shell">
   <div
     ref="root"
     class="ui-adb"
@@ -502,5 +503,6 @@ const initials = computed(() =>
         </button>
       </div>
     </div>
+  </div>
   </div>
 </template>

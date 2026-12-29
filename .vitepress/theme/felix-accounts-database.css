@@ -1,6 +1,12 @@
 /* Felix skin — accounts-database */
 /* Margin · Accounts database example (.ui-adb) */
 
+html.felix .ui-adb-shell {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
 html.felix .ui-adb {
   --adb-bg: var(--bg, #fefcf9);
   --adb-surface: var(--surface, #ffffff);
@@ -10,7 +16,6 @@ html.felix .ui-adb {
   --adb-soft: var(--soft, #efebe7);
   --adb-accent: #0f8c8b;
   --adb-focus: #0f8c8b;
-  container-type: inline-size;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) minmax(260px, 320px);
   min-height: 680px;
@@ -221,11 +226,13 @@ html.felix .ui-adb .visually-hidden {
 html.felix .ui-adb__reopen { position: absolute; top: 12px; right: 12px; border: 1px solid var(--adb-line); background: var(--adb-surface); }
 
 @container (max-width: 980px) {
-  html.felix .ui-adb,
-  html.felix .ui-adb.is-work-folded {
+  html.felix .ui-adb-shell .ui-adb,
+  html.felix .ui-adb-shell .ui-adb.is-work-folded,
+  html.felix .ui-adb-shell .ui-adb.is-sidebar-collapsed,
+  html.felix .ui-adb-shell .ui-adb.is-sidebar-collapsed.is-work-folded {
     grid-template-columns: 1fr;
   }
-  html.felix .ui-adb__found { display: none; }
+  html.felix .ui-adb-shell .ui-adb__found { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.felix .ui-adb *,

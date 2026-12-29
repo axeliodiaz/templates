@@ -143,6 +143,7 @@ for (const css of [
   assert.match(text, /font-size: 16px/)
   assert.match(text, /prefers-reduced-motion: reduce/)
   assert.match(text, /@container/)
+  assert.match(text, /container-type: inline-size/)
 }
 
 assert.doesNotMatch(read('.vitepress/theme/felix-file-browser.css'), /#3a5ec4|#6389ea|#88a8f5|#e8edfc|#233c8a/)

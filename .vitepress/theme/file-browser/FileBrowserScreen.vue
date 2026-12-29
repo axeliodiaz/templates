@@ -211,6 +211,7 @@ const initials = computed(() =>
 </script>
 
 <template>
+  <div class="ui-fb-shell">
   <div
     ref="root"
     class="ui-fb"
@@ -427,5 +428,6 @@ const initials = computed(() =>
         </button>
       </div>
     </div>
+  </div>
   </div>
 </template>

@@ -102,11 +102,11 @@ async function exerciseFiles(page, route, width, label) {
   const titleRatio = await contrastRatio(page, '.ui-fb__card strong')
   assert.ok(titleRatio && titleRatio >= 4.5, `${label} card title contrast ${titleRatio}`)
 
-  await page.getByRole('tab', { name: 'Shared' }).click()
+  await page.getByRole('tab', { name: 'Shared', exact: true }).click()
   await page.getByRole('button', { name: 'List' }).click()
   await page.getByRole('button', { name: /Sorted A to Z/ }).first().click()
   await page.getByRole('button', { name: 'Create folder' }).click()
-  await page.getByRole('tab', { name: 'All' }).first().click()
+  await page.getByRole('tab', { name: 'All', exact: true }).first().click()
   assert.ok(await page.getByText('Untitled folder').count(), `${label} created folder`)
 
   await page.locator('.ui-fb__card', { hasText: 'Spring Launch' }).first().click()
@@ -157,7 +157,7 @@ async function exerciseAccounts(page, route, width, label) {
   await page.keyboard.press('ArrowDown')
   await page.keyboard.press('Enter')
   await page.waitForSelector('.ui-adb__detail')
-  await page.getByRole('button', { name: 'Company', exact: false }).first().click()
+  await page.locator('.ui-adb__company').click()
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Next page' }).click({ trial: true }).catch(() => {})
 }
@@ -166,7 +166,7 @@ async function shot(page, name) {
   const shotDir = process.env.SCREENSHOT_DIR
   if (!shotDir) return
   fs.mkdirSync(shotDir, { recursive: true })
-  const preview = page.locator('.ui-fb, .ui-adb').first()
+  const preview = page.locator('.ui-fb-shell, .ui-adb-shell').first()
   await preview.screenshot({ path: path.join(shotDir, `${name}.png`) })
 }
 
@@ -204,10 +204,13 @@ async function main() {
           const mode = dark ? 'dark' : 'light'
           const surface = route.path.includes('/felix/') ? 'felix' : 'margin'
           const label = `${route.path} ${width}px ${mode}`
+          if (route.kind === 'files') await page.waitForSelector('.ui-fb')
+          if (route.kind === 'folder') await page.waitForSelector('.ui-fb[data-view="folder"]')
+          if (route.kind === 'accounts') await page.waitForSelector('.ui-adb')
+          await shot(page, `${route.kind}-${surface}-${width}-${mode}`)
           if (route.kind === 'files') await exerciseFiles(page, url, width, label)
           if (route.kind === 'folder') await exerciseFolder(page, url, width, label)
           if (route.kind === 'accounts') await exerciseAccounts(page, url, width, label)
-          await shot(page, `${route.kind}-${surface}-${width}-${mode}`)
           await ctx.close()
         }
       }

@@ -1,6 +1,12 @@
 /* Felix skin — file-browser */
 /* Margin · Files / Folder examples (.ui-fb) */
 
+html.felix .ui-fb-shell {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
 html.felix .ui-fb,
 html.felix .mg-fb-demo .ui-fb {
   --fb-bg: var(--bg, #fefcf9);
@@ -12,7 +18,6 @@ html.felix .mg-fb-demo .ui-fb {
   --fb-accent: #0f8c8b;
   --fb-focus: #0f8c8b;
   --fb-radius: 14px;
-  container-type: inline-size;
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr) auto;
   min-height: 640px;
@@ -262,14 +267,14 @@ html.felix .ui-fb .visually-hidden {
 }
 
 @container (max-width: 860px) {
-  html.felix .ui-fb {
+  html.felix .ui-fb-shell .ui-fb {
     grid-template-columns: 1fr;
   }
-  html.felix .ui-fb__sidebar {
+  html.felix .ui-fb-shell .ui-fb__sidebar {
     border-right: 0;
     border-bottom: 1px solid var(--fb-line);
   }
-  html.felix .ui-fb__work {
+  html.felix .ui-fb-shell .ui-fb__work {
     width: 100%;
     border-left: 0;
     border-top: 1px solid var(--fb-line);

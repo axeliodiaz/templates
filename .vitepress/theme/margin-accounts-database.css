@@ -1,5 +1,11 @@
 /* Margin · Accounts database example (.ui-adb) */
 
+html[data-tpl='margin'] .ui-adb-shell {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
 html[data-tpl='margin'] .ui-adb {
   --adb-bg: var(--bg, #f5f5f7);
   --adb-surface: var(--surface, #ffffff);
@@ -9,7 +15,6 @@ html[data-tpl='margin'] .ui-adb {
   --adb-soft: var(--soft, #eceef5);
   --adb-accent: #3a5ec4;
   --adb-focus: #6389ea;
-  container-type: inline-size;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) minmax(260px, 320px);
   min-height: 680px;
@@ -211,11 +216,13 @@ html[data-tpl='margin'] .ui-adb .visually-hidden {
 html[data-tpl='margin'] .ui-adb__reopen { position: absolute; top: 12px; right: 12px; border: 1px solid var(--adb-line); background: var(--adb-surface); }
 
 @container (max-width: 980px) {
-  html[data-tpl='margin'] .ui-adb,
-  html[data-tpl='margin'] .ui-adb.is-work-folded {
+  html[data-tpl='margin'] .ui-adb-shell .ui-adb,
+  html[data-tpl='margin'] .ui-adb-shell .ui-adb.is-work-folded,
+  html[data-tpl='margin'] .ui-adb-shell .ui-adb.is-sidebar-collapsed,
+  html[data-tpl='margin'] .ui-adb-shell .ui-adb.is-sidebar-collapsed.is-work-folded {
     grid-template-columns: 1fr;
   }
-  html[data-tpl='margin'] .ui-adb__found { display: none; }
+  html[data-tpl='margin'] .ui-adb-shell .ui-adb__found { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-tpl='margin'] .ui-adb *,
