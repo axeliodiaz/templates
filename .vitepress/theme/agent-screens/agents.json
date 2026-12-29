@@ -1,0 +1,129 @@
+{
+  "type": "agents-screen",
+  "workspace": "Relay",
+  "owner": { "name": "Jordan Hale", "initials": "JH" },
+  "defaultView": "grid",
+  "defaultOpen": "builder",
+  "agents": [
+    {
+      "id": "builder",
+      "name": "Builder",
+      "role": "Writes and ships code",
+      "color": "#3a5ec4",
+      "model": "Opus 5.6",
+      "status": "working",
+      "doing": "Running the ledger migration on staging",
+      "runs": 38,
+      "cost": 46.2,
+      "daily": [2, 4, 3, 5, 1, 6, 4, 7, 3, 8, 5, 6, 4, 7],
+      "owner": "Jordan Hale",
+      "instructions": "You work in the Relay monorepo. Keep pull requests small, write tests first, and never deploy to production without a person approving it. When a migration touches user data, dry-run on staging and post the result.",
+      "skills": ["Code review", "Release notes", "Spreadsheet analysis"],
+      "apps": ["GitHub", "Linear", "Slack"],
+      "recent": [
+        { "title": "Migrate ledger table", "state": "running", "at": "now" },
+        { "title": "Fix flaky checkout test", "state": "done", "at": "3 hours ago" },
+        { "title": "Billing webhooks", "state": "done", "at": "yesterday" }
+      ]
+    },
+    {
+      "id": "reviewer",
+      "name": "Reviewer",
+      "role": "Reviews pull requests",
+      "color": "#7a4fd6",
+      "model": "Sonnet 5.6",
+      "status": "working",
+      "doing": "Writing comments on PR #482",
+      "runs": 64,
+      "cost": 22,
+      "daily": [4, 6, 5, 7, 3, 8, 6, 5, 9, 7, 8, 6, 10, 9],
+      "owner": "Jordan Hale",
+      "instructions": "Review every pull request within an hour. Flag bugs and security first, then naming and style. Approve only when the tests pass.",
+      "skills": ["Code review"],
+      "apps": ["GitHub", "Slack"],
+      "recent": [
+        { "title": "Review PR #482", "state": "running", "at": "now" },
+        { "title": "Review PR #479", "state": "done", "at": "2 hours ago" },
+        { "title": "Review PR #477", "state": "done", "at": "5 hours ago" }
+      ]
+    },
+    {
+      "id": "writer",
+      "name": "Writer",
+      "role": "Drafts posts, emails and notes",
+      "color": "#c44b8a",
+      "model": "Sonnet 5.6",
+      "status": "working",
+      "doing": "Drafting the release highlights",
+      "runs": 27,
+      "cost": 12,
+      "daily": [1, 2, 2, 3, 1, 4, 2, 3, 2, 4, 3, 2, 3, 4],
+      "owner": "Jordan Hale",
+      "instructions": "Write in Relay's tone: short, warm, no jargon. Ask before sending anything outside the workspace.",
+      "skills": ["Brand voice", "Release notes"],
+      "apps": ["Docs", "Slack", "Mail"],
+      "recent": [
+        { "title": "Release highlights", "state": "running", "at": "now" },
+        { "title": "Customer note draft", "state": "done", "at": "yesterday" }
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Ops",
+      "role": "Keeps data and tools tidy",
+      "color": "#1f8a70",
+      "model": "GPT-6 mini",
+      "status": "idle",
+      "lastRun": "18 min ago",
+      "runs": 112,
+      "cost": 9,
+      "daily": [8, 9, 7, 10, 8, 11, 9, 8, 10, 9, 12, 8, 9, 11],
+      "owner": "Jordan Hale",
+      "instructions": "Keep queues, labels, and dashboards tidy. Never delete records; archive them and leave a note.",
+      "skills": ["Spreadsheet analysis", "Notes to tasks"],
+      "apps": ["Linear", "Sheets", "Slack"],
+      "recent": [
+        { "title": "Archive stale labels", "state": "done", "at": "18 min ago" },
+        { "title": "Rebuild weekly sheet", "state": "done", "at": "yesterday" }
+      ]
+    },
+    {
+      "id": "researcher",
+      "name": "Researcher",
+      "role": "Reads widely, writes cited briefs",
+      "color": "#d07a1f",
+      "model": "Gemini 3.8 Pro",
+      "status": "idle",
+      "lastRun": "2 hours ago",
+      "runs": 9,
+      "cost": 32,
+      "daily": [0, 1, 0, 2, 1, 0, 1, 1, 0, 2, 1, 0, 1, 1],
+      "owner": "Jordan Hale",
+      "instructions": "Cite every claim. Prefer primary sources. Stop and ask when a source is paywalled or unclear.",
+      "skills": ["Deep research"],
+      "apps": ["Docs", "Drive"],
+      "recent": [
+        { "title": "Competitor pricing brief", "state": "done", "at": "2 hours ago" }
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "role": "Answers customer questions",
+      "color": "#4b5568",
+      "model": "Grok 5",
+      "status": "paused",
+      "lastRun": "yesterday",
+      "runs": 0,
+      "cost": 0,
+      "daily": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "owner": "Jordan Hale",
+      "instructions": "Answer from the help center only. Escalate billing disputes to a person.",
+      "skills": ["Brand voice"],
+      "apps": ["Mail", "Slack"],
+      "recent": []
+    }
+  ],
+  "models": ["Opus 5.6", "Sonnet 5.6", "GPT-6", "GPT-6 mini", "Gemini 3.8 Pro", "Gemini 3.8 Flash", "Grok 5"],
+  "colors": ["#3a5ec4", "#7a4fd6", "#c44b8a", "#1f8a70", "#d07a1f", "#c9a227"]
+}

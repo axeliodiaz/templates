@@ -1,0 +1,62 @@
+{
+  "type": "file-browser",
+  "workspace": "Northline",
+  "user": { "name": "Maya Chen", "email": "maya.chen@northline.example" },
+  "nav": ["New chat", "Folders", "Integrations"],
+  "projects": ["Spring Launch", "Brand kit", "Hiring loop", "Research notes"],
+  "folders": [
+    {
+      "id": "spring-launch",
+      "name": "Spring Launch",
+      "visibility": "shared",
+      "updated": "2 hours ago",
+      "files": [
+        { "id": "brief", "name": "Launch-Brief", "kind": "doc", "ext": "DOC", "meta": "Document · 2 hours ago", "owner": "Maya Chen", "preview": ["Audience: ops leads", "Offer: 14-day trial", "CTA: Book a walkthrough"] },
+        { "id": "plan", "name": "Launch-Plan", "kind": "pdf", "ext": "PDF", "meta": "PDF · Yesterday", "owner": "Jonah Ellis", "preview": ["Week 1  Messaging freeze", "Week 2  Paid social", "Week 3  Partner webinar"] },
+        { "id": "budget", "name": "Media-Budget", "kind": "sheet", "ext": "XLS", "meta": "Spreadsheet · Yesterday", "owner": "Jonah Ellis", "preview": ["Paid social    $18,400", "Search         $9,200", "Events         $6,750"] },
+        { "id": "copy", "name": "Ad-Copy", "kind": "doc", "ext": "DOC", "meta": "Document · 3 days ago", "owner": "Maya Chen", "preview": ["Headline A  Close the books faster", "Headline B  Margin in one workspace"] },
+        { "id": "results", "name": "Results-Q2", "kind": "sheet", "ext": "XLS", "meta": "Spreadsheet · Last week", "owner": "Priya Shah", "preview": ["Trials started     412", "Qualified pipeline $286k"] }
+      ]
+    },
+    {
+      "id": "brand-kit",
+      "name": "Brand kit",
+      "visibility": "shared",
+      "updated": "Yesterday",
+      "files": [
+        { "id": "guide", "name": "Brand-Guidelines", "kind": "pdf", "ext": "PDF", "meta": "PDF · Yesterday", "owner": "Jonah Ellis", "preview": ["Primary ink #22252b", "Accent follows the host theme"] },
+        { "id": "logo", "name": "Logo-Lockups", "kind": "pdf", "ext": "PDF", "meta": "PDF · 4 days ago", "owner": "Jonah Ellis", "preview": ["Wordmark", "Monogram"] },
+        { "id": "voice", "name": "Voice-Notes", "kind": "doc", "ext": "DOC", "meta": "Document · Last week", "owner": "Maya Chen", "preview": ["Plain, specific, no hype"] }
+      ]
+    },
+    {
+      "id": "hiring-loop",
+      "name": "Hiring loop",
+      "visibility": "private",
+      "updated": "3 days ago",
+      "files": [
+        { "id": "score", "name": "Scorecard", "kind": "sheet", "ext": "XLS", "meta": "Spreadsheet · 3 days ago", "owner": "Maya Chen", "preview": ["Craft 4/5", "Collaboration 5/5"] },
+        { "id": "jd", "name": "Role-Brief", "kind": "doc", "ext": "DOC", "meta": "Document · Last week", "owner": "Maya Chen", "preview": ["Staff product designer"] },
+        { "id": "panel", "name": "Panel-Schedule", "kind": "sheet", "ext": "XLS", "meta": "Spreadsheet · Last week", "owner": "Priya Shah", "preview": ["Tue 10:00  Portfolio", "Wed 15:00  Systems"] },
+        { "id": "notes", "name": "Interview-Notes", "kind": "doc", "ext": "DOC", "meta": "Document · Last week", "owner": "Maya Chen", "preview": ["Strong systems thinking"] }
+      ]
+    },
+    {
+      "id": "research-notes",
+      "name": "Research notes",
+      "visibility": "private",
+      "updated": "Last week",
+      "files": [
+        { "id": "interviews", "name": "Customer-Interviews", "kind": "doc", "ext": "DOC", "meta": "Document · Last week", "owner": "Priya Shah", "preview": ["Need a calmer weekly review"] },
+        { "id": "comp", "name": "Competitor-Scan", "kind": "sheet", "ext": "XLS", "meta": "Spreadsheet · 2 weeks ago", "owner": "Priya Shah", "preview": ["Northline  ·  in progress"] }
+      ]
+    }
+  ],
+  "templates": [
+    { "id": "tpl-guide", "name": "Brand-Guidelines", "kind": "pdf", "ext": "PDF", "type": "PDF", "owner": "Jonah Ellis", "scope": "shared" },
+    { "id": "tpl-budget", "name": "Campaign-Budget", "kind": "sheet", "ext": "XLS", "type": "Spreadsheet", "owner": "Jonah Ellis", "scope": "shared" },
+    { "id": "tpl-book", "name": "Design-Book", "kind": "doc", "ext": "DOC", "type": "Document", "owner": "Maya Chen", "scope": "mine" },
+    { "id": "tpl-weekly", "name": "Weekly-Report", "kind": "sheet", "ext": "XLS", "type": "Spreadsheet", "owner": "Maya Chen", "scope": "mine" }
+  ],
+  "defaultFolder": "spring-launch"
+}

@@ -73,6 +73,14 @@ export const MARGIN_STUDIO_COMPONENTS = [
 
 export const MARGIN_STUDIO_EXAMPLES = [
   example({
+    slug: 'accounts-database',
+    title: 'Accounts database',
+    component: 'AccountsDatabase',
+    importPath: '../.vitepress/theme/accounts-database/AccountsDatabase.vue',
+    usage: '<AccountsDatabase theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
     slug: 'agent-analytics',
     title: 'Agent analytics',
     component: 'AgentAnalytics',
@@ -81,11 +89,51 @@ export const MARGIN_STUDIO_EXAMPLES = [
     props: { theme: 'margin' },
   }),
   example({
+    slug: 'agent-skills',
+    title: 'Agent skills',
+    component: 'AgentSkillsScreen',
+    importPath: '../.vitepress/theme/agent-screens/AgentSkillsScreen.vue',
+    usage: '<AgentSkillsScreen theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'agent-tasks',
+    title: 'Agent tasks',
+    component: 'AgentTasksScreen',
+    importPath: '../.vitepress/theme/agent-screens/AgentTasksScreen.vue',
+    usage: '<AgentTasksScreen theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'agents',
+    title: 'Agents',
+    component: 'AgentsScreen',
+    importPath: '../.vitepress/theme/agent-screens/AgentsScreen.vue',
+    usage: '<AgentsScreen theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
     slug: 'analytics',
     title: 'Analytics',
     component: 'RevenueAnalytics',
     importPath: '../.vitepress/theme/analytics-screens/RevenueAnalytics.vue',
     usage: '<RevenueAnalytics theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'files',
+    title: 'Files',
+    component: 'FileBrowserScreen',
+    importPath: '../.vitepress/theme/file-browser/FileBrowserScreen.vue',
+    usage: '<FileBrowserScreen mode="files" theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'folder',
+    title: 'Folder',
+    component: 'FileBrowserScreen',
+    importPath: '../.vitepress/theme/file-browser/FileBrowserScreen.vue',
+    usage: '<FileBrowserScreen mode="folder" folder="spring-launch" theme="margin" />',
     props: { theme: 'margin' },
   }),
   example({
