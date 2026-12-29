@@ -2,9 +2,11 @@
 
 - [Accounts database](https://templates.axeldiaz.com/margin/examples/accounts-database): `<AccountsDatabase theme="margin" />`
 - [Accounts payable dashboard](https://templates.axeldiaz.com/margin/examples/ap-dashboard): `<ClearbillDash theme="margin" />`
+- [Agent analytics](https://templates.axeldiaz.com/margin/examples/agent-analytics): `<AgentAnalytics theme="margin" />`
 - [Agent skills](https://templates.axeldiaz.com/margin/examples/agent-skills): `<AgentSkillsScreen theme="margin" />`
 - [Agent tasks](https://templates.axeldiaz.com/margin/examples/agent-tasks): `<AgentTasksScreen theme="margin" />`
 - [Agents](https://templates.axeldiaz.com/margin/examples/agents): `<AgentsScreen theme="margin" />`
+- [Analytics](https://templates.axeldiaz.com/margin/examples/analytics): `<RevenueAnalytics theme="margin" />`
 - [Dashboard blocks](https://templates.axeldiaz.com/margin/examples/blocks): `<ShadcnBlocks theme="margin" />`
 - [Files](https://templates.axeldiaz.com/margin/examples/files): `<FileBrowserScreen mode="files" theme="margin" />`
 - [Finance overview](https://templates.axeldiaz.com/margin/examples/finance): `<FinanceDashboard language="margin" />`

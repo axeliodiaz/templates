@@ -12,9 +12,11 @@ Full screens and flows composed from Margin components. Each page includes a liv
 
 - [Accounts database](/margin/examples/accounts-database) — `<AccountsDatabase theme="margin" />`
 - [Accounts payable dashboard](/margin/examples/ap-dashboard) — `<ClearbillDash theme="margin" />`
+- [Agent analytics](/margin/examples/agent-analytics) — `<AgentAnalytics theme="margin" />`
 - [Agent skills](/margin/examples/agent-skills) — `<AgentSkillsScreen theme="margin" />`
 - [Agent tasks](/margin/examples/agent-tasks) — `<AgentTasksScreen theme="margin" />`
 - [Agents](/margin/examples/agents) — `<AgentsScreen theme="margin" />`
+- [Analytics](/margin/examples/analytics) — `<RevenueAnalytics theme="margin" />`
 - [Dashboard blocks](/margin/examples/blocks) — `<ShadcnBlocks theme="margin" />`
 - [Files](/margin/examples/files) — `<FileBrowserScreen mode="files" theme="margin" />`
 - [Finance overview](/margin/examples/finance) — `<FinanceDashboard language="margin" />`

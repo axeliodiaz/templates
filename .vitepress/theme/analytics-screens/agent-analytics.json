@@ -1,0 +1,7 @@
+{
+  "type": "agent-analytics",
+  "workspace": "Northline",
+  "project": "Support Copilot",
+  "defaultRange": "7d",
+  "defaultTab": "Models"
+}

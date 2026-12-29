@@ -81,6 +81,14 @@ export const MARGIN_STUDIO_EXAMPLES = [
     props: { theme: 'margin' },
   }),
   example({
+    slug: 'agent-analytics',
+    title: 'Agent analytics',
+    component: 'AgentAnalytics',
+    importPath: '../.vitepress/theme/analytics-screens/AgentAnalytics.vue',
+    usage: '<AgentAnalytics theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
     slug: 'agent-skills',
     title: 'Agent skills',
     component: 'AgentSkillsScreen',
@@ -102,6 +110,14 @@ export const MARGIN_STUDIO_EXAMPLES = [
     component: 'AgentsScreen',
     importPath: '../.vitepress/theme/agent-screens/AgentsScreen.vue',
     usage: '<AgentsScreen theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'analytics',
+    title: 'Analytics',
+    component: 'RevenueAnalytics',
+    importPath: '../.vitepress/theme/analytics-screens/RevenueAnalytics.vue',
+    usage: '<RevenueAnalytics theme="margin" />',
     props: { theme: 'margin' },
   }),
   example({
