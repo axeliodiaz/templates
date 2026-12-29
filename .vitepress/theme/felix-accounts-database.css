@@ -1,0 +1,243 @@
+/* Felix skin — accounts-database */
+/* Margin · Accounts database example (.ui-adb) */
+
+html.felix .ui-adb {
+  --adb-bg: var(--bg, #fefcf9);
+  --adb-surface: var(--surface, #ffffff);
+  --adb-ink: var(--ink, #082422);
+  --adb-muted: #3d4f4e;
+  --adb-line: var(--line, #cfcabf);
+  --adb-soft: var(--soft, #efebe7);
+  --adb-accent: #0f8c8b;
+  --adb-focus: #0f8c8b;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) minmax(260px, 320px);
+  min-height: 680px;
+  background: var(--adb-bg);
+  color: var(--adb-ink);
+  border: 1px solid var(--adb-line);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 13px;
+  position: relative;
+}
+
+html.felix.felix-dark .ui-adb,
+html.felix .lab-dark .ui-adb,
+html.felix .mg-adb-demo.lab-dark .ui-adb {
+  --adb-bg: #082422;
+  --adb-surface: #152b2a;
+  --adb-ink: #f4f7f6;
+  --adb-muted: #c5d4d2;
+  --adb-line: #2a4543;
+  --adb-soft: #1c3836;
+  --adb-accent: #2bf2f1;
+  --adb-focus: #2bf2f1;
+}
+
+html.felix .ui-adb :focus-visible {
+  outline: 2px solid var(--adb-focus);
+  outline-offset: 2px;
+}
+html.felix .ui-adb button,
+html.felix .ui-adb input { font: inherit; }
+
+html.felix .ui-adb__sidebar,
+html.felix .ui-adb__work {
+  background: var(--adb-surface);
+  padding: 12px;
+}
+html.felix .ui-adb__sidebar { border-right: 1px solid var(--adb-line); display: flex; flex-direction: column; gap: 6px; }
+html.felix .ui-adb__work { border-left: 1px solid var(--adb-line); min-width: 0; }
+html.felix .ui-adb.is-work-folded { grid-template-columns: 220px minmax(0, 1fr); }
+html.felix .ui-adb.is-sidebar-collapsed { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); }
+html.felix .ui-adb.is-sidebar-collapsed.is-work-folded { grid-template-columns: minmax(0, 1fr); }
+html.felix .ui-adb.is-sidebar-collapsed .ui-adb__sidebar { display: none; }
+html.felix .ui-adb__overlay {
+  position: absolute; inset: 0; background: rgba(8, 36, 34, 0.28);
+  display: grid; place-items: start center; padding-top: 72px; z-index: 5;
+}
+html.felix .ui-adb__shell-search {
+  width: min(420px, calc(100% - 24px)); background: var(--adb-surface); border: 1px solid var(--adb-line);
+  border-radius: 12px; padding: 12px; display: grid; gap: 6px;
+}
+html.felix .ui-adb__shell-search input {
+  min-height: 44px; font-size: 16px; border: 1px solid var(--adb-line); border-radius: 8px; padding: 0 10px; background: var(--adb-bg); color: inherit;
+}
+
+html.felix .ui-adb__brand,
+html.felix .ui-adb__user,
+html.felix .ui-adb__top,
+html.felix .ui-adb__tools,
+html.felix .ui-adb__pager,
+html.felix .ui-adb__detail-actions,
+html.felix .ui-adb__tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+html.felix .ui-adb__brand { justify-content: space-between; }
+html.felix .ui-adb__mark,
+html.felix .ui-adb__avatar,
+html.felix .ui-adb__logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  background: #082422;
+  color: #fff;
+  font-weight: 700;
+}
+html.felix .ui-adb__nav,
+html.felix .ui-adb__icon,
+html.felix .ui-adb__search,
+html.felix .ui-adb__company,
+html.felix .ui-adb__filter,
+html.felix .ui-adb__pager button,
+html.felix .ui-adb__primary,
+html.felix .ui-adb__text,
+html.felix .ui-adb__reopen,
+html.felix .ui-adb th button,
+html.felix .ui-adb__tabs button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+html.felix .ui-adb__nav { width: 100%; text-align: left; }
+html.felix .ui-adb__nav[aria-current='page'] { background: var(--adb-soft); font-weight: 600; }
+html.felix .ui-adb__search,
+html.felix .ui-adb__company,
+html.felix .ui-adb__filter {
+  border: 1px solid var(--adb-line);
+  background: var(--adb-bg);
+  font-size: 16px;
+}
+html.felix .ui-adb__user { margin-top: auto; }
+html.felix .ui-adb__side-label,
+html.felix .ui-adb__country,
+html.felix .ui-adb__status,
+html.felix .ui-adb__eyebrow,
+html.felix .ui-adb td span { color: var(--adb-muted); }
+html.felix .ui-adb__main { min-width: 0; display: flex; flex-direction: column; }
+html.felix .ui-adb__top { justify-content: space-between; padding: 12px 16px; background: var(--adb-surface); border-bottom: 1px solid var(--adb-line); }
+html.felix .ui-adb__status { min-height: 1.2em; margin: 0; padding: 4px 16px; }
+html.felix .ui-adb__table-wrap { overflow: auto; padding: 0 8px 8px; }
+html.felix .ui-adb__table { width: 100%; border-collapse: collapse; }
+html.felix .ui-adb th,
+html.felix .ui-adb td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--adb-line); vertical-align: middle; }
+html.felix .ui-adb tbody tr { cursor: pointer; transition: background-color 0.16s ease; }
+html.felix .ui-adb tbody tr:hover,
+html.felix .ui-adb tbody tr.is-active { background: var(--adb-soft); }
+html.felix .ui-adb tbody:focus-visible tr.is-active { outline: 2px solid var(--adb-focus); outline-offset: -2px; }
+html.felix .ui-adb__name { display: block; font-weight: 600; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.felix .ui-adb td:nth-child(2) { display: grid; grid-template-columns: 28px 1fr; column-gap: 8px; }
+html.felix .ui-adb td:nth-child(2) .ui-adb__country { grid-column: 2; }
+html.felix .ui-adb__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--adb-soft);
+  color: var(--adb-ink);
+  font-weight: 600;
+}
+html.felix .ui-adb__tag[data-tone='funding'] { background: #e7f6ee; color: #0f6b3c; }
+html.felix .ui-adb__tag[data-tone='hiring'] { background: #d4fffe; color: #065958; }
+html.felix .ui-adb__tag[data-tone='launch'] { background: #fff4e5; color: #8a4b08; }
+html.felix .ui-adb__tag[data-tone='market'] { background: #f3e8ff; color: #5b2d91; }
+html.felix .ui-adb__tag[data-tone='growth'] { background: #e6f7fb; color: #0b5f73; }
+html.felix .ui-adb__tag[data-tone='leadership'] { background: #fdecee; color: #8a1f2c; }
+html.felix .ui-adb__tag[data-tone='unknown'] { background: #efebe7; color: #3d4452; }
+html.felix.felix-dark .ui-adb .ui-adb__tag[data-tone='funding'],
+html.felix .lab-dark .ui-adb .ui-adb__tag[data-tone='funding'] { background: #163526; color: #b7ebcd; }
+html.felix.felix-dark .ui-adb .ui-adb__tag[data-tone='hiring'],
+html.felix .lab-dark .ui-adb .ui-adb__tag[data-tone='hiring'] { background: #152b2a; color: #d4fffe; }
+html.felix.felix-dark .ui-adb .ui-adb__tag[data-tone='launch'],
+html.felix .lab-dark .ui-adb .ui-adb__tag[data-tone='launch'] { background: #3a2a14; color: #ffd7a1; }
+html.felix.felix-dark .ui-adb .ui-adb__tag[data-tone='market'],
+html.felix .lab-dark .ui-adb .ui-adb__tag[data-tone='market'] { background: #234343; color: #d4fffe; }
+html.felix.felix-dark .ui-adb .ui-adb__tag[data-tone='growth'],
+html.felix .lab-dark .ui-adb .ui-adb__tag[data-tone='growth'] { background: #16343c; color: #b6e7f2; }
+html.felix.felix-dark .ui-adb .ui-adb__tag[data-tone='leadership'],
+html.felix .lab-dark .ui-adb .ui-adb__tag[data-tone='leadership'] { background: #3a1c22; color: #ffc2c9; }
+
+html.felix .ui-adb__fit {
+  --fit: 0%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+  background:
+    radial-gradient(circle at center, var(--adb-surface) 58%, transparent 59%),
+    conic-gradient(var(--adb-accent) var(--fit), var(--adb-line) 0);
+}
+html.felix .ui-adb__pager { justify-content: space-between; padding: 8px 16px 16px; }
+html.felix .ui-adb__primary { background: #2bf2f1; color: #082422; font-weight: 600; }
+html.felix.felix-dark .ui-adb .ui-adb__primary,
+html.felix .lab-dark .ui-adb .ui-adb__primary { background: #2bf2f1; color: #082422; }
+html.felix .ui-adb__menu { position: relative; }
+html.felix .ui-adb__popover {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 220px;
+  max-height: 320px;
+  overflow: auto;
+  background: var(--adb-surface);
+  border: 1px solid var(--adb-line);
+  border-radius: 10px;
+  padding: 8px;
+}
+html.felix .ui-adb__popover button,
+html.felix .ui-adb__filters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+}
+html.felix .ui-adb__skel {
+  height: 64px;
+  margin: 8px 16px;
+  border-radius: 10px;
+  background: var(--adb-soft);
+}
+html.felix .ui-adb__empty { padding: 24px; }
+html.felix .ui-adb__detail dl { display: grid; gap: 8px; }
+html.felix .ui-adb__detail dl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--adb-line); padding-bottom: 6px; }
+html.felix .ui-adb .visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+html.felix .ui-adb__reopen { position: absolute; top: 12px; right: 12px; border: 1px solid var(--adb-line); background: var(--adb-surface); }
+
+@container (max-width: 980px) {
+  html.felix .ui-adb,
+  html.felix .ui-adb.is-work-folded {
+    grid-template-columns: 1fr;
+  }
+  html.felix .ui-adb__found { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.felix .ui-adb *,
+  html.felix .ui-adb *::before,
+  html.felix .ui-adb *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html.felix .mg-adb-demo__bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;
+}
+html.felix .mg-adb-demo__btn {
+  min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line, #cfcabf); background: var(--surface, #fff); color: inherit;
+}
