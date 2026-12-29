@@ -10,6 +10,14 @@ import { aiAnswerIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-u
 import { agentActivityLogIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/agent-activity-log.mjs'
 import { agentCheckpointsIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/agent-checkpoints.mjs'
 import { liveSessionIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/live-session.mjs'
+import { revenueAnalyticsIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/revenue-analytics.mjs'
+import { agentAnalyticsIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/agent-analytics.mjs'
+import { filesIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/files.mjs'
+import { folderIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/folder.mjs'
+import { accountsDatabaseIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/accounts-database.mjs'
+import { agentsIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/agents.mjs'
+import { agentTasksIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/agent-tasks.mjs'
+import { agentSkillsIntelligentUiMarkdown } from '../.vitepress/theme/intelligent-ui-notes/agent-skills.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const agentRoot = path.join(root, 'margin/agent-instructions')
@@ -19,6 +27,14 @@ const PILOT = {
   'agent-activity-log.md': agentActivityLogIntelligentUiMarkdown('margin'),
   'agent-checkpoints.md': agentCheckpointsIntelligentUiMarkdown('margin'),
   'live-session.md': liveSessionIntelligentUiMarkdown('margin'),
+  'examples/analytics.md': revenueAnalyticsIntelligentUiMarkdown('margin'),
+  'examples/agent-analytics.md': agentAnalyticsIntelligentUiMarkdown('margin'),
+  'examples/files.md': filesIntelligentUiMarkdown('margin'),
+  'examples/folder.md': folderIntelligentUiMarkdown('margin'),
+  'examples/accounts-database.md': accountsDatabaseIntelligentUiMarkdown('margin'),
+  'examples/agents.md': agentsIntelligentUiMarkdown('margin'),
+  'examples/agent-tasks.md': agentTasksIntelligentUiMarkdown('margin'),
+  'examples/agent-skills.md': agentSkillsIntelligentUiMarkdown('margin'),
 }
 
 const BLOCK_START = '### Intelligent UI composition'

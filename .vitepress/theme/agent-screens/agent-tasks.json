@@ -1,0 +1,267 @@
+{
+  "type": "agent-tasks-screen",
+  "workspace": "Relay",
+  "owner": { "name": "Jordan Hale", "initials": "JH" },
+  "defaultTab": "active",
+  "defaultSelected": "ingest",
+  "projects": ["Harbor", "Atlas", "Beacon"],
+  "tasks": [
+    {
+      "id": "ingest",
+      "title": "Ingest pipeline",
+      "project": "Harbor",
+      "status": "running",
+      "statusText": "Picking a queue",
+      "goal": "Take in Harbor order events and keep a day of them to replay after a bad deploy.",
+      "started": "Mon, Nov 3",
+      "updatedAt": 1766966400000,
+      "asks": [{ "id": "queue", "question": "Which queue should the ingest service use?", "kind": "decision" }],
+      "steps": [
+        { "label": "Draft the event schema", "done": true },
+        { "label": "Load test at 20k a minute", "done": true },
+        { "label": "Pick a queue", "done": false },
+        { "label": "Deploy to staging", "done": false }
+      ],
+      "history": [
+        "Asked you which queue to use",
+        "Load test passed at 20k events a minute",
+        "Wrote the design doc and the event schema"
+      ],
+      "artifacts": ["ingest-design.md", "load-test-results.csv", "event-schema.json", "staging"],
+      "decided": [{ "question": "Which format for the events?", "answer": "JSON with a version field", "at": "3 days ago" }]
+    },
+    {
+      "id": "dashboard",
+      "title": "Client dashboard",
+      "project": "Harbor",
+      "status": "running",
+      "statusText": "Choosing an empty state",
+      "goal": "Ship a first-run dashboard that stays calm when a client has no jobs yet.",
+      "started": "Today",
+      "updatedAt": 1766965560000,
+      "asks": [{ "id": "empty", "question": "Which empty state should the dashboard use?", "kind": "pick" }],
+      "steps": [
+        { "label": "Audit current empty views", "done": true },
+        { "label": "Pick an empty state", "done": false },
+        { "label": "Wire the first-run copy", "done": false }
+      ],
+      "history": ["Collected three empty-state options", "Asked you to pick one"],
+      "artifacts": ["empty-options.md", "dashboard-notes.md", "preview.png"],
+      "decided": []
+    },
+    {
+      "id": "weekly",
+      "title": "Weekly update",
+      "project": "Harbor",
+      "status": "paused",
+      "statusText": "Ready to send",
+      "goal": "Tell Harbor what shipped this week and what needs their answer.",
+      "started": "Today",
+      "updatedAt": 1766964120000,
+      "asks": [{ "id": "send", "question": "Send the weekly update to Harbor?", "kind": "approval" }],
+      "steps": [
+        { "label": "Collect merged work", "done": true },
+        { "label": "Draft the email", "done": true },
+        { "label": "Send it", "done": false }
+      ],
+      "history": ["Drafted the email for you to approve", "Collected 14 merged changes from this week"],
+      "artifacts": ["weekly-update-week-45.md"],
+      "decided": []
+    },
+    {
+      "id": "onboarding",
+      "title": "Onboarding emails",
+      "project": "Harbor",
+      "status": "running",
+      "statusText": "Writing the draft",
+      "goal": "Draft the three-email onboarding sequence for new Harbor operators.",
+      "started": "Today",
+      "updatedAt": 1766965920000,
+      "steps": [
+        { "label": "Outline the sequence", "done": true },
+        { "label": "Write the draft", "done": false },
+        { "label": "Hand off for review", "done": false }
+      ],
+      "history": ["Outlined the three emails"],
+      "artifacts": ["onboarding-outline.md"],
+      "decided": []
+    },
+    {
+      "id": "webhooks",
+      "title": "Billing webhooks",
+      "project": "Atlas",
+      "status": "running",
+      "statusText": "Deploying to staging",
+      "goal": "Replay billing webhooks on staging before the Friday cutover.",
+      "started": "Tue, Nov 4",
+      "updatedAt": 1766966280000,
+      "steps": [
+        { "label": "Map webhook events", "done": true },
+        { "label": "Add idempotency keys", "done": true },
+        { "label": "Write replay tests", "done": true },
+        { "label": "Deploy to staging", "done": false }
+      ],
+      "history": ["Replay tests passed", "Mapped 11 webhook events"],
+      "artifacts": ["webhook-map.md", "replay-tests.ts"],
+      "decided": []
+    },
+    {
+      "id": "migration",
+      "title": "API migration",
+      "project": "Atlas",
+      "status": "paused",
+      "statusText": "Deciding the v1 end date",
+      "goal": "Retire the v1 billing API without breaking remaining clients.",
+      "started": "Sun, Nov 2",
+      "updatedAt": 1766955600000,
+      "asks": [{ "id": "sunset", "question": "When should the v1 API stop accepting writes?", "kind": "decision" }],
+      "steps": [
+        { "label": "Inventory v1 clients", "done": true },
+        { "label": "Ship the v2 adapters", "done": true },
+        { "label": "Pick the v1 end date", "done": false },
+        { "label": "Announce the sunset", "done": false }
+      ],
+      "history": ["Asked you for the v1 end date", "Shipped adapters for the two remaining clients"],
+      "artifacts": ["v1-clients.csv", "sunset-plan.md"],
+      "decided": []
+    },
+    {
+      "id": "triage",
+      "title": "Support triage",
+      "project": "Atlas",
+      "status": "running",
+      "statusText": "Rolling out to all queues",
+      "goal": "Route new tickets to the right queue without a person tagging them.",
+      "started": "Today",
+      "updatedAt": 1766965140000,
+      "steps": [
+        { "label": "Train on last month", "done": true },
+        { "label": "Pilot two queues", "done": true },
+        { "label": "Roll out to all queues", "done": false }
+      ],
+      "history": ["Pilot queues stayed within the error budget"],
+      "artifacts": ["triage-pilot.md", "queue-map.csv"],
+      "decided": []
+    },
+    {
+      "id": "launch",
+      "title": "Launch post",
+      "project": "Beacon",
+      "status": "paused",
+      "statusText": "Picking the tone",
+      "goal": "Publish the Beacon launch post in a tone the team agrees on.",
+      "started": "Today",
+      "updatedAt": 1766962800000,
+      "asks": [{ "id": "tone", "question": "Which tone should the launch post use?", "kind": "pick" }],
+      "steps": [
+        { "label": "Collect launch facts", "done": true },
+        { "label": "Pick the tone", "done": false },
+        { "label": "Draft the post", "done": false },
+        { "label": "Schedule it", "done": false }
+      ],
+      "history": ["Asked you to pick a tone", "Collected the launch facts"],
+      "artifacts": ["launch-facts.md", "tone-options.md"],
+      "decided": []
+    },
+    {
+      "id": "evals",
+      "title": "Benchmark suite",
+      "project": "Beacon",
+      "status": "running",
+      "statusText": "Running the evals",
+      "goal": "Score the new router against last week's eval set.",
+      "started": "Today",
+      "updatedAt": 1766966520000,
+      "steps": [
+        { "label": "Freeze the eval set", "done": true },
+        { "label": "Run baseline", "done": true },
+        { "label": "Run the new router", "done": true },
+        { "label": "Score the diffs", "done": false },
+        { "label": "Write the recap", "done": false }
+      ],
+      "history": ["Baseline finished", "Froze the eval set"],
+      "artifacts": ["eval-set.json"],
+      "decided": []
+    },
+    {
+      "id": "usage-page",
+      "title": "Usage page",
+      "project": "Harbor",
+      "status": "running",
+      "statusText": "Done · Sat",
+      "done": "Sat",
+      "goal": "Ship the Harbor usage page.",
+      "started": "Fri, Oct 31",
+      "updatedAt": 1766700000000,
+      "steps": [
+        { "label": "Wire the meters", "done": true },
+        { "label": "Add the export", "done": true },
+        { "label": "Ship it", "done": true }
+      ],
+      "history": ["Shipped the usage page"],
+      "artifacts": ["usage-page.md"],
+      "decided": []
+    },
+    {
+      "id": "auth",
+      "title": "Auth refactor",
+      "project": "Atlas",
+      "status": "running",
+      "statusText": "Done · Sun",
+      "done": "Sun",
+      "goal": "Move session checks into one helper.",
+      "started": "Sat, Nov 1",
+      "updatedAt": 1766786400000,
+      "steps": [
+        { "label": "Extract the helper", "done": true },
+        { "label": "Swap the call sites", "done": true }
+      ],
+      "history": ["All call sites use the helper"],
+      "artifacts": ["auth-helper.md"],
+      "decided": []
+    },
+    {
+      "id": "limits",
+      "title": "Rate limits",
+      "project": "Atlas",
+      "status": "running",
+      "statusText": "Done · Thu",
+      "done": "Thu",
+      "goal": "Add per-workspace rate limits.",
+      "started": "Wed, Oct 29",
+      "updatedAt": 1766527200000,
+      "steps": [
+        { "label": "Pick the windows", "done": true },
+        { "label": "Ship the limiter", "done": true }
+      ],
+      "history": ["Limiter is live"],
+      "artifacts": ["rate-limits.md"],
+      "decided": []
+    },
+    {
+      "id": "docs",
+      "title": "Docs site",
+      "project": "Beacon",
+      "status": "running",
+      "statusText": "Done · Fri",
+      "done": "Fri",
+      "goal": "Publish the Beacon docs site.",
+      "started": "Thu, Oct 30",
+      "updatedAt": 1766613600000,
+      "steps": [
+        { "label": "Move the guides", "done": true },
+        { "label": "Fix the nav", "done": true },
+        { "label": "Publish", "done": true }
+      ],
+      "history": ["Docs site is public"],
+      "artifacts": ["docs-launch.md"],
+      "decided": []
+    }
+  ],
+  "artifacts": {
+    "ingest-design.md": { "kind": "doc", "body": "# Ingest design\n\nEvents land in a durable queue, then a replay log keeps 24 hours." },
+    "load-test-results.csv": { "kind": "sheet", "body": "rate,p95,errors\n20000,84ms,0" },
+    "event-schema.json": { "kind": "code", "body": "{\n  \"version\": 1,\n  \"type\": \"order.created\"\n}" },
+    "staging": { "kind": "folder", "body": "staging/\n  ingest-service\n  replay-log" }
+  }
+}

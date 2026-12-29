@@ -329,6 +329,17 @@ export const AI_ANSWER_SCHEMA = [
   { field: 'followUps', role: 'Clickable related questions rendered below the finished answer.' },
   { field: 'followUpAnswers', role: 'Deterministic synthetic follow-up responses keyed by follow-up prompt text.' },
 ]
+export const KPI_BOARD_SCHEMA = [
+  { field: 'type', role: 'Discriminator `kpi-board`.' },
+  { field: 'meta', role: 'Preview metadata: eyebrow, title, and subtitle.' },
+  { field: 'title', role: 'Dashboard heading rendered on the left of the top bar.' },
+  { field: 'ranges', role: 'Date range options ({ id, label }) powering the top-right combobox.' },
+  { field: 'segments', role: 'Optional overview-only segment filter options ({ id, label }).' },
+  { field: 'data[rangeId].dates', role: 'Ordered period labels matching the point count of that range (e.g. 7 days, 30 days, 13 weeks).' },
+  { field: 'data[rangeId].stats', role: 'Three headline trend cards: { id, label, format, previous, lowerIsBetter?, series[] }.' },
+  { field: 'data[rangeId].overview', role: 'Period-comparison overview chart with segments[segmentId] providing series[], previousSeries[], and previous.' },
+  { field: 'data[rangeId].focus', role: 'Focus product card: { name, subtitle, label, unit, unitOne?, previous, series[] }.' },
+]
 export const LIVE_SESSION_SCHEMA = [
   { field: 'type', role: 'Discriminator `live-session`.' },
   { field: 'task', role: 'Session title and accessible region label.' },
@@ -338,4 +349,20 @@ export const LIVE_SESSION_SCHEMA = [
   { field: 'status / startedAt / live / maxHeight', role: 'Plan status, session start, live-follow flag, and narrow-layout stream height.' },
   { field: 'context', role: 'Optional shared context: parts[] with id, label, tokens; limit; optional model name.' },
   { field: 'demoScript', role: 'Synthetic autoplay timeline for documentation previews only.' },
+]
+export const AGENTS_SCREEN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agents-screen`.' },
+  { field: 'workspace / owner', role: 'Chrome labels for the shared agent workspace.' },
+  { field: 'agents[]', role: 'Roster records: id, name, role, color, model, status, doing, runs, cost, daily, skills, apps, recent.' },
+  { field: 'defaultView / defaultOpen', role: 'Initial grid or list, and the agent open on the right.' },
+]
+export const AGENT_TASKS_SCREEN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-tasks-screen`.' },
+  { field: 'projects / tasks[]', role: 'Grouped work: title, project, statusText, steps, asks, artifacts, history, decided.' },
+  { field: 'defaultTab / defaultSelected', role: 'Active or Done, and the task open on the right.' },
+]
+export const AGENT_SKILLS_SCREEN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-skills-screen`.' },
+  { field: 'skills[]', role: 'Installed and discover skills: category, source, enabled, uses, triggers, steps, needs, daily.' },
+  { field: 'defaultSelected', role: 'Skill open on the right when the screen starts.' },
 ]
