@@ -691,6 +691,7 @@ export default defineConfig({
             { text: 'Forecast', link: '/felix/forecast' },
             { text: 'Gauges', link: '/felix/gauges' },
             { text: 'Hover card', link: '/felix/hover-card' },
+            { text: 'KPI board', link: '/felix/kpi-board' },
             { text: 'Live session', link: '/felix/live-session' },
             { text: 'Log entry', link: '/felix/log-entry' },
             { text: 'Memory panel', link: '/felix/memory-panel' },
