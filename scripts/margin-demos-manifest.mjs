@@ -73,6 +73,30 @@ export const MARGIN_STUDIO_COMPONENTS = [
 
 export const MARGIN_STUDIO_EXAMPLES = [
   example({
+    slug: 'accounts-database',
+    title: 'Accounts database',
+    component: 'AccountsDatabase',
+    importPath: '../.vitepress/theme/accounts-database/AccountsDatabase.vue',
+    usage: '<AccountsDatabase theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'files',
+    title: 'Files',
+    component: 'FileBrowserScreen',
+    importPath: '../.vitepress/theme/file-browser/FileBrowserScreen.vue',
+    usage: '<FileBrowserScreen mode="files" theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'folder',
+    title: 'Folder',
+    component: 'FileBrowserScreen',
+    importPath: '../.vitepress/theme/file-browser/FileBrowserScreen.vue',
+    usage: '<FileBrowserScreen mode="folder" folder="spring-launch" theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
     slug: 'ops-dashboard',
     title: 'Operations dashboard',
     component: 'OpsDashboard',
