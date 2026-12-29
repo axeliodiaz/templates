@@ -339,3 +339,19 @@ export const LIVE_SESSION_SCHEMA = [
   { field: 'context', role: 'Optional shared context: parts[] with id, label, tokens; limit; optional model name.' },
   { field: 'demoScript', role: 'Synthetic autoplay timeline for documentation previews only.' },
 ]
+export const AGENTS_SCREEN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agents-screen`.' },
+  { field: 'workspace / owner', role: 'Chrome labels for the shared agent workspace.' },
+  { field: 'agents[]', role: 'Roster records: id, name, role, color, model, status, doing, runs, cost, daily, skills, apps, recent.' },
+  { field: 'defaultView / defaultOpen', role: 'Initial grid or list, and the agent open on the right.' },
+]
+export const AGENT_TASKS_SCREEN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-tasks-screen`.' },
+  { field: 'projects / tasks[]', role: 'Grouped work: title, project, statusText, steps, asks, artifacts, history, decided.' },
+  { field: 'defaultTab / defaultSelected', role: 'Active or Done, and the task open on the right.' },
+]
+export const AGENT_SKILLS_SCREEN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-skills-screen`.' },
+  { field: 'skills[]', role: 'Installed and discover skills: category, source, enabled, uses, triggers, steps, needs, daily.' },
+  { field: 'defaultSelected', role: 'Skill open on the right when the screen starts.' },
+]

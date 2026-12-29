@@ -21,6 +21,9 @@ const PILOT_AGENT_MD = [
   'margin/agent-instructions/examples/files.md',
   'margin/agent-instructions/examples/folder.md',
   'margin/agent-instructions/examples/accounts-database.md',
+  'margin/agent-instructions/examples/agents.md',
+  'margin/agent-instructions/examples/agent-tasks.md',
+  'margin/agent-instructions/examples/agent-skills.md',
 ]
 
 function assertIntelligentUiSectionsOnce(rel, text) {
@@ -53,6 +56,15 @@ async function main() {
   )
   const { accountsDatabaseIntelligentUiMarkdown } = await import(
     pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/accounts-database.mjs')).href
+  )
+  const { agentsIntelligentUiMarkdown } = await import(
+    pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/agents.mjs')).href
+  )
+  const { agentTasksIntelligentUiMarkdown } = await import(
+    pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/agent-tasks.mjs')).href
+  )
+  const { agentSkillsIntelligentUiMarkdown } = await import(
+    pathToFileURL(path.join(root, '.vitepress/theme/intelligent-ui-notes/agent-skills.mjs')).href
   )
 
   const pairs = [
@@ -112,6 +124,30 @@ async function main() {
       marginMd: accountsDatabaseIntelligentUiMarkdown('margin'),
       felixSurface: 'felix',
     },
+    {
+      slug: 'agents',
+      marginDoc: '.vitepress/theme/agent-screens/AgentScreensDoc.vue',
+      felixDoc: '.vitepress/theme/agent-screens/AgentScreensDoc.vue',
+      agent: 'margin/agent-instructions/examples/agents.md',
+      marginMd: agentsIntelligentUiMarkdown('margin'),
+      felixSurface: 'felix',
+    },
+    {
+      slug: 'agent-tasks',
+      marginDoc: '.vitepress/theme/agent-screens/AgentScreensDoc.vue',
+      felixDoc: '.vitepress/theme/agent-screens/AgentScreensDoc.vue',
+      agent: 'margin/agent-instructions/examples/agent-tasks.md',
+      marginMd: agentTasksIntelligentUiMarkdown('margin'),
+      felixSurface: 'felix',
+    },
+    {
+      slug: 'agent-skills',
+      marginDoc: '.vitepress/theme/agent-screens/AgentScreensDoc.vue',
+      felixDoc: '.vitepress/theme/agent-screens/AgentScreensDoc.vue',
+      agent: 'margin/agent-instructions/examples/agent-skills.md',
+      marginMd: agentSkillsIntelligentUiMarkdown('margin'),
+      felixSurface: 'felix',
+    },
   ]
 
   for (const { slug, marginDoc, felixDoc, agent, marginMd, felixSurface } of pairs) {
@@ -130,7 +166,11 @@ async function main() {
       /IntelligentUiNotesBlock/.test(fDoc) || (/ExampleScreenDoc/.test(fDoc) && /IntelligentUiNotesBlock/.test(sharedDoc)),
       `${slug} felix doc`,
     )
-    assert.match(fDoc, new RegExp(`\\('${felixSurface}'\\)`), `${slug} felix spec surface`)
+    if (marginDoc === felixDoc) {
+      assert.match(fDoc, /surface/, `${slug} shared doc uses surface prop`)
+    } else {
+      assert.match(fDoc, new RegExp(`\\('${felixSurface}'\\)`), `${slug} felix spec surface`)
+    }
 
     assert.match(agentText, /### Intelligent UI composition/, `${slug} agent md`)
     assert.equal(agentText.includes(marginMd), true, `${slug} agent md matches generated block`)
