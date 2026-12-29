@@ -161,4 +161,5 @@ const avg = rows.reduce((s, r) => s + r.delta, 0) / rows.length
 .tg-stack td:before{content:attr(data-label);color:#babbdd;font-weight:600;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.tg-skel{animation:none}}
+@media(max-width:768px){.tg-sort{position:relative;min-height:44px;padding:10px 6px;display:inline-flex;align-items:center}.tg-chk .tg-sort{min-width:44px;justify-content:center}}
 </style>

@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, '..')
 const config = fs.readFileSync(path.join(root, '.vitepress/config.mts'), 'utf8')
 
 const MARGIN_COMPONENTS = [
+  'agent-activity-log',
   'agent-checkpoints',
   'agent-crew',
   'agent-findings',
@@ -35,6 +36,7 @@ const MARGIN_COMPONENTS = [
   'flow-builder',
   'gauges',
   'hover-card',
+  'kpi-board',
   'log-entry',
   'memory-panel',
   'message-actions',
@@ -56,6 +58,7 @@ const MARGIN_COMPONENTS = [
   'usage-meter',
   'workflow-progress',
   'workflow-run-timeline',
+  'live-session',
 ]
 
 for (const slug of MARGIN_COMPONENTS) {

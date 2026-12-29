@@ -1,16 +1,24 @@
 # Examples index
 
-- [Operations dashboard](https://templates.axeldiaz.com/margin/examples/ops-dashboard): `<OpsDashboard theme="margin" />`
-- [Waste dashboard](https://templates.axeldiaz.com/margin/examples/waste-dashboard): `<WasteDashboard theme="margin" />`
-- [Project dashboard](https://templates.axeldiaz.com/margin/examples/project-dashboard): `<ProjectDash theme="margin" />`
-- [Forecast](https://templates.axeldiaz.com/margin/examples/forecast): `<ForecastDash theme="margin" />`
-- [Order view](https://templates.axeldiaz.com/margin/examples/order-view): `<OrderView theme="margin" />`
-- [Dashboard blocks](https://templates.axeldiaz.com/margin/examples/blocks): `<ShadcnBlocks theme="margin" />`
-- [Sales dashboard](https://templates.axeldiaz.com/margin/examples/sales-dashboard): `<SalesDash theme="margin" />`
+- [Accounts database](https://templates.axeldiaz.com/margin/examples/accounts-database): `<AccountsDatabase theme="margin" />`
 - [Accounts payable dashboard](https://templates.axeldiaz.com/margin/examples/ap-dashboard): `<ClearbillDash theme="margin" />`
-- [Workflow operations](https://templates.axeldiaz.com/margin/examples/workflow-ops): `<WorkflowOps theme="margin" />`
-- [Project workspaces](https://templates.axeldiaz.com/margin/examples/projects): `<ProjectWorkspace scenario="launch" />`
+- [Agent analytics](https://templates.axeldiaz.com/margin/examples/agent-analytics): `<AgentAnalytics theme="margin" />`
+- [Agent skills](https://templates.axeldiaz.com/margin/examples/agent-skills): `<AgentSkillsScreen theme="margin" />`
+- [Agent tasks](https://templates.axeldiaz.com/margin/examples/agent-tasks): `<AgentTasksScreen theme="margin" />`
+- [Agents](https://templates.axeldiaz.com/margin/examples/agents): `<AgentsScreen theme="margin" />`
+- [Analytics](https://templates.axeldiaz.com/margin/examples/analytics): `<RevenueAnalytics theme="margin" />`
+- [Dashboard blocks](https://templates.axeldiaz.com/margin/examples/blocks): `<ShadcnBlocks theme="margin" />`
+- [Files](https://templates.axeldiaz.com/margin/examples/files): `<FileBrowserScreen mode="files" theme="margin" />`
 - [Finance overview](https://templates.axeldiaz.com/margin/examples/finance): `<FinanceDashboard language="margin" />`
-- [Reports and analytics](https://templates.axeldiaz.com/margin/examples/reports): `<ReportsDashboard language="margin" />`
+- [Folder](https://templates.axeldiaz.com/margin/examples/folder): `<FileBrowserScreen mode="folder" folder="spring-launch" theme="margin" />`
+- [Forecast](https://templates.axeldiaz.com/margin/examples/forecast): `<ForecastDash theme="margin" />`
+- [Operations dashboard](https://templates.axeldiaz.com/margin/examples/ops-dashboard): `<OpsDashboard theme="margin" />`
 - [Order shipping](https://templates.axeldiaz.com/margin/examples/shipping): `<ShippingLabel language="margin" />`
+- [Order view](https://templates.axeldiaz.com/margin/examples/order-view): `<OrderView theme="margin" />`
 - [Pricing](https://templates.axeldiaz.com/margin/examples/pricing): `<PricingPage language="margin" />`
+- [Project dashboard](https://templates.axeldiaz.com/margin/examples/project-dashboard): `<ProjectDash theme="margin" />`
+- [Project workspaces](https://templates.axeldiaz.com/margin/examples/projects): `<ProjectWorkspace scenario="launch" />`
+- [Reports and analytics](https://templates.axeldiaz.com/margin/examples/reports): `<ReportsDashboard language="margin" />`
+- [Sales dashboard](https://templates.axeldiaz.com/margin/examples/sales-dashboard): `<SalesDash theme="margin" />`
+- [Waste dashboard](https://templates.axeldiaz.com/margin/examples/waste-dashboard): `<WasteDashboard theme="margin" />`
+- [Workflow operations](https://templates.axeldiaz.com/margin/examples/workflow-ops): `<WorkflowOps theme="margin" />`

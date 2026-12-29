@@ -123,6 +123,14 @@ export const AGENT_CHECKPOINTS_SCHEMA = [
   { field: 'checkpoints[].state', role: 'Initial: resume-safe, needs-verification, handoff-required. Local: running, handed-over.' },
   { field: 'checkpoints[].context', role: 'Captured context as a string array; nextStep and gate explain pending work and recovery restrictions.' },
 ]
+export const AGENT_ACTIVITY_LOG_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-activity-log`.' },
+  { field: 'title', role: 'Header label; default Activity.' },
+  { field: 'task', role: 'Run label beside the title.' },
+  { field: 'empty', role: 'Empty state copy; default Nothing happened yet.' },
+  { field: 'agents[]', role: 'id, name, optional color and person flag for pixel marks.' },
+  { field: 'entries[]', role: 'Append-only rows: id, kind, agent?, action, chip?, after?, quote?, badge?, status?, answer?, at?, group?, thread? (lane id), merges? (thread ids joining on a main row).' },
+]
 export const FLOW_BUILDER_SCHEMA = [
   { field: 'type', role: 'Discriminator `flow-builder`.' },
   { field: 'meta', role: 'Header eyebrow, title, and subtitle.' },
@@ -334,4 +342,41 @@ export const CHAT_COMPOSER_SCHEMA = [
   { field: 'apps', role: 'Connected-tool entries (id, name, logo, description); the first three render their marks in the tray row.' },
   { field: 'connectedApps', role: 'Array of initially connected app ids toggled via checkbox menu items.' },
   { field: 'tray', role: 'Whether the recessed bottom tray (folder + apps) is visible; when false, app toggles move into the plus menu.' },
+]
+export const KPI_BOARD_SCHEMA = [
+  { field: 'type', role: 'Discriminator `kpi-board`.' },
+  { field: 'meta', role: 'Preview metadata: eyebrow, title, and subtitle.' },
+  { field: 'title', role: 'Dashboard heading rendered on the left of the top bar.' },
+  { field: 'ranges', role: 'Date range options ({ id, label }) powering the top-right combobox.' },
+  { field: 'segments', role: 'Optional overview-only segment filter options ({ id, label }).' },
+  { field: 'data[rangeId].dates', role: 'Ordered period labels matching the point count of that range (e.g. 7 days, 30 days, 13 weeks).' },
+  { field: 'data[rangeId].stats', role: 'Three headline trend cards: { id, label, format, previous, lowerIsBetter?, series[] }.' },
+  { field: 'data[rangeId].overview', role: 'Period-comparison overview chart with segments[segmentId] providing series[], previousSeries[], and previous.' },
+  { field: 'data[rangeId].focus', role: 'Focus product card: { name, subtitle, label, unit, unitOne?, previous, series[] }.' },
+]
+export const LIVE_SESSION_SCHEMA = [
+  { field: 'type', role: 'Discriminator `live-session`.' },
+  { field: 'task', role: 'Session title and accessible region label.' },
+  { field: 'agents', role: 'StreamAgent records: unique id, name, optional model and avatar; reserved id `you` for the operator.' },
+  { field: 'messages', role: 'StreamMessage records: id, from, to, kind (message | handoff | question), text, optional at, replyTo, attachments, details.' },
+  { field: 'steps', role: 'SessionStep plan: id, title, agent id or `you`, status (pending | active | done), optional duration and startedAt.' },
+  { field: 'status / startedAt / live / maxHeight', role: 'Plan status, session start, live-follow flag, and narrow-layout stream height.' },
+  { field: 'context', role: 'Optional shared context: parts[] with id, label, tokens; limit; optional model name.' },
+  { field: 'demoScript', role: 'Synthetic autoplay timeline for documentation previews only.' },
+]
+export const AGENTS_SCREEN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agents-screen`.' },
+  { field: 'workspace / owner', role: 'Chrome labels for the shared agent workspace.' },
+  { field: 'agents[]', role: 'Roster records: id, name, role, color, model, status, doing, runs, cost, daily, skills, apps, recent.' },
+  { field: 'defaultView / defaultOpen', role: 'Initial grid or list, and the agent open on the right.' },
+]
+export const AGENT_TASKS_SCREEN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-tasks-screen`.' },
+  { field: 'projects / tasks[]', role: 'Grouped work: title, project, statusText, steps, asks, artifacts, history, decided.' },
+  { field: 'defaultTab / defaultSelected', role: 'Active or Done, and the task open on the right.' },
+]
+export const AGENT_SKILLS_SCREEN_SCHEMA = [
+  { field: 'type', role: 'Discriminator `agent-skills-screen`.' },
+  { field: 'skills[]', role: 'Installed and discover skills: category, source, enabled, uses, triggers, steps, needs, daily.' },
+  { field: 'defaultSelected', role: 'Skill open on the right when the screen starts.' },
 ]

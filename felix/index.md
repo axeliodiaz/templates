@@ -41,3 +41,7 @@ Felix motion is short and warm. Surfaces rise 6px over 280ms with a linen shadow
 ## Agent Flame Graph
 
 [Open the Felix Agent Flame Graph module](/felix/agent-flame-graph) for a single-run span trace with Time, Tokens, and Cost modes, zoom breadcrumbs, and a mobile hierarchy in linen, slate, and turquoise.
+
+## KPI board
+
+[Open the Felix KPI board](/felix/kpi-board) for three trend cards, a period-comparison overview, and a focus card in linen, slate, and turquoise.

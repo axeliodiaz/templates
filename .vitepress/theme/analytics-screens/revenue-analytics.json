@@ -1,0 +1,7 @@
+{
+  "type": "revenue-analytics",
+  "workspace": "Northline",
+  "user": { "name": "Jordan Hale", "email": "jordan@northline.example" },
+  "defaultRange": "7d",
+  "ranges": ["7d", "30d", "90d"]
+}

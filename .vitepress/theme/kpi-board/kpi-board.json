@@ -1,0 +1,248 @@
+{
+  "type": "kpi-board",
+  "meta": {
+    "eyebrow": "Margin · Dashboard block",
+    "title": "KPI board",
+    "subtitle": "Three trend cards, a period-comparison overview chart, and a focus card driven by shared date range and segment controls."
+  },
+  "title": "Dashboard",
+  "compareLabel": "vs. last period",
+  "currentLabel": "This period",
+  "previousLabel": "Last period",
+  "defaultRange": "30d",
+  "defaultSegment": "all",
+  "ranges": [
+    { "id": "7d", "label": "Last 7 days" },
+    { "id": "30d", "label": "Last 30 days" },
+    { "id": "90d", "label": "Last 90 days" }
+  ],
+  "segments": [
+    { "id": "all", "label": "All items" },
+    { "id": "pro", "label": "Pro" },
+    { "id": "team", "label": "Team" }
+  ],
+  "setup": { "label": "Set up" },
+  "action": { "label": "See full analytics" },
+  "data": {
+    "7d": {
+      "dates": ["5 Oct", "6 Oct", "7 Oct", "8 Oct", "9 Oct", "10 Oct", "Today"],
+      "stats": [
+        {
+          "id": "revenue",
+          "label": "Total revenue",
+          "format": "money",
+          "previous": 1151,
+          "series": [162, 184, 179, 198, 212, 218, 234]
+        },
+        {
+          "id": "emails",
+          "label": "Emails sent",
+          "format": "number",
+          "previous": 10780,
+          "series": [1580, 1710, 1690, 1920, 1860, 1810, 1870]
+        },
+        {
+          "id": "refunds",
+          "label": "Refunds",
+          "format": "number",
+          "lowerIsBetter": true,
+          "previous": 76,
+          "series": [10, 9, 8, 9, 7, 7, 6]
+        }
+      ],
+      "overview": {
+        "label": "Sales overview",
+        "format": "money",
+        "segments": {
+          "all": {
+            "previous": 843,
+            "series": [148, 164, 172, 181, 194, 201, 209],
+            "previousSeries": [108, 114, 119, 121, 125, 126, 130]
+          },
+          "pro": {
+            "previous": 548,
+            "series": [96, 105, 110, 116, 124, 128, 133],
+            "previousSeries": [70, 74, 78, 79, 81, 82, 84]
+          },
+          "team": {
+            "previous": 295,
+            "series": [52, 59, 62, 65, 70, 73, 76],
+            "previousSeries": [38, 40, 41, 42, 44, 44, 46]
+          }
+        }
+      },
+      "focus": {
+        "name": "Pro license",
+        "subtitle": "One-time",
+        "label": "Licenses sold",
+        "unit": "licenses",
+        "unitOne": "license",
+        "previous": 175,
+        "series": [23, 25, 27, 29, 30, 31, 32]
+      }
+    },
+    "30d": {
+      "dates": [
+        "13 Sep", "14 Sep", "15 Sep", "16 Sep", "17 Sep", "18 Sep",
+        "19 Sep", "20 Sep", "21 Sep", "22 Sep", "23 Sep", "24 Sep",
+        "25 Sep", "26 Sep", "27 Sep", "28 Sep", "29 Sep", "30 Sep",
+        "1 Oct", "2 Oct", "3 Oct", "4 Oct", "5 Oct", "6 Oct",
+        "7 Oct", "8 Oct", "9 Oct", "10 Oct", "11 Oct", "Today"
+      ],
+      "stats": [
+        {
+          "id": "revenue",
+          "label": "Total revenue",
+          "format": "money",
+          "previous": 5030,
+          "series": [
+            156, 188, 170, 168, 166, 164, 152, 176, 162, 186,
+            196, 224, 190, 202, 184, 204, 196, 208, 212, 208,
+            228, 232, 220, 236, 240, 232, 242, 248, 254, 257
+          ]
+        },
+        {
+          "id": "emails",
+          "label": "Emails sent",
+          "format": "number",
+          "previous": 46211,
+          "series": [
+            1620, 1610, 1600, 1680, 1630, 1510, 1640, 1520, 1600, 1480,
+            1660, 1780, 2120, 1760, 1550, 1790, 1700, 1680, 1590, 1810,
+            1820, 1820, 1810, 1770, 1760, 1730, 1750, 1890, 1930, 1776
+          ]
+        },
+        {
+          "id": "refunds",
+          "label": "Refunds",
+          "format": "number",
+          "lowerIsBetter": true,
+          "previous": 144,
+          "series": [
+            4, 3, 4, 4, 5, 5, 3, 2, 2, 2,
+            4, 3, 5, 5, 4, 6, 5, 4, 5, 3,
+            3, 3, 2, 3, 3, 4, 3, 4, 3, 1
+          ]
+        }
+      ],
+      "overview": {
+        "label": "Sales overview",
+        "format": "money",
+        "segments": {
+          "all": {
+            "previous": 3583,
+            "series": [
+              122, 128, 132, 123, 126, 130, 133, 128, 158, 156,
+              159, 162, 164, 167, 178, 170, 179, 172, 178, 181,
+              184, 196, 200, 192, 195, 204, 199, 212, 224, 231
+            ],
+            "previousSeries": [
+              104, 102, 103, 106, 97, 110, 107, 110, 108, 112,
+              116, 115, 112, 118, 119, 120, 121, 123, 126, 128,
+              123, 126, 129, 128, 127, 131, 139, 137, 140, 146
+            ]
+          },
+          "pro": {
+            "previous": 2307,
+            "series": [
+              79, 83, 86, 80, 82, 84, 86, 83, 102, 101,
+              103, 105, 106, 108, 115, 110, 116, 111, 115, 117,
+              119, 127, 129, 124, 126, 132, 128, 137, 144, 147
+            ],
+            "previousSeries": [
+              67, 66, 66, 68, 63, 71, 69, 71, 69, 72,
+              74, 74, 72, 76, 76, 77, 78, 79, 81, 82,
+              79, 81, 83, 83, 82, 85, 90, 88, 90, 95
+            ]
+          },
+          "team": {
+            "previous": 1276,
+            "series": [
+              43, 45, 46, 43, 44, 46, 47, 45, 56, 55,
+              56, 57, 58, 59, 63, 60, 63, 61, 63, 64,
+              65, 69, 71, 68, 69, 72, 71, 75, 80, 84
+            ],
+            "previousSeries": [
+              37, 36, 37, 38, 34, 39, 38, 39, 39, 40,
+              42, 41, 40, 42, 43, 43, 43, 44, 45, 46,
+              44, 45, 46, 45, 45, 46, 49, 49, 50, 51
+            ]
+          }
+        }
+      },
+      "focus": {
+        "name": "Pro license",
+        "subtitle": "One-time",
+        "label": "Licenses sold",
+        "unit": "licenses",
+        "unitOne": "license",
+        "previous": 786,
+        "series": [
+          22, 19, 23, 25, 26, 22, 24, 22, 25, 27,
+          24, 24, 29, 31, 33, 33, 36, 33, 33, 29,
+          30, 34, 36, 36, 36, 39, 37, 37, 39, 39
+        ]
+      }
+    },
+    "90d": {
+      "dates": [
+        "16 Jul", "23 Jul", "30 Jul", "6 Aug", "13 Aug", "20 Aug",
+        "29 Aug", "5 Sep", "12 Sep", "19 Sep", "26 Sep", "3 Oct", "Today"
+      ],
+      "stats": [
+        {
+          "id": "revenue",
+          "label": "Total revenue",
+          "format": "money",
+          "previous": 15163,
+          "series": [1120, 1185, 1240, 1210, 1310, 1360, 1420, 1450, 1495, 1540, 1590, 1642, 1710]
+        },
+        {
+          "id": "emails",
+          "label": "Emails sent",
+          "format": "number",
+          "previous": 138552,
+          "series": [11200, 11640, 11900, 11750, 12180, 12490, 12720, 12950, 13110, 13260, 13410, 13500, 13520]
+        },
+        {
+          "id": "refunds",
+          "label": "Refunds",
+          "format": "number",
+          "lowerIsBetter": true,
+          "previous": 432,
+          "series": [28, 26, 25, 24, 23, 22, 22, 21, 20, 19, 18, 17, 15]
+        }
+      ],
+      "overview": {
+        "label": "Sales overview",
+        "format": "money",
+        "segments": {
+          "all": {
+            "previous": 10741,
+            "series": [960, 1020, 1065, 1090, 1150, 1195, 1240, 1285, 1315, 1360, 1395, 1420, 1444],
+            "previousSeries": [710, 740, 765, 780, 795, 815, 835, 850, 865, 880, 892, 902, 912]
+          },
+          "pro": {
+            "previous": 6920,
+            "series": [618, 654, 682, 698, 738, 766, 794, 824, 842, 872, 894, 910, 926],
+            "previousSeries": [458, 476, 492, 502, 512, 525, 538, 548, 558, 567, 575, 581, 588]
+          },
+          "team": {
+            "previous": 3821,
+            "series": [342, 366, 383, 392, 412, 429, 446, 461, 473, 488, 501, 510, 518],
+            "previousSeries": [252, 264, 273, 278, 283, 290, 297, 302, 307, 313, 317, 321, 324]
+          }
+        }
+      },
+      "focus": {
+        "name": "Pro license",
+        "subtitle": "One-time",
+        "label": "Licenses sold",
+        "unit": "licenses",
+        "unitOne": "license",
+        "previous": 2391,
+        "series": [168, 174, 182, 188, 194, 201, 208, 214, 220, 226, 232, 237, 242]
+      }
+    }
+  }
+}

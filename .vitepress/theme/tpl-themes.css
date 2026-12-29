@@ -1,5 +1,25 @@
 /* Theme tokens per template. Add a block here and a route in page-themes.ts. See tpl-shell.css for the token list. */
 
+/* Assay: warm paper, black ink, one orange accent, Inter. Assay is deliberately light-only (see assay.css),
+   so the dark variant repeats the light tokens instead of inverting them. */
+html[data-tpl="assay"] {
+  color-scheme: light;
+  --tpl-bg: #fcf9f4; --tpl-bg-alt: #f6f1e8; --tpl-bg-mute: #efe9df;
+  --tpl-text: #000000; --tpl-text-2: #44403c; --tpl-text-3: #57524d; --tpl-line: #e8e2da;
+  --tpl-link: #c2410c; --tpl-accent: #c2410c; --tpl-link-hover: #9a3412;
+  --tpl-nav-bg: #000000; --tpl-nav-text: #fefdf9; --tpl-nav-muted: #c9c1b6; --tpl-side-bg: #f6f1e8;
+  --tpl-code-bg: #f6f1e8; --tpl-code-text: #7c2d12; --tpl-rule: #ff5809; --tpl-on-accent: #ffffff;
+  --tpl-font: "Inter", Arial, sans-serif; --tpl-head-font: "Inter", Arial, sans-serif;
+}
+html[data-tpl="assay"].tpl-dark {
+  color-scheme: light;
+  --tpl-bg: #fcf9f4; --tpl-bg-alt: #f6f1e8; --tpl-bg-mute: #efe9df;
+  --tpl-text: #000000; --tpl-text-2: #44403c; --tpl-text-3: #57524d; --tpl-line: #e8e2da;
+  --tpl-link: #c2410c; --tpl-accent: #c2410c; --tpl-link-hover: #9a3412;
+  --tpl-nav-bg: #000000; --tpl-nav-text: #fefdf9; --tpl-nav-muted: #c9c1b6; --tpl-side-bg: #f6f1e8;
+  --tpl-code-bg: #f6f1e8; --tpl-code-text: #7c2d12; --tpl-rule: #ff5809; --tpl-on-accent: #ffffff;
+  --tpl-font: "Inter", Arial, sans-serif; --tpl-head-font: "Inter", Arial, sans-serif;
+}
 /* Umail: original palette (#0093D0 primary, #2274BA link, #00517F deep, #1B1B1B navbar), Helvetica */
 html[data-tpl="umail"] {
   color-scheme: light;

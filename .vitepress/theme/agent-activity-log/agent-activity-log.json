@@ -1,0 +1,77 @@
+{
+  "type": "agent-activity-log",
+  "title": "Activity",
+  "task": "Pricing launch brief",
+  "empty": "Nothing happened yet",
+  "agents": [
+    { "id": "builder", "name": "Builder" },
+    { "id": "checkout", "name": "Checkout agent" },
+    { "id": "copy", "name": "Copy agent" }
+  ],
+  "entries": [
+    {
+      "id": "e1",
+      "kind": "read",
+      "agent": "builder",
+      "action": "read the brief in",
+      "chip": { "label": "#pricing-launch", "href": "https://example.com/thread/pricing-launch" },
+      "at": "2026-03-12T09:12:00.000Z",
+      "group": "Plan"
+    },
+    {
+      "id": "e2",
+      "kind": "tool",
+      "agent": "builder",
+      "action": "pulled the frames from",
+      "chip": { "label": "Pricing / Desktop", "icon": "frame" },
+      "at": "2026-03-12T09:13:00.000Z",
+      "group": "Plan"
+    },
+    {
+      "id": "e3",
+      "kind": "tool",
+      "agent": "builder",
+      "action": "handed checkout and copy to two sub-agents",
+      "at": "2026-03-12T09:14:00.000Z",
+      "group": "Plan"
+    },
+    {
+      "id": "e4",
+      "kind": "tool",
+      "agent": "checkout",
+      "action": "set up the plans in",
+      "chip": { "label": "Pro · Team", "href": "https://example.com/plans" },
+      "thread": "checkout",
+      "at": "2026-03-12T09:15:00.000Z",
+      "group": "Build"
+    },
+    {
+      "id": "e5",
+      "kind": "edit",
+      "agent": "copy",
+      "action": "drafted hero copy in",
+      "chip": { "label": "src/content/pricing.md" },
+      "thread": "copy",
+      "at": "2026-03-12T09:16:00.000Z",
+      "group": "Build"
+    },
+    {
+      "id": "e6",
+      "kind": "tool",
+      "agent": "builder",
+      "action": "merged checkout and copy lanes",
+      "merges": ["checkout", "copy"],
+      "at": "2026-03-12T09:17:00.000Z",
+      "group": "Build"
+    },
+    {
+      "id": "e7",
+      "kind": "test",
+      "agent": "builder",
+      "action": "ran preview checks",
+      "status": "running",
+      "at": "2026-03-12T09:18:00.000Z",
+      "group": "Build"
+    }
+  ]
+}

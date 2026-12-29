@@ -1,0 +1,54 @@
+/* Felix skin — Agents / Tasks / Skills screens */
+
+html.felix .mg-ags-demo,
+html.felix .ui-ags {
+  --ags-bg: #fefcf9;
+  --ags-surface: #ffffff;
+  --ags-ink: #082422;
+  --ags-muted: #525965;
+  --ags-line: #cfcabf;
+  --ags-soft: #efebe7;
+  --ags-accent: #0f8c8b;
+  --ags-accent-soft: #d4fffe;
+  --ags-ok: #146c3a;
+  --ags-warn: #8a4b08;
+  --ags-warn-bg: #fff3e0;
+  --ags-focus: #0f8c8b;
+  --ags-needs: #8a4b08;
+}
+
+html.felix.felix-dark .mg-ags-demo,
+html.felix .mg-ags-demo.lab-dark,
+html.felix .lab-dark .mg-ags-demo,
+html.felix.felix-dark .ui-ags,
+html.felix .lab-dark .ui-ags {
+  --ags-bg: #082422;
+  --ags-surface: #152b2a;
+  --ags-ink: #f1f3f8;
+  --ags-muted: #c3e2e1;
+  --ags-line: #35605f;
+  --ags-soft: #234343;
+  --ags-accent: #2bf2f1;
+  --ags-accent-soft: #1a4b47;
+  --ags-ok: #7dcea0;
+  --ags-warn: #f0c27a;
+  --ags-warn-bg: #3a2e1c;
+  --ags-focus: #2bf2f1;
+  --ags-needs: #f0c27a;
+}
+
+html.felix .ui-ags :focus-visible {
+  outline: 2px solid #0f8c8b;
+  outline-offset: 2px;
+}
+html.felix.felix-dark .ui-ags :focus-visible {
+  outline-color: #2bf2f1;
+}
+html.felix .ui-ags-primary {
+  background: #0f8c8b;
+  color: #082422;
+}
+html.felix.felix-dark .ui-ags-primary {
+  background: #2bf2f1;
+  color: #082422;
+}
