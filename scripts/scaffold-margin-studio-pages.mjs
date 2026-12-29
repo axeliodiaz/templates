@@ -168,7 +168,9 @@ for (const demo of MARGIN_STUDIO_COMPONENTS) {
 fs.writeFileSync(path.join(root, 'margin/gauges.md'), componentPage({ slug: 'gauges', title: 'Gauges' }))
 fs.writeFileSync(path.join(root, 'margin/agent-instructions/gauges.md'), agentComponentStub(MARGIN_STUDIO_COMPONENTS[0]))
 
+const HAND_AUTHORED_EXAMPLES = new Set(['accounts-database', 'agents', 'agent-tasks', 'agent-skills', 'files', 'folder'])
 for (const demo of MARGIN_STUDIO_EXAMPLES) {
+  if (HAND_AUTHORED_EXAMPLES.has(demo.slug)) continue
   fs.writeFileSync(path.join(examplesDir, `${demo.slug}.md`), examplePage(demo))
   fs.writeFileSync(path.join(agentExamplesDir, `${demo.slug}.md`), agentExampleStub(demo))
 }
