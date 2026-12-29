@@ -73,6 +73,22 @@ export const MARGIN_STUDIO_COMPONENTS = [
 
 export const MARGIN_STUDIO_EXAMPLES = [
   example({
+    slug: 'agent-analytics',
+    title: 'Agent analytics',
+    component: 'AgentAnalytics',
+    importPath: '../.vitepress/theme/analytics-screens/AgentAnalytics.vue',
+    usage: '<AgentAnalytics theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
+    slug: 'analytics',
+    title: 'Analytics',
+    component: 'RevenueAnalytics',
+    importPath: '../.vitepress/theme/analytics-screens/RevenueAnalytics.vue',
+    usage: '<RevenueAnalytics theme="margin" />',
+    props: { theme: 'margin' },
+  }),
+  example({
     slug: 'ops-dashboard',
     title: 'Operations dashboard',
     component: 'OpsDashboard',

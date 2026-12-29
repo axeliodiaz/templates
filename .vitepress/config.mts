@@ -445,6 +445,8 @@ export default defineConfig({
           { text: 'Examples', collapsed: true, link: '/margin/examples/', items: [
               { text: 'Overview', link: '/margin/examples/' },
               { text: 'Accounts payable dashboard', link: '/margin/examples/ap-dashboard' },
+              { text: 'Agent analytics', link: '/margin/examples/agent-analytics' },
+              { text: 'Analytics', link: '/margin/examples/analytics' },
               { text: 'Dashboard blocks', link: '/margin/examples/blocks' },
               { text: 'Finance overview', link: '/margin/examples/finance' },
               { text: 'Forecast', link: '/margin/examples/forecast' },
@@ -644,6 +646,7 @@ export default defineConfig({
         { text: 'Charts', link: '/felix/components/charts', items: [{ text: 'All charts', link: '/felix/components/charts', collapsed: false, items: [{ text: 'Trends over time', link: '/felix/components/charts#trends-over-time' }, { text: 'Comparison', link: '/felix/components/charts#comparison' }, { text: 'Parts of a whole', link: '/felix/components/charts#parts-of-a-whole' }, { text: 'Distribution and relationships', link: '/felix/components/charts#distribution-and-relationships' }, { text: 'Activity and time grids', link: '/felix/components/charts#activity-and-time-grids' }, { text: 'KPIs and progress', link: '/felix/components/charts#kpis-and-progress' }, { text: 'Flows and funnels', link: '/felix/components/charts#flows-and-funnels' }, { text: 'Graphs and flows', link: '/felix/components/charts#graphs-and-flows' }] }] },
         { text: 'Examples', collapsed: false, items: [
             { text: 'Agent Activity Log', link: '/felix/agent-activity-log' },
+            { text: 'Agent analytics', link: '/felix/agent-analytics' },
             { text: 'Agent checkpoints', link: '/felix/agent-checkpoints' },
             { text: 'Agent crew', link: '/felix/agent-crew' },
             { text: 'Agent findings', link: '/felix/agent-findings' },
@@ -695,6 +698,7 @@ export default defineConfig({
             { text: 'Projects', link: '/felix/projects' },
             { text: 'Prompt library', link: '/felix/prompt-library' },
             { text: 'Reports', link: '/felix/reports' },
+            { text: 'Revenue analytics', link: '/felix/revenue-analytics' },
             { text: 'Running now', link: '/felix/running-now' },
             { text: 'Sales dashboard', link: '/felix/sales-dashboard' },
             { text: 'Segmented control', link: '/felix/segmented-control' },

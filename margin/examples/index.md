@@ -18,6 +18,8 @@ Full screens and flows composed from Margin components. Each page includes a liv
 - [Dashboard blocks](/margin/examples/blocks) — `<ShadcnBlocks theme="margin" />`
 - [Sales dashboard](/margin/examples/sales-dashboard) — `<SalesDash theme="margin" />`
 - [Accounts payable dashboard](/margin/examples/ap-dashboard) — `<ClearbillDash theme="margin" />`
+- [Agent analytics](/margin/examples/agent-analytics) — `<AgentAnalytics theme="margin" />`
+- [Analytics](/margin/examples/analytics) — `<RevenueAnalytics theme="margin" />`
 - [Workflow operations](/margin/examples/workflow-ops) — `<WorkflowOps theme="margin" />`
 - [Project workspaces](/margin/examples/projects) — `<ProjectWorkspace scenario="launch" />`
 - [Finance overview](/margin/examples/finance) — `<FinanceDashboard language="margin" />`
