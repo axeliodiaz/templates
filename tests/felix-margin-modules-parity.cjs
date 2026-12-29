@@ -36,6 +36,7 @@ const MARGIN_COMPONENTS = [
   'flow-builder',
   'gauges',
   'hover-card',
+  'kpi-board',
   'log-entry',
   'memory-panel',
   'message-actions',

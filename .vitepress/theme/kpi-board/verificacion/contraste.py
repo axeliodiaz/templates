@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WCAG 2.2 contrast audit for Margin KPI Board."""
+"""WCAG 2.2 contrast audit for Margin and Felix KPI Board."""
 from __future__ import annotations
 
 import sys
@@ -63,6 +63,44 @@ PALETTES = {
         chip_bg='#f4f6fb',
         chip_ink='#14171f',
         chip_muted='#464e5e',
+    ),
+    'felix light': dict(
+        card='#ffffff',
+        bg='#fefcf9',
+        pop='#ffffff',
+        hover='#efebe7',
+        accent_soft='#d4fffe',
+        strong='#082422',
+        ink='#082422',
+        text='#3f5553',
+        muted='#4d5c5a',
+        accent='#065958',
+        good_ink='#136c3e',
+        good_bg='#e2f5eb',
+        bad_ink='#9c2038',
+        bad_bg='#fde7ec',
+        chip_bg='#082422',
+        chip_ink='#ffffff',
+        chip_muted='#cfcabf',
+    ),
+    'felix dark (html.felix.felix-dark)': dict(
+        card='#234343',
+        bg='#082422',
+        pop='#152b2a',
+        hover='#152b2a',
+        accent_soft='#152b2a',
+        strong='#fefcf9',
+        ink='#fefcf9',
+        text='#c3e2e1',
+        muted='#97cbc9',
+        accent='#2bf2f1',
+        good_ink='#7de0a8',
+        good_bg='#1d352a',
+        bad_ink='#ff9aa8',
+        bad_bg='#432229',
+        chip_bg='#fefcf9',
+        chip_ink='#082422',
+        chip_muted='#35605f',
     ),
 }
 

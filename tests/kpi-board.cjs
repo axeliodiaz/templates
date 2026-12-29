@@ -11,8 +11,12 @@ const comp = read(base + 'MarginKpiBoard.vue')
 const demo = read(base + 'MarginKpiBoardDemo.vue')
 const doc = read(base + 'MarginKpiBoardDoc.vue')
 const md = read('margin/kpi-board.md')
+const felixMd = read('felix/kpi-board.md')
+const felixDoc = read(base + 'FelixKpiBoardDoc.vue')
+const felixDemo = read(base + 'FelixKpiBoardDemo.vue')
 const agent = read('margin/agent-instructions/kpi-board.md')
 const css = read('.vitepress/theme/margin-kpi-board.css')
+const felixCss = read('.vitepress/theme/felix-kpi-board.css')
 
 function sum(arr) {
   return arr.reduce((acc, v) => acc + (typeof v === 'number' && Number.isFinite(v) ? v : 0), 0)
@@ -64,8 +68,10 @@ for (const rangeId of ['7d', '30d', '90d']) {
 
 // 2. Wiring, sidebar, schema, CSS, docs, agent instructions
 assert.match(read('.vitepress/config.mts'), /link: '\/margin\/kpi-board'/)
+assert.match(read('.vitepress/config.mts'), /link: '\/felix\/kpi-board'/)
 assert.match(read('scripts/patch-margin-sidebar.mjs'), /link: '\/margin\/kpi-board'/)
 assert.match(read('.vitepress/theme/index.ts'), /import '\.\/margin-kpi-board\.css'/)
+assert.match(read('.vitepress/theme/felix-margin-modules.css'), /felix-kpi-board\.css/)
 assert.match(read('.vitepress/theme/margin-example-schemas.mjs'), /export const KPI_BOARD_SCHEMA\b/)
 
 assert.match(md, /pageClass:\s*margin-scoped-guide/)
@@ -102,5 +108,41 @@ assert.match(css, /@container\s*\(max-width:\s*600px\)/)
 assert.match(css, /VPDoc:has\(\.mg-kbc-doc\)/)
 assert.match(css, /prefers-reduced-motion:\s*reduce/)
 assert.match(css, /color-scheme:\s*light/)
+
+assert.match(felixMd, /pageClass:\s*felix-scoped-guide/)
+assert.match(felixMd, /<FelixKpiBoardDoc\s*\/>/)
+assert.match(felixMd, /id="fx-felix-kpi-board"/)
+assert.match(felixMd, /\/margin\/kpi-board/)
+assert.match(read('felix/index.md'), /\/felix\/kpi-board/)
+
+for (const heading of [
+  'id="preview-code"',
+  'id="when-to-use"',
+  'id="when-not-to-use"',
+  'id="installation"',
+  'id="usage"',
+  'id="api-reference"',
+  'id="keyboard-interactions"',
+  'id="accessibility"',
+  'id="motion"',
+  'id="responsive-behavior"',
+  'id="notes-for-ai"',
+]) {
+  assert.ok(felixDoc.includes(heading), `FelixKpiBoardDoc missing ${heading}`)
+}
+
+assert.match(felixDoc, /FelixGuidePreview/)
+assert.match(felixDoc, /FelixKpiBoard/)
+assert.match(felixDoc, /html\.felix\.felix-dark/)
+assert.match(felixDemo, /FelixKpiBoard/)
+assert.match(felixDemo, /marginGuidePreviewDark/)
+assert.match(felixCss, /html\.felix/)
+assert.match(felixCss, /html\.felix\.felix-dark/)
+assert.match(felixCss, /lab-light/)
+assert.match(felixCss, /container-type:\s*inline-size/)
+assert.match(felixCss, /prefers-reduced-motion:\s*reduce/)
+assert.doesNotMatch(felixCss, /#6389ea|#2b59d4|#3a5ec4|#7da0f5|#88a8f5|#e8edfc/i)
+assert.doesNotMatch(felixDoc, /#6389ea|#2b59d4/)
+assert.doesNotMatch(felixCss, /DM Sans|Space Grotesk/)
 
 console.log('kpi-board contract verification: PASS')

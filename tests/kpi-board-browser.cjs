@@ -110,6 +110,7 @@ async function main() {
     )
     const ready = await waitForUrl(`${baseUrl}/margin/kpi-board`)
     assert.ok(ready, `vitepress preview failed to start on ${baseUrl}`)
+    assert.ok(await waitForUrl(`${baseUrl}/felix/kpi-board`), 'felix kpi-board preview missing')
   }
 
   const screenshotDir = process.env.SCREENSHOT_DIR
@@ -131,6 +132,7 @@ async function main() {
       '.mg-kbc-demo__status',
     ]
 
+    for (const route of ['/margin/kpi-board', '/felix/kpi-board']) {
     for (const width of [1280, 375]) {
       for (const colorScheme of ['dark', 'light']) {
         const ctx = await browser.newContext({
@@ -141,8 +143,14 @@ async function main() {
         const errors = []
         page.on('pageerror', (e) => errors.push(e.message))
 
-        await page.goto(`${baseUrl}/margin/kpi-board`, { waitUntil: 'networkidle' })
+        await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' })
         await page.waitForTimeout(350)
+
+        if (route.startsWith('/felix/')) {
+          assert.equal(await page.evaluate(() => document.documentElement.classList.contains('felix')), true)
+          const navToggle = await page.locator('.VPNav .fx-theme-toggle, .VPNavBar .fx-theme-toggle').count()
+          assert.equal(navToggle, 0, 'TEM-415: Felix theme toggle stays out of the navbar')
+        }
 
         for (const previewMode of ['light', 'dark']) {
           if (previewMode === 'dark') {
@@ -239,15 +247,30 @@ async function main() {
             }
           }
 
+          if (route.startsWith('/felix/')) {
+            const blues = await page.evaluate(() => {
+              const accent = getComputedStyle(document.querySelector('.ui-kbc')).getPropertyValue('--ui-kbc-accent').trim()
+              const focus = getComputedStyle(document.querySelector('.ui-kbc')).getPropertyValue('--ui-kbc-focus').trim()
+              return { accent, focus }
+            })
+            assert.doesNotMatch(
+              `${blues.accent} ${blues.focus}`,
+              /#6389ea|#2b59d4|#7da0f5|#88a8f5/i,
+              `[felix ${width} ${previewMode}] Margin blues leaked: ${JSON.stringify(blues)}`,
+            )
+          }
+
           if (screenshotDir) {
+            const slug = route.includes('/felix/') ? 'felix' : 'margin'
             await page.locator('.ui-kbc').screenshot({
-              path: path.join(screenshotDir, `kpi-board-${width}-${previewMode}.png`),
+              path: path.join(screenshotDir, `kpi-board-${slug}-${width}-${previewMode}.png`),
             })
           }
         }
 
         await ctx.close()
       }
+    }
     }
 
     // Interaction: range, segment, keyboard charts, container stacking, reduced motion
@@ -343,8 +366,31 @@ async function main() {
     assert.equal(motion.lineAnim, 'none')
     await reduced.close()
 
+    const felixDark = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+    const felixPage = await felixDark.newPage()
+    await felixPage.goto(`${baseUrl}/felix/kpi-board`, { waitUntil: 'networkidle' })
+    await felixPage.evaluate(() => {
+      document.documentElement.classList.add('felix', 'felix-dark')
+    })
+    await felixPage.waitForTimeout(200)
+    const felixDarkState = await felixPage.evaluate(() => {
+      const board = document.querySelector('.ui-kbc')
+      const cs = getComputedStyle(board)
+      return {
+        card: cs.getPropertyValue('--ui-kbc-card').trim(),
+        accent: cs.getPropertyValue('--ui-kbc-accent').trim(),
+        felix: document.documentElement.classList.contains('felix'),
+        dark: document.documentElement.classList.contains('felix-dark'),
+      }
+    })
+    assert.equal(felixDarkState.felix, true)
+    assert.equal(felixDarkState.dark, true)
+    assert.equal(felixDarkState.card, '#234343', `felix-dark card token, got ${felixDarkState.card}`)
+    assert.equal(felixDarkState.accent, '#2bf2f1', `felix-dark accent token, got ${felixDarkState.accent}`)
+    await felixDark.close()
+
     console.log(
-      'kpi-board browser verification (1280/375, OS light/dark, preview light/dark, range/segment, keyboard charts, 460px stack, edge cases, AA contrast, 44px touch, reduced motion): PASS',
+      'kpi-board browser verification (Margin+Felix 1280/375, OS light/dark, preview light/dark, range/segment, keyboard charts, 460px stack, edge cases, AA contrast, 44px touch, reduced motion, felix-dark): PASS',
     )
   } finally {
     await browser.close()
