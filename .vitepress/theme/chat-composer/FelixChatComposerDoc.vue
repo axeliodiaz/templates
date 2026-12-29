@@ -5,7 +5,7 @@ import PrlCopyBlock from '../pr-lifecycle/PrlCopyBlock.vue'
 import FelixChatComposerDemo from './FelixChatComposerDemo.vue'
 import definition from './chat-composer.json'
 import { CHAT_COMPOSER_SCHEMA } from '../margin-example-schemas.mjs'
-import './felix-chat-composer.css'
+import '../felix-chat-composer.css'
 
 const installSnippet = `import FelixChatComposer from './chat-composer/FelixChatComposer.vue'
 import definition from './chat-composer/chat-composer.json'
