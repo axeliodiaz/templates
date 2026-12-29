@@ -129,6 +129,7 @@ async function main() {
     )
     const ready = await waitForUrl(`${baseUrl}/margin/chat-composer`)
     assert.ok(ready, `vitepress preview failed to start on ${baseUrl}`)
+    assert.ok(await waitForUrl(`${baseUrl}/felix/chat-composer`), 'felix chat-composer preview missing')
   }
 
   const screenshotDir = process.env.SCREENSHOT_DIR
@@ -147,6 +148,7 @@ async function main() {
       '.ui-cc__apps-label',
     ]
 
+    for (const route of ['/margin/chat-composer', '/felix/chat-composer']) {
     for (const width of [1280, 375]) {
       for (const colorScheme of ['dark', 'light']) {
         const ctx = await browser.newContext({
@@ -157,8 +159,11 @@ async function main() {
         const errors = []
         page.on('pageerror', (e) => errors.push(e.message))
 
-        await page.goto(`${baseUrl}/margin/chat-composer`, { waitUntil: 'networkidle' })
+        await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' })
         await page.waitForTimeout(300)
+        if (route.startsWith('/felix/')) {
+          assert.equal(await page.evaluate(() => document.documentElement.classList.contains('felix')), true)
+        }
 
         for (const previewMode of ['light', 'dark']) {
           if (previewMode === 'dark') {
@@ -238,7 +243,8 @@ async function main() {
           }
 
           if (colorScheme === 'dark') {
-            await capturePreview(page, screenshotDir, `chat-composer-${width}-${previewMode}.png`)
+            const slug = route.startsWith('/felix/') ? 'felix' : 'margin'
+            await capturePreview(page, screenshotDir, `chat-composer-${slug}-${width}-${previewMode}.png`)
           }
 
           // Mobile touch targets >= 44x44px
@@ -293,16 +299,17 @@ async function main() {
           }
         }
 
-        assert.deepEqual(errors, [], `pageerror on ${width} os=${colorScheme}`)
+        assert.deepEqual(errors, [], `pageerror on ${route} ${width} os=${colorScheme}`)
         await ctx.close()
       }
     }
+    }
 
-    // Interactive E2E verification at 1280px (keyboard menus + Esc focus return, Full access, recording/Stop, tray=false, send)
-    {
+    // Interactive E2E verification at 1280px on Margin and Felix
+    for (const route of ['/margin/chat-composer', '/felix/chat-composer']) {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' })
       const page = await ctx.newPage()
-      await page.goto(`${baseUrl}/margin/chat-composer`, { waitUntil: 'networkidle' })
+      await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' })
       await page.waitForTimeout(250)
 
       // 1. Keyboard open approval menu, navigate with ArrowDown/Up/Home/End, verify aria-activedescendant & Esc focus return
@@ -336,7 +343,7 @@ async function main() {
       assert.equal(menuBounds.withinBottom, true, `approval menu not clipped at bottom: ${JSON.stringify(menuBounds)}`)
 
       // Capture screenshot with approval menu open
-      await capturePreview(page, screenshotDir, 'chat-composer-1280-approval-menu.png')
+      await capturePreview(page, screenshotDir, `chat-composer-${route.startsWith('/felix/') ? 'felix' : 'margin'}-1280-approval-menu.png`)
 
       // Verify Esc closes menu and restores focus to approval trigger button
       await page.keyboard.press('Escape')
@@ -360,7 +367,7 @@ async function main() {
         dangerCheck[0].ratio >= 4.5,
         `Full access red alert contrast ${dangerCheck[0].ratio}:1 < 4.5:1`,
       )
-      await capturePreview(page, screenshotDir, 'chat-composer-1280-full-access.png')
+      await capturePreview(page, screenshotDir, `chat-composer-${route.startsWith('/felix/') ? 'felix' : 'margin'}-1280-full-access.png`)
 
       // 3. Test No tray preset -> Connect apps move into + menu
       await page.locator('.mg-cc-demo__btn', { hasText: 'No tray' }).click()
@@ -369,27 +376,32 @@ async function main() {
       await page.locator('[data-cc-trigger="plus"]').click()
       await page.waitForTimeout(140)
       assert.equal(await page.locator('.ui-cc__menu--plus').isVisible(), true, '+ menu visible')
-      assert.match(await page.locator('.ui-cc__menu--plus').textContent(), /Connect apps/)
+      const plusText = await page.locator('.ui-cc__menu--plus').textContent()
+      assert.match(plusText, /Files and folders/)
+      assert.match(plusText, /Attach Claude/)
+      assert.match(plusText, /PDF/)
+      assert.match(plusText, /Connect apps/)
       await page.keyboard.press('Escape')
       await page.waitForTimeout(100)
 
-      // 4. Test Recording preset -> waveform, live dot, gray-to-dark words, AA contrast, Stop inserts into textarea
+      // 4. Test Recording preset -> waveform, gray-to-dark words, Use recording inserts into textarea
       await page.locator('.mg-cc-demo__btn', { hasText: 'Recording' }).click()
       await page.waitForTimeout(950)
       assert.equal(await page.locator('.ui-cc__recording').isVisible(), true, 'Recording state active')
       assert.equal(await page.locator('.ui-cc__wave-bar').count() > 20, true, 'waveform trace rendered')
-      assert.equal(await page.locator('.ui-cc__stop-btn').isVisible(), true, 'Stop button visible')
-      const dictCheck = await inspectSelectors(page, ['.ui-cc__rec-title', '.ui-cc__stop-btn'])
+      assert.equal(await page.locator('[aria-label="Use recording"]').isVisible(), true, 'Use recording visible')
+      assert.equal(await page.locator('.ui-cc__input').isVisible(), true, 'writing field stays visible while recording')
+      const dictCheck = await inspectSelectors(page, ['.ui-cc__dictation-word', '.ui-cc__approval-btn'])
       for (const r of dictCheck) {
         assert.ok(r.ratio >= 4.5, `Recording ${r.sel} contrast ${r.ratio}:1 < 4.5:1`)
       }
-      await capturePreview(page, screenshotDir, 'chat-composer-1280-recording.png')
+      await capturePreview(page, screenshotDir, `chat-composer-${route.startsWith('/felix/') ? 'felix' : 'margin'}-1280-recording.png`)
 
-      await page.locator('.ui-cc__stop-btn').click()
+      await page.locator('[aria-label="Use recording"]').click()
       await page.waitForTimeout(160)
-      assert.equal(await page.locator('.ui-cc__recording').count(), 0, 'Recording exits on Stop')
+      assert.equal(await page.locator('.ui-cc__recording').count(), 0, 'Recording exits on Use recording')
       const dictatedVal = await page.locator('.ui-cc__input').inputValue()
-      assert.match(dictatedVal, /Draft/, 'Dictated text inserted into textarea on Stop')
+      assert.match(dictatedVal, /Draft/, 'Dictated text inserted into textarea on Use recording')
 
       // 5. Enter sends message and shows Sent confirmation strip
       await page.locator('.ui-cc__input').focus()
@@ -411,14 +423,14 @@ async function main() {
     }
 
     // Reduced motion check: 0 running CSS animations inside .mg-cc-demo (Default & Recording)
-    {
+    for (const route of ['/margin/chat-composer', '/felix/chat-composer']) {
       const ctx = await browser.newContext({
         viewport: { width: 1280, height: 900 },
         colorScheme: 'dark',
         reducedMotion: 'reduce',
       })
       const page = await ctx.newPage()
-      await page.goto(`${baseUrl}/margin/chat-composer`, { waitUntil: 'networkidle' })
+      await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' })
       await page.waitForTimeout(200)
       const runningDefault = await page.evaluate(() =>
         document
@@ -445,7 +457,7 @@ async function main() {
     }
 
     console.log(
-      'chat-composer browser verification (1280/375, OS light/dark, preview light/dark, keyboard menus + Esc focus, Full access red AA, Recording/Stop/Esc, tray toggle, <400px icon-only, folder truncation, 44px touch, >=16px mobile input, reduced motion): PASS',
+      'chat-composer browser verification (Margin + Felix, 1280/375, OS light/dark, preview light/dark, keyboard menus + Esc focus, Full access red AA, Recording/Use/Esc, tray toggle, <400px icon-only, folder truncation, 44px touch, >=16px mobile input, reduced motion): PASS',
     )
   } finally {
     await browser.close()

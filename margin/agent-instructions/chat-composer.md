@@ -17,9 +17,9 @@ Render `.vitepress/theme/chat-composer/MarginChatComposer.vue` with `.vitepress/
 
 ## Anatomy
 
-1. Writing surface & context chips: auto-expanding textarea (clicking anywhere on the white card focuses the field) with removable attachment and Plan mode chips.
-2. Main toolbar: left side holds the `+` attachment menu and approval mode selector (red alert treatment in `Full access`); right side holds the model picker, voice dictation microphone, and circular Send button.
-3. Recording bar & live dictation: replaces the writing surface while recording with a `Recording` header, discard button, scrolling dotted audio trace, active green dot, `Stop` button, and word-by-word gray-to-dark transcript.
+1. Writing surface: auto-expanding textarea (clicking anywhere on the white card focuses the field). While recording, the heard transcript appears in the same field in gray and darkens as words confirm.
+2. Main toolbar: left side holds the `+` menu (`Files and folders`, `Attach Claude`, `Work in a folder`, `Goal`, `Plan mode`, `Record a skill`, `Draw`, `Documents`, `PDF`) and approval mode selector (red alert treatment in `Full access`); right side holds the model picker, voice input, and circular Send button.
+3. Recording controls: model, microphone, and Send swap for a scrolling audio trace, Discard, and Use recording; the rest of the toolbar stays in place.
 4. Recessed footer tray (optional): sits on a muted layer below the card with the left-aligned folder picker (`Work in a folder`) and right-aligned `Connect apps` trigger with the first three app marks.
 5. Floating menus & live region: accessible menus and listboxes positioned inside the visible frame with a gliding row highlight, backed by an `aria-live="polite"` status region.
 
@@ -49,7 +49,7 @@ Mount inside Margin's scoped Bootstrap 6 token surface (`html[data-tpl='margin']
   approval="ask"
   :folders="['design-system-v6', 'margin-examples/components']"
   :apps="apps"
-  :connected-apps="['mail']"
+  :connected-apps="['gmail']"
   :tray="true"
   @send="(message, details) => submitPrompt(message, details)"
   @model-change="(model) => setModel(model)"
@@ -70,7 +70,7 @@ Mount inside Margin's scoped Bootstrap 6 token surface (`html[data-tpl='margin']
 - `folders`: `string[]`, directories for the bottom-left `"Work in a folder"` picker; an empty list omits it.
 - `folder`: `string | null`, initially picked folder shown instead of `"Work in a folder"`.
 - `apps`: `ChatApp[]` (`{ id, name, logo, description? }`), entries in `"Connect apps"`; first three marks render in the tray row.
-- `connectedApps`: `string[]` (default `['mail']`), initially connected app ids.
+- `connectedApps`: `string[]` (default `['gmail']`), initially connected app ids.
 - `tray`: `boolean` (default `true`), controls the recessed bottom tray; when `false`, folder picker hides and app toggles move into the `+` menu.
 - `foot` slot: replaces the default folder and apps row on the recessed tray layer.
 - `className`: extra class string on `.ui-cc`.
@@ -99,7 +99,7 @@ Mount inside Margin's scoped Bootstrap 6 token surface (`html[data-tpl='margin']
 
 - Approval changes blur/fade the new icon and label into the button; `Full access` switches to red alert styling.
 - Menus unfold from the corner next to their button, choose the side with more room inside the frame, and glide a soft highlight pill between rows.
-- Recording animates a scrolling dotted audio trace while dictated words transition from muted gray to confirmed dark ink.
+- Recording keeps the writing field in place, streams dictated words from muted gray to confirmed dark ink, and swaps the right-hand controls for a scrolling audio trace, Discard, and Use recording.
 - Under `prefers-reduced-motion: reduce`, all transitions, blurs, glides, and waveform animations collapse to instant updates.
 
 ## Responsive behavior

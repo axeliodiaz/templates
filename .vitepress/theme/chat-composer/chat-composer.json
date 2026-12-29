@@ -11,17 +11,17 @@
     {
       "id": "ask",
       "label": "Request approval",
-      "description": "Ask before running tools or writing files."
+      "description": "Always ask before editing outside files or using the internet"
     },
     {
       "id": "auto",
       "label": "Approve for me",
-      "description": "Auto-approve safe read and draft actions."
+      "description": "Only ask for potentially unsafe actions"
     },
     {
       "id": "full",
       "label": "Full access",
-      "description": "Run commands and connected tools without pausing.",
+      "description": "Unrestricted access to the internet and all files on your computer",
       "danger": true
     }
   ],
@@ -33,98 +33,121 @@
       "description": "Selects the best model for each prompt"
     },
     {
-      "id": "claude-5-sonnet",
-      "name": "Claude 5 Sonnet",
-      "logo": "claude",
-      "description": "Fast reasoning and everyday code edits"
+      "id": "claude-fable-5-1",
+      "name": "Claude Fable 5.1",
+      "logo": "claude"
     },
     {
-      "id": "claude-5-opus",
-      "name": "Claude 5 Opus",
-      "logo": "claude",
-      "description": "Deep analysis and multi-file planning"
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "logo": "claude"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "logo": "claude"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "logo": "claude"
     },
     {
       "id": "gpt-5",
       "name": "GPT-5",
-      "logo": "gpt",
-      "description": "Broad synthesis, docs, and structured drafts"
+      "logo": "gpt"
+    },
+    {
+      "id": "gpt-5-mini",
+      "name": "GPT-5 mini",
+      "logo": "gpt"
     }
   ],
   "attachItems": [
     {
       "id": "files",
-      "label": "Attach files",
-      "description": "Add specs, spreadsheets, or logs",
-      "icon": "file"
+      "label": "Files and folders",
+      "icon": "paperclip",
+      "section": "Add"
     },
     {
-      "id": "image",
-      "label": "Attach image",
-      "description": "Reference a UI mockup or diagram",
-      "icon": "image"
-    },
-    {
-      "id": "screenshot",
-      "label": "Capture screenshot",
-      "description": "Grab the active viewport",
-      "icon": "camera"
-    },
-    {
-      "id": "code",
-      "label": "Code context",
-      "description": "Pin a file or symbol from the repo",
-      "icon": "code"
+      "id": "claude",
+      "label": "Attach Claude",
+      "icon": "claude",
+      "section": "Add"
     },
     {
       "id": "folder",
       "label": "Work in a folder",
-      "description": "Choose a workspace directory",
+      "description": "Choose a folder for this chat",
       "icon": "folder"
+    },
+    {
+      "id": "goal",
+      "label": "Goal",
+      "description": "Set a goal to keep working toward",
+      "icon": "goal"
     },
     {
       "id": "plan",
       "label": "Plan mode",
-      "description": "Propose steps before taking action",
+      "description": "Turn on plan mode",
       "icon": "plan",
       "checkbox": true
+    },
+    {
+      "id": "skill",
+      "label": "Record a skill",
+      "icon": "skill"
+    },
+    {
+      "id": "draw",
+      "label": "Draw",
+      "description": "Sketch a drawing",
+      "icon": "draw"
+    },
+    {
+      "id": "documents",
+      "label": "Documents",
+      "description": "Create and edit documents",
+      "icon": "documents",
+      "section": "Plugins"
+    },
+    {
+      "id": "pdf",
+      "label": "PDF",
+      "description": "Read, create and verify PDFs",
+      "icon": "pdf",
+      "section": "Plugins"
     }
   ],
-  "dictation": "Draft a short update on the release checklist and flag any open migration risks.",
+  "dictation": "Draft a short update for the team about this week's progress",
   "folders": [
-    "design-system-v6",
-    "margin-examples/components",
-    "q3-release-notes-and-migration-handbook",
-    "docs/accessibility-audits"
+    "Q3 Campaign",
+    "Brand assets",
+    "Hiring",
+    "Research",
+    "q3-release-notes-and-migration-handbook"
   ],
   "apps": [
     {
-      "id": "mail",
-      "name": "Mail",
-      "logo": "mail",
-      "description": "Search threads and draft replies"
+      "id": "gmail",
+      "name": "Gmail",
+      "logo": "gmail"
     },
     {
-      "id": "chat",
-      "name": "Team Chat",
-      "logo": "chat",
-      "description": "Pull context from channels and DMs"
+      "id": "slack",
+      "name": "Slack",
+      "logo": "slack"
     },
     {
-      "id": "tasks",
-      "name": "Tasks",
-      "logo": "tasks",
-      "description": "Reference issues and update status"
-    },
-    {
-      "id": "docs",
-      "name": "Docs",
-      "logo": "docs",
-      "description": "Read specs and meeting notes"
+      "id": "clickup",
+      "name": "ClickUp",
+      "logo": "clickup"
     }
   ],
   "connectedApps": [
-    "mail"
+    "gmail"
   ],
   "tray": true
 }

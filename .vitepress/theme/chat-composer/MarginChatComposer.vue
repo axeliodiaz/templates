@@ -62,9 +62,9 @@ const resolvedModels = computed(() =>
 
 const resolvedApprovalModes = computed(() =>
   props.definition?.approvalModes ?? [
-    { id: 'ask', label: 'Request approval', description: 'Ask before running tools or writing files.' },
-    { id: 'auto', label: 'Approve for me', description: 'Auto-approve safe read and draft actions.' },
-    { id: 'full', label: 'Full access', description: 'Run commands and connected tools without pausing.', danger: true },
+    { id: 'ask', label: 'Request approval', description: 'Always ask before editing outside files or using the internet' },
+    { id: 'auto', label: 'Approve for me', description: 'Only ask for potentially unsafe actions' },
+    { id: 'full', label: 'Full access', description: 'Unrestricted access to the internet and all files on your computer', danger: true },
   ],
 )
 
@@ -95,7 +95,7 @@ const selectedFolder = ref(props.folder !== undefined ? props.folder : null)
 const connectedAppIds = ref(
   Array.isArray(props.connectedApps)
     ? [...props.connectedApps]
-    : [...(props.definition?.connectedApps ?? ['mail'])],
+    : [...(props.definition?.connectedApps ?? ['gmail'])],
 )
 
 const currentApprovalObj = computed(
@@ -173,6 +173,7 @@ const activeMenuItems = computed(() => {
         label: item.label,
         description: item.description,
         icon: item.icon,
+        section: item.section,
         checked: item.id === 'plan' ? planMode.value : false,
       }))
     if (!resolvedTray.value && resolvedApps.value.length) {
@@ -183,6 +184,7 @@ const activeMenuItems = computed(() => {
           label: app.name,
           description: app.description,
           logo: app.logo,
+          section: 'Connect apps',
           checked: connectedAppIds.value.includes(app.id),
         })
       }
@@ -190,23 +192,14 @@ const activeMenuItems = computed(() => {
     return base
   }
   if (openMenu.value === 'approval') {
-    return [
-      ...resolvedApprovalModes.value.map((m) => ({
-        kind: 'approval',
-        id: m.id,
-        label: m.label,
-        description: m.description,
-        danger: Boolean(m.danger),
-        selected: selectedApproval.value === m.id,
-      })),
-      {
-        kind: 'learn-more',
-        id: 'learn-more',
-        label: 'Learn more',
-        description: 'How approval modes guard tool runs',
-        selected: false,
-      },
-    ]
+    return resolvedApprovalModes.value.map((m) => ({
+      kind: 'approval',
+      id: m.id,
+      label: m.label,
+      description: m.description,
+      danger: Boolean(m.danger),
+      selected: selectedApproval.value === m.id,
+    }))
   }
   if (openMenu.value === 'model') {
     return resolvedModels.value.map((m) => ({
@@ -291,7 +284,7 @@ function computePlacement(name) {
     : { top: 0, bottom: window.innerHeight }
   const spaceAbove = rect.top - bounds.top
   const spaceBelow = bounds.bottom - rect.bottom
-  const needed = name === 'plus' ? 310 : name === 'folder' ? 190 : 250
+  const needed = name === 'plus' ? 340 : name === 'folder' ? 220 : 250
   if (spaceAbove >= needed) {
     menuPlacement.value = 'above'
   } else if (spaceBelow >= needed || frameEl) {
@@ -435,9 +428,7 @@ function selectMenuItem(item) {
     return
   }
   if (item.kind === 'learn-more') {
-    emit('learn-more')
-    announce('Approval modes control whether tools ask before running.')
-    closeMenu(true)
+    emitLearnMore()
     return
   }
   if (item.kind === 'model') {
@@ -476,19 +467,14 @@ function selectMenuItem(item) {
       openMenuNamed('folder', true)
       return
     }
-    const labelMap = {
-      files: 'release-notes.md',
-      image: 'ui-mockup.png',
-      screenshot: 'viewport-capture.png',
-      code: 'src/composer.ts:12-48',
-    }
-    const chipLabel = labelMap[item.id] || item.label
-    if (!attachments.value.some((a) => a.id === item.id)) {
-      attachments.value = [...attachments.value, { id: item.id, label: chipLabel }]
-    }
-    announce(`${item.label} added.`)
+    announce(`${item.label} selected.`)
     closeMenu(true)
   }
+}
+
+function emitLearnMore() {
+  emit('learn-more')
+  announce('Approval modes control whether tools ask before running.')
 }
 
 function removeAttachment(id) {
@@ -570,13 +556,13 @@ function startRecording() {
   if (reducedMotion.value) {
     heardWordCount.value = total
     confirmedWordCount.value = total
-    announce('Recording started. Press Stop to insert or Escape to discard.')
+    announce('Recording started. Use recording to insert or Escape to discard.')
     return
   }
 
   heardWordCount.value = Math.min(2, total)
   confirmedWordCount.value = 0
-  announce('Recording started. Press Stop to insert or Escape to discard.')
+  announce('Recording started. Use recording to insert or Escape to discard.')
 
   dictationTimer = setInterval(() => {
     if (heardWordCount.value < total) {
@@ -752,57 +738,20 @@ onUnmounted(() => {
     <div class="ui-cc__shell">
       <!-- Upper white writing / recording surface -->
       <div class="ui-cc__card" @click="handleSurfaceClick">
-        <!-- Recording mode -->
-        <div v-if="isRecording" class="ui-cc__recording" aria-label="Voice dictation active">
-          <div class="ui-cc__rec-head">
-            <span class="ui-cc__rec-title">Recording</span>
-            <span class="ui-cc__rec-hint">Esc to discard</span>
-          </div>
-
-          <div class="ui-cc__rec-bar">
-            <button
-              type="button"
-              class="ui-cc__icon-btn ui-cc__rec-discard"
-              aria-label="Discard recording"
-              title="Discard recording"
-              @click.stop="stopRecording(false)"
-            >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-
-            <div class="ui-cc__wave" aria-hidden="true">
-              <div class="ui-cc__wave-track">
-                <span
-                  v-for="(h, i) in waveBars"
-                  :key="`a-${i}`"
-                  class="ui-cc__wave-bar"
-                  :style="{ height: `${h}px` }"
-                ></span>
-                <span
-                  v-for="(h, i) in waveBars"
-                  :key="`b-${i}`"
-                  class="ui-cc__wave-bar"
-                  :style="{ height: `${h}px` }"
-                ></span>
-              </div>
-            </div>
-
-            <div class="ui-cc__rec-actions">
-              <span class="ui-cc__rec-dot" aria-hidden="true"></span>
-              <button
-                type="button"
-                class="ui-cc__stop-btn"
-                @click.stop="stopRecording(true)"
-              >
-                Stop
-              </button>
-            </div>
-          </div>
-
-          <p class="ui-cc__dictation" aria-live="off">
+          <div class="ui-cc__field" :class="{ 'is-recording': isRecording }">
+          <textarea
+            ref="textareaEl"
+            :value="draftText"
+            class="ui-cc__input"
+            :class="{ 'is-recording': isRecording }"
+            rows="2"
+            :placeholder="resolvedPlaceholder"
+            aria-label="Message prompt"
+            :readonly="isRecording"
+            @input="onInput"
+            @keydown="onTextareaKeydown"
+          ></textarea>
+          <p v-if="isRecording" class="ui-cc__dictation" aria-live="off">
             <span
               v-for="(word, idx) in dictationWords.slice(0, heardWordCount)"
               :key="`w-${idx}`"
@@ -810,50 +759,7 @@ onUnmounted(() => {
               :class="idx < confirmedWordCount ? 'is-confirmed' : 'is-pending'"
             >{{ idx > 0 ? ' ' : '' }}{{ word }}</span>
           </p>
-        </div>
-
-        <!-- Writing mode -->
-        <template v-else>
-          <!-- Optional active attachments or Plan mode chips -->
-          <div
-            v-if="attachments.length || planMode"
-            class="ui-cc__chips"
-            aria-label="Active prompt context"
-          >
-            <span v-if="planMode" class="ui-cc__chip ui-cc__chip--plan">
-              <span>Plan mode</span>
-              <button
-                type="button"
-                class="ui-cc__chip-remove"
-                aria-label="Disable Plan mode"
-                @click.stop="planMode = false; announce('Plan mode disabled.')"
-              >
-                ×
-              </button>
-            </span>
-            <span v-for="att in attachments" :key="att.id" class="ui-cc__chip">
-              <span>{{ att.label }}</span>
-              <button
-                type="button"
-                class="ui-cc__chip-remove"
-                :aria-label="`Remove ${att.label}`"
-                @click.stop="removeAttachment(att.id)"
-              >
-                ×
-              </button>
-            </span>
           </div>
-
-          <textarea
-            ref="textareaEl"
-            :value="draftText"
-            class="ui-cc__input"
-            rows="2"
-            :placeholder="resolvedPlaceholder"
-            aria-label="Message prompt"
-            @input="onInput"
-            @keydown="onTextareaKeydown"
-          ></textarea>
 
           <!-- Main toolbar -->
           <div class="ui-cc__toolbar">
@@ -906,14 +812,17 @@ onUnmounted(() => {
                     :class="{ 'is-animated': approvalSwitched }"
                   >
                     <span class="ui-cc__btn-icon" aria-hidden="true">
-                      <!-- Request approval: shield check -->
+                      <!-- Request approval: raised hand -->
                       <svg v-if="selectedApproval === 'ask'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
-                        <polyline points="9 12 11 14 15 10" />
+                        <path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12" />
+                        <path d="M11 12V5.5a1.5 1.5 0 0 1 3 0V12" />
+                        <path d="M14 12V7a1.5 1.5 0 0 1 3 0v7.5" />
+                        <path d="M8 13.5 6.2 11.4A1.6 1.6 0 0 0 3.6 13l2.6 5.2A6 6 0 0 0 11.6 21H14a5 5 0 0 0 5-5v-3.5" />
                       </svg>
-                      <!-- Approve for me: fast-approve bolt shield -->
+                      <!-- Approve for me: check circle -->
                       <svg v-else-if="selectedApproval === 'auto'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                        <circle cx="12" cy="12" r="9" />
+                        <polyline points="8.5 12.5 10.8 14.8 15.5 9.8" />
                       </svg>
                       <!-- Full access: warning shield -->
                       <svg v-else viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -933,16 +842,19 @@ onUnmounted(() => {
                   ref="openMenuEl"
                   role="listbox"
                   tabindex="-1"
-                  aria-label="Approval mode"
+                  aria-label="How should actions be approved?"
                   :aria-activedescendant="activeOptionId"
                   class="ui-cc__menu ui-cc__menu--approval"
                   :data-place="menuPlacement"
                   @keydown="onMenuKeydown"
                 >
+                  <div class="ui-cc__menu-head">
+                    <span>How should actions be approved?</span>
+                    <button type="button" class="ui-cc__menu-link" @click.stop="emitLearnMore">Learn more</button>
+                  </div>
                   <div ref="menuListEl" class="ui-cc__menu-list" :style="highlightStyle">
                     <span class="ui-cc__menu-hl" aria-hidden="true"></span>
                     <template v-for="(item, idx) in activeMenuItems" :key="item.id">
-                      <div v-if="item.kind === 'learn-more'" class="ui-cc__menu-sep" role="separator"></div>
                       <div
                         :id="optionId('approval', idx)"
                         role="option"
@@ -952,20 +864,36 @@ onUnmounted(() => {
                           'is-active': activeIndex === idx,
                           'is-selected': item.selected,
                           'is-danger': item.danger,
-                          'ui-cc__menu-row--meta': item.kind === 'learn-more',
                         }"
                         :aria-selected="String(Boolean(item.selected))"
                         @mouseenter="activeIndex = idx; syncHighlight(idx)"
                         @click.stop="selectMenuItem(item)"
                       >
-                        <span class="ui-cc__check" aria-hidden="true">
-                          <svg v-if="item.selected" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12" />
+                        <span class="ui-cc__row-icon" aria-hidden="true">
+                          <svg v-if="item.id === 'ask'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12" />
+                            <path d="M11 12V5.5a1.5 1.5 0 0 1 3 0V12" />
+                            <path d="M14 12V7a1.5 1.5 0 0 1 3 0v7.5" />
+                            <path d="M8 13.5 6.2 11.4A1.6 1.6 0 0 0 3.6 13l2.6 5.2A6 6 0 0 0 11.6 21H14a5 5 0 0 0 5-5v-3.5" />
+                          </svg>
+                          <svg v-else-if="item.id === 'auto'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <polyline points="8.5 12.5 10.8 14.8 15.5 9.8" />
+                          </svg>
+                          <svg v-else viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
+                            <line x1="12" y1="9" x2="12" y2="13" />
+                            <circle cx="12" cy="16" r="0.8" fill="currentColor" />
                           </svg>
                         </span>
                         <span class="ui-cc__row-body">
                           <span class="ui-cc__row-label">{{ item.label }}</span>
                           <span v-if="item.description" class="ui-cc__row-desc">{{ item.description }}</span>
+                        </span>
+                        <span class="ui-cc__check" aria-hidden="true">
+                          <svg v-if="item.selected" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
                         </span>
                       </div>
                     </template>
@@ -975,6 +903,48 @@ onUnmounted(() => {
             </div>
 
             <div class="ui-cc__toolbar-right">
+              <div v-if="isRecording" class="ui-cc__recording" aria-label="Voice dictation active">
+                <div class="ui-cc__wave" aria-hidden="true">
+                  <div class="ui-cc__wave-track">
+                    <span
+                      v-for="(h, i) in waveBars"
+                      :key="`a-${i}`"
+                      class="ui-cc__wave-bar"
+                      :style="{ height: `${h}px` }"
+                    ></span>
+                    <span
+                      v-for="(h, i) in waveBars"
+                      :key="`b-${i}`"
+                      class="ui-cc__wave-bar"
+                      :style="{ height: `${h}px` }"
+                    ></span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="ui-cc__icon-btn ui-cc__rec-discard"
+                  aria-label="Discard recording"
+                  title="Discard recording"
+                  @click.stop="stopRecording(false)"
+                >
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="ui-cc__send-btn is-ready ui-cc__use-recording"
+                  aria-label="Use recording"
+                  title="Use recording"
+                  @click.stop="stopRecording(true)"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </button>
+              </div>
+              <template v-else>
               <!-- Model selector -->
               <div class="ui-cc__anchor ui-cc__anchor--model">
                 <button
@@ -1023,14 +993,26 @@ onUnmounted(() => {
                       @mouseenter="activeIndex = idx; syncHighlight(idx)"
                       @click.stop="selectMenuItem(item)"
                     >
-                      <span class="ui-cc__check" aria-hidden="true">
-                        <svg v-if="item.selected" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="20 6 9 17 4 12" />
+                      <span class="ui-cc__row-icon" aria-hidden="true">
+                        <svg v-if="item.logo === 'claude'" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                          <path d="M12 2.4 13.3 8l5.1-2.6-2.6 5.1 5.6 1.3-5.6 1.3 2.6 5.1-5.1-2.6L12 21.6 10.7 16l-5.1 2.6 2.6-5.1L2.6 12l5.6-1.3-2.6-5.1L10.7 8z" />
+                        </svg>
+                        <svg v-else-if="item.logo === 'gpt'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
+                          <circle cx="12" cy="12" r="8" />
+                          <path d="M12 4v16M4 12h16" />
+                        </svg>
+                        <svg v-else viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                          <path d="M12 3v4M12 17v4M4.9 6.5l2.8 2.8M16.3 14.7l2.8 2.8M3 12h4M17 12h4" />
                         </svg>
                       </span>
                       <span class="ui-cc__row-body">
                         <span class="ui-cc__row-label">{{ item.label }}</span>
                         <span v-if="item.description" class="ui-cc__row-desc">{{ item.description }}</span>
+                      </span>
+                      <span class="ui-cc__check" aria-hidden="true">
+                        <svg v-if="item.selected" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
                       </span>
                     </div>
                   </div>
@@ -1042,8 +1024,8 @@ onUnmounted(() => {
                 ref="micBtnEl"
                 type="button"
                 class="ui-cc__icon-btn ui-cc__mic-btn"
-                aria-label="Start voice dictation"
-                title="Voice dictation"
+                aria-label="Voice input"
+                title="Voice input"
                 @click.stop="startRecording"
               >
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1069,6 +1051,7 @@ onUnmounted(() => {
                   <polyline points="6 11 12 5 18 11" />
                 </svg>
               </button>
+              </template>
             </div>
           </div>
 
@@ -1079,7 +1062,7 @@ onUnmounted(() => {
             ref="openMenuEl"
             role="menu"
             tabindex="-1"
-            aria-label="Attachments and context"
+            aria-label="Add to the chat"
             :aria-activedescendant="activeOptionId"
             class="ui-cc__menu ui-cc__menu--plus"
             :data-place="menuPlacement"
@@ -1089,10 +1072,10 @@ onUnmounted(() => {
               <span class="ui-cc__menu-hl" aria-hidden="true"></span>
               <template v-for="(item, idx) in activeMenuItems" :key="`${item.kind}-${item.id}`">
                 <div
-                  v-if="item.kind === 'app' && (idx === 0 || activeMenuItems[idx - 1].kind !== 'app')"
+                  v-if="item.section && (idx === 0 || activeMenuItems[idx - 1].section !== item.section)"
                   class="ui-cc__menu-section"
                 >
-                  Connect apps
+                  {{ item.section }}
                 </div>
                 <div
                   :id="optionId('plus', idx)"
@@ -1105,50 +1088,57 @@ onUnmounted(() => {
                   @click.stop="selectMenuItem(item)"
                 >
                   <span class="ui-cc__row-icon" aria-hidden="true">
-                    <svg v-if="item.icon === 'file'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14 2 14 8 20 8" />
+                    <svg v-if="item.icon === 'paperclip'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12.5 12.6 20.9a5 5 0 0 1-7.1-7.1L13.2 6.1a3.2 3.2 0 0 1 4.5 4.5l-7.4 7.4a1.4 1.4 0 0 1-2-2L15 9.3" />
                     </svg>
-                    <svg v-else-if="item.icon === 'image'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="3" width="18" height="18" rx="2" />
-                      <circle cx="8.5" cy="8.5" r="1.5" />
-                      <polyline points="21 15 16 10 5 21" />
-                    </svg>
-                    <svg v-else-if="item.icon === 'camera'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                      <circle cx="12" cy="13" r="4" />
-                    </svg>
-                    <svg v-else-if="item.icon === 'code'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="16 18 22 12 16 6" />
-                      <polyline points="8 6 2 12 8 18" />
+                    <svg v-else-if="item.icon === 'claude'" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                      <path d="M12 2.4 13.3 8l5.1-2.6-2.6 5.1 5.6 1.3-5.6 1.3 2.6 5.1-5.1-2.6L12 21.6 10.7 16l-5.1 2.6 2.6-5.1L2.6 12l5.6-1.3-2.6-5.1L10.7 8z" />
                     </svg>
                     <svg v-else-if="item.icon === 'folder'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z" />
+                    </svg>
+                    <svg v-else-if="item.icon === 'goal'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="8" />
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 12 19 5" />
                     </svg>
                     <svg v-else-if="item.icon === 'plan'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="8" y1="6" x2="21" y2="6" />
-                      <line x1="8" y1="12" x2="21" y2="12" />
-                      <line x1="8" y1="18" x2="21" y2="18" />
-                      <circle cx="4" cy="6" r="1" fill="currentColor" />
-                      <circle cx="4" cy="12" r="1" fill="currentColor" />
-                      <circle cx="4" cy="18" r="1" fill="currentColor" />
+                      <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.2 11.1c.6.5 1 1.2 1 2V17h4.4v-.9c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" />
                     </svg>
-                    <svg v-else-if="item.logo === 'mail'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <polyline points="3 7 12 13 21 7" />
+                    <svg v-else-if="item.icon === 'skill'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v4M12 17v4M4.9 6.5l2.8 2.8M16.3 14.7l2.8 2.8M3 12h4M17 12h4M4.9 17.5l2.8-2.8M16.3 9.3l2.8-2.8" />
                     </svg>
-                    <svg v-else-if="item.logo === 'chat'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    <svg v-else-if="item.icon === 'draw'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z" />
                     </svg>
-                    <svg v-else-if="item.logo === 'tasks'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="4" y="4" width="16" height="16" rx="2" />
-                      <polyline points="9 12 11 14 15 10" />
+                    <svg v-else-if="item.icon === 'documents'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 3h7l5 5v13H7z" />
+                      <path d="M14 3v5h5" />
+                    </svg>
+                    <svg v-else-if="item.icon === 'pdf'" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 3h7l5 5v13H7z" />
+                      <path d="M14 3v5h5" />
+                      <path d="M9 14h6M9 17h4" />
+                    </svg>
+                    <svg v-else-if="item.logo === 'gmail'" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                      <path fill="#EA4335" d="M3 6.5 12 13l9-6.5V18a1 1 0 0 1-1 1h-3V11.2L12 15 7 11.2V19H4a1 1 0 0 1-1-1z" />
+                      <path fill="#34A853" d="M3 6.5 7 9.4V19H4a1 1 0 0 1-1-1z" />
+                      <path fill="#4285F4" d="M21 6.5 17 9.4V19h3a1 1 0 0 0 1-1z" />
+                      <path fill="#FBBC05" d="M3 6.5 12 13l9-6.5L12 4z" />
+                    </svg>
+                    <svg v-else-if="item.logo === 'slack'" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                      <path fill="#36C5F0" d="M9 4a2 2 0 1 1 0 4H7a2 2 0 1 1 0-4z" />
+                      <path fill="#2EB67D" d="M20 9a2 2 0 1 1-4 0V7a2 2 0 1 1 4 0z" />
+                      <path fill="#ECB22E" d="M15 20a2 2 0 1 1 0-4h2a2 2 0 1 1 0 4z" />
+                      <path fill="#E01E5A" d="M4 15a2 2 0 1 1 4 0v2a2 2 0 1 1-4 0z" />
+                    </svg>
+                    <svg v-else-if="item.logo === 'clickup'" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                      <path fill="#7B68EE" d="M4 15.5 12 8l8 7.5-2.2 2.2L12 12.3 6.2 17.7z" />
+                      <path fill="#FF02F0" d="M6.4 18.8 12 13.6l5.6 5.2-2.1 2L12 17.6l-3.5 3.2z" />
                     </svg>
                     <svg v-else viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                       <polyline points="14 2 14 8 20 8" />
-                      <line x1="8" y1="13" x2="16" y2="13" />
-                      <line x1="8" y1="17" x2="13" y2="17" />
                     </svg>
                   </span>
                   <span class="ui-cc__row-body">
@@ -1166,7 +1156,6 @@ onUnmounted(() => {
               </template>
             </div>
           </div>
-        </template>
       </div>
 
       <!-- Optional recessed footer tray -->
@@ -1207,6 +1196,7 @@ onUnmounted(() => {
               :data-place="menuPlacement"
               @keydown="onMenuKeydown"
             >
+              <div class="ui-cc__menu-head"><span>Work in a folder</span></div>
               <div ref="menuListEl" class="ui-cc__menu-list" :style="highlightStyle">
                 <span class="ui-cc__menu-hl" aria-hidden="true"></span>
                 <div
@@ -1258,16 +1248,20 @@ onUnmounted(() => {
                   :class="{ 'is-connected': connectedAppIds.includes(app.id) }"
                   :title="`${app.name}${connectedAppIds.includes(app.id) ? ' (connected)' : ''}`"
                 >
-                  <svg v-if="app.logo === 'mail'" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <polyline points="3 7 12 13 21 7" />
+                  <svg v-if="app.logo === 'gmail'" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                    <path fill="#EA4335" d="M3 6.5 12 13l9-6.5V18a1 1 0 0 1-1 1h-3V11.2L12 15 7 11.2V19H4a1 1 0 0 1-1-1z" />
+                    <path fill="#4285F4" d="M21 6.5 17 9.4V19h3a1 1 0 0 0 1-1z" />
+                    <path fill="#FBBC05" d="M3 6.5 12 13l9-6.5L12 4z" />
                   </svg>
-                  <svg v-else-if="app.logo === 'chat'" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  <svg v-else-if="app.logo === 'slack'" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                    <path fill="#36C5F0" d="M9 4a2 2 0 1 1 0 4H7a2 2 0 1 1 0-4z" />
+                    <path fill="#2EB67D" d="M20 9a2 2 0 1 1-4 0V7a2 2 0 1 1 4 0z" />
+                    <path fill="#ECB22E" d="M15 20a2 2 0 1 1 0-4h2a2 2 0 1 1 0 4z" />
+                    <path fill="#E01E5A" d="M4 15a2 2 0 1 1 4 0v2a2 2 0 1 1-4 0z" />
                   </svg>
-                  <svg v-else-if="app.logo === 'tasks'" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="4" width="16" height="16" rx="2" />
-                    <polyline points="9 12 11 14 15 10" />
+                  <svg v-else-if="app.logo === 'clickup'" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                    <path fill="#7B68EE" d="M4 15.5 12 8l8 7.5-2.2 2.2L12 12.3 6.2 17.7z" />
+                    <path fill="#FF02F0" d="M6.4 18.8 12 13.6l5.6 5.2-2.1 2L12 17.6l-3.5 3.2z" />
                   </svg>
                   <svg v-else viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -1284,12 +1278,13 @@ onUnmounted(() => {
               ref="openMenuEl"
               role="menu"
               tabindex="-1"
-              aria-label="Connect apps"
+              aria-label="Apps"
               :aria-activedescendant="activeOptionId"
               class="ui-cc__menu ui-cc__menu--apps"
               :data-place="menuPlacement"
               @keydown="onMenuKeydown"
             >
+              <div class="ui-cc__menu-head"><span>Apps</span></div>
               <div ref="menuListEl" class="ui-cc__menu-list" :style="highlightStyle">
                 <span class="ui-cc__menu-hl" aria-hidden="true"></span>
                 <div
@@ -1305,16 +1300,20 @@ onUnmounted(() => {
                   @click.stop="selectMenuItem(item)"
                 >
                   <span class="ui-cc__row-icon" aria-hidden="true">
-                    <svg v-if="item.logo === 'mail'" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <polyline points="3 7 12 13 21 7" />
+                    <svg v-if="item.logo === 'gmail'" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path fill="#EA4335" d="M3 6.5 12 13l9-6.5V18a1 1 0 0 1-1 1h-3V11.2L12 15 7 11.2V19H4a1 1 0 0 1-1-1z" />
+                      <path fill="#4285F4" d="M21 6.5 17 9.4V19h3a1 1 0 0 0 1-1z" />
+                      <path fill="#FBBC05" d="M3 6.5 12 13l9-6.5L12 4z" />
                     </svg>
-                    <svg v-else-if="item.logo === 'chat'" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    <svg v-else-if="item.logo === 'slack'" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path fill="#36C5F0" d="M9 4a2 2 0 1 1 0 4H7a2 2 0 1 1 0-4z" />
+                      <path fill="#2EB67D" d="M20 9a2 2 0 1 1-4 0V7a2 2 0 1 1 4 0z" />
+                      <path fill="#ECB22E" d="M15 20a2 2 0 1 1 0-4h2a2 2 0 1 1 0 4z" />
+                      <path fill="#E01E5A" d="M4 15a2 2 0 1 1 4 0v2a2 2 0 1 1-4 0z" />
                     </svg>
-                    <svg v-else-if="item.logo === 'tasks'" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="4" y="4" width="16" height="16" rx="2" />
-                      <polyline points="9 12 11 14 15 10" />
+                    <svg v-else-if="item.logo === 'clickup'" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path fill="#7B68EE" d="M4 15.5 12 8l8 7.5-2.2 2.2L12 12.3 6.2 17.7z" />
+                      <path fill="#FF02F0" d="M6.4 18.8 12 13.6l5.6 5.2-2.1 2L12 17.6l-3.5 3.2z" />
                     </svg>
                     <svg v-else viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />

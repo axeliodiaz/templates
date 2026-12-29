@@ -25,6 +25,7 @@ const MARGIN_COMPONENTS = [
   'approval-gates',
   'autonomy-dial',
   'calendar',
+  'chat-composer',
   'conflict-radar',
   'correos',
   'decision-tree',

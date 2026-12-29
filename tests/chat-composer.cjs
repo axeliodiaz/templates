@@ -221,7 +221,7 @@ async function main() {
   const approvalBtn = () => find((n) => n.props['data-cc-trigger'] === 'approval')[0]
   approvalBtn().props.onKeydown({ key: 'ArrowDown', ...noopEvt })
   await Vue.nextTick()
-  const approvalMenu = () => find((n) => n.props.role === 'listbox' && n.props['aria-label'] === 'Approval mode')[0]
+  const approvalMenu = () => find((n) => n.props.role === 'listbox' && n.props['aria-label'] === 'How should actions be approved?')[0]
   assert.ok(approvalMenu(), 'approval listbox opens on ArrowDown')
   assert.equal(approvalBtn().props['aria-expanded'], 'true')
   assert.ok(approvalMenu().props['aria-activedescendant'], 'aria-activedescendant set on open listbox')
@@ -235,14 +235,16 @@ async function main() {
   assert.deepEqual(events.approval, ['full'])
   assert.match(String(approvalBtn().props.class || ''), /is-danger/, 'Full access adds danger class')
 
-  // Open again -> End lands on Learn more -> Enter emits learn-more
+  // Learn more lives in the approval menu header and emits learn-more
   approvalBtn().props.onClick(noopEvt)
   await Vue.nextTick()
-  approvalMenu().props.onKeydown({ key: 'End', ...noopEvt })
-  await Vue.nextTick()
-  approvalMenu().props.onKeydown({ key: 'Enter', ...noopEvt })
+  const learnMore = find((n) => n.type === 'button' && textOf(n) === 'Learn more')[0]
+  assert.ok(learnMore, 'Learn more header button present')
+  learnMore.props.onClick(noopEvt)
   await Vue.nextTick()
   assert.equal(events.learnMore, 1, 'Learn more emits learn-more event')
+  approvalMenu().props.onKeydown({ key: 'Escape', ...noopEvt })
+  await Vue.nextTick()
 
   // Open again -> Escape closes menu
   approvalBtn().props.onClick(noopEvt)
@@ -251,7 +253,7 @@ async function main() {
   await Vue.nextTick()
   assert.equal(approvalMenu(), undefined, 'Escape closes approval menu')
 
-  // 4. Model listbox picks Claude 5 Sonnet
+  // 4. Model listbox picks Claude Fable 5.1
   const modelBtn = () => find((n) => n.props['data-cc-trigger'] === 'model')[0]
   modelBtn().props.onClick(noopEvt)
   await Vue.nextTick()
@@ -261,8 +263,8 @@ async function main() {
   await Vue.nextTick()
   modelMenu.props.onKeydown({ key: 'Enter', ...noopEvt })
   await Vue.nextTick()
-  assert.equal(events.model[0].id, 'claude-5-sonnet')
-  assert.match(textOf(modelBtn()), /Claude 5 Sonnet/)
+  assert.equal(events.model[0].id, 'claude-fable-5-1')
+  assert.match(textOf(modelBtn()), /Claude Fable 5.1/)
 
   // 5. Folder listbox selects and toggles back to null
   const folderBtn = () => find((n) => n.props['data-cc-trigger'] === 'folder')[0]
@@ -287,13 +289,13 @@ async function main() {
   const appsBtn = () => find((n) => n.props['data-cc-trigger'] === 'apps')[0]
   appsBtn().props.onClick(noopEvt)
   await Vue.nextTick()
-  const appsMenu = () => find((n) => n.props.role === 'menu' && n.props['aria-label'] === 'Connect apps')[0]
+  const appsMenu = () => find((n) => n.props.role === 'menu' && n.props['aria-label'] === 'Apps')[0]
   assert.ok(appsMenu(), 'Connect apps menu opens')
   const appCheckboxes = find((n) => n.props.role === 'menuitemcheckbox')
   assert.equal(appCheckboxes.length, definition.apps.length, 'menuitemcheckbox for each app')
-  appCheckboxes[1].props.onClick(noopEvt) // connect Team Chat
+  appCheckboxes[1].props.onClick(noopEvt) // connect Slack
   await Vue.nextTick()
-  assert.deepEqual(events.apps[0], ['mail', 'chat'])
+  assert.deepEqual(events.apps[0], ['gmail', 'slack'])
   appsMenu().props.onKeydown({ key: 'Escape', ...noopEvt })
   await Vue.nextTick()
 
@@ -304,8 +306,11 @@ async function main() {
   const plusBtn = () => find((n) => n.props['data-cc-trigger'] === 'plus')[0]
   plusBtn().props.onClick(noopEvt)
   await Vue.nextTick()
-  const plusMenu = find((n) => n.props.role === 'menu' && n.props['aria-label'] === 'Attachments and context')[0]
+  const plusMenu = find((n) => n.props.role === 'menu' && n.props['aria-label'] === 'Add to the chat')[0]
   assert.ok(plusMenu, '+ menu opens')
+  assert.match(textOf(plusMenu), /Files and folders/, 'plus menu lists Files and folders')
+  assert.match(textOf(plusMenu), /Attach Claude/, 'plus menu lists Attach Claude')
+  assert.match(textOf(plusMenu), /PDF/, 'plus menu lists PDF')
   assert.match(textOf(plusMenu), /Connect apps/, 'apps move into + menu when tray=false')
   const planCheckbox = find((n) => n.props.role === 'menuitemcheckbox' && /Plan mode/.test(textOf(n)))[0]
   assert.ok(planCheckbox, 'Plan mode menuitemcheckbox present')
@@ -315,15 +320,15 @@ async function main() {
   plusMenu.props.onKeydown({ key: 'Escape', ...noopEvt })
   await Vue.nextTick()
 
-  // 8. Voice dictation: start -> Stop inserts transcript into textarea
-  const micBtn = find((n) => n.type === 'button' && n.props['aria-label'] === 'Start voice dictation')[0]
+  // 8. Voice dictation: start -> Use recording inserts transcript into textarea
+  const micBtn = find((n) => n.type === 'button' && n.props['aria-label'] === 'Voice input')[0]
   assert.ok(micBtn, 'microphone button present')
   micBtn.props.onClick(noopEvt)
   await Vue.nextTick()
   assert.equal(find((n) => String(n.props.class || '').includes('ui-cc__recording')).length, 1, 'recording UI active')
-  const stopBtn = find((n) => n.type === 'button' && String(n.props.class || '').includes('ui-cc__stop-btn'))[0]
-  assert.ok(stopBtn, 'Stop button visible while recording')
-  stopBtn.props.onClick(noopEvt)
+  const useBtn = find((n) => n.type === 'button' && n.props['aria-label'] === 'Use recording')[0]
+  assert.ok(useBtn, 'Use recording button visible while recording')
+  useBtn.props.onClick(noopEvt)
   await Vue.nextTick()
   assert.equal(find((n) => String(n.props.class || '').includes('ui-cc__recording')).length, 0, 'recording stopped')
   assert.match(textarea().props.value, /Draft/, 'dictation transcript inserted into prompt')

@@ -27,7 +27,7 @@ function selectPreset(id) {
   if (id === 'no-tray') {
     lastEvent.value = 'Tray hidden · app connections moved into the + menu'
   } else if (id === 'recording') {
-    lastEvent.value = 'Recording dictation · press Stop to insert or Esc to discard'
+    lastEvent.value = 'Recording dictation · confirm to insert or Esc to discard'
   } else if (id === 'full-access') {
     lastEvent.value = 'Full access active · red alert state on approval selector'
   } else {

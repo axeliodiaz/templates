@@ -336,11 +336,11 @@ export const CHAT_COMPOSER_SCHEMA = [
   { field: 'approval', role: 'Initial approval mode: `ask` (Request approval), `auto` (Approve for me), or `full` (Full access).' },
   { field: 'approvalModes', role: 'Ordered approval entries with id, label, description, and optional danger flag.' },
   { field: 'models', role: 'Selectable models with unique id, name, logo key, and optional description; first entry is default.' },
-  { field: 'attachItems', role: 'Plus-menu actions (files, image, screenshot, code, folder, plan checkbox) with id, label, description, and icon.' },
+  { field: 'attachItems', role: 'Plus-menu actions (files, claude, folder, goal, plan checkbox, skill, draw, documents, pdf) with id, label, optional description, icon, and section.' },
   { field: 'dictation', role: 'Synthetic transcript streamed word by word from gray to dark while recording.' },
   { field: 'folders', role: 'Workspace directories offered in the bottom-left "Work in a folder" picker; an empty list omits it.' },
   { field: 'apps', role: 'Connected-tool entries (id, name, logo, description); the first three render their marks in the tray row.' },
-  { field: 'connectedApps', role: 'Array of initially connected app ids toggled via checkbox menu items.' },
+  { field: 'connectedApps', role: 'Array of initially connected app ids (default gmail) toggled via checkbox menu items.' },
   { field: 'tray', role: 'Whether the recessed bottom tray (folder + apps) is visible; when false, app toggles move into the plus menu.' },
 ]
 export const KPI_BOARD_SCHEMA = [

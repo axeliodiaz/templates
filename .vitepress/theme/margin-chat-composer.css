@@ -293,6 +293,24 @@ html[data-tpl='margin'] .ui-cc .ui-cc__chip-remove {
   cursor: pointer;
 }
 
+html[data-tpl='margin'] .ui-cc .ui-cc__field {
+  position: relative;
+}
+
+html[data-tpl='margin'] .ui-cc .ui-cc__input.is-recording {
+  color: transparent;
+  caret-color: transparent;
+}
+
+html[data-tpl='margin'] .ui-cc .ui-cc__dictation {
+  position: absolute;
+  inset: 0 0 8px;
+  margin: 0;
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 /* Prompt textarea */
 html[data-tpl='margin'] .ui-cc .ui-cc__input {
   display: block;
@@ -463,9 +481,36 @@ html[data-tpl='margin'] .ui-cc .ui-cc__send-btn.is-ready:hover {
 
 html[data-tpl='margin'] .ui-cc .ui-cc__recording {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
   cursor: default;
+}
+
+html[data-tpl='margin'] .ui-cc .ui-cc__menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 4px;
+  color: var(--ui-cc-muted);
+  font-size: 12px;
+}
+
+html[data-tpl='margin'] .ui-cc .ui-cc__menu-link {
+  border: 0;
+  background: transparent;
+  color: var(--ui-cc-ink);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+html[data-tpl='margin'] .ui-cc .ui-cc__menu--plus {
+  max-height: 280px;
+  overflow: auto;
 }
 
 html[data-tpl='margin'] .ui-cc .ui-cc__rec-head {
@@ -499,8 +544,9 @@ html[data-tpl='margin'] .ui-cc .ui-cc__rec-discard {
 
 html[data-tpl='margin'] .ui-cc .ui-cc__wave {
   position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 0 0 72px;
+  width: 72px;
+  min-width: 72px;
   height: 32px;
   overflow: hidden;
   display: flex;
@@ -558,11 +604,7 @@ html[data-tpl='margin'] .ui-cc .ui-cc__stop-btn:hover {
   background: var(--ui-cc-soft);
 }
 
-html[data-tpl='margin'] .ui-cc .ui-cc__dictation {
-  margin: 0;
-  min-height: 22px;
-  font-size: 13.5px;
-  line-height: 1.5;
+html[data-tpl='margin'] .ui-cc .ui-cc__field .ui-cc__dictation {
   color: var(--ui-cc-strong);
 }
 
@@ -919,6 +961,8 @@ html[data-tpl='margin'] .ui-cc.ui-cc--narrow .ui-cc__approval-btn {
   html[data-tpl='margin'] .ui-cc .ui-cc__pill-btn,
   html[data-tpl='margin'] .ui-cc .ui-cc__send-btn,
   html[data-tpl='margin'] .ui-cc .ui-cc__stop-btn,
+  html[data-tpl='margin'] .ui-cc .ui-cc__rec-discard,
+  html[data-tpl='margin'] .ui-cc .ui-cc__use-recording,
   html[data-tpl='margin'] .ui-cc .ui-cc__tray-btn,
   html[data-tpl='margin'] .ui-cc .ui-cc__menu-row {
     min-height: 44px;

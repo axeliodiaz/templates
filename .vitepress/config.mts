@@ -677,6 +677,7 @@ export default defineConfig({
             { text: 'Approval gates', link: '/felix/approval-gates' },
             { text: 'Autonomy dial', link: '/felix/autonomy-dial' },
             { text: 'Calendar', link: '/felix/calendar' },
+            { text: 'Chat composer', link: '/felix/chat-composer' },
             { text: 'Conflict radar', link: '/felix/conflict-radar' },
             { text: 'Dashboard blocks', link: '/felix/blocks' },
             { text: 'Decision tree', link: '/felix/decision-tree' },

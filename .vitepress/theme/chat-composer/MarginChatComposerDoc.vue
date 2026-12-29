@@ -23,7 +23,7 @@ const usageSnippet = `<MarginChatComposer
   approval="ask"
   :folders="['design-system-v6', 'margin-examples/components']"
   :apps="apps"
-  :connected-apps="['mail']"
+  :connected-apps="['gmail']"
   :tray="true"
   @send="(message, details) => submitPrompt(message, details)"
   @model-change="(model) => setModel(model)"
@@ -41,14 +41,14 @@ const apiRows = [
   ['approval', "'ask' | 'auto' | 'full'", "'ask'", 'Starting approval mode: Request approval (ask), Approve for me (auto), or Full access (full, styled in red alert tone).'],
   ['folders', 'string[]', 'definition.folders', 'Workspace directories in the bottom-left "Work in a folder" listbox; an empty list omits the folder picker.'],
   ['folder', 'string | null', 'null', 'Initially selected folder; the tray button displays its name instead of "Work in a folder".'],
-  ['apps', 'ChatApp[]', 'definition.apps', 'Entries in the "Connect apps" menu (id, name, logo, description); the first three render their marks in the tray row.'],
-  ['connectedApps', 'string[]', "['mail']", 'Ids of apps initially connected; toggled with checkbox menu items.'],
+  ['apps', 'ChatApp[]', 'definition.apps', 'Entries in the "Connect apps" menu (Gmail, Slack, ClickUp); the first three render their marks in the tray row.'],
+  ['connectedApps', 'string[]', "['gmail']", 'Ids of apps initially connected; toggled with checkbox menu items.'],
   ['tray', 'boolean', 'true', 'Shows the recessed bottom gray layer with folder and app pickers. Turn off once a chat starts to hide the folder row and move app toggles into the + menu.'],
   ['foot (slot)', 'slot', '—', 'Custom footer content rendered inside the bottom recessed tray in place of the default folder and apps pickers.'],
   ['className', 'string', "''", 'Additional classes appended to the .ui-cc root element.'],
   ['send (event)', '(message: string, details)', '—', 'Emitted on Send button press or Enter with the trimmed message and { model, modelName, approval, folder, connectedApps, planMode, attachments }.'],
   ['model-change (event)', '(model: ChatModel)', '—', 'Emitted when a model is picked in the model listbox.'],
-  ['attach (event)', '(item: string)', '—', 'Emitted with the picked + menu item id (files, image, screenshot, code, folder, or plan).'],
+  ['attach (event)', '(item: string)', '—', 'Emitted with the picked + menu item id (files, claude, folder, goal, plan, skill, draw, documents, or pdf).'],
   ['approval-change (event)', "(mode: 'ask' | 'auto' | 'full')", '—', 'Emitted when an approval mode is picked.'],
   ['learn-more (event)', '()', '—', 'Emitted when "Learn more" is activated inside the approval listbox.'],
   ['folder-change (event)', '(folder: string | null)', '—', 'Emitted when a folder is picked, or null when the active folder is picked again to clear it.'],
@@ -86,9 +86,9 @@ const apiRows = [
 
     <h2 id="anatomy">Anatomy</h2>
     <ol>
-      <li><strong>Writing surface &amp; context chips</strong> — auto-expanding textarea (clicking anywhere on the card focuses the field) with removable attachment and Plan mode chips when active.</li>
-      <li><strong>Main toolbar</strong> — left side holds the <code>+</code> attachment menu and approval mode selector (turning red in <code>Full access</code>); right side holds the model picker, voice dictation microphone, and circular Send button.</li>
-      <li><strong>Recording bar &amp; live dictation</strong> — replaces the writing surface during voice input with a <code>Recording</code> header, discard button, scrolling dotted audio trace, active green dot, <code>Stop</code> button, and word-by-word gray-to-dark transcript.</li>
+      <li><strong>Writing surface</strong> — auto-expanding textarea; clicking anywhere on the card focuses the field. While recording, the heard transcript appears in the same field in gray and darkens as words confirm.</li>
+      <li><strong>Main toolbar</strong> — left side holds the <code>+</code> menu (Add, folder, goal, plan, skill, draw, plugins) and approval mode selector (turning red in <code>Full access</code>); right side holds the model picker, voice input, and circular Send button.</li>
+      <li><strong>Recording controls</strong> — during voice input the model, microphone, and Send controls swap for a scrolling audio trace, Discard, and Use recording, while the rest of the toolbar stays in place.</li>
       <li><strong>Recessed footer tray (optional)</strong> — sits on a muted layer beneath the white card with the left-aligned folder picker (<code>Work in a folder</code>) and right-aligned <code>Connect apps</code> trigger with the first three app marks.</li>
       <li><strong>Floating menus &amp; live region</strong> — accessible menus and listboxes positioned within the visible frame with a gliding row highlight, paired with a polite <code>aria-live="polite"</code> announcement region.</li>
     </ol>
@@ -143,7 +143,7 @@ const apiRows = [
     </ul>
 
     <h2 id="motion">Motion</h2>
-    <p>Switching approval modes blurs and fades the new icon and label into the button, shifting cleanly to a red alert treatment when <code>Full access</code> is selected. Menus unfold from the edge next to their trigger button and open toward whichever side has more room inside the visible frame. A soft highlight pill glides smoothly between rows as pointer or keyboard focus moves. During recording, a dotted audio trace scrolls continuously beside the controls while newly heard words appear in muted gray and darken once confirmed. Under <code>prefers-reduced-motion: reduce</code>, every transition, blur, glide, and waveform scroll collapses to instant state changes.</p>
+    <p>Switching approval modes blurs and fades the new icon and label into the button, shifting cleanly to a red alert treatment when <code>Full access</code> is selected. Menus unfold from the edge next to their trigger button and open toward whichever side has more room inside the visible frame; the plus menu spans the composer and scrolls when its entries exceed the frame. A soft highlight pill glides smoothly between rows as pointer or keyboard focus moves. During recording, a dotted audio trace scrolls beside Discard and Use recording while newly heard words appear in muted gray and darken once confirmed. Under <code>prefers-reduced-motion: reduce</code>, every transition, blur, glide, and waveform scroll collapses to instant state changes.</p>
 
     <h2 id="responsive-behavior">Responsive behavior</h2>
     <ul>
