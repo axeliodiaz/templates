@@ -1,0 +1,567 @@
+/* Felix skin — cited-answer (from Margin; Felix tokens only) */
+/* Margin · Cited Answer (.ui-ca / .mg-ca-demo) — scoped to Margin + Bootstrap 6 */
+
+html.felix .mg-ca-demo {
+  --ca-surface: var(--surface, #ffffff);
+  --ca-bg: var(--bg, #fefcf9);
+  --ca-ink: var(--ink, #082422);
+  --ca-muted: #525965;
+  --ca-line: var(--line, #cfcabf);
+  --ca-soft: var(--soft, #efebe7);
+  --ca-accent: #0f8c8b;
+  --ca-accent-soft: #d4fffe;
+  --ca-strong: #082422;
+  --ca-mark: #065958;
+  --ca-cite: #065958;
+  --bs-bg-body: var(--ca-bg);
+  --bs-bg-1: var(--ca-surface);
+  --bs-bg-2: var(--ca-surface);
+  --bs-fg-body: var(--ca-ink);
+  color-scheme: light;
+  width: 100%;
+  background: transparent;
+  color: var(--ca-ink);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+html.felix .mg-ca-demo.lab-dark,
+html.felix .lab-dark .mg-ca-demo {
+  --ca-surface: #152b2a;
+  --ca-bg: #082422;
+  --ca-ink: #fefcf9;
+  --ca-muted: #97cbc9;
+  --ca-line: #35605f;
+  --ca-soft: #1a4b47;
+  --ca-accent: #2bf2f1;
+  --ca-accent-soft: #152b2a;
+  --ca-strong: #fefcf9;
+  --ca-mark: #fefcf9;
+  --ca-cite: #d4fffe;
+  --bs-bg-body: var(--ca-bg);
+  --bs-bg-1: var(--ca-surface);
+  --bs-bg-2: var(--ca-surface);
+  --bs-fg-body: var(--ca-ink);
+  color-scheme: dark;
+  background: transparent;
+  color: var(--ca-ink);
+}
+
+html.felix .mg-ca-demo *,
+html.felix .mg-ca-demo *::before,
+html.felix .mg-ca-demo *::after {
+  box-sizing: border-box;
+}
+
+html.felix .mg-ca-demo :focus-visible,
+html.felix .ui-ca :focus-visible {
+  outline: 2px solid #0f8c8b;
+  outline-offset: 2px;
+}
+
+html.felix .mg-ca-demo__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0 auto 16px;
+  max-width: 460px;
+}
+
+html.felix .mg-ca-demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+html.felix .mg-ca-demo__btn {
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--ca-line);
+  background: var(--ca-surface);
+  color: var(--ca-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+html.felix .mg-ca-demo__btn[aria-pressed='true'] {
+  background: var(--ca-accent-soft);
+  border-color: var(--ca-accent);
+  color: var(--ca-strong);
+}
+
+html.felix .mg-ca-demo__status {
+  color: var(--ca-muted);
+  font-size: 13px;
+}
+
+html.felix .ui-ca {
+  --ca-surface: var(--surface, #ffffff);
+  --ca-bg: var(--bg, #fefcf9);
+  --ca-ink: var(--ink, #082422);
+  --ca-muted: #525965;
+  --ca-line: var(--line, #cfcabf);
+  --ca-soft: var(--soft, #efebe7);
+  --ca-accent: #0f8c8b;
+  --ca-accent-soft: #d4fffe;
+  --ca-strong: #082422;
+  --ca-mark: #065958;
+  --ca-cite: #065958;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  margin: 0 auto;
+  background: var(--ca-surface);
+  color: var(--ca-ink);
+  border-radius: 12px;
+  box-shadow: 0 0 0 0.5px rgba(27, 31, 40, 0.08), 0 1px 2px rgba(27, 31, 40, 0.06);
+  overflow: hidden;
+}
+
+html.felix .lab-dark .ui-ca,
+html.felix .ui-ca.lab-dark {
+  --ca-surface: #152b2a;
+  --ca-bg: #082422;
+  --ca-ink: #fefcf9;
+  --ca-muted: #97cbc9;
+  --ca-line: #35605f;
+  --ca-soft: #1a4b47;
+  --ca-accent: #2bf2f1;
+  --ca-accent-soft: #152b2a;
+  --ca-strong: #fefcf9;
+  --ca-mark: #fefcf9;
+  --ca-cite: #d4fffe;
+}
+
+html.felix .ui-ca__body {
+  padding: 16px 16px 12px;
+}
+
+html.felix .ui-ca--compact .ui-ca__body {
+  padding: 12px 12px 10px;
+}
+
+html.felix .ui-ca__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+html.felix .ui-ca__stack {
+  display: inline-flex;
+  align-items: center;
+}
+
+html.felix .ui-ca__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--ca-soft);
+  color: var(--ca-cite);
+}
+
+html.felix .ui-ca__stack .ui-ca__glyph + .ui-ca__glyph {
+  margin-left: -4px;
+  box-shadow: 0 0 0 1.5px var(--ca-surface);
+}
+
+html.felix .ui-ca__glyph[data-tone='green'] {
+  background: #e2f5eb;
+  color: #136c3e;
+}
+
+html.felix .lab-dark .ui-ca__glyph[data-tone='green'],
+html.felix .ui-ca.lab-dark .ui-ca__glyph[data-tone='green'] {
+  background: #1d352a;
+  color: #7de0a8;
+}
+
+html.felix .ui-ca__meta {
+  color: var(--ca-muted);
+  font-size: 12px;
+}
+
+html.felix .ui-ca__p {
+  margin: 0 0 12px;
+  color: var(--ca-strong);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+html.felix .ui-ca__p:last-child {
+  margin-bottom: 0;
+}
+
+html.felix .ui-ca__seg {
+  border-radius: 4px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+html.felix .ui-ca__seg.is-lit {
+  background: var(--ca-accent-soft);
+  color: var(--ca-strong);
+}
+
+html.felix .ui-ca__seg.is-dim {
+  color: var(--ca-muted);
+}
+
+html.felix .ui-ca__keep {
+  white-space: nowrap;
+}
+
+html.felix .ui-ca__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  margin: 0 1px 0 2px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ca-soft);
+  color: var(--ca-cite);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: super;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+html.felix .ui-ca__marker.is-lit,
+html.felix .ui-ca__marker[aria-expanded='true'] {
+  background: var(--ca-accent-soft);
+  color: var(--ca-mark);
+}
+
+html.felix .ui-ca__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+html.felix .ui-ca__chip,
+html.felix .ui-ca__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 4px 8px 4px 6px;
+  border: 1px solid var(--ca-line);
+  border-radius: 8px;
+  background: var(--ca-surface);
+  color: var(--ca-ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+html.felix .ui-ca__chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 11.5rem;
+}
+
+html.felix .ui-ca__chip-num {
+  color: var(--ca-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+html.felix .ui-ca__chip.is-lit,
+html.felix .ui-ca__chip[aria-expanded='true'] {
+  background: var(--ca-accent-soft);
+  border-color: var(--ca-accent);
+  color: var(--ca-strong);
+}
+
+html.felix .ui-ca__chip.is-dim {
+  color: var(--ca-muted);
+}
+
+html.felix .ui-ca__more {
+  font-weight: 650;
+  color: var(--ca-cite);
+}
+
+html.felix .ui-ca__ruler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px;
+}
+
+html.felix .ui-ca__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms ease;
+}
+
+html.felix .ui-ca--open .ui-ca__fold {
+  grid-template-rows: 1fr;
+}
+
+html.felix .ui-ca__clip {
+  overflow: hidden;
+}
+
+html.felix .ui-ca__preview {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--ca-line);
+  border-radius: 10px;
+  background: var(--ca-bg);
+  animation: ui-ca-fade 180ms ease;
+}
+
+html.felix .ui-ca__pv-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html.felix .ui-ca__pv-meta {
+  min-width: 0;
+  flex: 1;
+  color: var(--ca-muted);
+  font-size: 12px;
+}
+
+html.felix .ui-ca__pv-domain {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.felix .ui-ca__pv-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ca-soft);
+  color: var(--ca-cite);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html.felix .ui-ca--compact .ui-ca__pv-num {
+  display: none;
+}
+
+html.felix .ui-ca__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ca-muted);
+  cursor: pointer;
+}
+
+html.felix .ui-ca__pv-title {
+  margin: 8px 0;
+  color: var(--ca-strong);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+html.felix .ui-ca__quote {
+  margin: 0 0 12px;
+  padding: 0 0 0 10px;
+  border-left: 2px solid var(--ca-line);
+  color: var(--ca-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+html.felix .ui-ca__quote mark {
+  background: var(--ca-accent-soft);
+  color: var(--ca-mark);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+html.felix .ui-ca__pv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html.felix .ui-ca__copy {
+  position: relative;
+}
+
+html.felix .ui-ca__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--ca-line);
+  border-radius: 8px;
+  background: var(--ca-surface);
+  color: var(--ca-ink);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html.felix .ui-ca__btn--main {
+  background: var(--ca-accent-soft);
+  border-color: transparent;
+  color: var(--ca-mark);
+}
+
+html.felix .ui-ca__icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html.felix .ui-ca__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px 8px 16px;
+  border-top: 1px solid var(--ca-line);
+  background: var(--ca-bg);
+}
+
+html.felix .ui-ca__caption {
+  flex: 1;
+  min-width: 0;
+  color: var(--ca-muted);
+  font-size: 12px;
+}
+
+html.felix .ui-ca__caption b {
+  color: var(--ca-strong);
+  font-weight: 650;
+}
+
+html.felix .ui-ca__swap {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: ui-ca-fade 180ms ease;
+}
+
+html.felix .ui-ca__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ca-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html.felix .ui-ca__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@keyframes ui-ca-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  html.felix .mg-ca-demo__btn,
+  html.felix .ui-ca__chip,
+  html.felix .ui-ca__more,
+  html.felix .ui-ca__btn,
+  html.felix .ui-ca__action,
+  html.felix .ui-ca__close {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  html.felix .ui-ca__marker {
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    vertical-align: middle;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  html.felix .ui-ca__copy .ui-ca__btn-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  html.felix .ui-ca__chip-name {
+    max-width: 7.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.felix .mg-ca-demo *,
+  html.felix .mg-ca-demo *::before,
+  html.felix .mg-ca-demo *::after,
+  html.felix .ui-ca *,
+  html.felix .ui-ca *::before,
+  html.felix .ui-ca *::after {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+  }
+}

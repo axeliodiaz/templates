@@ -79,6 +79,7 @@ ${bsBlocks.join('\n')}
               { text: 'Autonomy dial', link: '/margin/autonomy-dial' },
               { text: 'Calendar', link: '/margin/calendar' },
               { text: 'Chat composer', link: '/margin/chat-composer' },
+              { text: 'Cited answer', link: '/margin/cited-answer' },
               { text: 'Conflict radar', link: '/margin/conflict-radar' },
               { text: 'Decision tree', link: '/margin/decision-tree' },
               { text: 'Dependency graph', link: '/margin/dependencies' },

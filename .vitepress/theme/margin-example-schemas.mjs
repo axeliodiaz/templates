@@ -329,6 +329,15 @@ export const AI_ANSWER_SCHEMA = [
   { field: 'followUps', role: 'Clickable related questions rendered below the finished answer.' },
   { field: 'followUpAnswers', role: 'Deterministic synthetic follow-up responses keyed by follow-up prompt text.' },
 ]
+export const CITED_ANSWER_SCHEMA = [
+  { field: 'type', role: 'Discriminator `cited-answer`.' },
+  { field: 'meta', role: 'Preview metadata: eyebrow, title, and subtitle.' },
+  { field: 'pagesRead', role: 'Pages read while searching, shown in the head as "3 sources · 12 pages read".' },
+  { field: 'action', role: 'Optional tray button, e.g. { label: "Follow up" }. Pass null to hide it.' },
+  { field: 'sources', role: 'Cited sources numbered in this order: { id, site, title, url?, date?, quote?, highlight?, icon?, tone? }.' },
+  { field: 'overflowSources', role: 'Extra sources used by the +N preview variant.' },
+  { field: 'segments', role: 'Answer in order: { text, cite?, paragraph? }. cite lists source ids; paragraph starts a new paragraph.' },
+]
 export const CHAT_COMPOSER_SCHEMA = [
   { field: 'type', role: 'Discriminator `chat-composer`.' },
   { field: 'meta', role: 'Preview metadata: eyebrow, title, and subtitle.' },

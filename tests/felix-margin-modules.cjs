@@ -33,6 +33,7 @@ const ROUTES = [
   'flow-builder',
   'hover-card',
   'chat-composer',
+  'cited-answer',
   'kpi-board',
   'live-session',
   'memory-panel',
