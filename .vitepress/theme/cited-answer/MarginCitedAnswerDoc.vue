@@ -134,7 +134,7 @@ const apiRows = [
       <li>Focusing a marker or chip lights up the same sentences and chip as hovering does.</li>
       <li>The preview is a named region; while closed it is inert.</li>
       <li>The tray line is announced politely — what you point at, and <code>Quote copied</code>.</li>
-      <li>Foreground/background pairs meet WCAG AA (≥ 4.5:1) in light and dark modes, focus rings use a 2px <code>#6389ea</code> outline, and touch targets enforce ≥ 44×44px.</li>
+      <li>Foreground/background pairs meet WCAG AA (≥ 4.5:1) in light and dark modes, focus rings use a 2px <code>#6389ea</code> outline, chips and tray buttons enforce ≥ 44×44px, and citation markers keep a ≥ 24px-wide expanded hit area on small or coarse pointers.</li>
     </ul>
 
     <h2 id="motion">Motion</h2>
@@ -145,7 +145,7 @@ const apiRows = [
       <li>Fills its container up to <code>460px</code> and works from <code>300px</code> with no horizontal scroll at <code>375px</code>.</li>
       <li>Long source names truncate; chips wrap onto a second row; leftover chips collapse into <code>+N</code>.</li>
       <li>Under ~<code>360px</code> the card compacts, the preview drops its number tag, and <code>Copy quote</code> becomes icon-only while keeping its accessible name.</li>
-      <li>Touch screens use ≥ 44×44px hit areas around markers, chips, and buttons.</li>
+      <li>On viewports ≤ 640px or coarse pointers, citation markers stay 18px tall with <code>vertical-align: middle</code> so cited lines match uncited lines, while an invisible hit area extends 13px above and below. Chips and buttons keep ≥ 44×44px targets.</li>
     </ul>
 
     <h2 id="notes-for-ai">Notes for AI</h2>
@@ -154,7 +154,7 @@ const apiRows = [
       <li>Numbers come from the order of <code>sources</code>, not from the text — cite by id, and reorder sources to renumber. Skip cite ids that are not in <code>sources</code>.</li>
       <li>Keep the last word of a cited sentence on the line with its markers. Do not fetch pages; <code>quote</code> is the passage retrieval already used.</li>
       <li>Without <code>highlight</code>, mark words of five letters or more (and numbers) that the quote shares with its citing sentences.</li>
-      <li>Keep explicit <code>color-scheme: light</code> on light previews, WCAG AA contrast ≥ 4.5:1, ≥ 44×44px touch targets, and instant changes under <code>prefers-reduced-motion: reduce</code>.</li>
+      <li>Keep explicit <code>color-scheme: light</code> on light previews, WCAG AA contrast ≥ 4.5:1, ≥ 44×44px touch targets on chips and buttons, 18px citation markers with an expanded hit area on small or coarse pointers, and instant changes under <code>prefers-reduced-motion: reduce</code>.</li>
     </ul>
   </div>
 </template>

@@ -218,6 +218,17 @@ function onMarkerActivate(source, event) {
   setOpen(source.id, event?.currentTarget)
 }
 
+function onMarkerPointerUp(source, event) {
+  if (event.button != null && event.button !== 0) return
+  onMarkerActivate(source, event)
+}
+
+function onMarkerClick(source, event) {
+  // Pointer activation is handled on pointerup so expanded ::after hit areas still
+  // open the citation when the subsequent click is retargeted to the paragraph.
+  if (!event.detail) onMarkerActivate(source, event)
+}
+
 function onChipActivate(source, event) {
   setOpen(source.id, event?.currentTarget)
 }
@@ -520,7 +531,7 @@ function setChipRef(el, index) {
       </header>
 
       <div class="ui-ca__text">
-        <p v-for="(paragraph, pIndex) in paragraphs" :key="pIndex" class="ui-ca__p">
+        <div v-for="(paragraph, pIndex) in paragraphs" :key="pIndex" class="ui-ca__p">
           <span
             v-for="segment in paragraph"
             :key="segment.index"
@@ -546,11 +557,12 @@ function setChipRef(el, index) {
               @mouseleave="onMarkerLeave"
               @focus="onMarkerFocus(source, segment.index)"
               @blur="onMarkerBlur"
-              @click="onMarkerActivate(source, $event)"
+              @pointerup="onMarkerPointerUp(source, $event)"
+              @click="onMarkerClick(source, $event)"
             >{{ source.number }}</button></span>
             <span v-if="segment.trail">{{ segment.trail }}</span>
           </span>
-        </p>
+        </div>
       </div>
 
       <div
