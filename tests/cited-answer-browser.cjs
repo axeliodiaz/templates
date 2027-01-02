@@ -1,7 +1,8 @@
 // Browser verification for Cited Answer (/margin/cited-answer and /felix/cited-answer):
 // 1280px & 375px, light & dark previews under OS light & OS dark, citation/chip
 // highlight, passage panel, copy quote, Esc focus return, +N overflow, no action,
-// WCAG AA contrast, 44px touch targets, no horizontal overflow, reduced motion.
+// WCAG AA contrast, 44px touch targets, no horizontal overflow, reduced motion,
+// mobile 18px markers with even 21px lines, ±13px taps, adjacent citations.
 const assert = require('node:assert/strict')
 const { spawn } = require('node:child_process')
 const fs = require('node:fs')
@@ -208,6 +209,87 @@ async function main() {
                   `[${width} preview=${previewMode}] touch target < 44px: ${JSON.stringify(box)}`,
                 )
               }
+
+              const markerBox = await page.locator('.ui-ca__marker').first().boundingBox()
+              assert.ok(markerBox, `[${route} ${width} ${previewMode}] marker missing`)
+              assert.equal(
+                Math.round(markerBox.height),
+                18,
+                `[${route} ${width} ${previewMode}] mobile marker height ${markerBox.height}`,
+              )
+              const markerStyle = await page.locator('.ui-ca__marker').first().evaluate((el) => {
+                const cs = getComputedStyle(el)
+                return {
+                  verticalAlign: cs.verticalAlign,
+                  fontSize: cs.fontSize,
+                  fontWeight: cs.fontWeight,
+                  minWidth: cs.minWidth,
+                }
+              })
+              assert.equal(markerStyle.verticalAlign, 'middle')
+              assert.equal(markerStyle.fontSize, '11px')
+              assert.equal(markerStyle.minWidth, '18px')
+
+              const lines = await page.evaluate(() => {
+                const measured = []
+                for (const p of document.querySelectorAll('.ui-ca__p')) {
+                  const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
+                  const tops = []
+                  let node
+                  while ((node = walker.nextNode())) {
+                    if (!String(node.textContent || '').trim()) continue
+                    if (node.parentElement?.closest('.ui-ca__marker')) continue
+                    const range = document.createRange()
+                    range.selectNodeContents(node)
+                    for (const rect of range.getClientRects()) {
+                      if (rect.width < 1 || rect.height < 18) continue
+                      if (!tops.some((top) => Math.abs(top - rect.top) < 2)) tops.push(rect.top)
+                    }
+                  }
+                  tops.sort((a, b) => a - b)
+                  const markers = [...p.querySelectorAll('.ui-ca__marker')].map((marker) => marker.getBoundingClientRect())
+                  for (let i = 0; i < tops.length; i++) {
+                    const top = tops[i]
+                    const next = tops[i + 1]
+                    const height = next != null ? next - top : parseFloat(getComputedStyle(p).lineHeight)
+                    const hasCite = markers.some((mr) => {
+                      const mid = (mr.top + mr.bottom) / 2
+                      return mid >= top - 2 && mid <= top + height + 2
+                    })
+                    measured.push({
+                      height: Math.round(height),
+                      raw: Number(height.toFixed(2)),
+                      hasCite,
+                    })
+                  }
+                }
+                return measured
+              })
+              const cited = lines.filter((line) => line.hasCite)
+              const plain = lines.filter((line) => !line.hasCite)
+              assert.ok(cited.length > 0, `[${route} ${width} ${previewMode}] expected a cited line`)
+              assert.ok(plain.length > 0, `[${route} ${width} ${previewMode}] expected an uncited line`)
+              for (const line of lines) {
+                assert.equal(
+                  line.height,
+                  21,
+                  `[${route} ${width} ${previewMode}] line height ${line.raw}px (cited=${line.hasCite})`,
+                )
+              }
+              assert.equal(
+                cited[0].height,
+                plain[0].height,
+                `[${route} ${width} ${previewMode}] cited and uncited lines differ`,
+              )
+            }
+
+            if (width >= 1280) {
+              const desktop = await page.locator('.ui-ca__marker').first().evaluate((el) => {
+                const cs = getComputedStyle(el)
+                return { height: cs.height, verticalAlign: cs.verticalAlign, fontSize: cs.fontSize }
+              })
+              assert.equal(desktop.height, '18px', `[${route} desktop ${previewMode}] marker height`)
+              assert.equal(desktop.verticalAlign, 'super', `[${route} desktop ${previewMode}] marker stays super`)
             }
           }
 
@@ -274,6 +356,122 @@ async function main() {
       await ctx.close()
     }
 
+    for (const route of ['/margin/cited-answer', '/felix/cited-answer']) {
+      for (const previewMode of ['light', 'dark']) {
+        const ctx = await browser.newContext({
+          viewport: { width: 375, height: 900 },
+          hasTouch: true,
+        })
+        const page = await ctx.newPage()
+        await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' })
+        await page.waitForTimeout(250)
+        if (previewMode === 'dark') {
+          await page.locator('.mg-guide-toggle', { hasText: /Dark preview/i }).click()
+          await page.waitForTimeout(250)
+        }
+
+        const marker = page.locator('.ui-ca__marker').first()
+        await marker.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }))
+        await page.waitForTimeout(80)
+        const box = await marker.boundingBox()
+        assert.ok(box, `[${route} 375 ${previewMode}] marker box`)
+
+        const aboveHit = await page.evaluate(({ x, y }) => {
+          const el = document.elementFromPoint(x, y)
+          return el?.closest?.('.ui-ca__marker')?.getAttribute('aria-label') || el?.className || null
+        }, { x: box.x + box.width / 2, y: box.y - 13 })
+        assert.match(
+          String(aboveHit),
+          /Source 1:/,
+          `[${route} 375 ${previewMode}] 13px above marker hits the marker, got ${aboveHit}`,
+        )
+
+        await page.mouse.click(box.x + box.width / 2, box.y - 12)
+        await page.waitForTimeout(200)
+        assert.equal(
+          await page.locator('.ui-ca').evaluate((el) => el.classList.contains('ui-ca--open')),
+          true,
+          `[${route} 375 ${previewMode}] tap 13px above marker opens passage`,
+        )
+        await page.locator('.ui-ca__close').click()
+        await page.waitForTimeout(280)
+
+        await marker.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }))
+        const boxBelow = await marker.boundingBox()
+        const belowHit = await page.evaluate(({ x, y }) => {
+          const el = document.elementFromPoint(x, y)
+          return el?.closest?.('.ui-ca__marker')?.getAttribute('aria-label') || el?.className || null
+        }, { x: boxBelow.x + boxBelow.width / 2, y: boxBelow.y + boxBelow.height + 13 })
+        assert.match(
+          String(belowHit),
+          /Source 1:/,
+          `[${route} 375 ${previewMode}] 13px below marker hits the marker, got ${belowHit}`,
+        )
+        await page.mouse.click(boxBelow.x + boxBelow.width / 2, boxBelow.y + boxBelow.height + 12)
+        await page.waitForTimeout(200)
+        assert.equal(
+          await page.locator('.ui-ca').evaluate((el) => el.classList.contains('ui-ca--open')),
+          true,
+          `[${route} 375 ${previewMode}] tap 13px below marker opens passage`,
+        )
+        await page.locator('.ui-ca__close').click()
+        await page.waitForTimeout(280)
+
+        await page.locator('.ui-ca__marker').nth(2).evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }))
+        const pair = await page.evaluate(() => {
+          const markers = [...document.querySelectorAll('.ui-ca__marker')]
+          for (let i = 0; i < markers.length - 1; i++) {
+            if (markers[i].nextElementSibling === markers[i + 1]) {
+              const a = markers[i].getBoundingClientRect()
+              const b = markers[i + 1].getBoundingClientRect()
+              return {
+                first: { x: a.x, y: a.y, w: a.width, h: a.height, label: markers[i].getAttribute('aria-label') },
+                second: { x: b.x, y: b.y, w: b.width, h: b.height, label: markers[i + 1].getAttribute('aria-label') },
+                gap: b.left - a.right,
+              }
+            }
+          }
+          return null
+        })
+        assert.ok(pair, `[${route} 375 ${previewMode}] adjacent citations missing`)
+        assert.ok(pair.gap >= 5.5, `[${route} 375 ${previewMode}] adjacent gap ${pair.gap}`)
+
+        await page.mouse.click(pair.first.x + pair.first.w / 2, pair.first.y + pair.first.h / 2)
+        await page.waitForTimeout(200)
+        assert.match(
+          await page.locator('.ui-ca__fold').getAttribute('aria-label'),
+          new RegExp(pair.first.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+          `[${route} 375 ${previewMode}] first adjacent citation opens its source`,
+        )
+        await page.locator('.ui-ca__close').click()
+        await page.waitForTimeout(280)
+
+        const pairAfter = await page.evaluate(() => {
+          const markers = [...document.querySelectorAll('.ui-ca__marker')]
+          for (let i = 0; i < markers.length - 1; i++) {
+            if (markers[i].nextElementSibling === markers[i + 1]) {
+              const b = markers[i + 1].getBoundingClientRect()
+              return { x: b.x, y: b.y, w: b.width, h: b.height, label: markers[i + 1].getAttribute('aria-label') }
+            }
+          }
+          return null
+        })
+        await page.mouse.click(pairAfter.x + pairAfter.w / 2, pairAfter.y + pairAfter.h / 2)
+        await page.waitForTimeout(200)
+        assert.match(
+          await page.locator('.ui-ca__fold').getAttribute('aria-label'),
+          new RegExp(pairAfter.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+          `[${route} 375 ${previewMode}] second adjacent citation opens its source`,
+        )
+
+        if (screenshotDir && previewMode === 'light' && route.startsWith('/margin/')) {
+          await capturePreview(page, screenshotDir, 'cited-answer-margin-375-light-passage-open.png')
+        }
+
+        await ctx.close()
+      }
+    }
+
     const reduced = await browser.newContext({
       viewport: { width: 1280, height: 900 },
       reducedMotion: 'reduce',
@@ -292,7 +490,7 @@ async function main() {
     await reduced.close()
 
     console.log(
-      'cited-answer browser verification (Margin + Felix, 1280/375, OS light/dark, preview light/dark, citation/chip highlight, panel, copy, Esc focus, +N, no action, AA contrast, 44px touch, reduced motion): PASS',
+      'cited-answer browser verification (Margin + Felix, 1280/375, OS light/dark, preview light/dark, citation/chip highlight, panel, copy, Esc focus, +N, no action, AA contrast, 44px touch, mobile 18px markers, 21px lines, ±13px taps, adjacent citations, desktop super, reduced motion): PASS',
     )
   } finally {
     await browser.close()

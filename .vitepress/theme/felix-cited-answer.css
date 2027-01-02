@@ -530,12 +530,69 @@ html.felix .ui-ca__live {
     min-width: 44px;
   }
 
+}
+
+@media (width <= 640px), (pointer: coarse) {
+  html.felix .ui-ca__body {
+    padding-top: 16px;
+    padding-bottom: 13px;
+  }
+
+  html.felix .ui-ca--compact .ui-ca__body {
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+
+  html.felix .ui-ca__p {
+    line-height: 21px;
+  }
+
   html.felix .ui-ca__marker {
-    min-width: 44px;
-    min-height: 44px;
-    margin: 0;
+    position: relative;
+    min-width: 18px;
+    min-height: 18px;
+    height: 18px;
+    margin: 0 1px 0 2px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
     vertical-align: middle;
-    font-size: 12px;
+  }
+
+  html.felix .ui-ca__marker:has(+ .ui-ca__marker) {
+    margin-right: 0;
+  }
+
+  html.felix .ui-ca__marker + .ui-ca__marker {
+    margin-left: 6px;
+  }
+
+  html.felix .ui-ca__marker.is-lit,
+  html.felix .ui-ca__marker[aria-expanded='true'],
+  html.felix .ui-ca__marker:active {
+    background: var(--ca-accent-soft);
+    color: var(--ca-mark);
+  }
+
+  html.felix .ui-ca__marker:focus-visible {
+    outline: 2px solid var(--ca-accent);
+    outline-offset: 2px;
+  }
+
+  html.felix .ui-ca__marker::after {
+    content: '';
+    position: absolute;
+    inset: -13px -8px;
+  }
+
+  html.felix .ui-ca__marker:has(+ .ui-ca__marker)::after {
+    right: -3px;
+  }
+
+  html.felix .ui-ca__marker + .ui-ca__marker::after {
+    left: -3px;
   }
 }
 
