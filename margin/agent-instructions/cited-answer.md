@@ -90,7 +90,7 @@ Mount inside Margin's scoped Bootstrap 6 token surface (`html[data-tpl='margin']
 - Focusing a marker or chip lights up the same sentences and chip as hovering does.
 - The preview is a named region; while closed it is inert.
 - The tray line is announced politely, including `Quote copied`.
-- Focus uses a 2px `#6389ea` outline; all text/control pairs meet WCAG AA ≥ 4.5:1 in light and dark modes; touch targets enforce ≥ 44×44px.
+- Focus uses a 2px `#6389ea` outline; all text/control pairs meet WCAG AA ≥ 4.5:1 in light and dark modes; chips and tray buttons enforce ≥ 44×44px; citation markers keep a ≥ 24px-wide expanded hit area on small or coarse pointers.
 
 ## Motion
 
@@ -103,11 +103,11 @@ Mount inside Margin's scoped Bootstrap 6 token surface (`html[data-tpl='margin']
 - Fills its container up to `460px` and works from `300px` with no horizontal scroll at `375px`.
 - Long source names truncate; chips wrap onto a second row; leftover chips collapse into `+N`.
 - Under ~`360px` the card compacts and `Copy quote` becomes icon-only while keeping its accessible name.
-- Touch screens use ≥ 44×44px hit areas.
+- On viewports ≤ 640px or coarse pointers, citation markers stay 18px tall with `vertical-align: middle` so cited lines match uncited lines, while an invisible hit area extends 13px above and below. Chips and buttons keep ≥ 44×44px targets.
 
 ## Notes for AI
 
 - Preserve canonical route `/margin/cited-answer`, `.ui-ca` / `.mg-ca-demo` scoped Bootstrap 6 styles (`html[data-tpl='margin']` + `.lab.b2-bs6.b2-margin` + `.lab-dark`), and `CITED_ANSWER_SCHEMA` in `margin-example-schemas.mjs`.
 - Numbers come from the order of `sources`; cite by id. Skip cite ids that are not in `sources`.
 - Keep the last word of a cited sentence with its markers. Do not fetch pages; `quote` is the retrieved passage.
-- Keep `color-scheme: light` on light previews, ≥ 4.5:1 contrast, ≥ 44×44px touch targets, and instant motion when reduced.
+- Keep `color-scheme: light` on light previews, ≥ 4.5:1 contrast, ≥ 44×44px touch targets on chips and buttons, 18px citation markers with an expanded hit area on small or coarse pointers, and instant motion when reduced.
